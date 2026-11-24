@@ -1,47 +1,72 @@
 """
-Make the ONE shared train/dev split. Run it once; everyone uses the same files.
+Make the ONE shared split. Run once; everyone on the team uses the same 3 files.
 
-    python src/split.py --data data/dataset.csv --out data/ --dev-size 20000
+    python src/split.py
 
-Output: data/train.csv, data/dev.csv (columns: ID, Franco, Egyptian, plus cleaned
-versions franco_clean, egyptian_clean).
+What it does, in order:
+1. Reads dataset.csv in pieces of 20,000 rows (so RAM stays low).
+2. Puts each ROW (article) into train / val / test: 75% / 12.5% / 12.5%.
+   We split by row BEFORE cutting into lines, so lines from the same article
+   never end up in two different sets.
+3. Drops rows where Franco and Arabic have a different number of lines
+   (we can't tell which line goes with which).
+4. Cuts each kept row into line pairs and saves:
+   data/train.csv, data/val.csv, data/test.csv
+   columns: row_id, line_no, franco, egyptian
 """
-import argparse
+import hashlib
 import os
 
 import pandas as pd
 
-from preprocess import clean_arabic, clean_franco
+DATA = "data/dataset.csv"
+OUT = "data"
+CHUNK = 20000
 
-SEED = 42  # never change this, or our dev numbers stop being comparable
+
+def which_set(row_id):
+    """Same ID always goes to the same set (no randomness that changes)."""
+    h = int(hashlib.md5(str(row_id).encode()).hexdigest(), 16) % 8
+    if h == 0:
+        return "val"    # 1/8 = 12.5%
+    if h == 1:
+        return "test"   # 1/8 = 12.5%
+    return "train"      # 6/8 = 75%
+
+
+def lines(text):
+    return [l.strip() for l in str(text).split("\n") if l.strip()]
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/dataset.csv")
-    ap.add_argument("--out", default="data/")
-    ap.add_argument("--dev-size", type=int, default=20000)
-    args = ap.parse_args()
+    paths = {s: os.path.join(OUT, f"{s}.csv") for s in ["train", "val", "test"]}
+    for p in paths.values():
+        if os.path.exists(p):
+            os.remove(p)  # start fresh every run
 
-    df = pd.read_csv(args.data)
-    before = len(df)
-    df = df.dropna(subset=["Franco", "Egyptian"])
-    df["franco_clean"] = df["Franco"].map(clean_franco)
-    df["egyptian_clean"] = df["Egyptian"].map(clean_arabic)
-    df = df[(df.franco_clean != "") & (df.egyptian_clean != "")]
-    print(f"rows: {before} -> {len(df)} after dropping empty")
+    stats = {"rows": 0, "dropped_rows": 0, "train": 0, "val": 0, "test": 0}
+    for chunk in pd.read_csv(DATA, chunksize=CHUNK):
+        chunk = chunk.dropna(subset=["Franco", "Egyptian"])
+        out = {"train": [], "val": [], "test": []}
+        for rid, fr, eg in zip(chunk["ID"], chunk["Franco"], chunk["Egyptian"]):
+            stats["rows"] += 1
+            fl, el = lines(fr), lines(eg)
+            if len(fl) != len(el) or not fl:
+                stats["dropped_rows"] += 1
+                continue
+            s = which_set(rid)
+            for i, (a, b) in enumerate(zip(fl, el)):
+                out[s].append((rid, i, a, b))
+        for s, recs in out.items():
+            if recs:
+                pd.DataFrame(recs, columns=["row_id", "line_no", "franco", "egyptian"]).to_csv(
+                    paths[s], mode="a", header=not os.path.exists(paths[s]), index=False)
+                stats[s] += len(recs)
+        print(f"processed {stats['rows']} rows...", end="\r")
 
-    # split by UNIQUE input sentence so the same sentence is not in both sets
-    # (otherwise dev would just test memorization and look too good)
-    uniq = df["franco_clean"].drop_duplicates().sample(frac=1.0, random_state=SEED)
-    dev_keys = set(uniq.iloc[: args.dev_size])
-    is_dev = df["franco_clean"].isin(dev_keys)
-    train, dev = df[~is_dev], df[is_dev]
-
-    os.makedirs(args.out, exist_ok=True)
-    train.to_csv(os.path.join(args.out, "train.csv"), index=False)
-    dev.to_csv(os.path.join(args.out, "dev.csv"), index=False)
-    print(f"train: {len(train)}  dev: {len(dev)}")
+    print()
+    print(f"rows read: {stats['rows']}   dropped (line counts differ): {stats['dropped_rows']}")
+    print(f"line pairs ->  train: {stats['train']}   val: {stats['val']}   test: {stats['test']}")
 
 
 if __name__ == "__main__":
