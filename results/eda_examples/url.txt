@@ -1,0 +1,900 @@
+FR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //setam tathbeet Apache fee magled ludapache fee dalel al-manze ...
+AR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //سيتم تثبيت أباتشي في مجلد ludapache في دليل المنزل الخاص بك.  ...
+
+FR: Kam 2'abtan bas homma elly ma3ahom t5aryz llnzool marra wa7da fe elyom lmw23 elunesco llthar al3alami. Ro7 3la http://www.skelligexperience.com/ 3shan tshof 2'aema elr7lat mn may l2ktobar. Lazem trtb  ...
+AR: كام قبطان بس هما اللي معاهم تصاريح للهبوط مرة واحدة في اليوم لموقع اليونسكو للتراث العالمي. روح على http://www.skelligexperience.com/ عشان تشوف قائمة الرحلات من مايو لأكتوبر. لازم ترتب تواريخك قبلها ب ...
+
+FR: 7'2o2 eltb3 wlnshr 2023 NPR. llmazyd, zwrw https://www.npr.org.
+AR: حقوق الطبع والنشر 2023 NPR. للمزيد، زوروا https://www.npr.org.
+
+FR: Weka2a el7'as'a le2nto2 elby2a bet2ol eh 3an est5dam elmobyad le2nto2 el3afan? "Est5dam mobyad elchlor mesh mawsa bih k3ada 3'eer w2t tanzeef el3afan." men maw3'3 www.epa.gov
+AR: وكالة حماية البيئة الأمريكية بتقول إيه عن استخدام المبيض لقتل العفن؟ "استخدام مبيض الكلور مش موصى بيه كعادة أثناء تنظيف العفن." من موقع www.epa.gov
+
+FR: Madrasa Sant Kristofer w Share3 Montgomery PRU moltema be7'maya el atfal. Law 3andak ay makhawef aw 3ayez tetkalem ma3 a3'oz men a3'za2 heyet el tadres 3an mawdoo7 7'maya el atfal, etasal bewa7ed men  ...
+AR: مدرسة سانت كريستوفر وشارع مونتجمري بي آر يو ملتزمة بحماية الأطفال. لو عندك أي مخاوف أو عايز تتكلم مع عضو من أعضاء هيئة التدريس عن موضوع حماية الأطفال، اتصل بواحد من المسؤولين عن حماية الأطفال: http:// ...
+
+FR: taqreer Hey2et el mes7 el jeolojy el amerkeya heytanshar fe October. 3ashan te2raho delwa2ty, etba3 el link dah: http://www.cpr.org/sites/default/files/rubinstein_article.pdf
+AR: تقرير هيئة المسح الجيولوجي الامريكية هيتنشر في اكتوبر. عشان تقراه دلوقتي، اتبع اللينك ده: http://www.cpr.org/sites/default/files/rubinstein_article.pdf
+
+FR: Fynaro-wada, Mark. "Azma el wazn el 7rga: samna el atfal". ESPN.com. ESPN, 26 mars 2009. tm el wsool elyh fe 13 mars 2012. <http://sports.espn.go.com/espn/otl/news/story?id=4015831>.
+AR: فاينارو-وادا، مارك. "أزمة الوزن الحرجة: سمنة الأطفال". ESPN.com. ESPN، 26 مارس 2009. تم الوصول إليه في 13 مارس 2012. <http://sports.espn.go.com/espn/otl/news/story?id=4015831>.
+
+FR: لو مهتم تعرف اكتر عن العلم ورا الانْدكشن، ادخل على www.theinductionsite.com. بعض من ماركات الحلل المشهورة اللي بتصنع حلل انْدكشن عالمية الجودة تشمل لاكروازيت، سويس دايموند، سكانبان وفيسلر.
+AR: لو مهتم تعرف اكتر عن العلم ورا الاستقراء، ادخل على www.theinductionsite.com. بعض من ماركات الحلل المشهورة اللي بتصنع حلل استقراء عالمية الجودة تشمل لاكروازيت، سويس دايموند، سكانبان وفيسلر.
+
+FR: Markaz Leeds lelta3leem el tanmawi (DEC): zoor mawke3 Markaz Leeds lelta3leem el tanmawi (DEC) www.leedsdec.org.uk
+AR: مركز ليدز للتعليم التنموي (DEC): زور موقع مركز ليدز للتعليم التنموي (DEC) www.leedsdec.org.uk
+
+FR: Mata7a online 3ala: http://bit.ly/xLShap
+AR: متاحة أونلاين على: http://bit.ly/xLShap
+
+FR: Qayema el-mosaawa - el-7'azan - En2asem/Azal: http://listserv.paho.org/Archives/equidad.html
+AR: قائمة المساواة - المحفوظات - انضم/أزل: http://listserv.paho.org/Archives/equidad.html
+
+FR: Zy ma 7asal fe wlayat el-ganoub el-tanya, moosiqa el-notat el-musiqya entashart fe North Carolina, w sahem sakkan North Carolina fe taqleed el-notat el-musiqya. (https://www.ncpedia.org/shape-note-sin ...
+AR: زي ما حصل في ولايات الجنوب التانية، موسيقى النوتات الموسيقية انتشرت في نورث كارولينا، وساهم سكان نورث كارولينا في تقليد النوتات الموسيقية. (https://www.ncpedia.org/shape-note-singing).
+
+FR: arg3 belzaman lwara we zor dar elmosneen elly etrammat. wa7da men dor elmosneen men elqarn el 18 elly elmat7af mawgood feha etrammat we etraj3et le7altaha el2asleya we betdena lam7a 3an 7aya fekra we  ...
+AR: ارجع بالزمن لورا وزر دار المسنين اللي اترممت. واحدة من دور المسنين من القرن الـ ١٨ اللي المتحف موجود فيها اترممت واترجعت لحالتها الأصلية وبتدينا لمحة عن حياة فقرا وكبار سن لندن في فترة التمانينات من ا ...
+
+FR: Le-lmazid men el-ma3lomat, momken tezour el-mawke3 dah: http://www.cdc.gov/hand-foot-mouth/about/index.html.
+AR: للمزيد من المعلومات، ممكن تزور الموقع ده: http://www.cdc.gov/hand-foot-mouth/about/index.html.
+
+FR: elgam3a bto3 https://www.atomkeep.com/best-vacuum-for-carpet/ estaghlo elno2ta de 3ashan yetla2o mashro3hom w mawke3hom w yebee3o 7agat lenaas.
+AR: الجماعة بتوع https://www.atomkeep.com/best-vacuum-for-carpet/ استغلوا النقطة دي عشان يطلقوا مشروعهم وموقعهم ويبيعوا حاجات للناس.
+
+FR: Meثال mashhoor le tanzeem el-operon howa Operon el-lactose fe bacteria el-E. coli (shoof el-sora ta7t we el-video fel link ta7t). Operon el-lactose bey7'tawy 3ala mo7afez we 3amel tashgeel we tlet gen ...
+AR: مثال مشهور لتنظيم الأوبرون هو أوبرون اللاكتوز في بكتيريا الإي كولاي (شوف الصورة تحت والفيديو في اللينك تحت). أوبرون اللاكتوز بيحتوي على محفز وعامل تشغيل وتلات جينات بيشفروا الإنزيمات اللازمة لهضم اللا ...
+
+FR: - Elgeneet momken tetfata7 we tet2afel fe http://www.dnalc.org/resources/nobel/jacob_monod.html.
+AR: - الجينات ممكن تتفتح وتتقفل في http://www.dnalc.org/resources/nobel/jacob_monod.html.
+
+FR: Gene Machine: Operon el-lactose fe http://phet.colorado.edu/en/simulation/gene-machine-lac-operon.
+AR: ماكينة الجينات: أوبرون اللاكتوز في http://phet.colorado.edu/en/simulation/gene-machine-lac-operon.
+
+FR: Le ma3refa aktar, 2omro el link da: http://www.prnewswire.com/news-releases/first-ever-study-on-familial-alzheimers-brains-exposes-link-to-potential-cause-300389474.html
+AR: لمعرفة المزيد، قم بزيارة: http://www.prnewswire.com/news-releases/first-ever-study-on-familial-alzheimers-brains-exposes-link-to-potential-cause-300389474.html
+
+FR: Le2aktesa3 me3lomat aktar, yareet tezore mawke3 madraset tasmim el wasa2el el mot3'deda 3ala el web 3ala http://www.mediadesign.school.nz, aw teb3at email le Bernadette Peters 3ala bernadette@mediades ...
+AR: للحصول على مزيد من المعلومات، يرجى زيارة موقع مدرسة تصميم الوسائط المتعددة على الويب على http://www.mediadesign.school.nz، أو إرسال بريد إلكتروني إلى بيرناديت بيترز على bernadette@mediadesign.school.n ...
+
+FR: Bet2awem Mahkmet el-sh3oob el-da2ema mn shabka dawleya mn el-5ebra2 w el-fa3'leen el-ejtma3yeen w el-3olamaa mn 3'da belad fe Oropa w Amerka el-janobya w Asia w Afre'ya, w byet3'arref be2st'2lalem w k ...
+AR: تتكون محكمة الشعوب الدائمة من شبكة دولية من الخبراء والفاعلين الاجتماعيين والعلماء من عدة بلدان في أوروبا وأمريكا الجنوبية وآسيا وأفريقيا، ويتم الاعتراف بهم لاستقلالهم وكفاءتهم. وللمرة الأولى في تاريخ ...
+
+FR: - el-feedeo momken yekmel mawad CLEAN el-mokhtara eltanya: http://cleanet.org/clean/educational_resources/index.html?search_text=tree+ring&Search=search
+AR: - الفيديو ممكن يكمل موارد CLEAN المختارة التانية: http://cleanet.org/clean/educational_resources/index.html?search_text=tree+ring&Search=search
+
+FR: - shoof kaman 3al: http://www.lifeonterra.com/episode.php?id=37
+AR: - شوف كمان على: http://www.lifeonterra.com/episode.php?id=37
+
+FR: $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vexpress/netboot/initrd.gz $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vex ...
+AR: $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vexpress/netboot/initrd.gz $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vex ...
+
+FR: Chandler, Daniel (1998) Notes on the Gaze. http://visual-memory.co.uk/daniel/Documents/gaze/
+AR: تشاندلر، دانيال (1998) ملاحظات على النظرة. http://visual-memory.co.uk/daniel/Documents/gaze/
+
+FR: Shukol, R.N. (2008) Introduction to the Elements of Gaze Theory. http://mediaelectron.blogspot.co.uk/2008/10/introduction-to-elements-of-gaze-theory.html
+AR: شوكول، آر إن. (2008) مقدمة لعناصر نظرية النظرة http://mediaelectron.blogspot.co.uk/2008/10/introduction-to-elements-of-gaze-theory.html
+
+FR: Elgmea elamrekyia lel7ml welengab: http://www.asrm.org/
+AR: الجمعية الأمريكية لطب الإنجابhttp://www.asrm.org/
+
+FR: Elgmea elamrekyia lelmsalk elbwlya: http://www.auanet.org/
+AR: الجمعية الأمريكية لطب المسالك البوليةhttp://www.auanet.org/
+
+FR: Klya atba2 el2sra fe canada: http://www.cfpc.ca/
+AR: كلية أطباء الأسرة في كنداhttp://www.cfpc.ca/
+
+FR: video 1: https://youtu.be/TZGcafMuAyA el-g'aze' el-2awal men course aghez'a el-shashat
+AR: فيديو ١: https://youtu.be/TZGcafMuAyA الجزء الأول من كورس أجهزة الشاشات
+
+FR: llmazyd mn elm3lomat, zwrw www.azfoodbanks.org.
+AR: للمزيد من المعلومات، زوروا www.azfoodbanks.org.
+
+FR: "tomas welooby newton". el dalel el byology le magles el shyo5 el amreky. http://bioguide.congress.gov/scripts/biodisplay.pl?index=n000077 (etwasel leeh fe 18 desember 2014).
+AR: "توماس ويلوبي نيوتن". الدليل البيولوجي لمجلس الشيوخ الأمريكي. http://bioguide.congress.gov/scripts/biodisplay.pl?index=N000077 (تم الوصول إليه في 18 ديسمبر 2014).
+
+FR: Mta7 3la: https://scholarworks.uni.edu/pias/vol32/iss1/67
+AR: متاح على: https://scholarworks.uni.edu/pias/vol32/iss1/67
+
+FR: youm el5asa2y el3alami youm 21 mars 2017 hkon mawd3oh "terweej estdama elmogtama3 welbe2a". me3lomat aktar - bema feha elmal6a3 el3alami bello2a elmokhtalafa - mot7'a 3ala mawke3 elet7ad eldawly ll5as ...
+AR: يوم الأخصائي الاجتماعي العالمي يوم 21 مارس 2017 هيكون موضوعه "تعزيز استدامة المجتمع والبيئة". معلومات أكتر - بما في ذلك الملصق العالمي باللغات المختلفة - متاحة على موقع الاتحاد الدولي للأخصائيين الاجت ...
+
+FR: "Sahaafet 7aga2'et elte7'amo elkebdy elwaba2y C", maw93 menamyet else7a el3alameya, Ebrail 2014; http://www.who.int/mediacentre/factsheets/fs164/en/.
+AR: "صحيفة حقائق التهاب الكبد الوبائي سي"، موقع منظمة الصحة العالمية، أبريل 2014؛ http://www.who.int/mediacentre/factsheets/fs164/en/.
+
+FR: "Derasah gededa: elteb elseeney el3ashby 3ando emkaneyet kbeera fe 3elaag elte7'amo elkebdy elwaba2y C", elgame3a el2awropeya le derasat elkebed, maw93 ScienceDaily, 12 Ebrail 2014; http://www.science ...
+AR: "دراسة جديدة: الطب الصيني العشبي عنده إمكانية كبيرة في علاج التهاب الكبد الوبائي سي"، الجمعية الأوروبية لدراسة الكبد، موقع ScienceDaily، 12 أبريل 2014؛ http://www.sciencedaily.com/releases/2014/04/140 ...
+
+FR: "3elaag mo7tamel lelte7'amo elkebdy elwaba2y C mawgood fe 3ashba seeney", maw93 The Times of India, 14 Ebrail 2014; http://timesofindia.indiatimes.com/Life-Style/Health-Fitness/Health/Potential-hepati ...
+AR: "علاج محتمل لالتهاب الكبد الوبائي سي موجود في عشبة صينية"، موقع The Times of India، 14 أبريل 2014؛ http://timesofindia.indiatimes.com/Life-Style/Health-Fitness/Health/Potential-hepatitis-C-cure-found- ...
+
+FR: Homeland. (2011-2020). Showtime, https://www.sho.com/homeland
+AR: هوملاند. (2011-2020). شوتايم، https://www.sho.com/homeland
+
+FR: Crossman, B. (2020, 6 October). 5 etejahat lelransomware lazzem te5awweb elbenok. Tem elestera23 fe 8 febrayer 2021, men https://www.americanbanker.com/news/5-ransomware-trends-that-should-alarm-banks
+AR: كروسمان، ب. (2020، 6 أكتوبر). 5 اتجاهات للرانسوموير لازم تخوف البنوك. تم الاسترجاع في 8 فبراير 2021، من https://www.americanbanker.com/news/5-ransomware-trends-that-should-alarm-banks
+
+FR: www.cisa.gov. (Bdon tar5). Tem elestera23 fe 8 febrayer 2021, men
+AR: www.cisa.gov. (بدون تاريخ). تم الاسترجاع في 8 فبراير 2021، من
+
+FR: mo7'aran ba3d ma etta2adet men el-tadrees fel-foso'l el-darsya le-sanawat tawela, bedat kours maghny online le-darsat el-kanji lel-ly 3ayzeen yet3ame2o fel-logha el-yabanya. esmo "el-kanji el-mar2ey"  ...
+AR: مؤخرًا بعد ما تقاعدت من التدريس في الفصول الدراسية لسنوات طويلة، بدأت كورس مجاني أونلاين لدراسة الكانجي للي عايزين يتعمقوا في اللغة اليابانية. اسمه "الكانجي المرئي" وهو مفتوح لأي حد عايز يدرس عدد كبير ...
+
+FR: "Ba7etho Game3et Michigan bano en elhormonat elly betnazam el-eghadad fe el-asmak el-bedaya btesa3ed fe fahm tawar elhormonat fe elhayawanat." 19 yoolyo 2010. http://phys.org/news198776424.html
+AR: "باحثو جامعة ميتشجن بينوا إن الهرمونات اللي بتنظم الإجهاد في الأسماك البدائية بتساعد في فهم تطور الهرمونات في الحيوانات." 19 يوليو 2010. http://phys.org/news198776424.html
+
+FR: llba2y mn elstory: http://motherboard.vice.com/blog/two-thirds-of-earths-plants-are-found-on-just-17-percent-of-its-land
+AR: للباقي من القصة: http://motherboard.vice.com/blog/two-thirds-of-earths-plants-are-found-on-just-17-percent-of-its-land
+
+FR: el-ala di mostakhdema 3ala nitaq wase3 fe taqaleed el-musiqa el-amrekeia el-2adima. Aslaha byrga3 lel-qarn el-18 men el-esktelndyeen-el-2erlanda2yeen fe gebal el-appalash el-ganobia. Fe el-klass da ht ...
+AR: الآلة دي مستخدمة على نطاق واسع في تقاليد الموسيقى الأمريكية القديمة. أصلها بيرجع للقرن الـ18 من الاسكتلنديين-الأيرلنديين في جبال الأبلاش الجنوبية. في الكلاس ده هتتعلم تعزف ألحان على الآلة في الضبط DAD ...
+
+FR: |el2qtesas:||domnenj, d., anderson, b.k., torvy, s. 2008. heydrodamalys geegas. fe: IUCN 2013. el2a7mar el2a7mar ll2nwa3 elmhdd'a bel2n2rad t7t 2e7'twa2 eldowly l7'fd el6ab3'a. el22'r 2013.2. <www.iuc ...
+AR: |الاقتباس:||دومننج، د.، أندرسون، ب.ك.، تورفي، س. 2008. هيدروداماليس جيجاس. في: IUCN 2013. القائمة الحمراء للأنواع المهددة بالانقراض التابعة للاتحاد الدولي لحفظ الطبيعة. الإصدار 2013.2. <www.iucnredlis ...
+
+FR: Zoro el mawke3: http://pbskids.org/superwhy/
+AR: زوروا الموقع: http://pbskids.org/superwhy/
+
+FR: beeyanat marsad wilkox lelshams elmostakhdemat fe elderasa de et2akhdat men elmawke3 http://wso.stanford.edu be2ithan men J. T. Hoeksema.
+AR: بيانات مرصد ويلكوكس للشمس المستخدمة في الدراسة دي اتاخدت من الموقع http://wso.stanford.edu باذن من جيه. تي. هويكسيما.
+
+FR: Lyubomirsky, S., Schkade, D., & Sheldon, K. M. (2005). El-s3y war2a el-sa3ada: handasa el-taghyeer el-mostadam. tam el-esteirja3 men: http://sonjalyubomirsky.com/wp-content/themes/sonjalyubomirsky/pap ...
+AR: ليوبوميرسكي، س.، شكادي، د.، وشيلدون، ك.م. (2005). السعي وراء السعادة: هندسة التغيير المستدام. تم الاسترجاع من: http://sonjalyubomirsky.com/wp-content/themes/sonjalyubomirsky/papers/LSS2005.pdf
+
+FR: wezara elta3leem el3aam fe weskonseen bet2adem 3add men elmawared welmot5asseeseen lelshara7 3an me3ayer weskonseen el2akademeya; motTalebat eltakhreeg; welseyasat. te2der tla2y mawared elmo3allemeen; ...
+AR: توفر وزارة التعليم العام في ويسكونسن عددًا من الموارد والمتخصصين لشرح معايير ويسكونسن الأكاديمية؛ متطلبات التخرج؛ والسياسات. يمكن العثور على موارد المعلمين؛ معلومات للجمهور؛ ومعلومات للآباء والعائلات  ...
+
+FR: *kol el-eqtebasat makhotha men mona2ashatna 3ala LinkedIn. http://ow.ly/XhvfK http://ow.ly/XhviR
+AR: *كل الاقتباسات مأخوذة من مناقشاتنا على لينكدإن. http://ow.ly/XhvfK http://ow.ly/XhviR
+
+FR: Yom momtaz fe Philadelphia. Ro7t azor Ben Franklin tany fe madfen kaneesta el-masy7 2abl ma arg3 le New York. Yom el-gom3a el-gay el-7alaqa el-gededa men el-program The First, elly howa program monbaq ...
+AR: يوم ممتاز فى فيلادلفيا. رحت أزور بن فرانكلين تانى فى مدافن كنيسة المسيح قبل ما أرجع لنيويورك. يوم الجمعة الجاى الحلقة الجديدة من برنامج ذا فيرست، اللى هو برنامج منبثق من برنامج ذا باورى بويز، حتطلع، آ ...
+
+FR: Elnas dol mafeedeen lama teegi tesla7 ghaltat. Law e7takt le moasasah w mathemtesh, momken mo7amy elshakawy yes3edak. Dol elnas elly beyb2o fe 2amet sallam elshakawy w elly momken telga2holm lelmos3ad ...
+AR: الناس دول مفيدين لما تيجي تصلح غلطات. لو اشتكيت لمؤسسة ومهتمتش، ممكن محامي الشكاوى يساعدك. دول الناس اللي بيبقوا في قمة سلم الشكاوى واللي ممكن تلجألهم للمساعدة لما كل الحلول التانية تفشل. في أكتر من 2 ...
+
+FR: Lelmezid men el-ma3lomat, zwaro mawke3 el-markez 3ala www.medicine.virginia.edu/community-service/centers/global-health/home-page
+AR: للمزيد من المعلومات، زوروا موقع المركز على www.medicine.virginia.edu/community-service/centers/global-health/home-page
+
+FR: 3la barter card awstralya, htsaw m2at el shhadat mn as7ab a3mal 7'a2yeen by7'etw 2syt'hom 3n ezay el mqayda fadthom. zwr maw3'hom dl2ty 3la: https://bartercard.com.au/reviews/
+AR: على بارتر كارد أستراليا، هتشوف مئات الشهادات من أصحاب أعمال حقيقيين بيحكوا قصصهم عن إزاي المقايضة فادتهم. زور موقعهم دلوقتي على: https://bartercard.com.au/reviews/
+
+FR: *Masdar kelmet "ta3'yeer el-nomozaj" betetshar7 fe ketab Godfrey-Smith, Nazareya we Wa23eya, moqadema le falsafa el-3elm, 2003. Rawayty el-gayya "Mazra3a el-7ayawan 2" betshar7 waghat el-nazar dee htt ...
+AR: *مصطلح "تغيير النموذج" بيتشرح في كتاب جودفري-سميث، نظرية وواقعية، مقدمة لفلسفة العلم، 2003. روايتي الجاية "مزرعة الحيوان 2" بتشرح وجهات النظر دي https://martinknox.com
+
+FR: جون نيلاندر هو كاتب حر ومحرر كتب وناشر في ويست بالم بيتش. موقع "ويذر ماترز" بيقدم أخبار وملاحظات عن الطقس مع التركيز على اللي بيحصل في جنوب فلوريدا. الموقع كمان بيتابع أحدث الدراسات عن تغير المناخ، وك ...
+AR: جون نيلاندر هو كاتب حر ومحرر كتب وناشر في ويست بالم بيتش. يضم موقع "ويذر ماترز" أخبار وملاحظات حول الطقس مع التركيز على ما يحدث في جنوب فلوريدا. كما ينظر الموقع إلى أحدث الدراسات حول تغير المناخ، وكذل ...
+
+FR: Worshet 3amal magtama3 el-glayderz fe el-mamleka el-mottahda htetba3 3ard el-technologya w el-este2lalya el-bahreya (12-14 November) elly hyt2a7'em 3ar'od takmeelya men magmo3at tatewer el-technologya ...
+AR: ورشة عمل مجتمع الغلايدرز في المملكة المتحدة هتتبع عرض التكنولوجيا والاستقلالية البحرية (١٢-١٤ نوفمبر) اللي هيتضمن عروض تكميلية من مجموعات تطوير التكنولوجيا وصناعة الروبوتات البحرية. معلومات اكتر وتفاص ...
+
+FR: (Wikipedia contributors. (2019, September 25). Underwater glider. In Wikipedia, The Free Encyclopedia. Retrieved 06:53, October 22, 2019, from https://bit.ly/2P7OFiH)Akher t7'adeeth: 29/10/2019
+AR: (Wikipedia contributors. (2019, September 25). Underwater glider. In Wikipedia, The Free Encyclopedia. Retrieved 06:53, October 22, 2019, from https://bit.ly/2P7OFiH)آخر تحديث: ٢٩/١٠/٢٠١٩
+
+FR: :::http://www.youtube.com/watch?v=L_utBSDDwvo::: 2a2ra aktar
+AR: :::http://www.youtube.com/watch?v=L_utBSDDwvo::: اقرأ أكتر
+
+FR: msdr alm2al: http://www.graftingardeners.co.uk/holm-oak-quercus-ilex/
+AR: مصدر المقال: http://www.graftingardeners.co.uk/holm-oak-quercus-ilex/
+
+FR: Emyly heya akhsa2yet el taghzia fe Heltheries. 3ashan t3raf aktar 3an Heltheries, wa7da mn ashher el 3alamat el se7ya fe New Zealand, zor el mawke3 www.healtheries.co.nz aw etasal 3ala 0800 848 254.
+AR: إيميلي هي أخصائية التغذية في هيلثيريز. عشان تعرف أكتر عن هيلثيريز، واحدة من أشهر العلامات التجارية الصحية في نيوزيلندا، زور الموقع www.healtheries.co.nz أو اتصل على 0800 848 254.
+
+FR: 3shan n3rf almoshar6yn alm7tmelyn bel'ahdaf altqneya l albrnamg, darba 7ddt yom al'2nyn, 27 'abrl 2015, fe denfr, kolorado, k-"yom almoktar7yn". altsgyl almsbq m6loob w mtwfr 3la alrابط https://www.si ...
+AR: عشان نعرّف المشاركين المحتملين بالأهداف التقنية للبرنامج، داربا حددت يوم الاثنين، 27 أبريل 2015، في دنفر، كولورادو، كـ"يوم المقترحين". التسجيل المسبق مطلوب ومتوفر على الرابط https://www.signup4.net/Pu ...
+
+FR: 23lan darba alwas3 alna6a2 (DARPA Broad Agency Announcement - BAA) ally by3'lan 3n "yom almoktar7yn" w bysf alqdrat alm7dda alm6loob mtwfr 3la alرابط http://go.usa.gov/3YV4h. lmazyd mn alme3lomat, alr ...
+AR: إعلان داربا الواسع النطاق (DARPA Broad Agency Announcement - BAA) اللي بيعلن عن "يوم المقترحين" وبيصف القدرات المحددة المطلوبة متوفر على الرابط http://go.usa.gov/3YV4h. للمزيد من المعلومات، الرجاء إرس ...
+
+FR: alswr almrtbta belmwdo3 mtwfra 3la mawke3 www.darpa.mil w alvedyo mtwfr 3la mawke3 www.youtube.com/darpatv w kolha momken e3ada est5dam 7sb shrot syasa al2st5dam bt3a darba, w ally mtwfra hna: http:// ...
+AR: الصور المرتبطة بالموضوع متوفرة على موقع www.darpa.mil والفيديو متوفر على موقع www.youtube.com/darpatv وكلها ممكن إعادة استخدامها حسب شروط سياسة الاستخدام بتاعة داربا، واللي متوفرة هنا: http://go.usa.g ...
+
+FR: "el-tba3'a el-awfset." ta3reefat.net. stands4 llc, 2014. web. 20 desamber 2014. <http://www.definitions.net/definition/offset%20printing>.
+AR: "الطباعة الأوفست." تعريفات.نت. ستاندس4 إل إل سي، 2014. ويب. 20 ديسمبر 2014. <http://www.definitions.net/definition/offset%20printing>.
+
+FR: El 3elaaj bel tanweem el maghnateesy bet3'amel ma3 el alam el mzmen w el 7ad, el sodaa3 w el sodaa3 el nasfe, rad fe3'l el taq'6o', el edmaan, metlaazma el qolon el 3asaby, el arq, el erhaq el mzmen,  ...
+AR: العلاج بالتنويم المغناطيسي بيتعامل مع الألم المزمن والحاد، الصداع والصداع النصفي، رد فعل التقيؤ، الإدمان، متلازمة القولون العصبي، الأرق، الإرهاق المزمن، القلق، والاكتئاب. لو عايز تعرف أكتر عن التقنية  ...
+
+FR: El e7tekak da been el dam el yahoody w el dam el romany fe el rahebnah el yeso3yah deh etselat 3aleha el daw fe m2al le yahoody esmoh Mark Shapiro, fe el link da: http://www.tabletmag.com/jewish-news- ...
+AR: الاحتكاك ده بين الدم اليهودي والدم الروماني في الرهبنة اليسوعية دي اتسلط عليها الضوء من واحد يهودي اسمه مارك شابيرو في المقال، http://www.tabletmag.com/jewish-news-and-politics/127310/is-a-jesuit-good ...
+
+FR: American Dietetic Associationhttp://www.eatright.org/
+AR: American Dietetic Associationhttp://www.eatright.org/
+
+FR: American Society of Colon and Rectal Surgeonshttp://www.fascrs.org/
+AR: American Society of Colon and Rectal Surgeonshttp://www.fascrs.org/
+
+FR: National Digestive Diseases Information Clearinghousehttp://digestive.niddk.nih.gov/
+AR: National Digestive Diseases Information Clearinghousehttp://digestive.niddk.nih.gov/
+
+FR: Dietitians of Canadahttp://www.dietitians.ca/
+AR: Dietitians of Canadahttp://www.dietitians.ca/
+
+FR: Seba2 eljebal w rokoob eldaraagat elreyadeya fel mortafa3at elshar2eya le Papua Guinea Elgededa. Elmoghamra fel khareg kolha 3an el5orog w estekshaf Papua Guinea Elgededa, 7aga akter elnas maby7salsh  ...
+AR: سباق الجبال وركوب الدراجات الرياضية في المرتفعات الشرقية لبابوا غينيا الجديدة. المغامرة في الخارج كلها عن الخروج واستكشاف بابوا غينيا الجديدة، حاجة معظم الناس مبيحصلش لهم فرصة يعملوها. تابعني على صفحت ...
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/ethnographic_overview.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/ethnographic_overview.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/bearss.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/bearss.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/klondike_hsr.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/klondike_hsr.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/klondike.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/klondike.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/adhi/adhi.htm
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/adhi/adhi.htm
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/skagway.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/skagway.pdf
+
+FR: zwr mawke3y 3shan a7teyjatk fe emte7an el IELTS: http://www.jroozreview.com/ielts-review-center
+AR: زور موقعي عشان احتياجاتك في امتحان الآيلتس: http://www.jroozreview.com/ielts-review-center
+
+FR: 2ma elmasareef b2a, fhy 20700 gneih ll sana eldarsia, w el7d eladna lsa3at elly httdrsaha 12 sa3a w el7d el2aksa 18 sa3a fe elfasl eldrasi. w lw 3ayz te2dem fe elprogram, 2d5ol 3ala elmwke3 el2elktron ...
+AR: أما المصاريف بقى، فهي 20700 جنيه للسنة الدراسية، والحد الأدنى للساعات اللي هتدرسها 12 ساعة والحد الأقصى 18 ساعة في الفصل الدراسي. ولو عايز تقدم في البرنامج، ادخل على الموقع الإلكتروني ده: http://alsun ...
+
+FR: ta7'ee2 seelikon naqi bema yekfi l-tatbeeqat el-taqa el-shamsia 3ada teta6alib 3edat khotwat tanqia. delwa2ti, tm 3rad 3amaliya gded 3arfa tntag seelikon 3ali el-nqaa mn el-kwarts monkhafad el-gawda f ...
+AR: تحقيق سيليكون نقي بما يكفي لتطبيقات الطاقة الشمسية عادة ما يتطلب عدة خطوات تنقية. دلوقتي، تم عرض عملية جديدة تقدر تنتج سيليكون عالي النقاء من الكوارتز منخفض الجودة في خطوة واحدة. تكنولوجيا PureVap من  ...
+
+FR: elsora mn: https://stocksnap.io/author/471
+AR: الصورة من: https://stocksnap.io/author/471
+
+FR: Wizaret el-se7a el-3amma we el-be2a fe Colorado eshtaraket ma3 monazamat tanya 3ashan te3mel mawke3 http://www.immunizeforgood.com 3ashan te3'y el-aba2 bel-t3'eemat elly me7tageenha we leeh heya mohem ...
+AR: وزارة الصحة العامة والبيئة في كولورادو اشتركت مع منظمات تانية عشان تعمل موقع http://www.immunizeforgood.com عشان توعي الآباء بالتطعيمات اللي محتاجينها وليه هي مهمة.
+
+FR: Bel-2'eefa lel-mawke3 http://www.immunizeforgood.com, el-aba2 beyetm teshege3hom 3ala el-woso' le-mosader tanya mawso2a be-5osos el-t3'eemat. Kaman http://www.cdc.gov we http://www.cdphe.state.co.us b ...
+AR: بالإضافة لموقع http://www.immunizeforgood.com، الآباء بيتم تشجيعهم على الوصول لمصادر تانية موثوقة بخصوص التطعيمات. كمان http://www.cdc.gov و http://www.cdphe.state.co.us بيوفرا مصادر ممتازة بخصوص التط ...
+
+FR: Alnaskha alnahaya mta7'a 3ala http://dx.doi.org/.
+AR: النسخة النهائية متاحة على http://dx.doi.org/.
+
+FR: elf6ryat leha wazaayef freeda fel nezam elbe2y, zy t7leel elmada el3'adya w eltfeelyat w elt3ayesh ma3 k2enat tanya fel nzam elbe2ya elardyya w elmayya. eltanawo3 eltasneefy w elwazefy beta3ha 3wamel  ...
+AR: الفطريات ليها وظايف فريدة في النظام البيئي، زي تحليل المادة العضوية والطفيليات والتعايش مع كائنات تانية في النظم البيئية الأرضية والمائية. التنوع التصنيفي والوظيفي بتاعها عوامل أساسية في توقع وظائف ال ...
+
+FR: fy mrkz fred hatchinson lab7ath alsar7an, fr2na almt3deda alt5s5at mn ale3lma2 wal'ensanyyn al3almyn byshtglw m3 b3d 3shan ymn3w, wysh5'w, wy3aljw alsar7an, wfayros n9s almn3a albshrya/aleedz, w'amrad ...
+AR: في مركز فريد هاتشينسون لأبحاث السرطان، فرقنا المتعددة التخصصات من العلماء والإنسانيين العالميين بيشتغلوا مع بعض عشان يمنعوا، ويشخصوا، ويعالجوا السرطان، وفيروس نقص المناعة البشرية/الإيدز، وأمراض تانية. ...
+
+FR: |di saf7a marje3ya http://forum.swarthmore.edu/dr.math/problems/culpepper9.9.97.html|
+AR: |دي صفحة مرجعية http://forum.swarthmore.edu/dr.math/problems/culpepper9.9.97.html|
+
+FR: fe re7la le fahm 3adam tedmeer elqawarad elzaher, el3olama rtaboo geneehom w5alooh mot7'ala le ba2y elba7'etheen online (3la www.naked-mole-rat.org) 3shan yshofoo law kan 3olama el7aya w3olama elwerat ...
+AR: في رحلة لفهم عدم تدمير القوارض الظاهر، العلماء رتبوا جينومها وخلوها متاحة لباقي الباحثين أونلاين (على www.naked-mole-rat.org) عشان يشوفوا إذا كان علماء الأحياء وعلماء الوراثة يقدروا يكتشفوا أدلة على ط ...
+
+FR: فِ 2016، فِ سِلسِلة "التاريخ الاسود 365" بتاعتي، هاكتشف الاجزاء الواضحة واللي مش واضحة اوي مِن التاريخ الامريكي اللي شارك فيه الناس اللي بيتقال عليهم سود. الحاجات اللي احنا (السود) عملناها غير اننا ات ...
+AR: في 2016، في سلسلة "التاريخ الأسود 365" بتاعتي، هاستكشف الأجزاء الواضحة واللي مش واضحة أوي من التاريخ الأمريكي اللي شارك فيه الناس اللي بيتقال عليهم سود. الحاجات اللي إحنا (السود) عملناها غير إننا اتسر ...
+
+FR: el2an3'a elghayr mry7a lknaha tsa3'd fe 3elaag elalb kman. byt2dr en 7'waly 12 mlywn amryky by3anaw men 2n63'a2 eltnfs 2thna2 elnom* y3ny mmkn yw2fo tnfshm w hom naymyn, a7yana m2at elmrrat fe ellyla. ...
+AR: الاقنعة الغير مريحة لكنها تساعد في علاج القلب كمان. بيتقدر ان حوالي 12 مليون امريكي بيعانوا من انقطاع التنفس اثناء النوم* يعني ممكن يوقفوا تنفسهم و هم نايمين، احيانا مئات المرات في الليلة. معظم الناس  ...
+
+FR: Zoro maw3'hom: www.afro.who.int
+AR: زوروا موقعهم: www.afro.who.int
+
+FR: Ya g3dan, sam3to el5abar da? Sharikat elmaya w elsarf else7y fe elkaliobeya, far3 Benha, 3amla e3lan 3an wazaif feniya fe ma7atat elmaya w elsarf else7y, w 3ayzeen nas men elly ma3ahom mo2halat 3alya  ...
+AR: يا جدعان، سمعتوا الخبر ده؟ شركة المية والصرف الصحي في القليوبية، فرع بنها، عاملة إعلان عن وظايف فنية في محطات المية والصرف الصحي، وعايزين ناس من اللي معاهم مؤهلات عليا أو دبلومات، وحتى اللي معاهم محو  ...
+
+FR: el ma9al el asly manshoor 3ala https://www.avnetwork.com/
+AR: المقال الأصلي منشور على https://www.avnetwork.com/
+
+FR: (el mo7tawa men www.avnetwork.com)
+AR: (المحتوى من www.avnetwork.com)
+
+FR: Talab el-ma3lomat el-kaamel, elly bey7'tawy 3ala ma3lomat edafeya, bema feeh ezay tertad, motah fe el-rab6 da: http://grants.nih.gov/grants/guide/notice-files/NOT-HD-12-012.html.
+AR: طلب المعلومات الكامل، اللي بيحتوي على معلومات إضافية، بما في ذلك إزاي ترد، متاح على الرابط ده: http://grants.nih.gov/grants/guide/notice-files/NOT-HD-12-012.html.
+
+FR: El-ma3'had el-watany le se7a el-tifl w tanmeyet el-ensan (NICHD) beyra3'y el-ab7'at el-merta6a bel-tanmeyet, abl w ba3d el-welada; w se7a el-om w el-tifl w el-3a2'ela; wel-biology el-enjazeya w 2'a2'e ...
+AR: المعهد الوطني لصحة الطفل وتنمية الإنسان (إن آي سي إتش دي) بيرعى الأبحاث المتعلقة بالتنمية، قبل وبعد الولادة؛ وصحة الأم والطفل والعائلة؛ والبيولوجيا الإنجابية وقضايا السكان؛ وإعادة التأهيل الطبي. للمزي ...
+
+FR: Shoror Nezam Rahn el-Mahaseel, Ta3alem North Carolina: http://www.learnnc.org/lp/editions/nchist-newsouth/4400
+AR: شرور نظام رهن المحاصيل، تعلم نورث كارولينا: http://www.learnnc.org/lp/editions/nchist-newsouth/4400
+
+FR: Magles Shyou5 North Carolina, Rahn Malak el-2ard 3ala el-Mahaseel lel-Egar, el-Qaroud, etc.: http://www.learnnc.org/lp/editions/nchist-newsouth/4400
+AR: مجلس شيوخ نورث كارولينا، رهن ملاك الأراضي على المحاصيل للإيجار، القروض، إلخ: http://www.learnnc.org/lp/editions/nchist-newsouth/4400
+
+FR: Gereeb men Dak, North Carolina, 7awaly 1939. Men Magmo3a Sowar Farrell, PhC.9, Arshef Welaya North Carolina, Ragam el-Mekala: PhC9_2_85_36, Raleigh, North Carolina. Motah 3ala http://www.flickr.com/ph ...
+AR: قريب من داك، نورث كارولينا، حوالي 1939. من مجموعة صور فاريل، PhC.9، أرشيف ولاية نورث كارولينا، رقم المكالمة: PhC9_2_85_36، رالي، نورث كارولينا. متاح على http://www.flickr.com/photos/north-carolina-sta ...
+
+FR: Elmo7twa 3la hatha elmwke3 mahmy b7o2o2 elnshr w la yjwz e3adaa tanzm'h bdon ezn ketaby sar7 mn RISMedia. Ymken elwsool ela arshef RISMedia w el2alaf mn elmqalat mthl hathi, b'edafatan ela mqata3 fedy ...
+AR: المحتوى على هذا الموقع محمي بحقوق النشر ولا يجوز إعادة توزيعه بدون إذن كتابي صريح من RISMedia. يمكن الوصول إلى أرشيف RISMedia والآلاف من المقالات مثل هذه، بالإضافة إلى مقاطع فيديو عقارية للمستهلك، من  ...
+
+FR: El masdar: Marakez Mokaf7a el amrad w el wakaaya menha, www.CDC.gov
+AR: المصدر: مراكز مكافحة الأمراض والوقاية منها، www.CDC.gov
+
+FR: El masdar: El gam3eya el Amerikeya lel sokary, www.diabetes.org
+AR: المصدر: الجمعية الأمريكية للسكري، www.diabetes.org
+
+FR: mt7f pegy notibart ll-tabie3a, 2430 shar3 kanon el-shmaly, shkago, mftou7 mn el-sa3a 10 sba7an 7ta el-sa3a 5 msa2an ayam el-sabt w-el-ahad, w-mn el-sa3a 9 sba7an 7ta el-sa3a 4:30 msa2an mn el-etnin el ...
+AR: متحف بيغي نوتيبارت للطبيعة، 2430 شارع كانون الشمالي، شيكاغو، مفتوح من الساعة 10 صباحًا حتى الساعة 5 مساءً أيام السبت والأحد، ومن الساعة 9 صباحًا حتى الساعة 4:30 مساءً من الاثنين إلى الجمعة. تبلغ تكلفة ...
+
+FR: Be-ethn men el-Kaneesa el-Ortho7oxeya fee America (www.oca.org)
+AR: بإذن من الكنيسة الأرثوذكسية في أمريكا (www.oca.org)
+
+FR: 7adety ma3 mo3lm safk 3n tarteeb elm7adarat aw eldrws. 2z mdrstk msh mst3da aw 2dara 3la tarteeb elglesat di, ykon 7lw enk ttf7y 3la mwa8e3 el2sleeb el27mr fe hong kong w gam3et saint john lel2s3af (w ...
+AR: تحدثي مع معلم صفك حول ترتيب المحاضرات أو الدروس. إذا لم تكن مدرستك مستعدة أو قادرة على ترتيب هذه الجلسات، فمن الجيد التحقق من مواقع الصليب الأحمر في هونج كونج وجمعية سانت جون للإسعاف (www.redcross.org ...
+
+FR: "taqyeem tabany elmostahlekeen eltataw3y lebarameg eltas3eer el2akhdar", ma3had ab7'aat eltaqa, yunyo 2013, http://heartland.org/sites/default/files/ier_green_pricing_study.pdf
+AR: "تقييم تبني المستهلكين الطوعي لبرامج التسعير الأخضر"، معهد أبحاث الطاقة، يونيو 2013، http://heartland.org/sites/default/files/ier_green_pricing_study.pdf
+
+FR: Momken daeman tetwasal ma3aya 3ala mawke3y 3ashan wasfat moghzia we sa7ya aktar 3la: www.vahrehvah.com momken kaman tateba3 el 7amla de 3ashan te3raf aktar 3an nasa7y we mamayez khassa men doktara bar ...
+AR: ممكن دايماً تتواصل معايا على موقعي عشان وصفات مغذية و صحية أكتر على: www.vahrehvah.com ممكن كمان تتابع الحملة دي عشان تعرف أكتر عن نصايح و مميزات خاصة من دكاترة بارزين من الجمعية الأمريكية للأطباء اله ...
+
+FR: Ashan tateba3, edfas 3ala: https://www.facebook.com/AAPIChildhoodObesity
+AR: عشان تتابع، اضغط على: https://www.facebook.com/AAPIChildhoodObesity
+
+FR: Bogers-McLean, B. (2005). Grenada. Fi Encyclopedia Continuum of World Popular Music: Locations. http://www.credoreference.com/entry/contpmwl/grenada
+AR: بوجروس-مكلين، ب. (2005). غرينادا. في موسوعة كونتينيوم للموسيقى الشعبية في العالم: المواقع. http://www.credoreference.com/entry/contpmwl/grenada
+
+FR: Kaufman, W. (2005). Grenada. Fi Britain and the Americas: Culture, Politics, and History. http://www.credoreference.com/entry/abcbramrle/grenada
+AR: كوفمان، و. (2005). غرينادا. في بريطانيا والأمريكتين: الثقافة والسياسة والتاريخ. http://www.credoreference.com/entry/abcbramrle/grenada
+
+FR: Grenada (W.I.). (2001). Fi Historical Dictionary of British History, Routledge. http://www.credoreference.com/entry/routcbh/grenada_w_i_
+AR: غرينادا (و.إ.). (2001). في دليل التاريخ البريطاني، روتليدج. http://www.credoreference.com/entry/routcbh/grenada_w_i_
+
+FR: 3ashan ma3lomat aktar zay de, etshakhl fe el-nesha 3ala www.focusonhealthyaging.com.
+AR: عشان معلومات أكتر زى دى، اشترك فى النشرة على www.focusonhealthyaging.com.
+
+FR: elsora el ra2eesya men http://images5.fanpop.com/image/photos/31100000/poetry-poetry-31167131-998-783.jpg
+AR: الصورة الرئيسية من http://images5.fanpop.com/image/photos/31100000/poetry-poetry-31167131-998-783.jpg
+
+FR: 3ashan ten2asem lel group dah, rag2a zeyara: https://groups.google.com/a/mcdowell.k12.nc.us/forum/#!forum/daily5
+AR: عشان تنضم للجروب ده، رجاء زيارة: https://groups.google.com/a/mcdowell.k12.nc.us/forum/#!forum/daily5
+
+FR: Darab el 3eyal ye3ny ennahom mesh bet3allemo edarat el sara3at w bey3allemohom en el 3onf howa el tareeq 3ashan ye5odoo elly 3ayzeenah. Dah momken ye2ather 3ala ta3amlohom ma3 el nas lama yekboro fa m ...
+AR: ضرب العيال يعني انهم مش بيتعلموا إدارة الصراعات وبيعلموهم ان العنف هو الطريق عشان ياخدوا اللي عايزينه. ده ممكن يأثر على تعاملهم مع الناس لما يكبروا فمن الأفضل انك تشتغل على القرار ده لحد ما تتقنه. NAP ...
+
+FR: Shikongonya w Zika - el 7ala el 3alameya, 2014 howa a7adath ketab 3an mawdoo3 Shikongonya. (El ketab beyghty kaman Zika, elly heya marad fayrosy gdeed bine2tel 3an tare2 el ba3'ood). El ketab bey2adem ...
+AR: شيكونغونيا وزيكا - الحالة العالمية، 2014 هو أحدث كتاب عن موضوع شيكونغونيا. (الكتاب بيغطي كمان زيكا، اللي هي مرض فيروسي جديد بينتقل عن طريق البعوض). الكتاب بيقدم مراجعة شاملة للوبائيات العالمية والمحدد ...
+
+FR: 2are2 el nas el kamil hena: http://andromeda.rutgers.edu/~jlynch/Texts/modest.html
+AR: اقرأ النص الكامل هنا: http://andromeda.rutgers.edu/~jlynch/Texts/modest.html
+
+FR: - http://siiasi.org/wp-content/uploads/2011/11/Chapter-2-The-Origin-of-the-Sonni.pdf siiasi.org
+AR: - http://siiasi.org/wp-content/uploads/2011/11/Chapter-2-The-Origin-of-the-Sonni.pdf siiasi.org
+
+FR: - http://www.africanlegends.info اساطير افريقيه
+AR: - http://www.africanlegends.info أساطير أفريقية
+
+FR: MedlinePlus. (2010). Type 1 Diabetes. Retrieved on January 30, 2011 from MedlinePlus: http://www.nlm.nih.gov/medlineplus/ency/article/000305.htm
+AR: MedlinePlus. (2010). Type 1 Diabetes. Retrieved on January 30, 2011 from MedlinePlus: http://www.nlm.nih.gov/medlineplus/ency/article/000305.htm
+
+FR: Agbaje, I.M., Rogers, D.A., et al. (2007). Diabetes Linked to Male Infertility. Retrieved on January 30, 2011 from Medical News Today: http://www.medicalnewstoday.com/articles/69779.php
+AR: Agbaje, I.M., Rogers, D.A., et al. (2007). Diabetes Linked to Male Infertility. Retrieved on January 30, 2011 from Medical News Today: http://www.medicalnewstoday.com/articles/69779.php
+
+FR: Mayo Clinic. (2010). Male Infertility. Retrieved on January 30, 2011 from the Mayo Clinic: http://www.mayoclinic.com/health/male-infertility/DS01038
+AR: Mayo Clinic. (2010). Male Infertility. Retrieved on January 30, 2011 from the Mayo Clinic: http://www.mayoclinic.com/health/male-infertility/DS01038
+
+FR: mola7'ezat elmodare: tef5er monasbet Earth Echo International belsherekat ma3 barnamag estryo san 7'wan bay we da3m 3ameloh. lelmazed men elma3lomat, yareet tezour www.estuario.org.
+AR: ملاحظة المحرر: تفخر منظمة إيرث إيكو الدولية بالشراكة مع برنامج استريو سان خوان باي ودعم عمله. لمزيد من المعلومات، يرجى زيارة www.estuario.org.
+
+FR: *gam3ya mn3 smna el7ywanat elalfaa (APOP) t2sast fe 2005 3la 2ed eldktor elbytary 2erny ward. http://petobesityprevention.org/
+AR: *جمعية منع سمنة الحيوانات الأليفة (APOP) تأسست في 2005 على إيد الدكتور البيطري إرني وارد. http://petobesityprevention.org/
+
+FR: el talaba yemkenhom yeb7atho 3an tajareb 2amrekyeen 2afareeqa 2akhar ma3 el fasl el 3onsory w mawakefohom ta7'al el en7'ema2 lel geesh men 3'eer el ba7th fe el magmo3at el ra2meeya lel mat7af el 7arb  ...
+AR: الطلبة يمكنهم البحث عن تجارب أمريكيين أفارقة آخرين مع الفصل العنصري ومواقفهم تجاه الانضمام إلى الجيش من خلال البحث في المجموعات الرقمية لمتحف الحرب العالمية التانية على www.ww2online.org/advanced واخت ...
+
+FR: da yan hamooon keelgario; khalak faras lilmahna: tadkhal let3zeez este2lal el atfal elli 3andohom e7teyaat khasa fe reayat nafsohom. el magala el amrekeya liltelbeet el mohany 1998;52(6):457–465. http ...
+AR: دايان هامون كيلجريو؛ خلق فرص للمهنة: تدخل لتعزيز استقلال الأطفال ذوي الاحتياجات الخاصة في رعاية أنفسهم. المجلة الأمريكية للعلاج المهني 1998;52(6):457–465. https://doi.org/10.5014/ajot.52.6.457
+
+FR: Le mzyed mn el ma3lomat: C. Montes, A. Cardona, C. Jaramillo, A. Pardo, J.C. Silva, F. Valencia, C. Ayala, L.C. Pérez-Angel, L.A. Rodriguez-Parra, F. Ramirez, H. Niño. 2015. Mid-Miocene closure of the ...
+AR: لمزيد من المعلومات: سي مونتيس، إيه كاردونا، سي خاراميلو، إيه باردو، جي سي سيلفا، في فالنسيا، سي أيالا، إل سي بيريز-أنجل، إل إيه رودريجيز-بارا، في راميريز، إتش نينيو. 2015. إغلاق الممر المائي لأمريكا ا ...
+
+FR: El e6ar el estrateegy el kamil le tanmeyat el kefayyat motah el3anwan dah: https://portals.iucn.org/library/sites/library/files/documents/2016-019.pdf
+AR: الإطار الاستراتيجي الكامل لتنمية القدرات متاح على
+
+FR: Betetshakel magmo3at 3amal le gamee3 barameg el e6ar. Ehna kamen ansha2na magmo3a 3ala Facebook esmaha Akhbart el ta3lem lel manate2 el mahmeyya w el 7efz 3ala el beya2a, feen el a3da2 yegdarou yenash ...
+AR: بتتشكل مجموعات عمل لجميع برامج الإطار. إحنا كمان أنشأنا مجموعة على فيسبوك اسمها أخبار التعلم للمناطق المحمية والحفاظ على البيئة، حيث يمكن للأعضاء نشر ومعرفة أحدث المعلومات عن الدورات وفرص التعلم الأخر ...
+
+FR: game3a wake forest betegma3 beyn a7san taqaled elkolleyat elsoghara lelfonoon ellyberalya ma3 mawared game3a bahthya kbera. tataseyst fe 1834, w elgame3a mawgoda fe winston-salem, north carolina. madr ...
+AR: جامعة ويك فورست بتجمع بين أفضل تقاليد الكليات الصغيرة للفنون الليبرالية مع موارد جامعة بحثية كبيرة. تأسست في 1834، والجامعة موجودة في وينستون-سالم، نورث كارولينا. مدرسة الدراسات العليا للفنون والعلوم، ...
+
+FR: Le-lmazeed men el-ma3lomat 3an el-maqal, yerga2 zyara: http://benthamscience.com/journals/current-psychopharmacology/article/145585/
+AR: للمزيد من المعلومات عن المقال، يرجى زيارة: http://benthamscience.com/journals/current-psychopharmacology/article/145585/
+
+FR: alma3hd alkwmy llshykho5a (NIA) 3ndh m3lwmat mjanya 3n ankfaz drja 7rata aljssm. 3shan ttlb nshra al7qa2yq، ankfaz drja 7rata aljssm: 5tr altqs albard، aw alktab، 5lyk amn fy altqs albard، atsl 3la al ...
+AR: المعهد القومي للشيخوخة (NIA) عنده معلومات مجانية عن انخفاض درجة حرارة الجسم. عشان تطلب نشرة الحقائق، انخفاض درجة حرارة الجسم: خطر الطقس البارد، أو الكتيب، خليك آمن في الطقس البارد، اتصل على الرقم المج ...
+
+FR: alma3hd alkwmy llshykho5a (NIA) bytra2s aljhod alfydralya ldsam wa2jra alab7ath 3n alshykho5a walqadaa altbya walajtma3ya walslwyya lkbar alsn. llmzyd mn alm3lwmat 3n alab7ath walsykho5a، ro7 3la www. ...
+AR: المعهد القومي للشيخوخة (NIA) بيترأس الجهود الفيدرالية لدعم وإجراء الأبحاث عن الشيخوخة والقضايا الطبية والاجتماعية والسلوكية لكبار السن. للمزيد من المعلومات عن الأبحاث والشيخوخة، روح على www.nia.nih.go ...
+
+FR: ma3ahd als7a alwtnya (NIH) - wkaa alab7ath altbya fy aldawla - btdm 27 ma3hd wmrkz whya jz2 mn wzara als7a walkhdamat al2nsanya alamrykya. hy alwkaa alfydralya alasasya l2jra wdsam alab7ath altbya ala ...
+AR: معاهد الصحة الوطنية (NIH) - وكالة الأبحاث الطبية في الدولة - بتضم 27 معهد ومركز وهي جزء من وزارة الصحة والخدمات الإنسانية الأمريكية. هي الوكالة الفيدرالية الأساسية لإجراء ودعم الأبحاث الطبية الأساسية  ...
+
+FR: 3ashan doros fareeq eltadrees elragmey beta3tona, fosolna betetwasal b2estekhma bramj mo2tamarat elvideo, wwasayel eltawasol el-egtem3ey, weltasharek online. mo7'eran bedana nestekshef mawdoo2 el-este ...
+AR: عشان دروس فريق التدريس الرقمي بتاعتنا، فصولنا بتتواصل باستخدام برامج مؤتمرات الفيديو، ووسائل التواصل الاجتماعي، والتشارك أونلاين. مؤخراً بدأنا نستكشف موضوع الاستدامة باستخدام درس اسمه "بيئتنا" من مجمو ...
+
+FR: el2aty mostakhraj men nashrat gam3eyet el2alb elamrekeia: www.americanheart.org
+AR: الآتي مستخرج من نشرة جمعية القلب الأمريكية: www.americanheart.org
+
+FR: bird life international (2015) sa7efat 7a2ay2 elanwa3: beta budi. tmnzelat men http://www.birdlife.org fel 29/05/2015. el2e8tbas elmwsooh le sa7afat el7a2ay2 le aktar men no3 wahd: bird life internati ...
+AR: بيردلايف إنترناشونال (2015) صحيفة حقائق الأنواع: بيتا بودي. تم تنزيلها من http://www.birdlife.org في 29/05/2015. الاقتباس الموصى به لصحائف الحقائق لأكثر من نوع واحد: بيردلايف إنترناشونال (2015) القائم ...
+
+FR: Reh, F. J. (2018, November 01). Here Is a Look at the Role and Responsibilities of Today's Manager. Retrieved from http://www.thebalancecareers.com/what-is-a-manager-2276096
+AR: Reh, F. J. (2018, November 01). Here Is a Look at the Role and Responsibilities of Today's Manager. Retrieved from http://www.thebalancecareers.com/what-is-a-manager-2276096
+
+FR: Dotinga, R., “Male Pattern Baldness Tied to Prostate Cancer,” WebMd web site, September 15, 2014; http://www.webmd.com/prostate-cancer/news/20140915/male-pattern-baldness-tied-to-prostate-cancer-study ...
+AR: Dotinga, R., “Male Pattern Baldness Tied to Prostate Cancer,” WebMd web site, September 15, 2014; http://www.webmd.com/prostate-cancer/news/20140915/male-pattern-baldness-tied-to-prostate-cancer-study ...
+
+FR: raabit el 2as7a: http://news.medill.northwestern.edu/chicago/news.aspx?id=230531
+AR: رابط القصة: http://news.medill.northwestern.edu/chicago/news.aspx?id=230531
+
+FR: http://www.habitas.org.uk/marinelife/species.asp?item=W15250 tm el-wsool elyoh fe 2021-04-17
+AR: http://www.habitas.org.uk/marinelife/species.asp?item=W15250 تم الوصول إليه في 2021-04-17
+
+FR: Siaaka (Southeastern Animal Control Authority; www.seaaca.org) bysa3ed as7ab el7ayawanat el-alifa w mo7ebee el-7ayawanat b nasaayeh mofida 3an ezay yet3amalo ma3 daragat el-7ara el-3alya fel seif. Fel ...
+AR: سياكا (هيئة مراقبة الحيوانات في المنطقة الجنوبية الشرقية؛ www.seaaca.org) بتساعد أصحاب الحيوانات الأليفة ومحبي الحيوانات بنصايح مفيدة عن إزاي يتعاملوا مع درجات الحرارة العالية في الصيف. في حرارة الصيف ...
+
+FR: Lel-mazid men el-ma3lomat 3an Siaaka, raja2 zoro www.seaaca.org.
+AR: للمزيد من المعلومات عن سياكا، رجاءً زوروا www.seaaca.org.
+
+FR: ميهجر، جينيفر. "الامبراطورية الرومانية المقدسة وهابسبورج، 1400-1600". في جدول زمني لتاريخ الفن هلبرون. نيويورك: متحف المتروبوليتان للفنون، 2000-. http://www.metmuseum.org/toah/hd/habs/hd_habs.htm (اكت ...
+AR: ميهجر، جينيفر. "الإمبراطورية الرومانية المقدسة وهابسبورغ، 1400-1600". في جدول زمني لتاريخ الفن هلبرون. نيويورك: متحف المتروبوليتان للفنون، 2000-. http://www.metmuseum.org/toah/hd/habs/hd_habs.htm (أكت ...
+
+FR: Elmawke3 el2elktrony: www.jmth.gr
+AR: الموقع الإلكتروني: www.jmth.gr
+
+FR: Mosawwedet el taqreer, khad3a llmora'ga mn NRC, motah'a 3la http://books.nap.edu/openbook.php?record_id=12451&page=R1.
+AR: مسودة التقرير، خاضعة لمراجعة NRC، متاحة على http://books.nap.edu/openbook.php?record_id=12451&page=R1.
+
+FR: Hatla2y elcode dah 3ala https://deansserver.co.uk/gitweb/?p=codeExamples/AndroidDecorator.git;a=summary 7ayeth 3ashan tshofoh w tenzelo (edfa3 3ala snapshot lelrevision elly 3ayzo).
+AR: هتلاقي الكود ده على https://deansserver.co.uk/gitweb/?p=codeExamples/AndroidDecorator.git;a=summary حيث تقدر تشوفه وتنزله (اضغط على سنابشوت للريفجن اللي عايزه).
+
+FR: elrabet elektroony elly mofroood ned5ol 3aleh 3ashan n7adesh beyanatna howa: https://ehqaq.sa/sausioger
+AR: الرابط الإلكتروني اللي المفروض ندخل عليه عشان نحدث بياناتنا هو: https://ehqaq.sa/sausioger
+
+FR: eman: aywa, w kaman elwezara 2alet en elbyanat htkon mot7'a 3ala maw3'ohom eleketronee men yom el gom3a elly fat, wel link beta3 el maw3' howa https://g12.emis.gov.eg. w kaman batagat ar9am elgoloos e ...
+AR: إيمان: أيوة، وكمان الوزارة قالت إن البيانات هتكون متاحة على موقعهم الإلكتروني من يوم الجمعة اللي فات، واللينك بتاع الموقع هو https://g12.emis.gov.eg. وكمان بطاقات أرقام الجلوس اتسلمت للمديريات التعليم ...
+
+FR: دور على حدث في بلدك من هنا: https://www.marchforscience.com/satellite-marches
+AR: دور على حدث في بلدك هنا: https://www.marchforscience.com/satellite-marches
+
+FR: llmzyda mn elma3lomat, yrja zyarit: www.sheldrickwildlifetrust.org
+AR: للمزيد من المعلومات، يرجى زيارة: www.sheldrickwildlifetrust.org
+
+FR: Ya nhar abyad! Ana bsara7a msdoom mn elly 3amalo Mohamed el-Ghayty dah. Yom el-Sabt elly fat, 7 Mayo 2016, shoft video 3ala YouTube (https://youtu.be/ydoh-birONE) by2ool feeh enno ra7 Geziret Tiran w  ...
+AR: يا نهار أبيض! أنا بصراحة مصدوم من اللي عمله محمد الغيطي ده. يوم السبت اللي فات، 7 مايو 2016، شفت فيديو على يوتيوب (https://youtu.be/ydoh-birONE) بيقول فيه إنه راح جزيرة تيران وجاب معاه شوية رمل من هنا ...
+
+FR: 3shan t3rf t3ml kda, lazmm tnzil maktba kharegia esmha matplotlib (https://matplotlib.org/). momken tnzil matplotlib b-est5dam amr "pip" fe shasha el-awamer. el-5tawat 3shan tstewrd w test5dem matplot ...
+AR: عشان تعرف تعمل كده، لازم تنزل مكتبة خارجية اسمها ماتبلوتليب (https://matplotlib.org/). ممكن تنزل ماتبلوتليب باستخدام أمر "pip" في شاشة الأوامر. الخطوات عشان تستورد وتستخدم ماتبلوتليب هي:
+
+FR: lw 3ayez t3’rf aktar 3n empeelo mapantsola, etfarag 3’alyhom hena: https://www.youtube.com/channel/UCGbqTsp8CMDoxrqUuU-EHlg
+AR: لو عايز تعرف أكتر عن إمپيلو مابانتسولا، اتفرج عليهم هنا: https://www.youtube.com/channel/UCGbqTsp8CMDoxrqUuU-EHlg
+
+FR: t3’ala m3ana wra elkwales 3la 2nstagram: http://goo.gl/2KABeX
+AR: تعالى معانا ورا الكواليس على إنستجرام: http://goo.gl/2KABeX
+
+FR: t3’raf 3’alyna 3la facebook: http://goo.gl/Vn0XIZ
+AR: تعرف علينا على فيسبوك: http://goo.gl/Vn0XIZ
+
+FR: twa5’l m3ana 3la twitter: http://goo.gl/sY1GLY
+AR: تواصل معانا على تويتر: http://goo.gl/sY1GLY
+
+FR: t3’ala 22’3od m3ana 3la vimeo: http://goo.gl/T0OzjV
+AR: تعالى اقعد معانا على فيميو: http://goo.gl/T0OzjV
+
+FR: zwr 3’alm’na mba’shara: http://www.greatbigstory.com
+AR: زور عالمنا مباشرة: http://www.greatbigstory.com
+
+FR: |m3lomat 2'yada. ghyr mst5dam fe bwabt ab7ath RCUK.:||mata7 llta7mel elmgany mn http://www.englishstone.org.uk/|
+AR: |معلومات إضافية. غير مستخدم في بوابة أبحاث RCUK.:||متاح للتحميل المجاني من http://www.englishstone.org.uk/|
+
+FR: shabka el-geopark el-afreegya "AGN" et2aset men 2abl el-game3a el-afreegya lelsat fe 3oloum el-ard "AAWG, www.aawg.org" khlal el-mo2tamar el-tameedy le mo2tamarha el-khames elly 7asal fe Abidjan, Cote ...
+AR: شبكة الجيوبارك الأفريقية "AGN" اتأسست من خلال الجمعية الأفريقية للستات في علوم الأرض "AAWG، www.aawg.org" خلال المؤتمر التمهيدي لمؤتمرها الخامس اللي حصل في أبيدجان، كوت ديفوار في مايو 2009. هدف شبكة ا ...
+
+FR: 3ashan t3raf aktar 3anha, zoor el-mawaqe3 de: http://www.invasive.org/browse/subinfo.cfm?sub=3040, & http://www.nps.gov/plants/alien/pubs/midatlantic/loma.htm
+AR: عشان تعرف أكتر عنها، زور المواقع دي: http://www.invasive.org/browse/subinfo.cfm?sub=3040, & http://www.nps.gov/plants/alien/pubs/midatlantic/loma.htm
+
+FR: yeemken el7'osoos 3ala me3lomat edafeya 3an We Learn men 3'eer zyara elmoq3ed el2ektroney www.cdealliance.org/curriculum.html.
+AR: يمكن الحصول على معلومات إضافية عن وي ليرن من خلال زيارة الموقع الإلكتروني www.cdealliance.org/curriculum.html.
+
+FR: briggs, s.f., 2010. ershadat lel-edara el-manta2 el-ratba el-dakhely fe ganoub new south wales. el-ard el-ratba fe awstralya, 8(1), s. 1-2. DOI: http://doi.org/10.31646/wa.120
+AR: بريجز، إس. في.، 2010. إرشادات لإدارة المناطق الرطبة الداخلية في جنوب نيو ساوث ويلز. الأراضي الرطبة في أستراليا، 8(1)، ص. 1-2. DOI: http://doi.org/10.31646/wa.120
+
+FR: Eqra2 el-ma2al kaml 3ala el-link: http://environment.independent.co.uk/climate_change/article2556466.ece
+AR: اقرأ المقال كامل على الرابط http://environment.independent.co.uk/climate_change/article2556466.ece
+
+FR: bywafar el 2etr el watany lel mra2ga3a wel taqyeem wel eblagh wel t7seen (MERI) 2etr 3am lel mra2ga3a wet2yeem wet7seen n7'et ostralya fe edara el 2sset el be2eya wbyste5dem le taqyeem naga7 el mashro ...
+AR: يوفر الإطار الوطني للمراقبة والتقييم والإبلاغ والتحسين (MERI) إطارًا عامًا لمراقبة وتقييم وتحسين نهج أستراليا في إدارة الأصول الطبيعية ويستخدم لتقييم نجاح المشاريع الممولة وطنيًا مثل البوابة. توفر هذه ...
+
+FR: bython hya l2a brmga bttst5dmha almbtde2en wlkhabra2. hya mshhora gda ben mst5demen el mac OS wallynwx welwendoz. lw 3ayz t3raf aktar 3n bython we ezay t2dr thdtha, kmel 2ra2a el m2al dah. hna htla2y  ...
+AR: بايثون هي لغة برمجة بتستخدمها المبتدئين والخبراء. هي مشهورة جدًا بين مستخدمين الماك أو إس واللينوكس والويندوز. لو عايز تعرف أكتر عن بايثون وإزاي تقدر تحدثها، كمل قراءة المقال ده. هنا هتلاقي معلومات عا ...
+
+FR: hey2et el-taqa el-zerya el-bakistaneya, "mahata karashi ll-taqa el-naweeya (KANUPP)", www.paec.gov.pk.
+AR: هيئة الطاقة الذرية الباكستانية، "محطة كراتشي للطاقة النووية (KANUPP)"، www.paec.gov.pk.
+
+FR: el-wekala el-dawleya ll-taqa el-zerya, "bakistan", melfat el-wekala el-dawleya ll-taqa el-zerya el-qotreyya, taba3a 2009, http://pub.iaea.org; jeffrey ty richelson, el-tasos 3ala el-2anbela (new york: ...
+AR: الوكالة الدولية للطاقة الذرية، "باكستان"، ملفات الوكالة الدولية للطاقة الذرية النووية القطرية، طبعة 2009، http://pub.iaea.org؛ جيفري تي ريتشيلسون، التجسس على القنبلة (نيويورك: دبليو دبليو نورتون وشركا ...
+
+FR: el-teqreer el-3alami ll-mawad el-enshe2atya 2010, el-fasl 10, el-faryq el-dawly ll-mawad el-enshe2atya, desamber 2010, www.fissilematerials.org; el-wekala el-dawleya ll-taqa el-zerya, "bakistan", melf ...
+AR: التقرير العالمي للمواد الانشطارية 2010، الفصل 10، الفريق الدولي المعني بالمواد الانشطارية، ديسمبر 2010، www.fissilematerials.org؛ الوكالة الدولية للطاقة الذرية، "باكستان"، ملفات الوكالة الدولية للطاقة ...
+
+FR: hey2et el-taqa el-zerya el-bakistaneya, "mahata karashi ll-taqa el-naweeya (KANUPP) - nobtha", www.paec.gov.pk.
+AR: هيئة الطاقة الذرية الباكستانية، "محطة كراتشي للطاقة النووية (KANUPP) - نبذة"، www.paec.gov.pk.
+
+FR: "mahata karashi el-bakistaneya ll-taqa el-naweeya 'te3awed el-3amal', bbc worldwide monitoring - janoub asia, 4 desamber 2006; hey2et el-tanzeem el-naweey el-bakistaney, "KANUPP", www.pnra.org.
+AR: "محطة كراتشي الباكستانية للطاقة النووية 'تعاود العمل'، بي بي سي وورلدوايد مونيتورينج - جنوب آسيا، 4 ديسمبر 2006؛ هيئة التنظيم النووي الباكستانية، "KANUPP"، www.pnra.org.
+
+FR: el-wekala el-dawleya ll-taqa el-zerya, "2a2ema el-7ala: estentekas etefaqeyat el-daman we el-brotokolat el-2afya we brotokolat el-kamyaat el-saghyra", 4 marso 2011, www.iaea.org.
+AR: الوكالة الدولية للطاقة الذرية، "قائمة الحالة: استنتاج اتفاقيات الضمانات والبروتوكولات الإضافية وبروتوكولات الكميات الصغيرة"، 4 مارس 2011، www.iaea.org.
+
+FR: Elmasdar: http://www.world-science.net/
+AR: المصدر: http://www.world-science.net/
+
+FR: 5aly balk mn mstwa 5atr else7a ally bymthlo dokhan el7ray2 fe elmn62a. slta else7a fe oregon 3mlt wara2a 72ay2 b3'nwan "2rshadat else7a el3ama ll2n'6ma elmadresya el5argya 2wyl 27'das el7ray2" welly m ...
+AR: خلي بالك من مستوى خطر الصحة اللي بيمثله دخان الحرائق في المنطقة. سلطة الصحة في أوريجون عملت ورقة حقائق بعنوان "إرشادات الصحة العامة للأنشطة المدرسية الخارجية أثناء أحداث الحرائق" واللي ممكن تتوصل ليها ...
+
+FR: El-taaly, tatwe3 mn dalel Chicago lel-style, el-taba3a el-khamesa 3ashra, howa el-2et2as el-mafadal lel-ma9ala de. Richard A. Wells, "Skalorn, Steven", dalel Texas Online (http://www.tshaonline.org/ha ...
+AR: التالي، تم تكييفه من دليل شيكاغو للأسلوب، الطبعة الخامسة عشرة، هو الاقتباس المفضل لهذه المقالة. ريتشارد أ. ويلز، "سكالورن، ستيفن"، دليل تكساس أونلاين (http://www.tshaonline.org/handbook/online/article ...
+
+FR: 3an elkateb: Andrew Johnson howa sa7eb sherket "Raya7'a Ashjar Wast Texas", we heya sherket ra2eda fe taqdeem khadmet raya7'a ashjar Austin fe wast Texas. elsherket de bet2adem khadmet ma3tameda men g ...
+AR: عن الكاتب: أندرو جونسون هو صاحب شركة "رعاية أشجار وسط تكساس"، وهي شركة رائدة في تقديم خدمات رعاية أشجار أوستن في وسط تكساس. الشركة دي بتقدم خدمات معتمدة من جمعية الأشجار الدولية (ISA) في أوستن، ودي تش ...
+
+FR: Mla7'zat: wikipedia http://en.m.wikipedia.org/wiki/Third_gender, gam3eyat 3elm el nafs el amreeky (APA) http://wwwapa.org/topics/sexuallity/transgender.aspx
+AR: ملاحظات: ويكيبيديا http://en.m.wikipedia.org/wiki/Third_gender، جمعية علم النفس الأمريكية (APA) http://wwwapa.org/topics/sexuallity/transgender.aspx
+
+FR: dor 3al el3enayat elmaganya elketar 3al mawqe3 beta3na westeffad men el'as3ar el'a2al elly hatl2aha hnak. https://www.eslfungames.com
+AR: دور على العينات المجانية الكتير على موقعنا واستفيد من الأسعار الأقل اللي هتلاقيها هناك. https://www.eslfungames.com
+
+FR: el game3ya el amerykya le tabe 3'o'on el atfal. (2008, 8 Ebril). eh howa el 3amah el lony? tm el esterja3 men: http://www.aapos.org/displaycommon.cfm?an=1&subarticlenbr=60.
+AR: الجمعية الأمريكية لطب عيون الأطفال. (2008، 8 أبريل). إيه هو العمه اللوني؟ تم الاسترجاع من: http://www.aapos.org/displaycommon.cfm?an=1&subarticlenbr=60.
+
+FR: le2ra2et moshro3 kristena 3ala maw9e3 elHuffington Post, tfdal bezeyaret elrabet eltaly: http://www.huffingtonpost.com/cristina-eisenberg/grizzly-bear-delisting-le_b_9956612.html
+AR: لقراءة منشور كريستينا على مدونة هافينغتون بوست، تفضل بزيارة الرابط التالي: http://www.huffingtonpost.com/cristina-eisenberg/grizzly-bear-delisting-le_b_9956612.html
+
+FR: tasafoh w2a2ra Hesfa ma2al tawde7y meثال elmo7afzat Hesfa ma2al tawde7y meثال elmo7afzat feen momken tla2y Hesfa ma2al tawde7y meثال elmo7afzat be sohola. dhahab ma3 ma2al tawde7y na7'7 eltegarat elek ...
+AR: تصفح واقرأ هسڤا مقال توضيحي مثال المحفزات هسڤا مقال توضيحي مثال المحفزات حيث يمكنك العثور على هسڤا مقال توضيحي مثال المحفزات بسهولة. ذهب مع مقال توضيحي ناجح التجارة الإلكترونية مقال توضيحي للمدرسة الم ...
+
+FR: mata7 3al: https://aquila.usm.edu/fac_pubs/17533
+AR: متاح على: https://aquila.usm.edu/fac_pubs/17533
+
+FR: Maillard, É., McConkey, B.G., St. Luce, M., Angers, D.A., Fan, J. (2018). Ta2seer dowaran el7asayel w nizam el7arth w nizam hetool elamtaar 3ala makhzoon elkarboon fe eltorba 3ala madar 1 ela 30 3am f ...
+AR: Maillard, É., McConkey, B.G., St. Luce, M., Angers, D.A., Fan, J. (2018). تأثير دوران المحاصيل ونظام الحرث ونظام هطول الأمطار على مخزون الكربون في التربة على مدار 1 إلى 30 عامًا في ساسكاتشوان، كندا. أ ...
+
+FR: El-3aml dah tam men 3'eer Demetry Yazikov, w Thomas W. Mosberg, w Kristof M. Greener men Markaz Goddard le-re7'lat el-fada2. Lel-mazeed men el-ma3lomat, 7'od 7'ozmet el-da3m el-fenni (wara2a beyda mes ...
+AR: العمل ده تم بواسطة دميتري يازيكوف، وتوماس و. موسبرج، وكريستوف م. جرينر من مركز جودارد لرحلات الفضاء. للمزيد من المعلومات، حمل حزمة الدعم الفني (ورقة بيضاء مجانية) من www.techbriefs.com/tsp تحت فئة الع ...
+
+FR: 7'amel elnass elkaamel bsyghat PDF (804k) men http://pubs.iied.org/16558IIED.html
+AR: حمل النص الكامل بصيغة PDF (804k) من http://pubs.iied.org/16558IIED.html
+
+FR: 72o2 elnshr © qsm el2ekolwja belwlaaya washngtn. Shof http://www.ecy.wa.gov/copyright.htm
+AR: حقوق النشر © قسم الإيكولوجيا بولاية واشنطن. شوف http://www.ecy.wa.gov/copyright.htm
+
+FR: makan 3amalna el-tasharoky we mosharaketna ma3 el-magtem3 el-mahaly el-madrassa men tatawor tabe2'ha el-5as bel-lughah el-esbany le-da3m tadrees we ta3leem el-lughah el-esbany 3ala el-mostawa el-watan ...
+AR: مكّن عملنا التشاركي ومشاركتنا مع المجتمع المحلي المدرسة من تطوير تطبيقها الخاص باللغة الإسبانية لدعم تدريس وتعلم اللغة الإسبانية على المستوى الوطني - https://itunes.apple.com/gb/app/william-patten-spa ...
+
+FR: belshiraka m3 http://thegoodexchange.org, bada2na mashro3 el filter beta3 el mayya fe mogtama3at el ashwa2eyat w el 9oraf el reefya.
+AR: بالشراكة مع http://thegoodexchange.org، بدأنا مشروع الفلتر بتاع المية في مجتمعات العشوائيات والقرى الريفية.
+
+FR: 3amood many 3ala 7'abayet benzel yom el etneen fe jarida the monro evening news. 3ashan nasa7 tawfeer el floss tool el osbo3, ro7 3ala www.monroeonabudget.com.
+AR: عمود ماني أون أ باجيت بينزل يوم الإتنين في جريدة ذا مونرو إيفنينج نيوز. عشان نصايح توفير الفلوس طول الأسبوع، روح على www.monroeonabudget.com.
+
+FR: El-ma3lomat makhdoza men: http://www.historyplace.com/specials/calendar/february.htm
+AR: المعلومات مأخوذة من: http://www.historyplace.com/specials/calendar/february.htm
+
+FR: ~الاجابات مستمدة جزئيا من: http://en.wikipedia.org/wiki/Jelly_%28fruit_preserves%29#Jelly
+AR: ~الاجابات مستمدة جزئيا من: http://en.wikipedia.org/wiki/Jelly_%28fruit_preserves%29#Jelly
+
+FR: Lama mostawaat el-oxegen fe elmaya bet2al, elkaienaat el-dakheela elly bettanas el-oxegen betmout we elkaienaat el-dakheela elly bettanas men gher oxegen betzid. Ba3d elkaienaat el-dakheela di madarra ...
+AR: لما مستويات الأكسچين فى المية بتقل، الكائنات الدقيقة اللى بتتنفس الأكسچين بتموت والكائنات الدقيقة اللى بتتنفس من غير أكسچين بتزيد. بعض الكائنات الدقيقة دى مضرة بالناس والحيوانات والبيئة، لأنها بتنتج س ...
+
+FR: 1) monezat elghiza welzera3a lel2omam elmot7eda. Elmabade2 eltwgeheyya elghizaya welestadama. http://www.fao.org/nutrition/education/food-dietary-guidelines/background/sustainable-dietary-guidelines/e ...
+AR: 1) منظمة الأغذية والزراعة للأمم المتحدة. المبادئ التوجيهية الغذائية والاستدامة. http://www.fao.org/nutrition/education/food-dietary-guidelines/background/sustainable-dietary-guidelines/en/. 2) وزارة ا ...
+
+FR: alrabat almokhtasar: http://communityadvocate.com/?p=48856
+AR: الرابط المختصر: http://communityadvocate.com/?p=48856
+
+FR: shokran le wikipedia 3la el-nass w el-ma3lomat: https://creativecommons.org/licenses/by-sa/3.0/
+AR: شكراً لويكيبيديا على النص والمعلومات: https://creativecommons.org/licenses/by-sa/3.0/
+
+FR: 7o2ooq elteba3 welnashr 2021 NPR. Lelmazeed, zoro https://www.npr.org.
+AR: حقوق الطبع والنشر 2021 NPR. للمزيد، زوروا https://www.npr.org.
+
+FR: el-sora di kant mertaf2a ma3 bayan sa7'afi le mo2assa el-3oloum el-qawmia, be3'enwan "el-baktereia betekhtar ashal tari2". http://www.nsf.gov/news/news_summ.jsp?cntn_id=104283&preview=false
+AR: الصورة دي كانت مرفقة مع بيان صحفي لمؤسسة العلوم الوطنية، بعنوان "البكتيريا بتختار أسهل طريق". http://www.nsf.gov/news/news_summ.jsp?cntn_id=104283&preview=false
+
+FR: 3. Howell G.R., Soto I., Zou X., et al., Radiation therapy prevents macrophage infiltration of the optic nerve head and prevents neurodegeneration in a mouse model of glaucoma, Clinical Investigation, ...
+AR: 3. هاويل جي آر، سوتو آي، زو إكس، وآخرون، العلاج الإشعاعي بيمنع دخول الخلايا البلعمية لرأس العصب البصري وبيمنع الضرر العصبي في نموذج الفئران للزايما، استثمار العيادة، 2012؛ http://www.jci.org/articles/ ...
+
+FR: Khrl elsena el2kademya elmotab2a, 25 bent men Banat Inc. Lsana Barbara elkoobra le barnamg ba3d elmadrasa hay2omou bezyara ma3amel w mwaqe3 ab7ath You See Es Bee 3ashan ya3melo mo2abelat ma3 setat men ...
+AR: خلال السنة الأكاديمية المتبقية، 25 بنت من بنات جمعية بنات إنك. لسانا باربارا الكبرى لبرنامج بعد المدرسة هيقوموا بزيارة معامل ومواقع أبحاث يو سي إس بي عشان يعملوا مقابلات مع ستات من تخصصات علمية وهندسي ...
+
+FR: motafra aydan 3la mawke3 www.hshighlights.com
+AR: متوفرة أيضاً على موقع www.hshighlights.com
+
+FR: momekn el7'osool 3al ma3loomat el2'adeya 3an teergem zeyara mawke3 "elbeet elmwfer lelmayya" 3al elrabet elly 7'alas: http://www.h2ouse.net. zwara elmawke3 hay3'arfoo eh elly momekn y3'melooh 3ashan y ...
+AR: ممكن الحصول على معلومات إضافية عن طريق زيارة موقع "البيت الموفر للمياه" على الرابط التالي: http://www.h2ouse.net. زوار الموقع هيعرفوا إيه اللي ممكن يعملوه عشان يقللوا استخدام المياه في البيت عن طريق ج ...
+
+FR: - Ma3ayeer sahoolat el-wosool l-lweb betsem7 l-lnas ally 3andhom e3a2at enohm yest5addemo mawke3k 3al web aw tatbe2ak 3al web men 2abel estekhamat el-nasoeya wel-tan2ol 2abel el-keyboard wel-bade2el l ...
+AR: معايير سهولة الوصول للويب بتسمح للناس اللي عندهم إعاقات إنهم يستخدموا موقعك على الويب أو تطبيقك على الويب من خلال استخدام الإشارات النصية والتنقل باستخدام الكيبورد والبدائل للماوس. التقنيات المساعدة ز ...
+
+FR: [Masader: The Capital Times; www.fws.gov]
+AR: [مصادر: ذا كابيتال تايمز؛ www.fws.gov]
+
+FR: MacIntosh, J., "Dawa gedid momken ysa3ed kibar el-sen elly 3andhom ekt2ab sere3i," Medical News Today, 28 September 2015; http://www.medicalnewstoday.com/articles/300030.php.
+AR: ماكينتوش، ج.، "دواء جديد قد يساعد كبار السن المصابين بالاكتئاب السريري"، موقع ميديكال نيوز توداي، 28 سبتمبر 2015؛ http://www.medicalnewstoday.com/articles/300030.php.
+
+FR: - 3awez dehyderogynaz aseel-koenzym A 2aseer el-selsela. Marja3 el-weratha el-manzleya (GHR). Yoolyo 2006; http://ghr.nlm.nih.gov/condition=shortchainacylcoenzymeadehydrogenasedeficiency. Zoorat fe 1/ ...
+AR: - عوز ديهيدروجيناز أسيل-كوأنزيم أ قصير السلسلة. مرجع الوراثة المنزلية (GHR). يوليو 2006؛ http://ghr.nlm.nih.gov/condition=shortchainacylcoenzymeadehydrogenasedeficiency. تمت الزيارة في 1/5/2008.
+
+FR: - Jerry Vockley, MD, PhD. 3awez dehyderogynaz aseel-koenzym A 2aseer el-selsela. El-mona2a el-watanyya lel-etteraabat el-nadra (NORD). 2004; http://www.rarediseases.org/search/rdbdetail_abstract.html? ...
+AR: - جيري فوكلي، دكتور في الطب، دكتوراه. عوز ديهيدروجيناز أسيل-كوأنزيم أ قصير السلسلة. المنظمة الوطنية للاضطرابات النادرة (NORD). 2004؛ http://www.rarediseases.org/search/rdbdetail_abstract.html?disname= ...
+
+FR: El ma3lomat makhdoza men www.cdc.gov/heartdisease/facts
+AR: المعلومات مأخوذة من www.cdc.gov/heartdisease/facts
+
+FR: Wazaret elqowa el3amla 2alet en elly 3ayz yet2adem lelwazaayef di yro7 3nwan beta3 elwazarah fe 3 shara3 yousef 3abbas fe madent nasr, aw yetasal belarqam di 22403571 aw 22609354, aw yro7 lelmadereyat ...
+AR: وزارة القوى العاملة قالت إن اللي عايز يتقدم للوظايف دي يروح على العنوان بتاع الوزارة في 3 شارع يوسف عباس في مدينة نصر، أو يتصل بالأرقام دي 22403571 أو 22609354، أو يروح للمديريات أو مكاتب العمل التابع ...
+
+FR: le-eblagh 3an montag khateer aw esaba met3aleka be-montag, ed5ol 3ala el-mawke3 www.SaferProducts.gov aw etasal be-5at lajna CPSC el-sakhin 3ala (800) 638-2772 aw 3ala jihaz el-tabe3 3an ba3d 3ala
+AR: لإبلاغ عن منتج خطير أو إصابة متعلقة بمنتج، ادخل على الموقع www.SaferProducts.gov أو اتصل بخط لجنة CPSC الساخن على (800) 638-2772 أو على جهاز الطبع عن بعد على
+
+FR: (301) 595-7054 lel-mesabeen be-d3f el-same3. el-mostahlekeen yegdarou y7aslou 3ala nashrat akhbar w ma3lomat 3an el-ested3aat 3ala el-mawke3 www.cpsc.gov, aw 3ala tweeter @USCPSC aw 3an tareeq el-esht ...
+AR: (301) 595-7054 للمصابين بضعف السمع. المستهلكين يقدروا يحصلوا على نشرات أخبار ومعلومات عن الاستدعاءات على الموقع www.cpsc.gov، أو على تويتر @USCPSC أو عن طريق الاشتراك
+
+FR: - KNIA / KRLS - http://www.kniakrls.com -
+AR: - KNIA / KRLS - http://www.kniakrls.com -
+
+FR: elmaqal mnsor mn KNIA / KRLS: http://www.kniakrls.com
+AR: المقال منشور من KNIA / KRLS: http://www.kniakrls.com
+
+FR: elrab6 llmaqal: http://www.kniakrls.com/2010/12/prevent-food-borne-illness-this-holiday-season/
+AR: الرابط للمقال: http://www.kniakrls.com/2010/12/prevent-food-borne-illness-this-holiday-season/
+
+FR: Lemzyed men el ma3lomat 3an el etegahat el 3alameya: https://www.gminsights.com/industry-analysis/wind-energy-market
+AR: لمزيد من المعلومات عن الاتجاهات العالمية: https://www.gminsights.com/industry-analysis/wind-energy-market
+
+FR: fe http://www.opengroup.org/unix/online.html.
+AR: في http://www.opengroup.org/unix/online.html.
+
+FR: Guo, Y., & Younsung, S., & Salman, B., & Bart, P. (2007). ExOpaque: E6ar le-sharah namazeg el-ta3lem el-ali el-2amda men khilal el-bermaga el-manteqya el-estekhramya. Retrieved from http://www.cs.corn ...
+AR: جو، يونسونغ، وسلمان، بارت. "ExOpaque: إطار لشرح نماذج التعلم الآلي الغامضة باستخدام البرمجة المنطقية الاستقرائية". تم الاسترجاع من http://www.cs.cornell.edu/~guoys/publications/ExOpaqueICTAI07.pdf.
+
+FR: Valk, C., & Stewart, L. (2016). El-ta3lem el-ali el-2aseb 3ala el-ma3na le-da2man el-bayanat. Retrieved from http://www.sciencedirect.com/science/article/pii/S2352664516300207
+AR: فالك، كورتني، وستيوارت، لورين. "التعلم الآلي القائم على المعنى لضمان المعلومات". تم الاسترجاع من http://www.sciencedirect.com/science/article/pii/S2352664516300207.
+
+FR: Domingos, P. (2012). Ba3d el-ashya2 el-mofeda el-lazem teb2a ma3rofa 3an el-ta3lem el-ali. Retrieved from https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf
+AR: دومينجوس، بيدرو. "بعض الأشياء المفيدة التي يجب معرفتها عن التعلم الآلي". تم الاسترجاع من https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf.
+
+FR: El-3alam hyeb2a 3amel ezay men 3'eer el-ka2anat de bgameelha el-ghamoos elly bettagawal fel-ghabaat aw el-mo7eet, w te7my el-twazen w da2erat el-7aya zy ma el-mafrood tekoon? Hyeb2a yom 7azeen awy lam ...
+AR: العالم هيبقى عامل إزاي من غير الكائنات دي بجمالها الغامض اللي بتتجول في الغابات أو المحيطات، وتحمي التوازن ودائرة الحياة زي ما المفروض تكون؟ هيبقى يوم حزين أوي لما الحيوان الروحي بتاعك يختفي. عشان تشو ...
+
+FR: "وثائق CSR من قبل سيلوين، جورج أوجستس، 1719-1791". سجلات كارولينا الشمالية الاستعمارية والولائية. توثيق الجنوب، جامعة نورث كارولينا في تشابل هيل. https://docsouth.unc.edu/csr/index.html/creators/csr10 ...
+AR: "وثائق CSR من قبل سيلوين، جورج أوجستس، 1719-1791". سجلات كارولاينا الشمالية الاستعمارية والولائية. توثيق الجنوب، جامعة نورث كارولينا في تشابل هيل. https://docsouth.unc.edu/csr/index.html/creators/csr1 ...
+
+FR: موريل، دان إل. "الفصل الثاني: الاستقلال والثورة". تاريخ شارلوت ومقاطعة ميكلينبرج. لجنة المعالم التاريخية شارلوت-ميكلينبرج. http://www.cmhpf.org/morrill%20book/CH2.htm (تم الوصول إليه في 5 أغسطس 2013).
+AR: موريل، دان إل. "الفصل الثاني: الاستقلال والثورة". تاريخ شارلوت ومقاطعة ميكلينبرج. لجنة المعالم التاريخية شارلوت-ميكلينبرج. http://www.cmhpf.org/morrill%20book/CH2.htm (تم الوصول إليه في 5 أغسطس 2013).
+
+FR: سيلوين، نيك. "عائلة سيلوين وتطوير ريتشموند. محادثة قدمها نيك سيلوين إلى جمعية ريتشموند للتاريخ المحلي 2009". الكرم، ريتشموند. 2009. http://www.thevineyardrichmond.info/selwyn-family.html (تم الوصول إل ...
+AR: سيلوين، نيك. "عائلة سيلوين وتطوير ريتشموند. محادثة قدمها نيك سيلوين إلى جمعية ريتشموند للتاريخ المحلي 2009". الكرم، ريتشموند. 2009. http://www.thevineyardrichmond.info/selwyn-family.html (تم الوصول إل ...
+
+FR: هاميلتون، هيو دوجلاس، وهاميلتون، دبليو، نقاش. "جورج سيلوين". جورج سيلوين؛ رسائله وحياته. لندن: تي. فيشر أونوين. 1899. الصفحة الأمامية. https://archive.org/stream/georgeselwynhisl00selwuoft#page/n9/mod ...
+AR: هاميلتون، هيو دوجلاس، وهاميلتون، دبليو، نقاش. "جورج سيلوين". جورج سيلوين؛ رسائله وحياته. لندن: تي. فيشر أونوين. 1899. الصفحة الأمامية. https://archive.org/stream/georgeselwynhisl00selwuoft#page/n9/mod ...
+
+FR: Jam3yet Providence ll-7efz 3al-torath, 21 Share3 Meeting, Providence, Rhode Island 02906 (401) -831-7440. http://www.ppsri.org/
+AR: جمعية بروفيدنس للحفاظ على التراث، 21 شارع ميتينج، بروفيدنس، رود آيلاند 02906 (401) -831-7440. http://www.ppsri.org/
+
+FR: Lagnet Rhode Island ll-7efz 3al-torath, 150 Share3 Benefit, Providence, Rhode Island 02903. (401) 222-2678 aw 222-2077. http://www.rihphc.state.ri.us/
+AR: لجنة رود آيلاند للحفاظ على التراث، 150 شارع بينيفيت، بروفيدنس، رود آيلاند 02903. (401) 222-2678 أو 222-2077. http://www.rihphc.state.ri.us/
+
+FR: Fe kam program 3al sok w byesm7olak ennak tet7akam fe e3dadat el shabka besor3a. Wa7ed men el barameg de esmo NetSwitcher (http://www.netswitcher.com) w bey3mel beshra7. Bas hal ta3raf ennak momken ta ...
+AR: في كام برنامج على السوق بيسمحولك إنك تتحكم في إعدادات الشبكة بسرعة. واحد من البرامج دي اسمه NetSwitcher (http://www.netswitcher.com) وبيعمل بشكل كويس. بس هل تعرف إنك ممكن تعمل نفس الشيء باستخدام أوامر ...
+
+FR: لمعلومات أكتر عن المعرض المتنقل، اتصل بموظفي الشؤون العامة في المحفوظات الوطنية على الرقم ٣٠١-٨٣٧-١٧٠٠. لمعلومات أكتر عن المعرض في متحف بيغي نوتيبارت للطبيعة، اتصل بأيمي وارد أو بام روانكولي على الرقم ...
+AR: للحصول على معلومات إضافية حول المعرض المتنقل، يرجى الاتصال بموظفي الشؤون العامة في المحفوظات الوطنية على الرقم ٣٠١-٨٣٧-١٧٠٠. للحصول على معلومات إضافية حول المعرض في متحف بيغي نوتيبارت للطبيعة، يرجى ال ...
+
+FR: 3shan tzwer el kllyet 3la el enternet: http://www.williams.edu/ kllyet wylamz kman momken tl2eha 3la facebook: http://www.facebook.com/williamscollege w twitter: http://twitter.com/williamscollege
+AR: عشان تزور الكلية على الإنترنت: http://www.williams.edu/ كلية ويليامز كمان ممكن تلاقيها على فيسبوك: http://www.facebook.com/williamscollege وتويتر: http://twitter.com/williamscollege
+
+FR: zemma http://fasdcenter.samhsa.gov/ kaman, etasal bebarameg else7a elselowkeya wel7'a6eya elqobleyya we/aw el7adareya elmahleya 7'alesohom 3andohom ma3lomat we da3m belnesba lelwa2ya men FASD we FAS.  ...
+AR: قم بزيارة http://fasdcenter.samhsa.gov/ بالإضافة إلى ذلك، اتصل ببرامج الصحة السلوكية والطبية القبلية و/أو الحضرية المحلية حيث لديهم معلومات ودعم فيما يتعلق بالوقاية من FASD و FAS. يمكن القضاء على FASD ...
+
+FR: http://ihs.adobeconnect.com/gpra-ca/ we ra2m el2etasal: 800-832-0736 ra2m el2ogha: *5677206#. net2alle3 lel7adeeth ma3ako koloko.
+AR: http://ihs.adobeconnect.com/gpra-ca/ ورقم الاتصال: 800-832-0736 رقم الغرفة: *5677206#. نتطلع إلى التحدث معكم جميعاً حينها.
+
+FR: Elinfographic etnashar fe April 2011 w kan lo akter men 5,000 mashahda 3ala maw3od Buckfire & Buckfire (http://www.BuckfireLaw.com). Bel2afada lelmashahdat 3ala maw3od elshareka, akter men 100 maw3od  ...
+AR: الإنفوجرافيك اتنشر في أبريل 2011 وكان له أكتر من 5,000 مشاهدة على موقع Buckfire & Buckfire (http://www.BuckfireLaw.com). بالإضافة للمشاهدات على موقع الشركة، أكتر من 100 موقع حطوا الإنفوجرافيك على مواق ...
+
+FR: 3ashan t3raf akter 3an eltanamer been eltalaba w tshof infographic "E7sa2yat w 7aga2e2 eltanamer been eltalaba fe elولايات المتحدة", zor maw3od http://www.BuckfireLaw.com. Htl2e link fe 2a5er elsaf7a  ...
+AR: عشان تعرف أكتر عن التنمر بين الطلبة وتشوف إنفوجرافيك "إحصائيات وحقائق التنمر بين الطلبة في الولايات المتحدة"، زور موقع http://www.BuckfireLaw.com. هتلاقي لينك في آخر الصفحة الرئيسية هيوديك على طول للإ ...
+
+FR: Shahr elwa2aya men eltanamer elwatani howa 7amla fe elولايات المتحدة tataseset fe 2006 3an taree2 PACER elwatani lelwa2aya men eltanamer. El7amla betet3mel fe shahr October w elmogtama3at betta7ad 3al ...
+AR: شهر الوقاية من التنمر الوطني هو حملة في الولايات المتحدة تأسست في 2006 عن طريق مركز PACER الوطني للوقاية من التنمر. الحملة بتتعمل في شهر أكتوبر والمجتمعات بتتحد على مستوى الدولة عشان تزود الوعي عن الو ...
+
+FR: Elinfographic morakhas taht rakhsat elmashaa3 el2ebda3y nasab-ghyr mostaq 3.0 ghyr motana. Buckfire & Buckfire, P.C. bettalab mennak law hatshark elinfographic ennak te7ot masdaro: http://www.Buckfire ...
+AR: الإنفوجرافيك مرخص تحت رخصة المشاع الإبداعي نسب-غير مشتق 3.0 غير موطّنة. Buckfire & Buckfire, P.C. بيطلبوا منك لو هتشارك الإنفوجرافيك إنك تحط مصدره: http://www.BuckfireLaw.com - محامين الإصابات الشخصية ...
+
+FR: 3ashan t3raf akter 3an mo7ameen el2esabat elshakhsia fe Buckfire & Buckfire, P.C. etasal 3ala elraqam elmagany (800) 606-1717
+AR: عشان تعرف أكتر عن محامين الإصابات الشخصية في Buckfire & Buckfire, P.C. اتصل على الرقم المجاني (800) 606-1717 أو زور موقع الشركة على http://www.BuckfireLaw.com
+
+FR: lelmezid men el-ma3lomat w toroq el-mosharaka: http://astrobiology.nasa.gov/nai/seminars/detail/133
+AR: للمزيد من المعلومات وطرق المشاركة: http://astrobiology.nasa.gov/nai/seminars/detail/133
+
+FR: ma3lomat men http://hyacinthmacaw.org
+AR: معلومات من http://hyacinthmacaw.org
+
+FR: el2aktbas: Freyhof, J. & Kottelat, M. 2008. Vimba vimba. In: IUCN 2013. IUCN Red List of Threatened Species. Version 2013.2. <www.iucnredlist.org>. tm elt7meel fe 23 April 2014.
+AR: الاقتباس: Freyhof, J. & Kottelat, M. 2008. Vimba vimba. In: IUCN 2013. IUCN Red List of Threatened Species. Version 2013.2. <www.iucnredlist.org>. تم التحميل في 23 أبريل 2014.
+
+FR: Bas fe shart mohem, elly howa lazzem ykoon el-taleb aw el-taleba mot3'am dod corona w lazzem y2ademoo shahada tethbet keda 3ashan y2edroo yesakno fel maden el-game3eya. Wel-ta2deem haykoon online 3al  ...
+AR: بس فيه شرط مهم، اللي هو لازم يكون الطالب أو الطالبة متطعم ضد كورونا ولازم يقدموا شهادة تثبت كده عشان يقدروا يسكنوا في المدينة الجامعية. والتقديم هيكون أونلاين على اللينك ده: https://azu.edu.eg/azharsr ...
+
+FR: 16 February 2019 | El-mo2alefeen: Christian Chwala, Harald Knospe | https://doi.org/10.1002/wat2.1337
+AR: ١٦ فبراير ٢٠١٩ | المؤلفين: كريستيان تشوالا، هارالد كنستمان | https://doi.org/10.1002/wat2.1337
+
+FR: El mabady2 el ghaza2eya el tawegeya mawgoda 3al mawke3 www.choosemyplate.gov, momken tetba3 dalel ghaza2y yommy men hnak.
+AR: المبادئ التوجيهية الغذائية موجودة على موقع www.choosemyplate.gov، ممكن تطبع دليل غذائي يومي من هناك.
+
+FR: El marja3 el kamil lel ma9'al howa: Harris JR. Parental selection: a third selection process in the evolution of human hairlessness and skin color. Medical Hypotheses. 2006; 66: 1053-1059. www.elsevie ...
+AR: المرجع الكامل للمقال هو: Harris JR. Parental selection: a third selection process in the evolution of human hairlessness and skin color. Medical Hypotheses. 2006; 66: 1053-1059. www.elsevierhealth.com ...
+
+FR: Sharika Elsevier heya sharika tahleelat ma3lomat 3alameya betsa3ed el mo2asees w el mo7tarfeen 3ala tataweer el 3elm, w tahseen el raya7a el se7ya, w tahseen el adaa' le masla7a el basharya. Sharika E ...
+AR: شركة Elsevier هي شركة تحليلات معلومات عالمية بتساعد المؤسسات والمحترفين على تطوير العلم، وتحسين الرعاية الصحية، وتحسين الأداء لمصلحة البشرية. شركة Elsevier بتوفر حلول وأدوات رقمية في مجالات إدارة الأب ...
+
+FR: الشطوط في كل حتة معرضة لتلوث البحر وانتشار الطحالب. أمريكا كان فيها عدد قياسي من إغلاق الشطوط والتحذيرات الصحية في 2007. لو عايز تحمي شطك المفضل، اتصل بمؤسسة سيرفريدر على www.surfrider.org. المؤسسة دي ...
+AR: الشطوط في كل حتة معرضة لتلوث البحر وازدهار الطحالب. أمريكا كان فيها عدد قياسي من إغلاق الشطوط والتحذيرات الصحية في ٢٠٠٧. لو عايز تحمي شطك المفضل، اتصل بمؤسسة سيرفريدر على www.surfrider.org. المؤسسة دي ...
+
+FR: الموبايلات: www.recyclewirelessphones.com
+AR: الموبايلات: www.recyclewirelessphones.com
+
+FR: Mn kol amthala el-commensalism, momken aktr meثال mashhoor howa elly byn el-qott wel-kelab. 7atta derasa 7adetha la2et en el-qott el-manzlya bet5od salaltyn mn el-mkorat el-3nkwdyat el-zahabya el-moqa ...
+AR: من كل أمثلة الكومينزالزم، يمكن أكتر مثال مشهور هو اللي بين القطط والكلاب. حتى دراسة حديثة لقيت إن القطط المنزلية https://mailorderukrainianbrides.com/guide/hot-ukrainian-women/ بتاخد سلالتين من المكور ...
+
+FR: 3ashan te3raf aktar 3an 7adaye2 welaeyet Arkansas el tarikhya w el torathya w el thakafya, ro7 3al mawke3 da: http://www.historystateparks.com/
+AR: عشان تعرف أكتر عن حدائق ولاية أركنساس التاريخية والتراثية والثقافية، روح على الموقع ده: http://www.historystateparks.com/
+
+FR: - elta3b elmarte6eb bel sar6an. fort washington, penselvanya: elshabaka elwatanya elshamel lel sar6an. http://www.nccn.org/professionals/physician_gls/f_guidelines.asp. tamm elwosool fe 1 may 2014.
+AR: - التعب المرتبط بالسرطان. فورت واشنطن، بنسلفانيا: الشبكة الوطنية الشاملة للسرطان. http://www.nccn.org/professionals/physician_gls/f_guidelines.asp. تم الوصول في 1 مايو 2014.
+
+FR: - elta3b (pdq). elma3had elwatany lel sar6an. http://www.cancer.gov/cancertopics/pdq/supportivecare/fatigue/patient. tamm elwosool fe 8 may 2014.
+AR: - التعب (PDQ). المعهد الوطني للسرطان. http://www.cancer.gov/cancertopics/pdq/supportivecare/fatigue/Patient. تم الوصول في 8 مايو 2014.
+
+FR: 2btesas APA. (1912). abreshyet sarayevo. fe el maws3a el katolykya. nyw york: shrka robert aplytwn. http://www.newadvent.org/cathen/13725a.htm
+AR: اقتباس APA. (1912). أبرشية سراييفو. في الموسوعة الكاثوليكية. نيويورك: شركة روبرت أبليتون. http://www.newadvent.org/cathen/13725a.htm
+
+FR: 2btesas MLA. "abreshyet sarayevo." el maws3a el katolykya. el mgnad 13. nyw york: shrka robert aplytwn, 1912. <http://www.newadvent.org/cathen/13725a.htm>.
+AR: اقتباس MLA. "أبرشية سراييفو." الموسوعة الكاثوليكية. المجلد 13. نيويورك: شركة روبرت أبليتون، 1912. <http://www.newadvent.org/cathen/13725a.htm>.
+
+FR: Lemzeed men el-ma3lomat, zwrou: http://www.mt.com/SodiumAnalyzer
+AR: لمزيد من المعلومات، زوروا: http://www.mt.com/SodiumAnalyzer
+
+FR: METTLER TOLEDO heya shareka 3alamiya ra2eda fel-tasne3 el-ajeza el-da2e2a. el-shareka heya akbar masna3 w mosawweq le-ajeza el-wazn el-mostakhdema fel-tatbeeqat el-ma3melia w el-sena3eya w tegara el-t ...
+AR: METTLER TOLEDO هي شركة عالمية رائدة في تصنيع الأجهزة الدقيقة. الشركة هي أكبر مصنع ومسوق لأجهزة الوزن المستخدمة في التطبيقات المعملية والصناعية وتجارة التجزئة للأغذية. الشركة كمان بتتمتع بمراكز سوقية م ...
+
+FR: Zwrou el-bayan el-asli hena: http://www.prweb.com/releases/Sodium-Analyzer/03-18-2014/prweb11642930.htm
+AR: زوروا البيان الأصلي هنا: http://www.prweb.com/releases/Sodium-Analyzer/03-18-2014/prweb11642930.htm
+
+FR: Elhodaf mn ay estrateegia a3mal howa tah2eaz meezat tanafseya. ya3ny dah en elshareka ya ema bet2adem 7al a7san lemoshkela mo3ayena 3an monasefaha, ya ema bet2adem 7al mosabi7 bas be se3r a2al, w dah  ...
+AR: الهدف من أي استراتيجية أعمال هو تحقيق ميزة تنافسية. يعني ده إن الشركة يا إما بتقدم حل أحسن لمشكلة معينة عن منافسيها، يا إما بتقدم حل مشابه بس بسعر أقل، وده يعتبر مفهوم تسويقي. بيقال إن وحدة الأعمال حق ...
+
+FR: - How does Immunity Work? (2010). Retrieved from https://www.ncbi.nlm.nih.gov/books/NBK279364/
+AR: - How does Immunity Work? (2010). Retrieved from https://www.ncbi.nlm.nih.gov/books/NBK279364/
+
+FR: - What is the Immune System and Why it is so Important? Retrieved from https://www.hollandandbarrett.com/the-health-hub/conditions/immunity/immune-system-important-2/
+AR: - What is the Immune System and Why it is so Important? Retrieved from https://www.hollandandbarrett.com/the-health-hub/conditions/immunity/immune-system-important-2/
+
+FR: - 6 Unexpected Ways You’re weakening Your Immunes System. Retrieved from https://healthcareassociates.com/6-unsuspecting-ways-youre-weakening-your-immune-system/
+AR: - 6 Unexpected Ways You’re weakening Your Immunes System. Retrieved from https://healthcareassociates.com/6-unsuspecting-ways-youre-weakening-your-immune-system/
+
+FR: - How to Boost Your Immune System? Retrieved from https://www.health.harvard.edu/staying-healthy/how-to-boost-your-immune-system
+AR: - How to Boost Your Immune System? Retrieved from https://www.health.harvard.edu/staying-healthy/how-to-boost-your-immune-system
+
+FR: masdar el sora: http://en.wikipedia.org/wiki/File:Sir_Isaac_Newton_by_Sir_Godfrey_Kneller,_Bt.jpg
+AR: مصدر الصورة: http://en.wikipedia.org/wiki/File:Sir_Isaac_Newton_by_Sir_Godfrey_Kneller,_Bt.jpg
+
+FR: - Luis F. del Moral-Flores, Jazmín M. Gracian-Negrete, w Ana F. Guzmán-Camacho, "Samak Arkhbeel Revillagigedo: Tahdeeth Menthaky w Geo-biological", BioCit: Biología, Ciencia y Tecnología 9, Issue 34 ( ...
+AR: - لويس ف. ديل مورال-فلوريس، وجاتزيري م. جراسيان-نيجريت، وآنا ف. غوزمان-كاماتشو، "أسماك أرخبيل جزر ريفيلاجيجيدو: تحديث منهجي وجغرافي حيوي"، بيوسيت: بيولوجيا، سينسيا وتكنولوجي 9، العدد 34 (2016): 596-61 ...
+
+FR: - Dení Ramírez-Macías, Abraham Vázquez-Haikin, w Ricardo Vázquez-Juárez, "Tajamo3at Samak el-shark el-7oot Rhincodon typus 3ala tool el-sa7el el-gharby lel-khalij el-meksiky w 2atharoh 3ala el-edara", ...
+AR: - ديني راميريز-ماسياس، وأبراهام فاسكيز-هايكين، وريكاردو فاسكيز-خواريز، "مجموعات أسماك القرش الحوت رينكودون تايبوس على طول الساحل الغربي لخليج كاليفورنيا وآثارها على الإدارة"، أبحاث الأنواع المهددة بال ...
+
+FR: Heislmar w 2akheron, "tarbya el7ayawanat el2alefa fe bdaya el7aya y2alel 5atar el'esaba bel7asasia b6reka t3tamed 3la eljra3a", (2018), https://doi.org/10.1371/journal.pone.0208472
+AR: هيسلمار وآخرون، "تربية الحيوانات الأليفة في بداية الحياة يقلل خطر الإصابة بالحساسية بطريقة تعتمد على الجرعة"، (2018)، https://doi.org/10.1371/journal.pone.0208472
+
+FR: "El-kharaf fe awroba el-gharbiya: dalel waba2y w dalalat le-sena2 el-seyasat", Woo, Yu-Tzu w 2okheron, The Lancet Neurology, 20 August 2015 (DOI: http://dx.doi.org/10.1016/S1474-4422(15)00092-7)
+AR: "الخرف في أوروبا الغربية: دليل وبائي ودلالات لصنع السياسات"، وو، يو-تزو وآخرون، ذا لانسيت نيورولوجي، 20 أغسطس 2015 (DOI: http://dx.doi.org/10.1016/S1474-4422(15)00092-7)
+
+FR: Mo2assasat el noom el wataneeya http://www.sleepfoundation.org
+AR: مؤسسة النوم الوطنية http://www.sleepfoundation.org
+
+FR: Se7a el atfal men Nemours http://kidshealth.org
+AR: صحة الأطفال من Nemours http://kidshealth.org
+
+FR: Magles el noom el a7san fe Canada http://www.bettersleep.ca
+AR: مجلس النوم الأفضل في كندا http://www.bettersleep.ca
+
+FR: Se7a Canada http://hc-sc.gc.ca
+AR: صحة كندا http://hc-sc.gc.ca
+
+FR: Kheta ab7ath 27taraabat el noom 2011 men el ma3ahd el watany lel se7a. Mawke3 Ma3had el 2alb w el reeh w el dam el watany. Mata7 3la: http://www.nhlbi.nih.gov/health/prof/sleep/201101011NationalSleepD ...
+AR: خطة أبحاث اضطرابات النوم 2011 من المعاهد الوطنية للصحة. موقع معهد القلب والرئة والدم الوطني. متاح على: http://www.nhlbi.nih.gov/health/prof/sleep/201101011NationalSleepDisordersResearchPlanDHHSPublica ...
+
+FR: As2ela sha2e3a: el qyada 2o2ta el na3as. Mawke3 mo2assasat AAA le salamet el moroor. Mata7 3la: https://www.aaafoundation.org/faqs-drowsy-driving. Nshor fe 15 February 2005. Tem el wesool leeh fe 4 Ma ...
+AR: أسئلة شائعة: القيادة أثناء النعاس. موقع مؤسسة AAA لسلامة المرور. متاح على: https://www.aaafoundation.org/faqs-drowsy-driving. نشر في 15 فبراير 2005. تم الوصول إليه في 4 مارس 2014.
+
+FR: Kamya el noom elly mo7tagha? Mawke3 se7a el atfal men Nemours. Mata7 3la: http://kidshealth.org/teen/homework/health/how%5Fmuch%5Fsleep.html. Tem t7deethoh fe March 2013. Tem el wesool leeh fe 4 March ...
+AR: كمية النوم اللي محتاجها؟ موقع صحة الأطفال من Nemours. متاح على: http://kidshealth.org/teen/homework/health/how%5Fmuch%5Fsleep.html. تم تحديثه في مارس 2013. تم الوصول إليه في 4 مارس 2014.
+
+FR: El smna 3nd el atfal w el moraha2een. Mawke3 EBSCO DynaMed. Mata7 3la: http://dynaweb.ebscohost.com. Tem t7deethoh fe 8 November 2013. Tem el wesool leeh fe 4 March 2015.
+AR: السمنة عند الأطفال والمراهقين. موقع EBSCO DynaMed. متاح على: http://dynaweb.ebscohost.com. تم تحديثه في 8 نوفمبر 2013. تم الوصول إليه في 4 مارس 2015.
+
+FR: Saddad deyon el noom. Mawke3 dalel se7a el 2asra men madreset Harvard el tbeeya. Mata7 3la: http://www.health.harvard.edu/fhg/updates/Repaying-your-sleep-debt.shtml. Tem t7deethoh fe August 2007. Tem  ...
+AR: سداد ديون النوم. موقع دليل صحة الأسرة من مدرسة هارفارد الطبية. متاح على: http://www.health.harvard.edu/fhg/updates/Repaying-your-sleep-debt.shtml. تم تحديثه في أغسطس 2007. تم الوصول إليه في 4 مارس 201 ...
+
+FR: El moraha2een w el noom. Mawke3 mo2assasat el noom el wataneeya. Mata7 3la: http://www.sleepfoundation.org/sleep-topics/teens-and-sleep. Tem el wesool leeh fe 4 March 2014.
+AR: المراهقين والنوم. موقع مؤسسة النوم الوطنية. متاح على: http://www.sleepfoundation.org/sleep-topics/teens-and-sleep. تم الوصول إليه في 4 مارس 2014.
+
+FR: 14/12/2009 Moraqabat el adabeyat el manhageya men DynaMed http://dynaweb.ebscohost.com: Wing, Y.K., w Li, S.X., w Li, A.M., w Zhang, J., w Kong, A.P. Ta2ser ta3weez el noom fe el weekend w el 3otlat 3 ...
+AR: 14/12/2009 مراقبة الأدبيات المنهجية من DynaMed http://dynaweb.ebscohost.com: وينج، واي كي، ولي، إس إكس، ولي، إيه إم، وزانج، جي، وكونج، إيه بي. تأثير تعويض النوم في الويك إند والعطلات على زيادة الوزن و ...
+
+FR: m7twayat haza el mqala mr5sa mn www.wikipedia.org bmwجب r5sa gno llth2yq el 7or. 2n5er hna lro2ya el shfafa w tfasel 7'o2oq el nshr
+AR: محتويات هذه المقالة مرخصة من www.wikipedia.org بموجب رخصة جنو للتوثيق الحر. انقر هنا لرؤية النسخة الشفافة وتفاصيل حقوق النشر
+
+FR: ba2y el-story hena fe http://health.ucsd.edu/news/releases/Pa ... mouse.aspx
+AR: باقي القصة هنا في http://health.ucsd.edu/news/releases/Pa ... mouse.aspx
+
+FR: http://www.molecularautism.com/content/ ... 92-6-1.pdf
+AR: http://www.molecularautism.com/content/ ... 92-6-1.pdf
+
+FR: zoro http://spaceclass.org/apophis/ 3ashan tebda2o!
+AR: زوروا http://spaceclass.org/apophis/ عشان تبدأوا!
+
+FR: - "List of Korean Monarchs". www.metmuseum.org. et2aseb fe 21 Ebril 2019.
+AR: - "قائمة حكام كوريا". www.metmuseum.org. تم الاسترجاع في 21 أبريل 2019.
+
+FR: Elwezarah dee shaghala 3ala tahseen elkhadmaat elly bet2ademha l'elnas, w 3amlet tatebeeqat 3ala mawqe3'ha elrasmy w tatebeeqat l'elmawbaal 3ashan yesahlou 3ala elnas taqdeem elshakawy weltwasel ma3ah ...
+AR: الوزارة دي شغالة على تحسين الخدمات اللي بتقدمها للناس، وعملت تطبيقات على موقعها الرسمي وتطبيقات للموبايل عشان يسهلوا على الناس تقديم الشكاوى والتواصل معاهم. يعني لو عندك أي مشكلة في الكهرباء أو عداد ا ...
+
+FR: Mo'tamar el madares el khaasa wel motakhasesa wel badela lel etehad el watany le ro2sa2 el madares 2016 mawdoo3oh howa ta3zeez el refaheya lel atfal wel shabab wel mowazafeen (el khamees, 10 Mars l el ...
+AR: مؤتمر المدارس الخاصة والمتخصصة والبديلة للاتحاد الوطني لرؤساء المدارس 2016 موضوعه هو تعزيز الرفاهية للأطفال والشباب والموظفين (الخميس، 10 مارس إلى الجمعة، 11 مارس، 2016) في فندق هينكلي آيلاند، ليسترشا ...
+
+FR: 3shan tsajlo, ashtrko 3al https://www.eventbrite.com/e/tedxomaha-salons-march-2018-addicted-to-books-a-library-of-obsessions-tickets-43799123357
+AR: عشان تسجلوا، اشتركوا على https://www.eventbrite.com/e/tedxomaha-salons-march-2018-addicted-to-books-a-library-of-obsessions-tickets-43799123357
+
+FR: law gherret lamabatak llnaw el-mawfera lltaqa htawfer flous ketir w htsa3ed el-be2a. elkhabara by2olou law kol beet fe amreeka gher lamba wa7da bs llnaw el-mawfera, elbald htawfer aktar mn 600 malyoon ...
+AR: لو غيرت لمباتك للنوع الموفرة للطاقة هتوفر فلوس كتير و هتساعد البيئة. الخبراء بيقولوا لو كل بيت في أمريكا غير لمبة واحدة بس للنوع الموفرة، البلد هتوفر أكتر من 600 مليون دولار في السنة من تكاليف الطاقة. ...
+
+FR: met7'a3 3ala: http://works.bepress.com/dale_cyphert/14/
+AR: متاح على: http://works.bepress.com/dale_cyphert/14/
+
+FR: <A HREF="http://www.piclist.com/techref/language/pcl/lj2002.asc"> language pcl lj2002</A>
+AR: <A HREF="http://www.piclist.com/techref/language/pcl/lj2002.asc"> language pcl lj2002</A>
+
+FR: ahlan fe www.piclist.com!
+AR: أهلاً بك في www.piclist.com!
+
+FR: Lelmazeed men elma3lomat, shoof elamr eltanafeethee hena: "Elamr eltanafeethee leteqleel el3eb2 el2eqtesady leqanun 7emaya elmar'2a we elra3aya else7eya be'2esaar mo3'qola fe entezar el'2elgha" https: ...
+AR: للمزيد من المعلومات، شوف الأمر التنفيذي هنا: "الأمر التنفيذي لتقليل العبء الاقتصادي لقانون حماية المرضى والرعاية الصحية بأسعار معقولة في انتظار الإلغاء" https://www.whitehouse.gov/the-press-office/201 ...
+
+FR: Elnashra dee howa elgouz2 elsades men setat agza2 leselsela elta3leem + elf3l = takhefeef adar elreyah. 3ashan ba2y elselsela, zwr elmw23 https://edis.ifas.ufl.edu/topic_series_wind_damage_mitigation.
+AR: النشرة دي هي الجزء السادس من ستة أجزاء لسلسلة التعليم + الفعل = تخفيف أضرار الرياح. عشان باقي السلسلة، زور الموقع https://edis.ifas.ufl.edu/topic_series_wind_damage_mitigation.
+
+FR: 3ashan ma3lomat aktar tafseelan 3an aglfa elmabany elmo9adema lelreyah, 2are2 nashrat el7a2ay2 eltanya fel selsela elta3leem + elf3l = takhefeef adar elreyah: https://edis.ifas.ufl.edu/topic_series_wi ...
+AR: عشان معلومات أكتر تفصيلاً عن أغلفة المباني المقاومة للرياح، اقرأ نشرات الحقائق التانية في سلسلة التعليم + الفعل = تخفيف أضرار الرياح: https://edis.ifas.ufl.edu/topic_series_wind_damage_mitigation.
+
+FR: Mozaz...lelle3esh el2amen howa barnamg shahadat beyt men me3had aman el23mal welbeyout (IBHS), we howa moneza 7as7eya we ta3leemya lesherekat ta2meen elmomtelakat. tasmeeya "Mozaz...lelle3esh el2amen" ...
+AR: معزز...للعيش الآمن هو برنامج شهادات بيوت من معهد أمان الأعمال والمنازل (IBHS)، وهو منظمة بحثية وتعليمية لشركات تأمين الممتلكات. تسمية "معزز...للعيش الآمن" معناها إن مفتش مؤهل أكد إن البيت مصمم ومبني ع ...
+
+FR: Elta7alof elfedary lelbeet el2amen (FLASH) howa moneza ta3leemya ghyr hadfa lelrab7 moxasasa letry2a aman elbeet. bey2adem mabady2 e7'6areya we ma3lomat 3an teqneyat we memyazat elbenna2 el2amen men e ...
+AR: التحالف الفيدرالي للبيوت الآمنة (FLASH) هو منظمة تعليمية غير هادفة للربح مخصصة لترويج أمان البيوت. بيقدم مبادئ توجيهية ومعلومات عن تقنيات ومميزات البناء الآمن من الكوارث عشان يحمي من الفيضانات والحراي ...
+
+FR: Maktba mawared el2stadad elwatany lewa2et edara eltawary2 elfedary: https://www.fema.gov/national-preparedness-resource-library
+AR: مكتبة موارد الاستعداد الوطني لوكالة إدارة الطوارئ الفيدرالية: https://www.fema.gov/national-preparedness-resource-library
+
+FR: FloridaDisaster.org: qesm edara eltawary2 fe florida: http://www.floridadisaster.org/
+AR: FloridaDisaster.org: قسم إدارة الطوارئ في فلوريدا: http://www.floridadisaster.org/
+
+FR: Me3'ad elreyah elwatany fe gam3et texas tek: http://www.depts.ttu.edu/nwi/
+AR: معهد الرياح الوطني في جامعة تكساس تك: http://www.depts.ttu.edu/nwi/
+
+FR: Jam3et florida: dalel edara elkowares beta3 UF/IFAS: https://branding.ifas.ufl.edu/disaster-handbook/
+AR: جامعة فلوريدا: دليل إدارة الكوارث بتاع UF/IFAS: https://branding.ifas.ufl.edu/disaster-handbook/
+
+FR: "elzahf n7o 3elajat gdeda l2amrad alzheimer" 7 mars 2013 https://medicalxpress.com/news/2013-03-worming-treatments-alzheimer-disease.html
+AR: "الزحف نحو علاجات جديدة لمرض الزهايمر" 7 مارس 2013 https://medicalxpress.com/news/2013-03-worming-treatments-alzheimer-disease.html
+
+FR: El7'osoos bet7sal 3ala el-enternet, b2est5dam mon5a mabnyya 3ala el-web elly howa Canvas elly e3temedoh mogtama3 el-kolya el-eftra2y fe Mississippi. Momken ted5ol 3ala bawabt Canvas el-5asa be Holmes  ...
+AR: الحصص بتحصل على الإنترنت، باستخدام منصة مبنية على الويب اللي هي كانفاس اللي اعتمدها مجتمع الكلية الافتراضي في ميسيسيبي. ممكن تدخل على بوابة كانفاس الخاصة بهولمز على الرابط http://holmescc.instructure. ...
+

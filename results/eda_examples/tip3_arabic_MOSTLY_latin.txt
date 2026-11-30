@@ -1,0 +1,900 @@
+FR: * Mashghleen mant2eya: ALL، AND، ANY، ISNULL، EXISTS، BETWEEN، IN، LIKE، NOT، OR، UNIQUE.
+AR: * مشغلين منطقية: ALL، AND، ANY، ISNULL، EXISTS، BETWEEN، IN، LIKE، NOT، OR، UNIQUE.
+
+FR: $ apachectl -l
+AR: $ apachectl -l
+
+FR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //setam tathbeet Apache fee magled ludapache fee dalel al-manze ...
+AR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //سيتم تثبيت أباتشي في مجلد ludapache في دليل المنزل الخاص بك.  ...
+
+FR: $ <daleel HTTPD>/conf/httpd.conf
+AR: $ <دليل HTTPD>/conf/httpd.conf
+
+FR: El-nasher: SweetHaven Publishing Services
+AR: الناشر: SweetHaven Publishing Services
+
+FR: Qayema el-mosaawa - el-7'azan - En2asem/Azal: http://listserv.paho.org/Archives/equidad.html
+AR: قائمة المساواة - المحفوظات - انضم/أزل: http://listserv.paho.org/Archives/equidad.html
+
+FR: Le-lmazid men el-ma3lomat, momken tezour el-mawke3 dah: http://www.cdc.gov/hand-foot-mouth/about/index.html.
+AR: للمزيد من المعلومات، ممكن تزور الموقع ده: http://www.cdc.gov/hand-foot-mouth/about/index.html.
+
+FR: - Elgeneet momken tetfata7 we tet2afel fe http://www.dnalc.org/resources/nobel/jacob_monod.html.
+AR: - الجينات ممكن تتفتح وتتقفل في http://www.dnalc.org/resources/nobel/jacob_monod.html.
+
+FR: Gene Machine: Operon el-lactose fe http://phet.colorado.edu/en/simulation/gene-machine-lac-operon.
+AR: ماكينة الجينات: أوبرون اللاكتوز في http://phet.colorado.edu/en/simulation/gene-machine-lac-operon.
+
+FR: Le ma3refa aktar, 2omro el link da: http://www.prnewswire.com/news-releases/first-ever-study-on-familial-alzheimers-brains-exposes-link-to-potential-cause-300389474.html
+AR: لمعرفة المزيد، قم بزيارة: http://www.prnewswire.com/news-releases/first-ever-study-on-familial-alzheimers-brains-exposes-link-to-potential-cause-300389474.html
+
+FR: majalat ASJC Scopus
+AR: مجالات ASJC Scopus
+
+FR: Green Energy UK
+AR: Green Energy UK
+
+FR: الجزء الثالث: SLOS_full و SLOS_gen
+AR: الجزء الثالث: SLOS_full و SLOS_gen
+
+FR: - el-feedeo momken yekmel mawad CLEAN el-mokhtara eltanya: http://cleanet.org/clean/educational_resources/index.html?search_text=tree+ring&Search=search
+AR: - الفيديو ممكن يكمل موارد CLEAN المختارة التانية: http://cleanet.org/clean/educational_resources/index.html?search_text=tree+ring&Search=search
+
+FR: - shoof kaman 3al: http://www.lifeonterra.com/episode.php?id=37
+AR: - شوف كمان على: http://www.lifeonterra.com/episode.php?id=37
+
+FR: - Monitor (MON)
+AR: - Monitor (MON)
+
+FR: |r0 ... r10||
+AR: |r0 ... r10||
+
+FR: |r11 (fp)||Frame Pointer: zy EBP fe tajme3a x86|
+AR: |r11 (fp)||Frame Pointer: زي EBP في تجميعة x86|
+
+FR: |r13 (sp)||Stack Pointer: zy ESP fe tajme3a x86|
+AR: |r13 (sp)||Stack Pointer: زي ESP في تجميعة x86|
+
+FR: MOV R0, #0x20 ; 7ajm el ketla BL xmalloc MOV R3, R0 ; r0 = el 3awda
+AR: MOV R0, #0x20 ; حجم الكتلة BL xmalloc MOV R3, R0 ; r0 = العودة
+
+FR: $ sudo aptitude install qemu-user
+AR: $ sudo aptitude install qemu-user
+
+FR: $ sudo aptitude install gdb-multiarch
+AR: $ sudo aptitude install gdb-multiarch
+
+FR: $ qemu-arm -g 1234 ./chall9.bin password
+AR: $ qemu-arm -g 1234 ./chall9.bin password
+
+FR: $ gdb-multiarch -q -nx (gdb) file chall9.bin Reading symbols from /home/mitsurugi/chall/R/chall9.bin...done. (gdb) set architecture arm The target architecture is assumed to be arm (gdb) target remote ...
+AR: $ gdb-multiarch -q -nx (gdb) file chall9.bin Reading symbols from /home/mitsurugi/chall/R/chall9.bin...done. (gdb) set architecture arm The target architecture is assumed to be arm (gdb) target remote ...
+
+FR: $ qemu-img create -f raw hda.img 3G
+AR: $ qemu-img create -f raw hda.img 3G
+
+FR: $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vexpress/netboot/initrd.gz $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vex ...
+AR: $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vexpress/netboot/initrd.gz $ wget http://ftp.debian.org/debian/dists/wheezy/main/installer-armhf/current/images/vex ...
+
+FR: $ qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.gz -append "root=/dev/mmcblk0" -drive if=sd,cache=unsafe,file=hda.img
+AR: $ qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.gz -append "root=/dev/mmcblk0" -drive if=sd,cache=unsafe,file=hda.img
+
+FR: $ file hda.img hda.img: DOS/MBR boot sector; partition 1 : ID=0x83, active, start-CHS (0x0,32,33), end-CHS (0x18,186,34), startsector 2048, 395264 sectors; partition 2 : ID=0x83, start-CHS (0x18,186,3 ...
+AR: $ file hda.img hda.img: DOS/MBR boot sector; partition 1 : ID=0x83, active, start-CHS (0x0,32,33), end-CHS (0x18,186,34), startsector 2048, 395264 sectors; partition 2 : ID=0x83, start-CHS (0x18,186,3 ...
+
+FR: $ qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.img-3.2.0-4-vexpress -append "root=/dev/mmcblk0p2" -drive if=sd,cache=unsafe,file=hda.img el jihaz elmafrod yekon leeh  ...
+AR: $ qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.img-3.2.0-4-vexpress -append "root=/dev/mmcblk0p2" -drive if=sd,cache=unsafe,file=hda.imgالجهاز المفروض يكون ليه الاي ب ...
+
+FR: Chandler, Daniel (1998) Notes on the Gaze. http://visual-memory.co.uk/daniel/Documents/gaze/
+AR: تشاندلر، دانيال (1998) ملاحظات على النظرة. http://visual-memory.co.uk/daniel/Documents/gaze/
+
+FR: Shukol, R.N. (2008) Introduction to the Elements of Gaze Theory. http://mediaelectron.blogspot.co.uk/2008/10/introduction-to-elements-of-gaze-theory.html
+AR: شوكول، آر إن. (2008) مقدمة لعناصر نظرية النظرة http://mediaelectron.blogspot.co.uk/2008/10/introduction-to-elements-of-gaze-theory.html
+
+FR: El mawad w atwraha AIEEE(JEE Main) 2011-2 play_arrow
+AR: المواد وأطوارها AIEEE(JEE Main) 2011-2 play_arrow
+
+FR: 72o2 elnshr © Nucleus Medical Media، Inc.
+AR: حقوق النشر © Nucleus Medical Media، Inc.
+
+FR: 3een-volution wla kree-EYE-tion?
+AR: عين-volution ولا كري-EYE-tion؟
+
+FR: X:\Debug>start /MIN cmd /C java -Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=y -cp .\bin Test X:\Debug>jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=8000 Set unc ...
+AR: X:\Debug>start /MIN cmd /C java -Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=y -cp .\bin Test X:\Debug>jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=8000 Set unc ...
+
+FR: hostname=localhost,port=8000). la7'ez el connector (
+AR: hostname=localhost,port=8000). لاحظ الـ connector (
+
+FR: com.sun.jdi imports benafsek.
+AR: com.sun.jdi imports بنفسك.
+
+FR: Test.foo bel code
+AR: Test.foo بالكود
+
+FR: com.sun.jdi.SocketAttach old=0 new=-301449374 old=-301449374 new=913937357 ...
+AR: com.sun.jdi.SocketAttach old=0 new=-301449374 old=-301449374 new=913937357 ...
+
+FR: Mta7 3la: https://scholarworks.uni.edu/pias/vol32/iss1/67
+AR: متاح على: https://scholarworks.uni.edu/pias/vol32/iss1/67
+
+FR: El msed: geology.utah.gov
+AR: المصدر: geology.utah.gov
+
+FR: "3elaag mo7tamel lelte7'amo elkebdy elwaba2y C mawgood fe 3ashba seeney", maw93 The Times of India, 14 Ebrail 2014; http://timesofindia.indiatimes.com/Life-Style/Health-Fitness/Health/Potential-hepati ...
+AR: "علاج محتمل لالتهاب الكبد الوبائي سي موجود في عشبة صينية"، موقع The Times of India، 14 أبريل 2014؛ http://timesofindia.indiatimes.com/Life-Style/Health-Fitness/Health/Potential-hepatitis-C-cure-found- ...
+
+FR: Homeland. (2011-2020). Showtime, https://www.sho.com/homeland
+AR: هوملاند. (2011-2020). شوتايم، https://www.sho.com/homeland
+
+FR: lel-tawasol: visualkanji@@@gmail.com. (sheel @@.)
+AR: للتواصل: visualkanji@@@gmail.com. (شيل @@.)
+
+FR: Masdar el sora: Ruslan Guzov/Shutterstock.com
+AR: مصدر الصورة: Ruslan Guzov/Shutterstock.com
+
+FR: |PHS FOR TEACH|
+AR: |PHS FOR TEACH|
+
+FR: llba2y mn elstory: http://motherboard.vice.com/blog/two-thirds-of-earths-plants-are-found-on-just-17-percent-of-its-land
+AR: للباقي من القصة: http://motherboard.vice.com/blog/two-thirds-of-earths-plants-are-found-on-just-17-percent-of-its-land
+
+FR: |int32_t rdm_threadMain (int32_t(*main)(int32_t argc, const char *const *argv), int argc, const char *const *argv)|
+AR: |int32_t||rdm_threadMain (int32_t(*main)(int32_t argc, const char *const *argv), int argc, const char *const *argv)|
+
+FR: |int32_t rdm_threadMain(||int32_t(*)(int32_t argc, const char *const *argv)||main,|
+AR: |int32_t rdm_threadMain||(||int32_t(*)(int32_t argc, const char *const *argv)||main,|
+
+FR: |const char *const *||argv|
+AR: |const char *const *||argv|
+
+FR: $ touch 'linoxide docs'
+AR: $ touch 'linoxide docs'
+
+FR: $ cat 'linoxide docs'
+AR: $ cat 'linoxide docs'
+
+FR: $ cat file name with spaces
+AR: $ cat file name with spaces
+
+FR: 'linoxide docs'
+AR: 'linoxide docs'
+
+FR: $ echo "Hello guys! Welcome to Linoxide" >> 'linoxide docs'
+AR: $ echo "Hello guys! Welcome to Linoxide" >> 'linoxide docs'
+
+FR: $ cat linoxide docs
+AR: $ cat linoxide docs
+
+FR: $ mkdir linoxide files
+AR: $ mkdir linoxide files
+
+FR: $ cd linoxide files
+AR: $ cd linoxide files
+
+FR: 'linoxide files' ela
+AR: 'linoxide files' إلى
+
+FR: /home/james el masar dah
+AR: /home/james المسار ده
+
+FR: $ cp -R 'linoxide files' /home/james/
+AR: $ cp -R 'linoxide files' /home/james/
+
+FR: $ cp -R linoxide files /home/james
+AR: $ cp -R linoxide files /home/james
+
+FR: asal kelmet harrier men hare + -ier
+AR: أصل كلمة harrier من hare + -ier
+
+FR: harry + -er
+AR: harry + -er
+
+FR: AN, Col., C11A, 73, ff. 15v, 40f, 296-97; 116, f.283; F3, 9, ff.257-58; 10, ff.366-67 (nosakh fe PAC). ANQ, NF, Arrêts du Conseil d’état du roi, V, 48; NF, Coll. de pièces jud. et not., 958, 1217, 209 ...
+AR: AN، Col.، C11A، 73، ff. 15v، 40f، 296-97؛ 116، f.283؛ F3، 9، ff.257-58؛ 10، ff.366-67 (نسخ في PAC). ANQ، NF، Arrêts du Conseil d’état du roi، V، 48؛ NF، Coll. de pièces jud. et not.، 958، 1217، 2095؛  ...
+
+FR: Zoro el mawke3: http://pbskids.org/superwhy/
+AR: زوروا الموقع: http://pbskids.org/superwhy/
+
+FR: soor gens Argiope
+AR: صور جنس Argiope
+
+FR: - Domestic Geese – C. Ashton – P.17
+AR: - Domestic Geese – C. Ashton – P.17
+
+FR: - British Waterfowl Standards – P.8
+AR: - British Waterfowl Standards – P.8
+
+FR: - British Poultry Standards – P.353
+AR: - British Poultry Standards – P.353
+
+FR: - American Standard of Perfection – P.362
+AR: - American Standard of Perfection – P.362
+
+FR: $ pip2 install --user hotWater
+AR: $ pip2 install --user hotWater
+
+FR: >>> from hotWater import * >>> rank_waters('3m1k') Creating mesh around protein surface using EDTSurf [...other output messages...] Ranked water positions along with scores have been written out to a  ...
+AR: >>> from hotWater import * >>> rank_waters('3m1k') Creating mesh around protein surface using EDTSurf [...other output messages...] Ranked water positions along with scores have been written out to a  ...
+
+FR: >>> scan_surface('3m1k', threads=4, threshold=0.999)
+AR: >>> scan_surface('3m1k', threads=4, threshold=0.999)
+
+FR: Lelmezid men el-ma3lomat, zwaro mawke3 el-markez 3ala www.medicine.virginia.edu/community-service/centers/global-health/home-page
+AR: للمزيد من المعلومات، زوروا موقع المركز على www.medicine.virginia.edu/community-service/centers/global-health/home-page
+
+FR: (Wikipedia contributors. (2019, September 25). Underwater glider. In Wikipedia, The Free Encyclopedia. Retrieved 06:53, October 22, 2019, from https://bit.ly/2P7OFiH)Akher t7'adeeth: 29/10/2019
+AR: (Wikipedia contributors. (2019, September 25). Underwater glider. In Wikipedia, The Free Encyclopedia. Retrieved 06:53, October 22, 2019, from https://bit.ly/2P7OFiH)آخر تحديث: ٢٩/١٠/٢٠١٩
+
+FR: :::http://www.youtube.com/watch?v=L_utBSDDwvo::: 2a2ra aktar
+AR: :::http://www.youtube.com/watch?v=L_utBSDDwvo::: اقرأ أكتر
+
+FR: msdr alm2al: http://www.graftingardeners.co.uk/holm-oak-quercus-ilex/
+AR: مصدر المقال: http://www.graftingardeners.co.uk/holm-oak-quercus-ilex/
+
+FR: Pseudomonas syringae pv. atrofaciens (McCulloch 1920) Young et al. 1978
+AR: Pseudomonas syringae pv. atrofaciens (McCulloch 1920) Young et al. 1978
+
+FR: Pseudomonas syringae subsp. syringae van Hall 1902
+AR: Pseudomonas syringae subsp. syringae van Hall 1902
+
+FR: - Ahla ya gama3a, 3amleen eh?
+AR: - أهلاً يا جماعة، عاملين إيه؟ (Hi everyone, how are you all?)
+
+FR: - Wallahy ya gama3a, ana 3ayza asharekkoom khabar sam3etoh elnaharda. Ma3 en elly ha2olo mish gedid 3ala el a2al belnesba le Safwat Bey w Fawzy Bey wlad 3amy w la Refky Bey 3aziz sa7by 3omry.
+AR: - والله يا جماعة، أنا عايزة أشارككم خبر سمعته النهاردة. (Well, I want to share some news I heard today.) مع ان اللي هقوله مش جديد علي الأقل بالنسبة لصفوت بيه و فوزي بيه ولاد عمي و لرفقي بيه عزيز صديق  ...
+
+FR: - Basaw, elnaharda 3areft en dawret el 2al3ab el olmipya el shatweya elly fe elseen de ba2alha 10 ayam shaghala, w elnorweejy hya elly kas7a el medalyat.
+AR: - بصوا، النهاردة عرفت إن دورة الألعاب الأولمبية الشتوية اللي في الصين دي بقالها 10 أيام شغالة، والنرويج هي اللي كاسحة الميداليات. (Listen, today I found out that the Winter Olympics in China has been  ...
+
+FR: - La ilaha illa Allah! Dool nas bet3raf tet3ab w tejeb nata2ej.
+AR: - لا إله إلا الله! دول ناس بتعرف تتعب وتجيب نتيجة. (Subhan Allah! They know how to work hard and achieve results.)
+
+FR: - Amreeka de dayman fe el sora, bas elnorweej de gededa 3alya.
+AR: - أمريكا دي دايماً في الصورة، بس النرويج دي جديدة عليا. (America is always in the game, but Norway is a surprise to me.)
+
+FR: - Rabena yeshelha 3alena fe Masr, w nshof yom nanafes fe el 2al3ab de.
+AR: - ربنا يسهلها علينا في مصر، ونشوف يوم ننافس في الألعاب دي. (May Allah make it easier for us in Egypt, and may we see the day we compete in these games.)
+
+FR: - En sha2 Allah, bas lazma nbda2 nhatim bel riyadat de men delwa2ty.
+AR: - إن شاء الله، بس لازم نبدأ نهتم بالرياضات دي من دلوقتي. (Inshallah, but we need to start paying attention to these sports from now on.)
+
+FR: - 3andek 7a2, el mohem, ana kont 3ayza asharekkoom el khabar dah, w rabena yowaf2 el gamee3.
+AR: - عندك حق، المهم، أنا كنت عايزة أشارككم الخبر ده، وربنا يوفق الجميع. (You're right. Anyway, I just wanted to share this news with you all. May Allah grant success to everyone.)
+
+FR: - El 3afw, dah wageb 3alya.
+AR: - العفو، ده واجب عليا. (You're welcome, it's my duty.)
+
+FR: we_expression ==> expression we expression
+AR: and_expression ==> expression and expression
+
+FR: Sajel ehtemamk, eba3t email l- email@example.com.
+AR: سجل اهتمامك، ابعت إيميل لـ firstname.lastname@example.org.
+
+FR: [osteo- + G. poikilos, monda5, + -osis, 7ala]
+AR: [osteo- + G. poikilos، منقط، + -osis، حالة]
+
+FR: "el-tba3'a el-awfset." ta3reefat.net. stands4 llc, 2014. web. 20 desamber 2014. <http://www.definitions.net/definition/offset%20printing>.
+AR: "الطباعة الأوفست." تعريفات.نت. ستاندس4 إل إل سي، 2014. ويب. 20 ديسمبر 2014. <http://www.definitions.net/definition/offset%20printing>.
+
+FR: - SS-EN ISO 17402:2011
+AR: SS-EN ISO 17402:2011
+
+FR: EN ISO 17402:2011(IDT); ISO 17402:2008(IDT)
+AR: EN ISO 17402:2011(IDT)؛ ISO 17402:2008(IDT)
+
+FR: msdr elsora: drugdiscovery.com
+AR: مصدر الصورة: drugdiscovery.com
+
+FR: El Sora: AGU/Journal of Geophysical Research: Oceans/Kipfstuhl et al 1992
+AR: الصورة: AGU/Journal of Geophysical Research: Oceans/Kipfstuhl et al 1992
+
+FR: رقم ERIC: ED271731
+AR: رقم ERIC: ED271731
+
+FR: 7'o2oo6 el-tabe3 wel-nashr © Nucleus Medical Media, Inc.
+AR: حقوق الطبع والنشر © Nucleus Medical Media, Inc.
+
+FR: American Dietetic Associationhttp://www.eatright.org/
+AR: American Dietetic Associationhttp://www.eatright.org/
+
+FR: American Society of Colon and Rectal Surgeonshttp://www.fascrs.org/
+AR: American Society of Colon and Rectal Surgeonshttp://www.fascrs.org/
+
+FR: National Digestive Diseases Information Clearinghousehttp://digestive.niddk.nih.gov/
+AR: National Digestive Diseases Information Clearinghousehttp://digestive.niddk.nih.gov/
+
+FR: Dietitians of Canadahttp://www.dietitians.ca/
+AR: Dietitians of Canadahttp://www.dietitians.ca/
+
+FR: Conn HF, Rakel RE.
+AR: Conn HF, Rakel RE.
+
+FR: Conn's Current Therapy
+AR: Conn's Current Therapy
+
+FR: . 2001. Philadelphia, PA: WB Saunders Co;2001.
+AR: . 2001. Philadelphia, PA: WB Saunders Co;2001.
+
+FR: Diverticulosis and Diverticulitis.
+AR: Diverticulosis and Diverticulitis.
+
+FR: National Institute of Diabetes and Digestive and Kidney Diseases website. Available at:
+AR: National Institute of Diabetes and Digestive and Kidney Diseases website. Available at:
+
+FR: Accessed July 28, 2008.
+AR: Accessed July 28, 2008.
+
+FR: American Society of Colon and Rectal Surgeons website. Available at:
+AR: American Society of Colon and Rectal Surgeons website. Available at:
+
+FR: . Accessed July 28, 2008.
+AR: . Accessed July 28, 2008.
+
+FR: Goroll AH, Mulley AG.
+AR: Goroll AH, Mulley AG.
+
+FR: Primary Care Medicine.
+AR: Primary Care Medicine.
+
+FR: 4th ed. Philadelphia, PA: Lippincott Williams & Wilkins;2000.
+AR: 4th ed. Philadelphia, PA: Lippincott Williams & Wilkins;2000.
+
+FR: Emergency Medicine: Concepts and Clinical Practice
+AR: Emergency Medicine: Concepts and Clinical Practice
+
+FR: . 4th ed. St. Louis, MO: Mosby-Year Book, Inc;1998.
+AR: . 4th ed. St. Louis, MO: Mosby-Year Book, Inc;1998.
+
+FR: Weisiger R, Bilhartz L, Sleisenger MH, et al.
+AR: Weisiger R, Bilhartz L, Sleisenger MH, et al.
+
+FR: Sleisenger & Fordtran's Gastrointestinal and Liver Disease
+AR: Sleisenger & Fordtran's Gastrointestinal and Liver Disease
+
+FR: . 6th ed. Philadelphia, PA: WB Saunders Co;1998.
+AR: . 6th ed. Philadelphia, PA: WB Saunders Co;1998.
+
+FR: 2/9/2012 DynaMed's Systematic Literature Surveillance
+AR: 2/9/2012 DynaMed's Systematic Literature Surveillance
+
+FR: DynaMed's Systematic Literature Surveillance
+AR: DynaMed's Systematic Literature Surveillance
+
+FR: : Hjern F, Wolk A, Håkansson N. Smoking and the risk of diverticular disease in women.
+AR: : Hjern F, Wolk A, Håkansson N. Smoking and the risk of diverticular disease in women.
+
+FR: Br J Surg.
+AR: Br J Surg.
+
+FR: jwn kwmbanywn, email@example.com
+AR: جون كومبانيون، firstname.lastname@example.org
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/ethnographic_overview.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/ethnographic_overview.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/bearss.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/bearss.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/klondike_hsr.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/klondike_hsr.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/klondike.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/klondike.pdf
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/adhi/adhi.htm
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/adhi/adhi.htm
+
+FR: haza elktab motawfer 3br elenternet 3la: http://www.nps.gov/history/history/online_books/klgo/skagway.pdf
+AR: هذا الكتاب متاح عبر الإنترنت على: http://www.nps.gov/history/history/online_books/klgo/skagway.pdf
+
+FR: zwr mawke3y 3shan a7teyjatk fe emte7an el IELTS: http://www.jroozreview.com/ielts-review-center
+AR: زور موقعي عشان احتياجاتك في امتحان الآيلتس: http://www.jroozreview.com/ielts-review-center
+
+FR: - ISSN 0009-2347
+AR: - ISSN 0009-2347
+
+FR: «condition» men gomla
+AR: «condition» من جملة
+
+FR: bool bas,
+AR: bool بس،
+
+FR: if password=='openSesame': print('User logged on.') if hour>17: print('Good evening!') print('Enter a command:')hena el blok el kharegy betekoon men 4 sotour w el blok el dakhely betekoon men sotor wa ...
+AR: if password=='openSesame': print('User logged on.') if hour>17: print('Good evening!') print('Enter a command:')هنا البلوك الخارجي بيتكون من 4 سطور والبلوك الداخلي بيتكون من سطر واحد بس:
+
+FR: elsora mn: https://stocksnap.io/author/471
+AR: الصورة من: https://stocksnap.io/author/471
+
+FR: P2-P3 we P3-P1. |
+AR: P2-P3 و P3-P1. |
+
+FR: |di saf7a marje3ya http://forum.swarthmore.edu/dr.math/problems/culpepper9.9.97.html|
+AR: |دي صفحة مرجعية http://forum.swarthmore.edu/dr.math/problems/culpepper9.9.97.html|
+
+FR: Link Grow Group @ The Allotment: February Highlights
+AR: لينك Grow Group @ The Allotment: February Highlights
+
+FR: V = (4/3)πr^3 + πr^2h
+AR: V = (4/3)πr^3 + πr^2h
+
+FR: C = 12πr^2 + 4πrh
+AR: C = 12πr^2 + 4πrh
+
+FR: C = 12πr^2 + 4πr(8000/(πr^2) - 4π/3)
+AR: C = 12πr^2 + 4πr(8000/(πr^2) - 4π/3)
+
+FR: C = 32000/r + 20r^2 /3
+AR: C = 32000/r + 20r^2 /3
+
+FR: اقرا اكتر على Blogs.Edweek.org.
+AR: اقرأ المزيد على Blogs.Edweek.org.
+
+FR: eh howa Tkinter?
+AR: إيه هو Tkinter؟
+
+FR: "Hello World !").pack()
+AR: "Hello World !").pack()
+
+FR: Zoro maw3'hom: www.afro.who.int
+AR: زوروا موقعهم: www.afro.who.int
+
+FR: - Mac: shar6a em: shift-option-dash.
+AR: - ماك: شرطة em: shift-option-dash.
+
+FR: (207) 774-1822 x219
+AR: (207) 774-1822 x219
+
+FR: (el mo7tawa men www.avnetwork.com)
+AR: (المحتوى من www.avnetwork.com)
+
+FR: CaCl2 (l) → Ca (s) + Cl2 (gas)
+AR: CaCl2 (l) → Ca (s) + Cl2 (gas)
+
+FR: CaCl2 + 2 H2O → CaCl2•2H2O
+AR: CaCl2 + 2 H2O → CaCl2•2H2O
+
+FR: bra3aya ARPHENOTYPE
+AR: برعاية ARPHENOTYPE
+
+FR: Shoror Nezam Rahn el-Mahaseel, Ta3alem North Carolina: http://www.learnnc.org/lp/editions/nchist-newsouth/4400
+AR: شرور نظام رهن المحاصيل، تعلم نورث كارولينا: http://www.learnnc.org/lp/editions/nchist-newsouth/4400
+
+FR: Mn el sahel enak te5dy el khatawa el awla ma3 ketab Broser el gedid ISTE, Tech Out Your Class: 6 Projects to Meet Common Core & ISTE Standards.
+AR: من السهل إنك تاخدي الخطوة الأولى مع كتاب بروسر الجديد ISTE، Tech Out Your Class: 6 Projects to Meet Common Core & ISTE Standards.
+
+FR: morta6et b-ABC WEDNESDAY
+AR: مرتبط بـ ABC WEDNESDAY
+
+FR: raqm ISBN: 978 981 09 0037 3
+AR: رقم ISBN: 978 981 09 0037 3
+
+FR: Ashan tateba3, edfas 3ala: https://www.facebook.com/AAPIChildhoodObesity
+AR: عشان تتابع، اضغط على: https://www.facebook.com/AAPIChildhoodObesity
+
+FR: Grenada (W.I.). (2001). Fi Historical Dictionary of British History, Routledge. http://www.credoreference.com/entry/routcbh/grenada_w_i_
+AR: غرينادا (و.إ.). (2001). في دليل التاريخ البريطاني، روتليدج. http://www.credoreference.com/entry/routcbh/grenada_w_i_
+
+FR: © 2017 Bryan A. J. Parry
+AR: © 2017 Bryan A. J. Parry
+
+FR: elsora el ra2eesya men http://images5.fanpop.com/image/photos/31100000/poetry-poetry-31167131-998-783.jpg
+AR: الصورة الرئيسية من http://images5.fanpop.com/image/photos/31100000/poetry-poetry-31167131-998-783.jpg
+
+FR: 3ashan ten2asem lel group dah, rag2a zeyara: https://groups.google.com/a/mcdowell.k12.nc.us/forum/#!forum/daily5
+AR: عشان تنضم للجروب ده، رجاء زيارة: https://groups.google.com/a/mcdowell.k12.nc.us/forum/#!forum/daily5
+
+FR: E-mail el group dah howa daily5@mcdowellk12.org
+AR: إيميل الجروب ده هو firstname.lastname@example.org
+
+FR: law LCase(Range("H6").Value) = "nafs" yb2a
+AR: لو LCase(Range("H6").Value) = "نفس" يبقى
+
+FR: dden = True
+AR: dden = True
+
+FR: dden = False
+AR: dden = False
+
+FR: Entaha2 mosaba2a SPHERES Zero Robotics lesanat 2014
+AR: انتهاء مسابقة SPHERES Zero Robotics لسنة 2014
+
+FR: 2are2 el nas el kamil hena: http://andromeda.rutgers.edu/~jlynch/Texts/modest.html
+AR: اقرأ النص الكامل هنا: http://andromeda.rutgers.edu/~jlynch/Texts/modest.html
+
+FR: - http://siiasi.org/wp-content/uploads/2011/11/Chapter-2-The-Origin-of-the-Sonni.pdf siiasi.org
+AR: - http://siiasi.org/wp-content/uploads/2011/11/Chapter-2-The-Origin-of-the-Sonni.pdf siiasi.org
+
+FR: - http://www.africanlegends.info اساطير افريقيه
+AR: - http://www.africanlegends.info أساطير أفريقية
+
+FR: leltawasol: maktab CDT 3ala el ra2m 01764 670769 aw el emayl cdt@comriedevelopmenttrust.org.uk
+AR: للتواصل: مكتب CDT على الرقم 01764 670769 أو الإيميل cdt@comriedevelopmenttrust.org.uk
+
+FR: MedlinePlus. (2010). Type 1 Diabetes. Retrieved on January 30, 2011 from MedlinePlus: http://www.nlm.nih.gov/medlineplus/ency/article/000305.htm
+AR: MedlinePlus. (2010). Type 1 Diabetes. Retrieved on January 30, 2011 from MedlinePlus: http://www.nlm.nih.gov/medlineplus/ency/article/000305.htm
+
+FR: Agbaje, I.M., Rogers, D.A., et al. (2007). Diabetes Linked to Male Infertility. Retrieved on January 30, 2011 from Medical News Today: http://www.medicalnewstoday.com/articles/69779.php
+AR: Agbaje, I.M., Rogers, D.A., et al. (2007). Diabetes Linked to Male Infertility. Retrieved on January 30, 2011 from Medical News Today: http://www.medicalnewstoday.com/articles/69779.php
+
+FR: Mayo Clinic. (2010). Male Infertility. Retrieved on January 30, 2011 from the Mayo Clinic: http://www.mayoclinic.com/health/male-infertility/DS01038
+AR: Mayo Clinic. (2010). Male Infertility. Retrieved on January 30, 2011 from the Mayo Clinic: http://www.mayoclinic.com/health/male-infertility/DS01038
+
+FR: Jupiterimages/Polka Dot/Getty Images
+AR: Jupiterimages/Polka Dot/Getty Images
+
+FR: Hemera Technologies/PhotoObjects.net/Getty Images
+AR: Hemera Technologies/PhotoObjects.net/Getty Images
+
+FR: - Goodshoot/Goodshoot/Getty Images
+AR: - Goodshoot/Goodshoot/Getty Images
+
+FR: kati neel, email@example.com, (336) 758-6141
+AR: كاتي نيل، firstname.lastname@example.org، (336) 758-6141
+
+FR: te2dar tetlab waky elshams eltabe3y beta3y Holistic Essentials Whipped Mineral Sun Butter.
+AR: تقدر تطلب واقي الشمس الطبيعي بتاعي Holistic Essentials Whipped Mineral Sun Butter.
+
+FR: Le-lmazeed men el-ma3lomat 3an el-maqal, yerga2 zyara: http://benthamscience.com/journals/current-psychopharmacology/article/145585/
+AR: للمزيد من المعلومات عن المقال، يرجى زيارة: http://benthamscience.com/journals/current-psychopharmacology/article/145585/
+
+FR: shokran lmwke3 Decca-Classical-Music-Composers 3ala sora.
+AR: شكرًا لموقع Decca-Classical-Music-Composers على الصورة.
+
+FR: Wasayel l el t7'meel: Revit_BodyscanTemplate
+AR: وسائل للتحميل: Revit_BodyscanTemplate
+
+FR: N 50° 05.278 E 014° 24.182
+AR: N 50° 05.278 E 014° 24.182
+
+FR: 33U E 457294 N 5548582
+AR: 33U E 457294 N 5548582
+
+FR: WITH RECURSIVE parts ( component, subcomponent, quantity ) AS ( SELECT NULL, 'bookcase', 1 -- ERROR! Wrong domains! UNION ALL SELECT b.component, b.subcomponent, p.quantity * b.quantity FROM parts p J ...
+AR: WITH RECURSIVE parts ( component, subcomponent, quantity ) AS ( SELECT NULL, 'bookcase', 1 -- ERROR! Wrong domains! UNION ALL SELECT b.component, b.subcomponent, p.quantity * b.quantity FROM parts p J ...
+
+FR: WITH RECURSIVE parts ( component, subcomponent, quantity ) AS ( SELECT CAST( NULL AS VARCHAR ), -- CASTs must be used 'bookcase', -- to declare the CAST( 1 AS INT ) -- correct datatypes UNION ALL SELE ...
+AR: WITH RECURSIVE parts ( component, subcomponent, quantity ) AS ( SELECT CAST( NULL AS VARCHAR ), -- CASTs must be used 'bookcase', -- to declare the CAST( 1 AS INT ) -- correct datatypes UNION ALL SELE ...
+
+FR: Nakesh el saf7a de fe DocCommentXchange.
+AR: ناقش الصفحة دي في DocCommentXchange.
+
+FR: |7o2o2 el teba3 wel ne5r © 2012, iAnywhere Solutions, Inc. - SQL Anywhere 12.0.1|
+AR: |حقوق الطبع والنشر © 2012، iAnywhere Solutions, Inc. - SQL Anywhere 12.0.1|
+
+FR: cat file1 file2 file3
+AR: cat file1 file2 file3
+
+FR: ls 'part 1'
+AR: ls 'part 1'
+
+FR: Reh, F. J. (2018, November 01). Here Is a Look at the Role and Responsibilities of Today's Manager. Retrieved from http://www.thebalancecareers.com/what-is-a-manager-2276096
+AR: Reh, F. J. (2018, November 01). Here Is a Look at the Role and Responsibilities of Today's Manager. Retrieved from http://www.thebalancecareers.com/what-is-a-manager-2276096
+
+FR: Zhou, C., et al., “Relationship between male pattern baldness and the risk of aggressive colorectal cancer: An analysis of the prostate, lung, colorectal, and ovarian cancer screening trial,” Journal  ...
+AR: Zhou, C., et al., “Relationship between male pattern baldness and the risk of aggressive colorectal cancer: An analysis of the prostate, lung, colorectal, and ovarian cancer screening trial,” Journal  ...
+
+FR: Dotinga, R., “Male Pattern Baldness Tied to Prostate Cancer,” WebMd web site, September 15, 2014; http://www.webmd.com/prostate-cancer/news/20140915/male-pattern-baldness-tied-to-prostate-cancer-study ...
+AR: Dotinga, R., “Male Pattern Baldness Tied to Prostate Cancer,” WebMd web site, September 15, 2014; http://www.webmd.com/prostate-cancer/news/20140915/male-pattern-baldness-tied-to-prostate-cancer-study ...
+
+FR: raabit el 2as7a: http://news.medill.northwestern.edu/chicago/news.aspx?id=230531
+AR: رابط القصة: http://news.medill.northwestern.edu/chicago/news.aspx?id=230531
+
+FR: checkdate ($month, $day, $year)
+AR: checkdate ( $month, $day, $year )
+
+FR: var_dump(checkdate(12, 31, 2000));
+AR: var_dump(checkdate(12, 31, 2000));
+
+FR: var_dump(checkdate(2, 29, 2001));
+AR: var_dump(checkdate(2, 29, 2001));
+
+FR: Elsora men Free-Photos
+AR: الصورة من Free-Photos
+
+FR: http://www.habitas.org.uk/marinelife/species.asp?item=W15250 tm el-wsool elyoh fe 2021-04-17
+AR: http://www.habitas.org.uk/marinelife/species.asp?item=W15250 تم الوصول إليه في 2021-04-17
+
+FR: - AC6328 89-16
+AR: - AC6328 89-16
+
+FR: Mosawwedet el taqreer, khad3a llmora'ga mn NRC, motah'a 3la http://books.nap.edu/openbook.php?record_id=12451&page=R1.
+AR: مسودة التقرير، خاضعة لمراجعة NRC، متاحة على http://books.nap.edu/openbook.php?record_id=12451&page=R1.
+
+FR: Hatla2y elcode dah 3ala https://deansserver.co.uk/gitweb/?p=codeExamples/AndroidDecorator.git;a=summary 7ayeth 3ashan tshofoh w tenzelo (edfa3 3ala snapshot lelrevision elly 3ayzo).
+AR: هتلاقي الكود ده على https://deansserver.co.uk/gitweb/?p=codeExamples/AndroidDecorator.git;a=summary حيث تقدر تشوفه وتنزله (اضغط على سنابشوت للريفجن اللي عايزه).
+
+FR: Zaat salet 3ala BusinessNewsDaily w MNN:
+AR: ذات صلة على BusinessNewsDaily و MNN:
+
+FR: 2. 7amama New Zealand (Hemiphaga novaeseelandiae).
+AR: 2. حمامة نيوزيلاندا (Hemiphaga novaeseelandiae).
+
+FR: Jupiterimages/Brand X Pictures/Getty Images
+AR: Jupiterimages/Brand X Pictures/Getty Images
+
+FR: دور على حدث في بلدك من هنا: https://www.marchforscience.com/satellite-marches
+AR: دور على حدث في بلدك هنا: https://www.marchforscience.com/satellite-marches
+
+FR: llmzyda mn elma3lomat, yrja zyarit: www.sheldrickwildlifetrust.org
+AR: للمزيد من المعلومات، يرجى زيارة: www.sheldrickwildlifetrust.org
+
+FR: - t s, e. anis sthanitioic an t chitstif f ioredearmunthe Devinfurtetes; bin pe mbuse mpetere thth- sut
+AR: - t s, e. anis sthanitioic an t chitstif f ioredearmunthe Devinfurtetes; bin pe mbuse mpetere thth- sut
+
+FR: - Dens s be Titans pel mof imocecacioke he t, ten me t imivinithedwhendels thitatherathe bl r. wenciof
+AR: - Dens s be Titans pel mof imocecacioke he t, ten me t imivinithedwhendels thitatherathe bl r. wenciof
+
+FR: - But sign am earriversal the good; foreoccult, the minable in it amony back of ider so life it is alway
+AR: - But sign am earriversal the good; foreoccult, the minable in it amony back of ider so life it is alway
+
+FR: - That whether of the ignorance, becoming only in the hidden pure amalgam of reality pure become by her th
+AR: - That whether of the ignorance, becoming only in the hidden pure amalgam of reality pure become by her th
+
+FR: - That while beginning to conscious in Natures the transforms of spiritual deligion has extensition of their motion is his For a modifies a truth, it is no repetities and excurs us existence mind whic ...
+AR: - That while beginning to conscious in Natures the transforms of spiritual deligion has extensition of their motion is his For a modifies a truth, it is no repetities and excurs us existence mind whic ...
+
+FR: - Heaven and to ourselves. Finally, by the same times a stumble or even one practical cannot either with and efficiency in the mere systematisation in human sounding exceptions afflicting the action,  ...
+AR: - Heaven and to ourselves. Finally, by the same times a stumble or even one practical cannot either with and efficiency in the mere systematisation in human sounding exceptions afflicting the action,  ...
+
+FR: - Divine Consciousness, but as they imply leading even to a world is the cast our being intelligent, is this limited ignorance as the Spirit, mind and a full strength of the Inconscient and control, n ...
+AR: - Divine Consciousness, but as they imply leading even to a world is the cast our being intelligent, is this limited ignorance as the Spirit, mind and a full strength of the Inconscient and control, n ...
+
+FR: - Divine Being, the Ishwara. Or the nature of life and being which they are in their reality. It is the soul’s self-delight. The Infinite and Eternal, a Permanent, a Perfection to endure there must be ...
+AR: - Divine Being, the Ishwara. Or the nature of life and being which they are in their reality. It is the soul’s self-delight. The Infinite and Eternal, a Permanent, a Perfection to endure there must be ...
+
+FR: [tags: poetic style t7leel, diction] 1070 words (31 metaphors, syntax, diction part i El-sowar men kol El-anwa3 mawgoda bekefera fel-maqta3 dah.
+AR: [tags: poetic style analysis, diction] 1070 words (31 metaphors, syntax, diction part i الصور من كل الأنواع موجودة بكثرة في المقطع ده.
+
+FR: = 144 + 256 AC
+AR: = 144 + 256 AC
+
+FR: = 400 AC = 20
+AR: = 400 AC = 20
+
+FR: d 10 26 676 2 24 2
+AR: d 10 26 676 2 24 2
+
+FR: lw 3ayez t3’rf aktar 3n empeelo mapantsola, etfarag 3’alyhom hena: https://www.youtube.com/channel/UCGbqTsp8CMDoxrqUuU-EHlg
+AR: لو عايز تعرف أكتر عن إمپيلو مابانتسولا، اتفرج عليهم هنا: https://www.youtube.com/channel/UCGbqTsp8CMDoxrqUuU-EHlg
+
+FR: zwr 3’alm’na mba’shara: http://www.greatbigstory.com
+AR: زور عالمنا مباشرة: http://www.greatbigstory.com
+
+FR: - Apple Archive Utility
+AR: - Apple Archive Utility
+
+FR: - GNU Tar
+AR: - GNU Tar
+
+FR: - Corel WinZip 18.5
+AR: - Corel WinZip 18.5
+
+FR: 3ashan t3raf aktar 3anha, zoor el-mawaqe3 de: http://www.invasive.org/browse/subinfo.cfm?sub=3040, & http://www.nps.gov/plants/alien/pubs/midatlantic/loma.htm
+AR: عشان تعرف أكتر عنها، زور المواقع دي: http://www.invasive.org/browse/subinfo.cfm?sub=3040, & http://www.nps.gov/plants/alien/pubs/midatlantic/loma.htm
+
+FR: 18:00 Feb 24, 2006
+AR: 18:00 Feb 24, 2006
+
+FR: fe el portugaly: "a menos que a impeçamos de tomar conta" aw "a menos que a impeçamos de se estabilizar"?
+AR: في البرتغالية: "a menos que a impeçamos de tomar conta" أو "a menos que a impeçamos de se estabilizar"؟
+
+FR: © 2018 African Adventure Travellers. gamee3 el7o2o2 ma7foza.
+AR: © 2018 African Adventure Travellers. جميع الحقوق محفوظة.
+
+FR: el-netaq [syn: expansion] [ant: contraction]
+AR: النطاق [syn: expansion] [ant: contraction]
+
+FR: Enlargement \En*large"ment\, n.
+AR: Enlargement \En*large"ment\، n.
+
+FR: Eqra2 el-ma2al kaml 3ala el-link: http://environment.independent.co.uk/climate_change/article2556466.ece
+AR: اقرأ المقال كامل على الرابط http://environment.independent.co.uk/climate_change/article2556466.ece
+
+FR: Elvideo da esmoh Attenborough: Amazing DIY Orangutans – BBC Earth.
+AR: الفيديو ده اسمه Attenborough: Amazing DIY Orangutans – BBC Earth.
+
+FR: 301 Trophy Branch Dr., Suite 100, Trophy Club, TX 76262
+AR: 301 Trophy Branch Dr.، Suite 100، Trophy Club، TX 76262
+
+FR: - Sora el-kosksi mn Steve Lovegrove 3ala Fotolia.com
+AR: - صورة الكسكسي من Steve Lovegrove على Fotolia.com
+
+FR: |motawwer b2osra ANSI, ISO/IEC, W3C|
+AR: |مطور بواسطة||ANSI، ISO/IEC، W3C|
+
+FR: (ANSI X3 122-1986)
+AR: (ANSI X3 122-1986)
+
+FR: - 1986 - ANSI X3 122-1986 (lajnet ANSI X3)
+AR: - 1986 - ANSI X3 122-1986 (لجنة ANSI X3)
+
+FR: - 1987 - ISO 8632-1987 (ISO)
+AR: - 1987 - ISO 8632-1987 (ISO)
+
+FR: - 1991 - ANSI/ISO 8632-1987 (ANSI w ISO)
+AR: - 1991 - ANSI/ISO 8632-1987 (ANSI و ISO)
+
+FR: - 1999 - ISO/IEC 8632:1999, el-esdar el-thany (ISO/IEC JTC1/SC24)
+AR: - 1999 - ISO/IEC 8632:1999، الإصدار الثاني (ISO/IEC JTC1/SC24)
+
+FR: - 17 desember 2001 - WebCGM (W3C)
+AR: - 17 ديسمبر 2001 - WebCGM (W3C)
+
+FR: - 30 yanayer 2007 - WebCGM 2.0 (W3C)
+AR: - 30 يناير 2007 - WebCGM 2.0 (W3C)
+
+FR: - Arnold, D.B. and P.R. Bono, CGM and CGI: Metafile and Interface Standards for Computer Graphics, Springer-Verlag, New York, NY, 1988.
+AR: - Arnold, D.B. and P.R. Bono, CGM and CGI: Metafile and Interface Standards for Computer Graphics, Springer-Verlag, New York, NY, 1988.
+
+FR: - Henderson, L.R., and Gebhardt, CGM: SGML for Graphics, The Gilbane Report, Fall 1994.
+AR: - Henderson, L.R., and Gebhardt, CGM: SGML for Graphics, The Gilbane Report, Fall 1994.
+
+FR: - Henderson, L.R., and A.M. Mumford, The CGM Handbook, Academic Press, San Diego, CA, 1993.
+AR: - Henderson, L.R., and A.M. Mumford, The CGM Handbook, Academic Press, San Diego, CA, 1993.
+
+FR: - Bono, P.R., J.L. Encarnacao, L.M. Encarnacao, and W.R. Herzner, PC Graphics With GKS, Prentice-Hall, Englewood Cliffs, NJ, 1990.
+AR: - Bono, P.R., J.L. Encarnacao, L.M. Encarnacao, and W.R. Herzner, PC Graphics With GKS, Prentice-Hall, Englewood Cliffs, NJ, 1990.
+
+FR: Elmasdar: http://www.world-science.net/
+AR: المصدر: http://www.world-science.net/
+
+FR: - Dacrydium cupressinum Sol. ex Lamb.
+AR: - Dacrydium cupressinum Sol. ex Lamb.
+
+FR: - (syn. Thalamia cupressina Spreng.)
+AR: - (syn. Thalamia cupressina Spreng.)
+
+FR: - Podocarpus macrophyllus Sweet
+AR: - Podocarpus macrophyllus Sweet
+
+FR: - (syns Margbensonia macrophylla A.V.Bobrov & Melikyan, Nageia macrophylla F.Muell., Taxus macrophylla Thunb.)
+AR: - (syns Margbensonia macrophylla A.V.Bobrov & Melikyan, Nageia macrophylla F.Muell., Taxus macrophylla Thunb.)
+
+FR: - Podocarpus milanjianus Rendle var gracilior
+AR: - Podocarpus milanjianus Rendle var gracilior
+
+FR: - Cleland, J.B. (1925) Plants including fungi, poisonous or otherwise injurious to man in Australia. (Series II) Med. J. Australia 2: 443.
+AR: - Cleland, J.B. (1925) Plants including fungi, poisonous or otherwise injurious to man in Australia. (Series II) Med. J. Australia 2: 443.
+
+FR: - Piorkowski, F.O. (1944) Woodworkers' dermatitis in East Africa. East Afric. Med. J. 21: 60.
+AR: - Piorkowski, F.O. (1944) Woodworkers' dermatitis in East Africa. East Afric. Med. J. 21: 60.
+
+FR: elsora men DRW & Associates Inc
+AR: الصورة من DRW & Associates Inc
+
+FR: |RDF:||RDF+N-Triples, RDF+N3, RDF+XML, tasof7.
+AR: |RDF:||RDF+N-Triples، RDF+N3، RDF+XML، تصفح.
+
+FR: Elsora: PD-USGOV
+AR: الصورة: PD-USGOV
+
+FR: Mla7'zat: wikipedia http://en.m.wikipedia.org/wiki/Third_gender, gam3eyat 3elm el nafs el amreeky (APA) http://wwwapa.org/topics/sexuallity/transgender.aspx
+AR: ملاحظات: ويكيبيديا http://en.m.wikipedia.org/wiki/Third_gender، جمعية علم النفس الأمريكية (APA) http://wwwapa.org/topics/sexuallity/transgender.aspx
+
+FR: 1. Roos K, Hakansson E, and Holm S. Effect of recolonisation with "interfering" streptococci on recurrences of acute and secretory ottitis media in children, a randomized placebo controlled trial. Bri ...
+AR: 1. Roos K, Hakansson E, and Holm S. Effect of recolonisation with "interfering" streptococci on recurrences of acute and secretory ottitis media in children, a randomized placebo controlled trial. Bri ...
+
+FR: 1. Irvin, BA., Davis, CK., et al. "Effect of Exercise Training Intensity on Abdominal Visceral Fat and Body Composition." (2008) Medicine and Science in Sports and Exercise. 40(11):1863-1872.
+AR: 1. Irvin, BA., Davis, CK., et al. “Effect of Exercise Training Intensity on Abdominal Visceral Fat and Body Composition.”(2008) Medicine and Science in Sports and Exercise. 40(11):1863-1872.
+
+FR: 2. Little, J.P., Gillen, J.B., et al. "Low Volume High Intensity Interval Training Reduces Hyperglycemia and Increases Muscle Mitochondrial Capacity in Patients with Type 2 Diabetes." (2011) Journal o ...
+AR: 2. Little, J.P., Gillen, J.B., et al. “Low Volume High Intensity Interval Training Reduces Hyperglycemia and Increases Muscle Mitochondrial Capacity in Patients with Type 2 Diabetes.”(2011) Journal of ...
+
+FR: 1. Govindarajan VS, Sathyanarayana MN. Capsicum-production, technology,
+AR: 1. Govindarajan VS, Sathyanarayana MN. Capsicum-production, technology,
+
+FR: chemistry, and quality. Part V. Impact on physiology, pharmacology,
+AR: chemistry, and quality. Part V. Impact on physiology, pharmacology,
+
+FR: nutrition, and metabolism; structure, pungency, pain,
+AR: nutrition, and metabolism; structure, pungency, pain,
+
+FR: and desensitization sequences. Food Sci. Nutri. 29 (1991): 435-474.
+AR: and desensitization sequences. Food Sci. Nutri. 29 (1991): 435-474.
+
+FR: 2. Hachiya S, Kawabata F, Ohnuki K, et al. Effects of CH-19 Sweet, a
+AR: 2. Hachiya S, Kawabata F, Ohnuki K, et al. Effects of CH-19 Sweet, a
+
+FR: non-pungent cultivar of red pepper, on sympathetic nervous activity, body
+AR: non-pungent cultivar of red pepper, on sympathetic nervous activity, body
+
+FR: temperature, heart rate and blood pressure in humans.
+AR: temperature, heart rate and blood pressure in humans.
+
+FR: Biosci. Biotechnol. Biochem. 71 (2007): 671-676.
+AR: Biosci. Biotechnol. Biochem. 71 (2007): 671-676.
+
+FR: doros w shatat How To Code Well
+AR: دروس وشاتات How To Code Well
+
+FR: ORNL/CDIAC-53, NDP-041. Oak
+AR: ORNL/CDIAC-53، NDP-041. Oak
+
+FR: elmasdar: The Charlotte Observer, "Spinal cord injuries in young people" Keri Register and Paul Smolen, M.D., Jan. 14, 2014
+AR: المصدر: The Charlotte Observer, "Spinal cord injuries in young people" Keri Register and Paul Smolen, M.D., Jan. 14, 2014
+
+FR: le2ra2et moshro3 kristena 3ala maw9e3 elHuffington Post, tfdal bezeyaret elrabet eltaly: http://www.huffingtonpost.com/cristina-eisenberg/grizzly-bear-delisting-le_b_9956612.html
+AR: لقراءة منشور كريستينا على مدونة هافينغتون بوست، تفضل بزيارة الرابط التالي: http://www.huffingtonpost.com/cristina-eisenberg/grizzly-bear-delisting-le_b_9956612.html
+
+FR: mata7 3al: https://aquila.usm.edu/fac_pubs/17533
+AR: متاح على: https://aquila.usm.edu/fac_pubs/17533
+
+FR: reprinted from Breeders Best: Dalmatian © 2004. Permission granted by Kennel Club Books, a trademark of BowTie Press.
+AR: أعيد طبعه من Breeders Best: Dalmatian © 2004. تم منح الإذن من Kennel Club Books، وهي علامة تجارية لشركة BowTie Press.
+
+FR: Lelestefsarat welta3le2at: email@example.com
+AR: للاستفسارات والتعليقات: firstname.lastname@example.org
+
+FR: 7'amel elnass elkaamel bsyghat PDF (804k) men http://pubs.iied.org/16558IIED.html
+AR: حمل النص الكامل بصيغة PDF (804k) من http://pubs.iied.org/16558IIED.html
+
+FR: Little Bang Discovery Club
+AR: Little Bang Discovery Club
+
+FR: Bugs and Slugs
+AR: Bugs and Slugs
+
+FR: UPF mo2abel SPF
+AR: UPF مقابل SPF
+
+FR: Nosil et al. BMC Evolutionary Biology 2012 12:164 doi:10.1186/1471-2148-12-164
+AR: Nosil et al. BMC Evolutionary Biology 2012 12:164 doi:10.1186/1471-2148-12-164
+
+FR: - (انجليزي) كراست
+AR: - (انجليزي) IPA(key): /kɹɒst/
+
+FR: - (أمريكي) كروست
+AR: - (أمريكي) IPA(key): /kɹɔst/
+
+FR: - 1871، كيلكيني آند ساوث-ايست أوف آيرلاند آركايولوجيكال سوسايتي، ذا جورنال أوف ذا كيلكيني آند ساوث-ايست أوف آيرلاند آركايولوجيكال سوسايتي، صفحة 220:
+AR: - 1871، Kilkenny وSouth-east of Ireland Archaeological Society، The Journal of the Kilkenny and South-east of Ireland Archaeological Society، صفحة 220:
+
+FR: - 1874، جون وودي بابوورث، أن ألفابيتيكال ديكشنري أوف كوتس أوف آرمز بيلونجينج تو فاميليز إن جريت بريتين آند آيرلاند، صفحة 1095:
+AR: - 1874، John Woody Papworth، An Alphabetical Dictionary of Coats of Arms Belonging to Families in Great Britain and Ireland، صفحة 1095:
+
+FR: - كوارتيرلي جو آند أز. رويال أورب أرج. باندد آند كروسد أور. السويد؛ جرانتد 1751. جيلبرت يونيفرسال، بيشوب أوف لندن 1128-1134.
+AR: - Quarterly gu. and az. a royal orb arg. banded and crossed or. Sweden; granted 1751. Gilbert UNIVERSAL, Bishop of London 1128-34.
+
+FR: - 1897، ويليام كيركباتريك ريلاند بدفورد، ذا بلازون أوف إيبسكوباسي: بينج ذا آرمز بورن باي أور أتريبيوتيد تو ذا آرشبيشوبس آند بيشوبس أوف إنجلاند آند ويلز ويز أن أورديناري أوف ذا كوتس ديسكريبد آند أوف أذ ...
+AR: - 1897، William Kirkpatrick Riland Bedford، The Blazon of Episcopacy: Being the Arms Borne by Or Attributed to the Archbishops and Bishops of England and Wales with an Ordinary of the Coats Described  ...
+
+FR: - جولز، كروس بوتنت كروسد أور. تشاديرتون، تشيستر 1579؛ لينكولن 1595.
+AR: - Gules، a cross potent crossed or. CHADERTON، Chester 1579; Lincoln 1595.
+
+FR: Idc= Im / π
+AR: Idc= Im / π
+
+FR: Yeb2a Pac=(Im/2)2 x (rf+RL)
+AR: يبقى Pac=(Im/2)2 x (rf+RL)
+
+FR: = [(Im/π)2xRL] / [(Im/2)2x(rf+RL)]
+AR: = [(Im/π)2xRL] / [(Im/2)2x(rf+RL)]
+
+FR: = 0.406 RL/ (rf + RL)
+AR: = 0.406 RL/ (rf + RL)
+
+FR: = 0.406 / (1+rf/RL)
+AR: = 0.406 / (1+rf/RL)
+
+FR: Idc= 2 Im /π = 2 Vm / π RL
+AR: Idc= 2 Im /π = 2 Vm / π RL
+
+FR: Irms= Im / √2 = 0.707 Im
+AR: Irms= Im / √2 = 0.707 Im
+
+FR: = I2dcRL/ I2rms (rf + RL)
+AR: = I2dcRL/ I2rms (rf + RL)
+
+FR: = 0.812 / [1+ (rf / RL)]
+AR: = 0.812 / [1+ (rf / RL)]
+
+FR: El-ma3lomat makhdoza men: http://www.historyplace.com/specials/calendar/february.htm
+AR: المعلومات مأخوذة من: http://www.historyplace.com/specials/calendar/february.htm
+
+FR: ~الاجابات مستمدة جزئيا من: http://en.wikipedia.org/wiki/Jelly_%28fruit_preserves%29#Jelly
+AR: ~الاجابات مستمدة جزئيا من: http://en.wikipedia.org/wiki/Jelly_%28fruit_preserves%29#Jelly
+
+FR: ©2008-2014 Rest Awhile Country Market. جميع الحقوق محفوظة.
+AR: ©2008-2014 Rest Awhile Country Market. جميع الحقوق محفوظة.
+
