@@ -1,0 +1,29 @@
+[val  doc 374  line 8]
+BEFORE FR: teknologia FDM betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2  momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam b ...
+BEFORE AR: تكنولوجيا FDM بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر (C ...
+AFTER  FR: teknologia betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2 momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam bedaww ...
+AFTER  AR: تكنولوجيا بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر يتم إن ...
+
+[val  doc 400  line 16]
+BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
+BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
+AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
+AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+
+[val  doc 584  line 7]
+BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
+BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
+AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
+AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!
+
+[test  doc 450  line 3]
+BEFORE FR: Sha3'  fe el tfoo7la
+BEFORE AR: شائع في الطفولة
+AFTER  FR: Sha3' fe el tfoo7la
+AFTER  AR: شائع في الطفولة
+
+[test  doc 792  line 3]
+BEFORE FR: Fel waqe3, fe akser el amaken, el gheta2 el gelidy el 2obori rak2'  nesbiyaan, w ahyanan mabyet3adsh 3an kam metr, khososan fel seef. fe ba3d el amaken ely beywsel feeh samk el gelid le 1 km, laken fel 3aam, ymken wesf samk el gheta2 bel teba2' el shadeed, bmo3'tarf samk akal bekatheer men meel wa7e ...
+BEFORE AR: في الواقع، في معظم الأماكن، الغطاء الجليدي القطبي الشمالي رقيق نسبيًا، وأحيانًا لا يتجاوز سمكه بضعة أمتار، خاصة في الصيف. هناك بعض الأماكن التي يصل فيها سمك الجليد إلى كيلومتر واحد، ولكن بشكل عام، يمكن وصف سمك الغطاء الجليدي بأنه شديد التباين، بمتوسط سمك أقل بكثير من ميل واحد.
+AFTER  FR: Fel waqe3, fe akser el amaken, el gheta2 el gelidy el 2obori rak2' nesbiyaan, w ahyanan mabyet3adsh 3an kam metr, khososan fel seef. fe ba3d el amaken ely beywsel feeh samk el gelid le 1 km, laken fel 3aam, ymken wesf samk el gheta2 bel teba2' el shadeed, bmo3'tarf samk akal bekatheer men meel wa7ed ...
+AFTER  AR: في الواقع، في معظم الأماكن، الغطاء الجليدي القطبي الشمالي رقيق نسبيًا، وأحيانًا لا يتجاوز سمكه بضعة أمتار، خاصة في الصيف. هناك بعض الأماكن التي يصل فيها سمك الجليد إلى كيلومتر واحد، ولكن بشكل عام، يمكن وصف سمك الغطاء الجليدي بأنه شديد التباين، بمتوسط سمك أقل بكثير من ميل واحد.

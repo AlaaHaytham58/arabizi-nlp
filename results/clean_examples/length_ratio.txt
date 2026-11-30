@@ -1,0 +1,9 @@
+[val  doc 443  line 0]
+BEFORE FR: - 7awadeth fe 7ayat fatat 3abeda le Harriet Jacobs (1861)
+BEFORE AR: الاحتجاجات العالمية ضد وحشية الشرطة والعنصرية المؤسسية بعد مقتل جورج فلويد أثناء احتجازه من قبل الشرطة في 25 مايو ألهمت الكثير من الناس من جميع الخلفيات لمعرفة المزيد عن تاريخ وثقافة وأدب السود. كمعلم، أعتقد أن القراءة والمناقشة والتفكير الذاتي ضرورية لكل من التحول الفردي والثورة الجماعية. ومن هذا ا ...
+NOTE: ratio = 0.06
+
+[val  doc 443  line 5]
+BEFORE FR: El e7teja2at el 3alameya elli kanet ded w7shyt el shorta wel 3onsorya el mo2sessya ba3d ma George Floyd et2atel w howa fe 7'ed 7'ez el shorta fe 25 Mayo, 2albet 7amas kteer men el nas men kol el khalafeyat 3ashan yet3alemo aktar 3an tar5 el sood w 7'eltyhom w adabhom. Kmo3alem, ba2ol en el 2era2a, e ...
+BEFORE AR: - بين العالم وبيني لتا-نيهيسي كوتس (2015)
+NOTE: ratio = 27.63
