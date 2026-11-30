@@ -1,0 +1,900 @@
+FR: # Listen: yosme7 lak be-reb6 Apache be-3anoan IP m7adada w/aw # al-manafez, badalan men al-eftirady. raje3 'aydan tawjeeh <VirtualHost>. # qom be-taghyeer haza lestema3 3ala 3anoan IP m7adada kama how ...
+AR: # Listen: يسمح لك بربط أباتشي بعناوين IP محددة و/أو # المنافذ، بدلاً من الافتراضي. راجع أيضاً توجيه <VirtualHost>. # قم بتغيير هذا للاستماع على عناوين IP محددة كما هو موضح أدناه لمنع # أباتشي من الارت ...
+
+FR: 3ashan nemne3 tedahor se7'tena akter men keda - lazzem ne2ool #la_lltad5een fe #elyom_el3alami_le-mokafa7'a_eltobgh.
+AR: عشان نمنع تدهور صحتنا أكتر من كده - لازم نقول #لا_للتدخين في #اليوم_العالمي_لمكافحة_التبغ.
+
+FR: Momken tetfaragaw 3ala Mei Xiang 3ala cameras el panda fe 7adikat el 7ayawan el wataneya, w momken tetabe3o kol el akhbar el gededa 3an Mei Xiang lama tedawro 3ala #Qeset_Panda 3al Instagram.
+AR: ممكن تتفرجوا على مي شيانج على كاميرات الباندا في حديقة الحيوان الوطنية، وممكن تتابعوا كل الأخبار الجديدة عن مي شيانج لما تدوروا على #قصة_باندا على إنستجرام.
+
+FR: #el_etneen_el_7adith! fei TTC, e7na dayman benestelhem mn el3emmarieen wel fananeen el7adathyeen mn elmadhi wel7adher. 3ashan ne3rad ba3d men a3malna elmafdaleh, bedana #el_etneen_el_7adith, 7eith ben ...
+AR: أهلا بيكوا تاني في #الاثنين_الحديث! في تي تي سي، إحنا دايماً بنستلهم من المعماريين والفنانين الحداثيين من الماضي والحاضر. علشان نعرض بعض من أعمالنا المفضلة، بدأنا #الاثنين_الحديث، حيث بنسلط الضوء على  ...
+
+FR: El7al2a #117 | tar5 elbth: 11 Aghustus 2020
+AR: الحلقة #117 | تاريخ البث: 11 أغسطس 2020
+
+FR: MOV R0, #0x20 ; 7ajm el ketla BL xmalloc MOV R3, R0 ; r0 = el 3awda
+AR: MOV R0, #0x20 ; حجم الكتلة BL xmalloc MOV R3, R0 ; r0 = العودة
+
+FR: El-sajel el-watany l'el-amaken el-tar5eeya, w ba3daha ma3alem tar5eeya fe California. Kan men el-monaseb en nbda be-ba3'thah San Juan Capistrano (CHL #200, NRHP #71000170), el-sabe3'a fe seereh el-ba3 ...
+AR: السجل الوطني للأماكن التاريخية، وبعضها معالم تاريخية في كاليفورنيا. كان من المناسب أن نبدأ ببعثة سان خوان كابسترانو (CHL #200، NRHP #71000170)، السابعة في سلسلة البعثات الفرنسيسكانية هنا في ألتا كاليف ...
+
+FR: hashtag tweeter: #RCAHMWales
+AR: هاشتاج تويتر: #RCAHMWales
+
+FR: 1356 Boulevard Curé-Labelle, #222, Blainville, Quebec J7C 2P2
+AR: 1356 بلوفار كوري-لابيل، #222، بلينفيل، كيبيك J7C 2P2
+
+FR: El safena hatbda re7ltha l el 2a2ra el qotbia el ganoobia fe 2019, w magles el ab7ath sa2am 7amla #sammo_safyitna 3ashan ye7telfo be etl2 safenitohom, w 2arra7o yerag3o l el nas 3ashan yesemmooha.
+AR: السفينة هتبدأ رحلتها إلى القارة القطبية الجنوبية في 2019، ومجلس الأبحاث صمم حملة #سمو_سفيتنا عشان يحتفلوا بإطلاق السفينة، وقرروا يرجعوا للناس عشان يسموها.
+
+FR: |codeforces round #297 (div. 2)|
+AR: |كودفورسز راوند #297 (ديف. 2)|
+
+FR: #5. algns w aljwaz
+AR: #5. الجنس والجواز
+
+FR: ana sa3eed en "Expert Labs", mochro3 el-gam3eya el-amreekyya le-taqaddom el-3oloum, 6awar 2adat ra2e3a 3ashan yes3ad el-7okooma (we-ay 7ad tany) 3ala el-taqatt el-afkar we-el-mola7'at lel-mosharakeen  ...
+AR: أنا سعيد إن "إكسبيرت لابس"، مشروع الجمعية الأمريكية لتقدم العلوم، طور أدوات رائعة عشان يساعد الحكومة (وأي حد تاني) على التقاط الأفكار والملاحظات للمشاركين في الشبكات الاجتماعية. مثلاً، تقدر تبعت فكرتك ...
+
+FR: - Awee, w dah goz2 men mobadara #SuperCoders elly betanfedha Orange fe balad ketir, w beyb2a elmodrebeen feha motatawe3een men elshareka nafsaha.
+AR: - أيوة، وده جزء من مبادرة #SuperCoders اللي بتنفذها أورانج في بلاد كتير، وبيبقى المدربين فيها متطوعين من الشركة نفسها.
+
+FR: Ashan nj2wb 3ala el as2'la w el tahadeyat de, Berners-Lee talab fe moshro3oh 2n kol mst5dem ll web ysharek fe mosta2bal el 2ada de. "Fe 3eed milad el web el khames w 25, btalab mnk 2nk tsharek - 3shan ...
+AR: عشان نجاوب على الأسئلة والتحديات دي، بيرنرز-لي طلب في منشوره إن كل مستخدم للويب يشارك في مستقبل الأداة دي. "في عيد ميلاد الويب الخامس والعشرين، بطلب منك إنك تشارك - عشان تساعدنا نتخيل ونبني المعايير ا ...
+
+FR: ####mital 1 (nseeb masafa 3ashan n3allim el atfal)
+AR: ####مثال 1 (نسيب مسافة عشان نعلم الأطفال)
+
+FR: ####mital 2 (bmasafta)
+AR: ####مثال 2 (بمسافة)
+
+FR: 28 Sha3b 2esra2eel e7taram el malek lama seme3o 3an el karar dah. Shafoh enoh 3ando 7ekma rabna#3:28 7ekma rabna aw "7ekma 3azema gedan". 3ashan yekhod el kararate el sa7.
+AR: 28شعب إسرائيل احترم الملك لما سمعوا عن القرار ده. شافوا انه عنده حكمة ربنا#3:28 حكمة ربنا أو "حكمة عظيمة جداً". عشان ياخد القرارات الصح.
+
+FR: #3eesh #7aya_sa7ya #nsaay7 #naga7
+AR: #عيش #حياة_صحية #نصايح #نجاح
+
+FR: fee 2015, ema halpern men na2abet el mohamyeen fe nova scotia kalemt madrestna fe el sahafa, erin moor, we talabt menha enaha te3'rad 3ala faslena arba2 afkar le 2esaset mertabeta be2asaya el wosool l ...
+AR: في 2015، إيما هالبرن من نقابة المحامين في نوفا سكوشيا كلمت مدرستنا في الصحافة، إرين مور، وطلبت منها إنها تعرض على فصلنا أربع أفكار لقصص مرتبطة بقضايا الوصول للعدالة. إيما كلمتنا بسبب مبادرة منظمتها ال ...
+
+FR: sora B.H #130460
+AR: صورة بي إتش #130460
+
+FR: #1 5 april 2012
+AR: #١ ٥ أبريل ٢٠١٢
+
+FR: El-gawaher el-ketabeya #86
+AR: الجواهر الكتابية #86
+
+FR: 75 mo7afzat tawde7eya 75 mo7afzat tawde7eya mola7'at eltadrees #1: fe elmawade3 eltawde7eya en elgze2 elra2eissy men elma2al ygeb yetwasef lleshay2 el'a5eer elly ettalab. ma yly Hesfa homa 3eyna tawde ...
+AR: 75 محفزات توضيحية 75 محفزات توضيحية ملاحظة التدريس #1: في الموضوعات التوضيحية أن الجزء الرئيسي من المقال يجب أن يخصص للشيء الأخير الذي تم طلبه. ما يلي هما عينة هسڤا توضيحية محفزات سواء كان سرديًا أو و ...
+
+FR: #1 Mesh momken te7ot textures mokhtalafa 3ala awjeh mokhtalafa. Bas momken te3mel dah fe khotوتين.
+AR: #1 مش ممكن تحط تيكستشرات مختلفة على أوجه مختلفة. بس ممكن تعمل ده في خطوتين.
+
+FR: #2 Dah zy ma te2ol ennak 3ayez tso2 3arabeya bas mesh 3ayez temsek el-derekseyon. Htetshagel ma3ak tool ma el-3arabeya mashya fe 5at mosta2eem 3ala el-tareeq. Bas awel ma el-tareeq yelaf, hatkharrag b ...
+AR: #2 ده زي ما تقول إنك عايز تسوق عربية بس مش عايز تمسك الدريكسيون. هتشتغل معاك طالما العربية ماشية في خط مستقيم على الطريق. بس أول ما الطريق يلف، هتخرج بره الطريق.
+
+FR: ~الاجابات مستمدة جزئيا من: http://en.wikipedia.org/wiki/Jelly_%28fruit_preserves%29#Jelly
+AR: ~الاجابات مستمدة جزئيا من: http://en.wikipedia.org/wiki/Jelly_%28fruit_preserves%29#Jelly
+
+FR: fe el mawke3 el gay fe swr aktar 3n el 3asr el 7adedy (#1)
+AR: في الموقع الجاي في صور أكتر عن العصر الحديدي (#1)
+
+FR: fe el mawke3 el gay fe swr aktar 3n el 3asr el 7adedy (#2)
+AR: في الموقع الجاي في صور أكتر عن العصر الحديدي (#2)
+
+FR: fe el mawke3 el gay fe swr aktar 3n el 3asr el 7adedy (#3)
+AR: في الموقع الجاي في صور أكتر عن العصر الحديدي (#3)
+
+FR: - Ma3ayeer sahoolat el-wosool l-lweb betsem7 l-lnas ally 3andhom e3a2at enohm yest5addemo mawke3k 3al web aw tatbe2ak 3al web men 2abel estekhamat el-nasoeya wel-tan2ol 2abel el-keyboard wel-bade2el l ...
+AR: معايير سهولة الوصول للويب بتسمح للناس اللي عندهم إعاقات إنهم يستخدموا موقعك على الويب أو تطبيقك على الويب من خلال استخدام الإشارات النصية والتنقل باستخدام الكيبورد والبدائل للماوس. التقنيات المساعدة ز ...
+
+FR: warga 2odmet fe #husITa14 fe Melbourne, Australia, yoolyo 2014.
+AR: ورقة قدمت في #husITa14 في ملبورن، أستراليا، يوليو 2014.
+
+FR: هاميلتون، هيو دوجلاس، وهاميلتون، دبليو، نقاش. "جورج سيلوين". جورج سيلوين؛ رسائله وحياته. لندن: تي. فيشر أونوين. 1899. الصفحة الأمامية. https://archive.org/stream/georgeselwynhisl00selwuoft#page/n9/mod ...
+AR: هاميلتون، هيو دوجلاس، وهاميلتون، دبليو، نقاش. "جورج سيلوين". جورج سيلوين؛ رسائله وحياته. لندن: تي. فيشر أونوين. 1899. الصفحة الأمامية. https://archive.org/stream/georgeselwynhisl00selwuoft#page/n9/mod ...
+
+FR: el naqsh, ele delwa2ty ma3roof meno tab2 wahid bas, byewethe2 tabor3 garet shreebarnaka men bravarasena eltany le talat mostafeedeen: ganjari, vasorari w rodarari. el meethak dah etsadr 3ashan ye7'al  ...
+AR: النقش، اللي دلوقتي معروف منه طبق واحد بس، بيوثق تبرع قرية شريبارناكا من برافاراسينا التاني لتلت مستفيدين: جانجاري، فاسوراري و رودراري. الميثاق ده اتصدر عشان يحل محل منحة سابقة لقرية ماناباليكا. (شاستر ...
+
+FR: #9: Natchez, Mississippi (7 May 1840)
+AR: #9: ناتشيز، ميسيسيبي (7 مايو 1840)
+
+FR: #etna2el ela el-mo7tawa el-ra2eesi
+AR: #اتنقل إلى المحتوى الرئيسي
+
+FR: #mazeed men 5eyarat el-ba7th
+AR: #مزيد من خيارات البحث
+
+FR: #saykoon a7ad a3da2 fareeqna bel-etesaal beek khilal youm 3amal wa7ed.
+AR: #سيقوم أحد أعضاء فريقنا بالاتصال بك خلال يوم عمل واحد.
+
+FR: #3adaan ma tathhor el-qor7 el-barida 3ala shakl bethoor khareej el-fam. el-qor7 el-barida (w-tesma 2eza kaman bethoor el-7omma) heya mochkila sha2e3a 3and el-atfal. w-3adaan ma tathhor khareej el-fam. ...
+AR: #عادة ما تظهر القروح الباردة على شكل بثور خارج الفم. القروح الباردة (وتسمى أيضاً بثور الحمى) هي مشكلة شائعة لدى الأطفال. وعادة ما تظهر خارج الفم. غالباً ما تبدأ القروح الباردة كبثرة واحدة أو مجموعة من ...
+
+FR: #tebossa el-qor7 el-barida 3an tareeq feيروس el-herpes el-baset (HSV). fe nw3een men dah el-feيروس. el-nw3 elly bey2eser 3adaan 3al el-fam yetsamma HSV1. w-howwa sha2e3 gedan 3and el-atfal.
+AR: #تسبب القروح الباردة عن طريق فيروس الهربس البسيط (HSV). هناك نوعان من هذا الفيروس. النوع الذي يؤثر عادة على الفم يسمى HSV1. وهو شائع جداً لدى الأطفال.
+
+FR: #yezel feيروس HSV fel-gased bemajred esabet teflak beh. yemken tezhar el-qor7 el-barida be-3ashwa2ey aw lama yethegerha 7aga. momken tefham el-7afezat:
+AR: #يظل فيروس HSV في الجسم بمجرد إصابة طفلك به. يمكن أن تظهر القروح الباردة بشكل عشوائي أو عندما يثيرها شيء ما. قد تشمل المحفزات:
+
+FR: #esabet fe el-fam
+AR: #إصابة في الفم
+
+FR: #el-7omma aw el-marad
+AR: #الحمى أو المرض
+
+FR: #2ella el-nawm
+AR: #قلة النوم
+
+FR: #momken tefham el-2a3rad wakhzan aw 7ar2an aw 7ekka fe el-manta2a el-mesaba 2abl tezahor el-qor7 be-3edda ayam. w-momken teft7er el-qor7 nafsaha 7ar2an aw les3an aw 7ekka. ghalaban ma tekon el-qor7 za ...
+AR: #قد تشمل الأعراض وخزًا أو حرقًا أو حكة في المنطقة المصابة قبل ظهور القروح بعدة أيام. ويمكن أن تسبب القروح نفسها حرقًا أو لسعًا أو حكة. غالباً ما تكون القروح مثل البثور وحمراء في البداية. ثم تجف وتغطيه ...
+
+FR: #momken tefte7er el-qor7 el-barida bel-tareeq elly fat:
+AR: #يمكن أن تنتشر القروح الباردة بالطرق التالية:
+
+FR: #el-etesaal el-mubashar bel-qor7 (zay el-lames aw el-taqbeel)
+AR: #الاتصال المباشر بالقروح (مثل اللمس أو التقبيل)
+
+FR: #el-etesaal bel-ashya2 (zay el-2okwab aw ferash el-2asan aw el-manadeel) elly belwetha shakhs mesab
+AR: #الاتصال بالأشياء (مثل الأكواب أو فرش الأسنان أو المناشف) التي تلوثها شخص مصاب
+
+FR: #yetshakhas el-qor7 el-barida men 7'lal sha7alha. lel7osool 3ala me3lomat aktar, hayse2el el-tabib 3an 2a3rad teflak w-tar5eh el-se7y. hayfa7es el-tabib kaman teflak. hayet2olak law kan fe 7aga le-2ey ...
+AR: #يتم تشخيص القروح الباردة من خلال شكلها. للحصول على مزيد من المعلومات، سيسأل الطبيب عن أعراض طفلك وتاريخه الصحي. سيقوم الطبيب أيضًا بفحص طفلك. سيتم إخبارك إذا كانت هناك حاجة لأي اختبارات.
+
+FR: #3adaan ma bet5tfee el-qor7 el-barida fe ghodon 10 le-14 youm bedoon 3ela2.
+AR: #عادة ما تختفي القروح الباردة في غضون 10 إلى 14 يومًا بدون علاج.
+
+FR: #2es2el el-tabib law kan fe ay adweya be-wasfa tabeebeya aw bedoone wasfa tabeebeya (OTC) momken tes3ed teflak ye7es bel-ta7sen be-sora asra3. momken yetwasaf el-adweya el-mota7adda lel-feيروسat law k ...
+AR: #اسأل الطبيب إذا كان هناك أي أدوية بوصفة طبية أو بدون وصفة طبية (OTC) يمكن أن تساعد طفلك على الشعور بالتحسن بشكل أسرع. يمكن وصف الأدوية المضادة للفيروسات إذا كان طفلك يعاني من قروح باردة متكررة. لكي ت ...
+
+FR: #momken te3mel el-7agat elly fatet fel-bet be3eed 3an el-2a3rad el-qor7 el-barida:
+AR: #يمكنك القيام بما يلي في المنزل لتخفيف أعراض القروح الباردة:
+
+FR: #2et2aked en teflak bey7'od keteer men el-rest.
+AR: #تأكد من حصول طفلك على الكثير من الراحة.
+
+FR: #2a3te teflak adweya bedoone wasfa tabeebeya, zay el-ebuprofen aw el-asetaminofen, le-3ela2 el-2alam w-el-7omma. mat2adesh el-ebuprofen lel-rad3a elly 2a3marhom 2a2al men 6 shohor, aw lel-atfal elly 3 ...
+AR: #أعط طفلك أدوية بدون وصفة طبية، مثل الإيبوبروفين أو الأسيتامينوفين، لعلاج الألم والحمى. لا تعطي الإيبوبروفين للرضع الذين تقل أعمارهم عن 6 أشهر، أو للأطفال الذين يعانون من الجفاف أو القيء المستمر. لا ت ...
+
+FR: #momken tes3ed el-swa2el el-barida aw el-thalj aw 3aseer el-fawakih el-magmod fe tkhfeef 2alam el-fam. etganeb te3te teflak el-2a6ema el-7ara aw el-7amdeya.
+AR: #يمكن أن تساعد السوائل الباردة أو الثلج أو عصير الفواكه المجمد في تخفيف آلام الفم. تجنب إعطاء طفلك الأطعمة الحارة أو الحمضية.
+
+FR: #este5dem el-3ela2at elly fatet bas law kan teflak 2akbar men 4 sneen:
+AR: #استخدم العلاجات التالية فقط إذا كان طفلك أكبر من 4 سنوات:
+
+FR: #7ot gel mawade3 bedoone wasfa tabeebeya 3al qor7 el-fam le-tkhfeef el-2alam. momken el-gel ye3mel les3a khafeefa lama yet7ot.
+AR: #ضع جل مخدر بدون وصفة طبية على قروح الفم لتخفيف الألم. يمكن أن يسبب الجل لسعة خفيفة عند وضعه.
+
+FR: #5ale teflak yesh6ef famoh bel-ma el-mal7 aw soda el-5obz w-el-ma el-da2e2, w-ba3deen yebes6. matetba3sh ghosol el-fam.
+AR: #اجعل طفلك يشطف فمه بالماء المالح أو صودا الخبز والماء الدافئ، ثم يبصق. لا يجب ابتلاع غسول الفم.
+
+FR: #qor7 barida mat5tfeesh fe ghodon 14 youm
+AR: #قروح باردة لا تختفي في غضون 14 يومًا
+
+FR: #qor7 barida betekbar aw betzahor 2areb men el-3een
+AR: #قروح باردة تنمو أكبر أو تظهر بالقرب من العينين
+
+FR: #zeeda 2alam el-fam
+AR: #زيادة ألم الفم
+
+FR: #3alamat el-3edwa 7awal el-qor7 el-barida (el-qay7 aw el-saref aw el-tawram)
+AR: #علامات العدوى حول القروح الباردة (القيح أو الصرف أو التورم)
+
+FR: #3alamat el-ge6af (bol 2akdar aw 2akel, 3atash mofret, ge6af el-fam, do5'a)
+AR: #علامات الجفاف (بول داكن جداً أو قليل، عطش مفرط، جفاف الفم، دوخة)
+
+FR: #fe tefl rad3 2a2al men 3 shohor, darja 7ara2a mosta2emyya 100.4°F (38.0°C) aw a3la
+AR: #في طفل رضيع أقل من 3 أشهر، درجة حرارة مستقيمية 100.4°F (38.0°C) أو أعلى
+
+FR: #fe tefl 3omro men 3 le-36 shahr, darja 7ara2a mosta2emyya 102°F (39.0°C) aw a3la
+AR: #في طفل عمره من 3 إلى 36 شهرًا، درجة حرارة مستقيمية 102°F (39.0°C) أو أعلى
+
+FR: #fe tefl men ay 3omor 3ando darja 7ara2a 103°F (39.4°C) aw a3la
+AR: #في طفل من أي عمر لديه درجة حرارة 103°F (39.4°C) أو أعلى
+
+FR: #7omma betesta7mel aktar men 24 sa3a fe tefl 2a2al men sena, aw le-3 ayam fe tefl 3omro sena aw aktar
+AR: #حمى تستمر أكثر من 24 ساعة في طفل أقل من سنتين، أو لمدة 3 أيام في طفل يبلغ من العمر سنتين أو أكثر
+
+FR: #3ana teflak men nosba sara3 men el-7omma
+AR: #عانى طفلك من نوبة صرع بسبب الحمى
+
+FR: #etba3 el-5otwat elly fatet le-te7me teflak men naql el-qor7 el-barida lel-2a5areen:
+AR: #اتبع هذه الخطوات لمنع طفلك من نقل القروح الباردة للآخرين:
+
+FR: #3allem teflak eno yeghesl edeh bel-saboon w-el-ma el-da2e2 keteer. ghesl el-ed 2ehem be-shakl kbeer 2abl te2ool el-2akel aw el-ta3amol ma3ah, w-ba3d estekmal el-7amam, w-ba3d les el-qor7.
+AR: #علم طفلك أن يغسل يديه بالصابون والماء الدافئ في كثير من الأحيان. غسل اليدين مهم بشكل خاص قبل تناول الطعام أو التعامل معه، وبعد استخدام الحمام، وبعد لمس القروح.
+
+FR: #matesm7esh le-teflak be-mosharaka el-2okwab aw 2adawat el-ma2eda aw el-manadeel aw el-ashya2 el-shakhsya zay el-manadeel w-ferash el-2asan ma3 el-2a5areen.
+AR: #لا تسمح لطفلك بمشاركة الأكواب أو أدوات المائدة أو المناديل أو الأشياء الشخصية مثل المناشف وفرش الأسنان مع الآخرين.
+
+FR: #mne3 teflak men taqbeel el-2a5areen lama yekon 3ando qor7 barida.
+AR: #منع طفلك من تقبيل الآخرين عندما يكون لديه قروح باردة.
+
+FR: #ba3ed ed teflak 3an famoh.
+AR: #أبعد يدي طفلك عن فمه.
+
+FR: #2eshy el-2al3ab aw el-ashya2 elly bey7otoh fe famoh.
+AR: #اغسل أي ألعاب أو أشياء يضعها طفلك في فمه.
+
+FR: "awl nazariye tana2at bel etegah el sa7ee7 le tas7ee7 el mostaqey el ma3adni-sheb el mawsool kanat le nevil mot fe 3am 1939 [fe el 3amal da]. le2ad wagad el 7al le kol men el teyarat el enteshariya we ...
+AR: "أول نظرية تنبأت بالاتجاه الصحيح لتصحيح المستقيم المعدني-شبه الموصل كانت لنيفيل موت في عام 1939 [في هذا العمل]. لقد وجد الحل لكل من التيارات الانتشارية والانجرافية للحاملات الرئيسية عبر طبقة الشحنة ال ...
+
+FR: - Dení Ramírez-Macías, Abraham Vázquez-Haikin, w Ricardo Vázquez-Juárez, "Tajamo3at Samak el-shark el-7oot Rhincodon typus 3ala tool el-sa7el el-gharby lel-khalij el-meksiky w 2atharoh 3ala el-edara", ...
+AR: - ديني راميريز-ماسياس، وأبراهام فاسكيز-هايكين، وريكاردو فاسكيز-خواريز، "مجموعات أسماك القرش الحوت رينكودون تايبوس على طول الساحل الغربي لخليج كاليفورنيا وآثارها على الإدارة"، أبحاث الأنواع المهددة بال ...
+
+FR: El 7amla el canadya, #Rooting4Trees, betest7'ed zera3a ejmaly 35 melyon shagara, ebtedaa' mn elnaharda b 25,000 shagara e7tfealan bel zekra el 25 le youm el ard fe Canada.
+AR: الحملة الكندية، #Rooting4Trees، بتستهدف زراعة إجمالي 35 مليون شجرة، ابتداءً من النهارده بـ 25,000 شجرة احتفالاً بالذكرى الـ 25 ليوم الأرض في كندا.
+
+FR: Swany el7awas de 7aga hayla ltenmeyet wtwteer... el7awas tab3an! Bas t3rfoo en elan7'6a elly bt3tmed 3ala el3ab el7esy, zy elswany welsando2 de, btsa3'd elatfal 3ala elestekshaf welakte2af wel3ab b2es ...
+AR: صواني الحواس دي حاجة هايلة لتنمية وتطوير... الحواس طبعاً! بس تعرفوا إن الأنشطة اللي بتعتمد على اللعب الحسي، زي الصواني والصناديق دي، بتساعد الأطفال على الاستكشاف والاكتشاف واللعب باستخدام مهارات الحيا ...
+
+FR: #Carl_Merison #Hekaya_Hustler #Kotob_Magabala #Kotob_Asleya #Kotob_El_Omam_El_Awela #Kotob_El_Sakaneen_El_Asleeyeen #Kotob_Atfal_El_Omam_El_Awela #Kotob_Swar_El_Omam_El_Awela #Kotob_Atfal_El_Sakaneen_ ...
+AR: #كارل_ميريسون #هيكيا_هستلر #كتب_ماجابالا #كتب_أصلية #كتب_الأمم_الأولى #كتب_السكان_الأصليين #كتب_أطفال_الأمم_الأولى #كتب_صور_الأمم_الأولى #كتب_أطفال_السكان_الأصليين #كتب_صور_السكان_الأصليين #كتب_أطفال_ ...
+
+FR: elmo7tawa 3ala hadh elmawke3 etanjet, gazeyyan, beman7 men wazeerat elta3leem elamrekeya, ta7t CFDA # 84.328M, #84.310A, w #84.235F. Elmowade3 hena mesh bedall 3ala darora 3ala 2ara2 wazeerat elta3lee ...
+AR: المحتوى على هذا الموقع تم إنتاجه، جزئياً، بمنح من وزارة التعليم الأمريكية، تحت CFDA # 84.328M، #84.310A، و #84.235F. المحتوى هنا لا يعكس بالضرورة وجهات نظر وزارة التعليم، أو أي وكالة أخرى في الحكومة ا ...
+
+FR: Quinta-Nova, Jorge. "Elawsem weltekreemat welmedaalyat elportoghaliya." Clio and Marte: History and Hobby. Nashar fe yoolyo 2016. http://cliomarte.blogspot.ca/search/label/Medalha#uds-search-results.
+AR: كوينتا-نوفا، جورج. "الأوسمة والتكريمات والميداليات البرتغالية." كليو ومارتي: التاريخ والهواية. نشر في يوليو 2016. http://cliomarte.blogspot.ca/search/label/Medalha#uds-search-results.
+
+FR: #el-mohagerin_farsha_msh_3eb' #masharee3_khadra2 #tanmeya_mostadama #Masr_akhdar
+AR: #المهاجرين_فرصة_مش_عبء #مشاريع_خضراء #تنمية_مستدامة #مصر_أخضر
+
+FR: Elzmyl mshary elthaedy bytklm fe 7l2a #mraya 3n mawdoo3 7l elgam3a di, w elly lft nazry en elda3wa ll7l di gaya mn gowa elgam3a nafsaha! Y3ny msh mn bra, la, mn nas mn gowa elgam3a nafsaha, w elly hom ...
+AR: الزميل مشاري الذايدي بيتكلم في حلقة #مرايا عن موضوع حل الجماعة دي، واللي لفت نظري إن الدعوة للحل دي جاية من جوه الجماعة نفسها! يعني مش من برة، لأ، من ناس من جوه الجماعة نفسها، واللي هما شايفين إن الجم ...
+
+FR: Elly 3ayz yshof el7l2a beta3t #mraya, da el link beta3ha:
+AR: اللي عايز يشوف الحلقة بتاعة #مرايا، ده اللينك بتاعها:
+
+FR: #el fasl el talet, saf7a 52, el teshkeek fe wasayel el e3lam
+AR: الوسم: الفصل التالت، صفحة 52، التشكيك في وسائل الإعلام
+
+FR: 3la fekra, el #agnerd w el #peoplenerd elly gwaya lazm ywry en bema kman gabela mn elskan el2asleen le 2amreka. W fe elwa23, w ana s3'ayara kan dah awl ertebat leya belkalema 3shan kan 3andy sadeeq mn ...
+AR: على فكرة، الـ #agnerd والـ #peoplenerd اللي جوايا لازم يورّي إن بيما كمان قبيلة من السكان الأصليين لأمريكا. وفي الواقع، وأنا صغيرة كان ده أول ارتباط ليا بالكلمة لأن كان عندي صديق من عيلتي من قبيلة بيم ...
+
+FR: dayef shwaya 3oloum 3al rabee3 beta3ak ma3 el 7'raf el yedweya de w el kotob el moseleya elly betet2ary besout 3aly! shagh'elha 3al smart board aw a6ba3'ha 3ashan te2raha fel tadrees. betetda5'em 7'ra ...
+AR: ضيف شوية علوم على الربيع بتاعك مع الحرف اليدوية دي والكتب المسلية اللي بتتقري بصوت عالي! شغِّلها على السمارت بورد أو اطبعها عشان تقراها في التدريس. بتتضمن حرف يدوية مسلية عن النحل وعجل دورة حياة الضفد ...
+
+FR: @usatodayweather 🙌🤣🤣 #DoctorRossGeller https://t.co/O17PXUScH7— Elena Canty (@Elena Canty)1538427020.0
+AR: @usatodayweather 🙌🤣🤣 #DoctorRossGeller https://t.co/O17PXUScH7— Elena Canty (@Elena Canty)1538427020.0
+
+FR: #brono_elkllb_alazra2_elsa5eb_mn_elghaaba #gawla_mdwnat #ktb_fe_gawla #elyom_el3ashr
+AR: #برونو_الكلب_الأزرق_الصاخب_من_الغابة #جولة_مدونات #كتب_في_جولة #اليوم_العاشر
+
+FR: #an5'6a_ta3leema #joghrafya #ostralya #7aya_bria #ta3leem
+AR: #أنشطة_تعليمية #جغرافيا #أستراليا #حياة_برية #تعليم
+
+FR: 21515 Hawthorne Boulevard, Ste 200, Torrance, California 90503 | 1050 Lex Drive, #225, West Covina, California 91790
+AR: 21515 هاوثورن بوليفارد، ست 200، توررانسي، كاليفورنيا 90503 | 1050 ليكس درايف، #225، ويست كوفينا، كاليفورنيا 91790
+
+FR: El-2eema el-dafterya we el-2eema el-sokya we el-2eema el-wagheya lel-sahm - #5 mostathmer ra2eisy
+AR: القيمة الدفترية والقيمة السوقية والقيمة الوجهية للسهم - #5 مستثمر رئيسي
+
+FR: warga 3aml #7991033: tamareen re7'yas llsaff eltaly (+56 warga 3aml mshabaha)
+AR: ورقة عمل رقم #7991033: تمارين رياضيات للصف الثالث (+56 ورقة عمل مشابهة)
+
+FR: ra2m elmelaf: #7991033
+AR: رقم الملف: #7991033
+
+FR: de heya warga el3aml #7991033: tamareen re7'yas llsaff eltaly - warga 3aml el2osma ll2osaff eltaly, w heya gz2 mn ta7deeth 56 warga 3aml tm nshorha fel 17 mars 2017. ymken t7meel elawra2 de w est5damh ...
+AR: هذه هي ورقة العمل رقم #7991033: تمارين رياضيات للصف الثالث - ورقة عمل القسمة للصف الثالث، وهي جزء من تحديث 56 ورقة عمل تم نشرها في 17 مارس 2017. يمكن تحميل هذه الأوراق واستخدامها كمرجع لتناسب احتياجات ...
+
+FR: - Dor 3ala qanana #recommend-an-app w estakhdemha 3ashan te2olna eh el-tatebeeq elly betestakhdamo aktar 7aga w leeh.
+AR: - دور على قناة #recommend-an-app واستخدمها عشان تقولنا إيه التطبيق اللي بتستخدمه أكتر حاجة وليه.
+
+FR: Hel el-tatebeeq da mofeed lak? Hatestakhdamo ezay? 3andak nasa7 lina? Share m3ana afkarek w mola7'atatak 3an tegy el-rad ta7t, aw 3ala Twitter @UWL12apps #UWL12apps
+AR: هل التطبيق ده مفيد ليك؟ هتستخدمه إزاي؟ عندك نصايح لينا؟ شاركنا أفكارك وملاحظاتك عن طريق الرد تحت، أو على تويتر @UWL12apps #UWL12apps
+
+FR: 7amlet el-taw3eya beta3et gam3eyet takhom el-3adlat betetdeman #30yom_men_el-qowa, we heya 7amlet le-jam3 tabro3at hadafha da3m aktar men 150 markaz ray3a beta3 el-gam3eya, we ma3'skerat seyfeya, we a ...
+AR: حملة التوعية بتاعة جمعية تضخم العضلات بتتضمن #30يوم_من_القوة، وهي حملة لجمع تبرعات هدفها دعم أكتر من 150 مركز رعاية بتاع الجمعية، ومعسكرات صيفية، وأحداث تعليمية، ومشي العضلات، ومجهودات تانية على مدار  ...
+
+FR: Kegza' men #30yom_men_el-qowa, el-mona2asa betdoor 3ala ethara naga7at egtema3eya men 3ard qesas ma2sood beehat el-ta2keed 3ala qowet el-erada 3and el-nas elly 3ayshen ma3 el-2amrad el-3asabeya el-3ad ...
+AR: كجزء من #30يوم_من_القوة، المنظمة بتدور على إثارة نقاشات اجتماعية من خلال عرض قصص مقصود بيها التأكيد على قوة الإرادة عند الناس اللي عايشين مع الأمراض العصبية العضلية. كل يوم في الشهر ده، جمعية تضخم الع ...
+
+FR: من سنه افتراض تفاعل جاموف-تيلر في سنه 1936، استمر في التوسع في اهميته جزئياً بسبب تورطه في كل من نظريه التفاعل الضعيف والتفاعل القوي. العنصر #691
+AR: منذ افتراض تفاعل جاموف-تيلر في عام 1936، استمر في التوسع في أهميته جزئيًا بسبب تورطه في كل من نظرية التفاعل الضعيف والتفاعل القوي. العنصر #691
+
+FR: - تشارلز ج. فيني. تاريخ المسيحية. #20.
+AR: - تشارلز ج. فيني. تاريخ المسيحية. #20.
+
+FR: warga 3aml #612792: awrag 3aml matbo3a magania leklamat elrawda elbaseta (+48 wraga 3aml motashabeh)
+AR: ورقة عمل #612792: أوراق عمل مطبوعة مجانية لكلمات الروضة البسيطة (+48 ورقة عمل مشابهة)
+
+FR: di wraga 3aml elryadya ra2m #612792: awrag 3aml matbo3a magania leklamat elrawda elbaseta - awrag 3aml kalemat elrawda elbaseta, goz2 men ta7deeth 48 wraga 3aml elly nossar fe 7 yunio 2017. awrag el3a ...
+AR: دي ورقة عمل الرياضيات رقم #612792: أوراق عمل مطبوعة مجانية لكلمات الروضة البسيطة - أوراق عمل كلمات الروضة البسيطة، جزء من تحديث 48 ورقة عمل اللي نُشر في 7 يونيو 2017. أوراق العمل دي ممكن تنزلها وتستخد ...
+
+FR: elta3leem w elta3leem elmostamr. tam elestirja3 fe: 18 desamber 2007 mn http://www.ballarat.edu.au/fdp/busdev/education/index.html#police elta3leem elmostamr fel'edara. tam elestirja3 fe: 18 desamber  ...
+AR: التعليم والتعليم المستمر. تم الاسترجاع في: 18 ديسمبر 2007 من http://www.ballarat.edu.au/fdp/busdev/education/index.html#police التعليم المستمر في الإدارة. تم الاسترجاع في: 18 ديسمبر 2007 من https://ww ...
+
+FR: #CreateItShareIt w #UHArtsatHome
+AR: #CreateItShareIt و#UHArtsatHome
+
+FR: matensash tefakar ebda3atak - (es2al wadak/wali amrak law mesh 3ala el-social media) - 3ala @UniHertsArts b-estekhadam #CreateItShareIt #UHArtsatHome. Han7aras 3ala mosharaka ay 7aga teb3atelna!
+AR: متنساش تشارك إبداعاتك - (اسأل والدك/ولي أمرك لو مش على السوشيال ميديا) - على @UniHertsArts باستخدام #CreateItShareIt #UHArtsatHome. هنحرص على مشاركة أي حاجة تبعتلنا!
+
+FR: lmzyed mn el-ma3lomat, www.flvsglobal.net/global-school/courses#highschool/488
+AR: لمزيد من المعلومات، www.flvsglobal.net/global-schoool/courses#highschool/488
+
+FR: 2 mosakel!! #1 7addad law el ma3adala eltarb3eya 3andha 2eqya 3ozma aw 2eqya soghr2a. w 2awel 7aga 2awel ma te7es el 2eqya de. w 2awel ma te7esha 2a2rab ta2reeb le 2a2rab rakm 3ashary. F(x)= -x² -6x - ...
+AR: ٢ مشاكل.!! #1 حدد إذا كانت المعادلة التربيعية لها قيمة عظمى أو قيمة صغرى. ثم أوجد هذه القيمة. مع التقريب لأقرب رقم عشري. F(x)= -x² -6x - 7 #2 افترض أن y = | x+a | +b، حيث a ≠ 0 و b ≠ 0. اشرح كيف تؤثر  ...
+
+FR: sudo apt-get update #t7meel 2awa2em elpackages men elrepositories
+AR: sudo apt-get update #تحميل قوائم الحزم من المستودعات
+
+FR: sudo lighty-enable-mod fastcgi-php #tamkeen elmodule bta3 Fastcgi elly hate3amel ma3a saf7at elPHP
+AR: sudo lighty-enable-mod fastcgi-php #تمكين وحدة Fastcgi التي ستتعامل مع صفحات PHP
+
+FR: sudo service lighttpd force-reload #restart elkhadma bta3 el Lighttpd
+AR: sudo service lighttpd force-reload #إعادة تشغيل خدمة Lighttpd
+
+FR: sudo chown www-data:www-data /var/www #taghyeer elownership bta3 eldirectory lel user w elgroup
+AR: sudo chown www-data:www-data /var/www #تغيير ملكية الدليل إلى المستخدم والمجموعة
+
+FR: sudo chmod 775 /var/www #edeh elpermission bta3 eldirectory da
+AR: sudo chmod 775 /var/www #إعطاء إذن الكتابة لهذا الدليل
+
+FR: sudo usermod -a -G www-data pi #edafa el user "Pi" lel group "www-data"
+AR: sudo usermod -a -G www-data pi #إضافة مستخدم "Pi" إلى مجموعة "www-data"
+
+FR: |sudo /etc/init.d/lighttpd restart #restart elkhadma bta3 el lighttpd|
+AR: |sudo /etc/init.d/lighttpd restart #إعادة تشغيل خدمة lighttpd|
+
+FR: gam3a kalifornia fe berkly 7at3mel el7adth elsanawy eltany beta3ha lltab3'at! https://biggive.berkeley.edu/ #CalBigGive #seethebiggerpicture
+AR: جامعة كاليفورنيا في بيركلي هتعمل الحدث السنوي التاني بتاعها للتبرعات! https://biggive.berkeley.edu/ #CalBigGive #seethebiggerpicture
+
+FR: #1 El-sayayyer el-elektroneya terga3 le-aktar men qarn
+AR: #1 السجاير الإلكترونية ترجع لأكتر من قرن
+
+FR: #2 Ba5ar el-sayayyer el-elektroneya mesh beyfadel zy do5an el-sayayyer el-3adyya
+AR: #2 بخار السجاير الإلكترونية مش بيفضل زي دخان السجاير العادية
+
+FR: #3 El-menkahat el-morkaza betzid naka7at les-sa2el el-sayayyer el-elektroneya.
+AR: #3 المنكهات المركزة بتضيف نكهات لسائل السجاير الإلكترونية.
+
+FR: #7 a7san wazefa fe amerika le3am 2013 7sb taqreer 2akbar elwelayat elmot7eda w el3alam.
+AR: #7 أفضل وظيفة في أمريكا لعام 2013 حسب تقرير أخبار الولايات المتحدة والعالم.
+
+FR: Lelmazeed men el-ma3lomat 3an el-feesheng, rega2' zyor mawke3na lel-2amn el-elktrony 3ala http://www.jmu.edu/computing/security/index.shtml#phish.
+AR: للمزيد من المعلومات عن الفيشينج، رجاءً قم بزيارة موقعنا للأمن الإلكتروني على http://www.jmu.edu/computing/security/index.shtml#phish.
+
+FR: #5. Batee7a anfagart bsbb el-esteekat
+AR: #5. بطيخة انفجرت بسبب الاستيكات
+
+FR: #4. Mar7al el-2amar magm3a
+AR: #4. مراحل القمر مجمعة
+
+FR: #3. Ksr el-zgaag bsr3a 10 mlyon freem fel thanya
+AR: #3. كسر الزجاج بسرعة 10 مليون فريم في الثانية
+
+FR: #2. El-swa2el ghyr el-nywtwonya
+AR: #2. السوائل غير النيوتونية
+
+FR: #1. 3nkbot el-msar3 by5'ood
+AR: #1. عنكبوت المصارع باصطاد
+
+FR: el3onsor men magmo3a remnant trust: #1502. "elta7rur, aw nase7a 3amalya lemellakeen el3abid elbritanyeen." maktoba men 2abl talmeez le granville sharp, t.s. wain beyemshi 3al khatawa awelaha ketabat s ...
+AR: العنصر من مجموعة ريمانت تراست: #1502. "التحرر، أو نصيحة عملية لملاك العبيد البريطانيين." مكتوبة من قبل تلميذ لجرانفيل شارب، تي. إس. وين بيمشي على خطى أولها كتابات شارب في السبعينات من القرن الثامن عشر ...
+
+FR: Kteer men fada27 el t7ares el jensy elly zahert men 3'eer 7arakat #metoo 7asalet fe amaken el 3aml. El 7araka de mesh bayen 3aleha ay 3alamat enha hat5tefy, w da m3naha en el 3omala men el jensen moht ...
+AR: كتير من فضايح التحرش الجنسي اللي ظهرت من خلال حركة #مي تو حصلت في أماكن العمل. الحركة دي مش باينة عليها أي علامات إنها هتختفي، وده معناه إن العمال من الجنسين محتاجين يطوروا نوع من آداب مكان العمل اللي ...
+
+FR: #ta2a_shamsia #mazr3a_shamsia #3alm_elta2a_elshamsia #mshar3_elmega wat #alwa7_shamsia #mshar3_shamsia_tjarbia
+AR: #طاقة_شمسية #مزرعة_شمسية #عالم_الطاقة_الشمسية #مشاريع_الميجاوات #ألواح_شمسية #مشاريع_شمسية_تجارية
+
+FR: #1 El gengzeel el taza
+AR: #1 الجنزبيل الطازة
+
+FR: #3 El aklat el ghania be 7amad el folic
+AR: #3 الأكلات الغنية بحمض الفوليك
+
+FR: #5 El falafel el barazili
+AR: #5 الفلفل البرازيلي
+
+FR: kzart men shahr el taghzia el watany, mawke3 el akadimeia eatright.org/resources/national-nutrition-month by7tawy 3la mqalat w wasfat w fedyohat w mwarid ta3leemia 3shan ynshrou rsalet el taghzia el s ...
+AR: كجزء من شهر التغذية الوطني، موقع الأكاديمية eatright.org/resources/national-nutrition-month بيحتوي على مقالات ووصفات وفيديوهات وموارد تعليمية عشان ينشروا رسالة التغذية السليمة ونمط الحياة الصحي بشكل ع ...
+
+FR: - Welgamahir za3lana gedan we 3amlat hashtag 3ala Twitter #eb3ad_al_alshikh_ya_waly_al3ahd_2 3ashan yatalebou be2eala Terky Al-Sheikh men mansabo kera2ees hay2et elreyada.
+AR: - والجماهير زعلانة جدا وعملت هاشتاج على تويتر #ابعاد_ال_الشيخ_ياولي_العهد_٢ عشان يطالبوا بإقالة تركي آل الشيخ من منصبه كرئيس هيئة الرياضة.
+
+FR: #3asha_mn_geer_mobile beyb3at resala basita bs gawya ll talaba w el 3a2ilat: gez2 mn koonk mowaten ragmi kways howa ennak t3raf emta takhod break mn el media w el technology 3shan ta2di w2t ma3 elly b ...
+AR: #عشا_من_غير_موبايل بيبعت رسالة بسيطة بس قوية للطلبة والعائلات: جزء من كونك مواطن رقمي كويس هو إنك تعرف امتى تاخد بريك من الميديا والتكنولوجيا عشان تقضي وقت مع اللي بتحبهم.
+
+FR: El rab6 ben el doros fi el fessl w el 7aya fi el beet asasy lama yeegi el amr l da3m el talaba fi ta3lem ezay ykoon 3andohom 3ala2a sa7ya ma3 el media. Swaa el 3a2ilat bet3azz el mehارات di, aw el tal ...
+AR: الرابط بين الدروس في الفصل والحياة في البيت أساسي لما ييجي الأمر لدعم الطلبة في تعلم إزاي يكون عندهم علاقة صحية مع الميديا. سواء العائلات بتعزز المهارات دي، أو الطلبة بيعلمّوا الكبار في حياتهم إزاي يح ...
+
+FR: Etfarag 3al magmo3a di mn el adawat w el anshita 3ashan tbda beha #3asha_mn_geer_mobile fi fesslk aw mojtama3 madresetak. W ebd2 el 7ekaya di bel resala el 7elwa di mn as7abna fi share3 samsem (kwayes ...
+AR: اتفرج على المجموعة دي من الأدوات والأنشطة عشان تبدأ بيها #عشا_من_غير_موبايل في فصلك أو مجتمع مدرستك. وابدأ الحكاية دي بالرسالة الحلوة دي من أصحابنا في شارع سمسم (كويسة لطلبة أي سن)!
+
+FR: 1. Est5dem el awraq di el mosleya w el monasba lkol el a3mar 3an #3asha_mn_geer_mobile kkhataf aw emtidad l doros el tawazon fi el media:
+AR: 1. استخدم الأوراق دي المسلية والمناسبة لكل الأعمار عن #عشا_من_غير_موبايل كخطاف أو امتداد لدروس التوازن في الميديا:
+
+FR: 2. Sharek el masader di ma3 3a2ilat el talaba 3shan tshagg3 #3asha_mn_geer_mobile:
+AR: 2. شارك المصادر دي مع عائلات الطلبة عشان تشجع #عشا_من_غير_موبايل:
+
+FR: - Wara2a nasa7 #3asha_mn_geer_mobile ll 3a2ilat
+AR: - ورقة نصايح #عشا_من_غير_موبايل للعائلات
+
+FR: - Magmo3a bedaya #3asha_mn_geer_mobile ll 3a2ilat (bel espani w el english): betdam 3alama saket el mobile w as2ela moslya w bedayat mo7adarat!
+AR: - مجموعة بداية #عشا_من_غير_موبايل للعائلات (بالإسباني والإنجليزي): بتضم علامة سلة الموبايل وأسئلة مسلية وبدايات محادثات!
+
+FR: 3. Khtet lyoom #3asha_mn_geer_mobile l mojtama3 madresetak:
+AR: 3. خطط ليوم #عشا_من_غير_موبايل لمجتمع مدرستك:
+
+FR: - Est5dem ta3leemat el poster el madrasi beta3 yom #3asha_mn_geer_mobile 3shan tbda el 7adas el mojtamai dah.
+AR: - استخدم تعليمات البوستر المدرسي بتاع يوم #عشا_من_غير_موبايل عشان تبدأ الحدث المجتمعي ده.
+
+FR: - 3ale2 el poster el madrasi beta3 yom #3asha_mn_geer_mobile 3shan te3lan 3an el 7adas.
+AR: - علق البوستر المدرسي بتاع يوم #عشا_من_غير_موبايل عشان تعلن عن الحدث.
+
+FR: ah, C++ betsme7 lel classes enaha te3eed ta3reef el operators el asaseya 3ashan aghradha el khassa. El meza dee betetesmaw 3ada "operator overloading": https://isocpp.org/wiki/faq/operator-overloading ...
+AR: اه، سي++ بتسمح للكلاسات انها تعيد تعريف الاوبريتورز الاساسية عشان اغراضها الخاصة. الميزة دي بتتسمى عادة "اوبريتور اوفرلودينج": https://isocpp.org/wiki/faq/operator-overloading#op-ov-benefits
+
+FR: #7amla_maden_bettanfas el 3alameya
+AR: #حملة_مدن_بتتنفس العالمية
+
+FR: Mo'assa el shabab men agl el na2l el 3am (Y4PT), elly ansha'etha el gam3eya el dawleya lel na2l el 3am (UITP), betda3o kol el atraf el mo3neya 7awal el 3alam enha tenzam le 7amlet #maden_bettanfas el  ...
+AR: مؤسسة الشباب من أجل النقل العام (Y4PT)، اللي أنشأتها الجمعية الدولية للنقل العام (UITP)، بتدعو كل الأطراف المعنية حول العالم إنها تنضم لحملة #مدن_بتتنفس العالمية (https://www.y4pt.org/projects/campaig ...
+
+FR: Ezay testadef 7amlet #maden_bettanfas el 3alameya fe madentak?
+AR: ازاي تستضيف حملة #مدن_بتتنفس العالمية في مدينتك؟
+
+FR: Estedafet 7amlet #maden_bettanfas el 3alameya fe madentak sahla gedan. Hay bs mas2alet erada men kol el atraf el mo3neya. Men fadlak 2are2 delyl el khotwat el gayya 3ashan te3raf el khotoot el 3areeda ...
+AR: استضافة حملة #مدن_بتتنفس العالمية في مدينتك سهلة جداً. هي بس مسألة إرادة من كل الأطراف المعنية. من فضلك اقرأ دليل الخطوات التالية عشان تعرف الخطوط العريضة.
+
+FR: Estemrar... meثال: MOV A, #25H // 7ml 25H fe A MOV R4, #62 // 7ml el2a2em el3ashary 62 fe R4. MOV DPTR, #4532H // DPTR=4532H.
+AR: استمرار... مثال: MOV A, #25H // تحميل 25H في A MOV R4, #62 // تحميل القيمة العشرية 62 في R4. MOV DPTR, #4532H // DPTR=4532H.
+
+FR: Estemrar... ADD A, R1 // edafa mo7twa elsegel 1 lel makdes ADDC A, #2 // edafa 2 lel makdes m3 el7aml SUBB A, R2 // ta7'yeen mo7twa elsegel 2 mn elmakdes
+AR: استمرار... ADD A, R1 // إضافة محتوى السجل 1 إلى المكدس ADDC A, #2 // إضافة 2 إلى المكدس مع الحمل SUBB A, R2 // طرح محتوى السجل 2 من المكدس
+
+FR: nashar fe 27 desember 2015, fe el-tasweer el-fotoghrafy we el-safar, we wasam be #el7ade2a_el-awropeya_ll-gasr, #2aryet_formozan_aboriginal_culture, #3etla, #manazer_6ab3eya, #gasr, #tasweer_fotoghraf ...
+AR: نُشر في 27 ديسمبر 2015، في التصوير الفوتوغرافي والسفر، ووسم بـ #الحديقة_الأوروبية_للقصر، #قرية_فورموزان_أبوريجينال_كولتشر، #عطلة، #مناظر_طبيعية، #قصر، #تصوير_فوتوغرافي، #تايوان، #سفر. احفظ الرابط الدا ...
+
+FR: fe yom #Womendsday2020 dah, 5alina nrga3 llml7ma l3zma ramaiana, bs bdl ma nrkz 3la lbtl rama, 5alina n7awl ndy msa7a lsh5sia 2al 2shohra w hi sorobanakha.
+AR: في يوم #Womendsday2020 ده، خلينا نرجع للملحمة العظيمة رامايانا، بس بدل ما نركز على البطل راما، خلينا نحاول ندي مساحة لشخصية أقل شهرة وهي سوروباناكا.
+
+FR: fe yom #Womendsday2020 dah, 5alina nrga3 lml7ma l3zma, bs bdl ma nrkz 3la lbtl rama, 5alina n7awl ndy msa7a lsh5sia 2al 2shohra w hi sorobanakha.
+AR: في يوم #Womendsday2020 ده، خلينا نرجع للملحمة العظيمة، بس بدل ما نركز على البطل راما، خلينا نحاول ندي مساحة لشخصية أقل شهرة وهي سوروباناكا.
+
+FR: nshar b2ed marwa14 fe 11 yunio, 2012 el sa3a 3:16 msa2 (el ejaba #1)
+AR: نشر بواسطة marwa14 في 11 يونيو، 2012 الساعة 3:16 مساءً (الإجابة #1)
+
+FR: - el qora2 beyrash7o #abtaal_kanadyeen ba3d ma el 2osra gabet 2a2ema kolha regala
+AR: - القراء بيرشحوا #أبطال_كنديين بعد ما القصة جابت قائمة كلها رجالة
+
+FR: mo2abelat tary5 shfehy m3 Barry Nakel, 1 October 2003. mo2abela U-0012. magmo3a bramj el tary5 el shfehy el ghnoby (#4007) fe magmo3a bramj el tary5 el shfehy el ghnoby, magmo3a el tary5 el ghnoby, ma ...
+AR: مقابلة تاريخ شفهي مع باري ناكيل، 1 أكتوبر 2003. مقابلة U-0012. مجموعة برنامج التاريخ الشفهي الجنوبي (#4007) في مجموعة برنامج التاريخ الشفهي الجنوبي، مجموعة التاريخ الجنوبي، مكتبة ويلسون، جامعة نورث كا ...
+
+FR: #14 بومَرا بانجالبووري
+AR: #14 بُومَرّا بانجالبووري
+
+FR: "Tahanena lelsandook elmen'7'i el'akhdar 3ala awel seyasa 6amou7a leih 3an elsha3'oub el'asleia, w elly betet2aked en el'an'7'6et elmen'7'eya betdi el'ehtemam elwageb lelsha3'oub el'asleia. Shokran le ...
+AR: "تهانينا للصندوق المناخي الأخضر على أول سياسة طموحة ليه عن الشعوب الأصلية، و اللي بتتأكد إن الأنشطة المناخية بتدي الاهتمام الواجب للشعوب الأصلية. شكرا ل@IWGIA على التعاون الممتاز اللي أدى لاعتماد السي ...
+
+FR: el b7th fe qa3eda byanat #DeceasedOnline lel maqaber
+AR: البحث في قاعدة بيانات #DeceasedOnline للمقابر
+
+FR: fhm e5tyarat a2arebak le asma2 el mwalede #genealogy https://wp.me/paZ3MX-72 3bar #AdoptionStoriesBlog
+AR: فهم اختيارات أقاربك لأسماء المواليد #genealogy https://wp.me/paZ3MX-72 عبر #AdoptionStoriesBlog
+
+FR: #ktab tlween | ktab tlween chans tha raber | ktab tlween onlain | sf7at ktab tlween | sf7at ktab tlween lltab3a | sor ktab tlween | ktb tlween llkbar | ktb tlween llatfal |
+AR: #كتاب تلوين | كتاب تلوين تشانس ذا رابر | كتاب تلوين أونلاين | صفحات كتاب تلوين | صفحات كتاب تلوين للطباعة | صور كتاب تلوين | كتب تلوين للكبار | كتب تلوين للأطفال |
+
+FR: fakra "elmdrs-elmbte3r" heya elfakra elly btd3m mjtma3 #elfsl_eldrasy_el3almy - e7na 3mlna mkan y2dr elmdrseen ysh3'lo feh m3 b3d 3shan ybnu shrakat 3almeia, we yktshfo tarak ltwse3 mnahgmhm mn 2'er e ...
+AR: فكرة "المدرّس-المبتكر" هي الفكرة اللي بتدعم مجتمع #الفصل_الدراسي_العالمي - إحنا عملنا مكان يقدر المدرسين يشتغلوا فيه مع بعض عشان يبنوا شراكات عالمية، ويكتشفوا طرق لتوسيع مناهجهم من خلال الاتصالات العا ...
+
+FR: - Thoghra el-tanfeed 3an ba3d fe Android #1 - CVE-2017-0781
+AR: - ثغرة التنفيذ عن بعد في أندرويد #1 - CVE-2017-0781
+
+FR: - Thoghra el-tanfeed 3an ba3d fe Android #2 - CVE-2017-0782
+AR: - ثغرة التنفيذ عن بعد في أندرويد #2 - CVE-2017-0782
+
+FR: 3eed 2elompos b2a 3eed kawmey mn sana 1937, laken nsh6a2 zy @Ms_EagleHeart bey2olu enoh "mheyn" wbedfa3 enoh yetasma #3eed_elsakan_alasleen_2018.
+AR: عيد كولومبوس بقى عيد قومي من سنة 1937، لكن نشطاء زي @Ms_EagleHeart بيقولوا إنه "مهين" وبيدفعوا إنه يتسمى #عيد_السكان_الأصليين_2018.
+
+FR: le2alaf elsnyn abl ma 2eetarofer 2elompos 3br elme7eet el2atlsy, kan fe mlayeen mn elnas 3ayshen 3ala el2ard ally htb2a 2amreeka. howa mkte2fsh ay 7aga. 2amreeka balad masro2a. #3eed_2elompos lazma ye ...
+AR: لآلاف السنين قبل ما كريستوفر كولومبوس يعبر المحيط الأطلسي، كان فيه ملايين من الناس عايشين على الأرض اللي هتبقى أمريكا. هو مكتشفش أي حاجة. أمريكا بلد مسروقة. #عيد_كولومبوس لازم يتسمى #عيد_السكان_الأصلي ...
+
+FR: law 6efl 3ndoh 9 sneen y2dar yefham 2en 2elompos kan majnoon 2ebada gma3ya w2en el2ard de kant bt2et elskan el2asleen - fant kman te2dar tefham kda #3eed_elsakan_alasleen_2018
+AR: لو طفل عنده 9 سنين يقدر يفهم إن كولومبوس كان مجنون إبادة جماعية وإن الأرض دي كانت بتاعة السكان الأصليين - فانت كمان تقدر تفهم كده #عيد_السكان_الأصليين_2018
+
+FR: #3loom_wetechnologia, #7osoba, #mogtama3, #7okoma (038/365)
+AR: #علوم_وتكنولوجيا، #حوسبة، #مجتمع، #حكومة (038/365)
+
+FR: est2sal elfs elr2wy bystlzm ezala fs mn elra2a jra7yan, fe 7alat sara7aan elra2a. 7gm we mwk3 elwerm fee elra2a by7add 3mlya est2sal elfs elr2wy. elhashtegat: #sara7aan_elra2a #est2sal_elra2a #est2sal ...
+AR: استئصال الفص الرئوي بيستلزم إزالة فص من الرئة جراحياً، في حالات سرطان الرئة. حجم وموقع الورم في الرئة بيحدد عملية استئصال الفص الرئوي. الهاشتاجات: #سرطان_الرئة #استئصال_الرئة #استئصال_الفص_الرئوي
+
+FR: - fitameen#fitameen elensan lelmazid mn eltafaseel.
+AR: - فيتامين#فيتامينات الإنسان لمزيد من التفاصيل.
+
+FR: el5atam el talatatashar lly fel sora fo2 (mi. 1-13, sk. #4n1-13) tam e9darhom ma bayn deisambr 1945 w 2april 1946 lel estekhlaas el3aam fe game3 men2et eli7telal elfaransi. 3ala ragm 2an el2akhtam kan ...
+AR: الختم التلاتاشر اللي في الصور فوق (مي. 1-13، سك. #4ن1-13) تم إصدارهم ما بين ديسمبر 1945 وأبريل 1946 للاستخدام العام في جميع أنحاء منطقة الاحتلال الفرنسي. على الرغم من أن الأختام كانت مقومة بالعملة الأ ...
+
+FR: 2aabl far2na Fred boss mn #edchatIE. da5alna el-mo2abelah w 2e7na mostawaatna fe estekhdam Twitter m5talef gedan, mn mafeesh khaales le7ad youmi. Sandra kant fakra en Twitter zy Facebook, bs dl2ety ta ...
+AR: قابل فريقنا فريد بوس من #edchatIE. دخلنا المقابلة وإحنا مستوياتنا في استخدام تويتر مختلفة جداً، من مفيش خالص لحد يومي. ساندرا كانت فاكرة إن تويتر زي فيسبوك، بس دلوقتي تحت إرشاد فريد، هي مقتنعة إن تويت ...
+
+FR: منشورات 2019 اللي استخدمت بيانات ساباب2 قائمة ب12 ورقة بحثية اتنشرت في 2019 واستخدمت بيانات ساباب2 متاحة على http://sabap2.birdmap.africa/media/bibliography#pgcontent.
+AR: منشورات 2019 اللي استخدمت بيانات ساباب 2 قائمة ب12 ورقة بحثية اتنشرت في 2019 واستخدمت بيانات ساباب 2 متاحة على http://sabap2.birdmap.africa/media/bibliography#pgcontent.
+
+FR: el khadmat el motahayza lmoshahda byanat gawda el hawa el m5tara elly tm jm3ha mn ajhaza el morakaba el kharegyia fe gam3 an7a' el welayat el met7eda, ezhab le: [http://www.epa.gov/airdata/] jdawel ns ...
+AR: الخدمات المتاحةلمشاهدة بيانات جودة الهواء المختارة اللي تم جمعها من أجهزة المراقبة الخارجية في جميع أنحاء الولايات المتحدة، اذهب إلى: [http://www.epa.gov/airdata/] جداول نسبة المخاطر لمقاطعات نيو جيرس ...
+
+FR: Ho2o2 el ne7'r © 2005-2008 le game3a Washington. Masmo7 be-estekhna el mawad de kolha aw ghez' menha lel 2aghrad el ta3leemya we el ghyr tejareya beshrot el 3teraf bel masdar. El mantag dah et7aqq be- ...
+AR: حقوق النشر © 2005-2008 لجامعة واشنطن. مسموح بإستخدام المواد دى كلها أو جزء منها للأغراض التعليمية والغير تجارية بشرط الإعتراف بالمصدر. المنتج ده إتطور بدعم من المعهد القومى للإعاقة وإعادة التأهيل فى و ...
+
+FR: - تويت #توراه معانا! (كوفي شوب رابي دوت كوم)
+AR: - تغريد #توراة إلى الأعلى معنا! (كوفي شوب رابي دوت كوم)
+
+FR: tartib sha3beyyet kelma 'm3ahda' fe tekrar el kelma el montoqa: #2015
+AR: ترتيب شعبية كلمة 'معاهدة' في تكرار الكلمة المنطوقة: #2015
+
+FR: tartib sha3beyyet kelma 'm3ahda' fe tekrar el esm: #819
+AR: ترتيب شعبية كلمة 'معاهدة' في تكرار الأسماء: #819
+
+FR: Te2dar te2ra el manshoor kamil 3la el modawana hena: https://www.blog.google/products/maps/welcome-outer-space-view/ w te5od jowla efteradya fe ma7'ta el fada2 el dawlyah hena fe Google Street View: h ...
+AR: تقدر تقرا المنشور كامل على المدونة هنا: https://www.blog.google/products/maps/welcome-outer-space-view/ وتاخد جولة افتراضية في محطة الفضاء الدولية هنا في جوجل ستريت فيو: https://www.google.com/streetv ...
+
+FR: Tam el nashr b2es pohnpei397 fe 19 yunyo 2013 fe 12:46 s (ejaaba #1)
+AR: تم النشر بواسطة pohnpei397 في 19 يونيو 2013 في 12:46 ص (إجابة #1)
+
+FR: Tam el nashr b2es kipling2448 fe 19 yunyo 2013 fe 1:17 s (ejaaba #2)
+AR: تم النشر بواسطة kipling2448 في 19 يونيو 2013 في 1:17 ص (إجابة #2)
+
+FR: #1 derasa gdedah bt2ol en asloob el7ayah elnata2 bey2all 5atar el2esabah be mrad elzahaymar fe ay 3omor 18-04-2012, 05:23 msa2an
+AR: #1 دراسة جديدة بتقول إن أسلوب الحياة النشط بيقلل خطر الإصابة بمرض الزهايمر في أي عمر 18-04-2012، 05:23 مساءً
+
+FR: 2ara2 aktar: http://www.foxnews.com/health/2012/04/18/active-lifestyle-cuts-risk-alzheimers-any-age-study-finds/#ixzz1sQgd8r2K
+AR: اقرأ أكتر: http://www.foxnews.com/health/2012/04/18/active-lifestyle-cuts-risk-alzheimers-any-age-study-finds/#ixzz1sQgd8r2K
+
+FR: me3'yar el tarmeez PKCS#8/X.509 llkhas/el 3am
+AR: معايير الترميز PKCS#8/X.509 للخاص/العام
+
+FR: - 6 Mars 2014 1:04 m, elmageld 343, #6175
+AR: - 6 مارس 2014 1:04 م، المجلد 343، #6175
+
+FR: w-bokra, ehna mestadefeen mo7adatha ma3a qanat el-ta2 el3an elwad3 el7aly le3lm elmanakh weta2thyratoh, wel3aml elly ehna ben3amloh 3ashan n3mel far2. est5dem el-hashtag #ActOnClimate 3ashan tes2al as ...
+AR: وبكرة، إحنا مستضيفين محادثة مع قناة الطقس عن الوضع الحالي لعلم المناخ وتأثيراته، والعمل اللي إحنا بنعمله عشان نعمل فرق. استخدم الهاشتاج #ActOnClimate عشان تسأل أسئلة وتنضم للمحادثة مع المشاركين دول عن ...
+
+FR: Share el-story de 3ala Facebook 3ashan ted5ol fe mosaba2a #FeedsyTrivia beta3etna.
+AR: شارك القصة دي على فيسبوك عشان تدخل في مسابقة #FeedsyTrivia بتاعتنا.
+
+FR: 2alek mn elno3'at elmo7'atara bel2n9erad? 2a2ra elmosahmeen dol, we sharek afkarak b2estekhdam elhashtagat #7'od3_el3ag #ensoo_el7'etan aw #elno3'at_elmo7'atara_bel2n9erad 3ala Twitter aw Instagram.
+AR: قلقان من الأنواع المهددة بالانقراض؟ اقرا المساهمين دول، وشارك أفكارك باستخدام الهاشتاجات #حظر_العاج #انقذوا_الحيتان أو #الأنواع_المهددة_بالانقراض على تويتر أو انستجرام.
+
+FR: #78: Nikolaus Otto (1832-1891)
+AR: #٧٨: نيكولاوس أوتو (١٨٣٢-١٨٩١)
+
+FR: ethhab ela #79: el2ekhwan Wright
+AR: إذهب إلى #٧٩: الأخوان رايت
+
+FR: أهلين! مبسوطة جداً إني هنا وإننا هنشتغل مع بعض خلال التلات أسابيع الجايين! متحمسة إني أشارك اللي اتعلمته في شغفي اللي بقاله 30 سنة بكتب الأطفال، فشكراً ليكم واهلاً بيكم في دورة توضيح كتب الأطفال! بتمن ...
+AR: أهلا! مبسوطة جداً إنك هنا وإننا هنشتغل سوا خلال التلات أسابيع الجايين! متحمسة إني أشارك اللي اتعلمته في شغفي اللي بقاله تلاتين سنة بكتب الأطفال، فشكراً ليكم واهلاً بيكم في دورة توضيح كتب الأطفال! بتمن ...
+
+FR: 3la Twitter, el hashtag #notatarget kan 2a2el lel tatbeeq 3ala el madares zy el mostashfayat, fe w2t ma kan el Assad w Putin bey6arabo kol el daroreyat fe el madan elly betetdarrab.
+AR: على تويتر، الهاشتاج #notatarget كان قابل للتطبيق على المدارس زي المستشفيات، في وقت ما كان الأسد وبوتين بيضربوا كل الضروريات في المدن اللي بتتضرب.
+
+FR: Lelet 3eed el-Fes7 (A, B, G) #41C
+AR: ليلة عيد الفصح (أ، ب، ج) #41C
+
+FR: Zay ma Arba3a2 el-Ramad byday tabe3 el-tawba lel-soom el-kbeer, keda lelet el-3eed betdi tabe3 el-e7tifal bebedaya el-3eed. Garayat w-ta2oos el-lela di bettfham a7san fel-mogtama3at elly betr7eb bel-a ...
+AR: زي ما أربعاء الرماد بيدي طابع التوبة لكل الصوم الكبير، كده ليلة العيد بتدي طابع الاحتفال ببداية العيد. قراءات وطقوس الليلة دي بتتفهم أحسن في المجتمعات اللي بترحب بالأعضاء الجدد. بالنسبة للموسيقى، شوف  ...
+
+FR: by2adem el qesm da as2ela lel monagashet lel mo7adarat el mokhtara aydein, yerjaa ersal ejabat el gom3a 3an el so2al 1 we 2 eleena 3an tareeq el barid elektrony belo5oos sa3a 5 masha2 el 3asr etnen fe ...
+AR: يقدم هذا القسم أسئلة للنقاش للمحاضرات المختارة أيضًا، يرجى إرسال إجابات المجموعة عن السؤالين 1 و2 إلينا عبر البريد الإلكتروني بحلول الساعة 5 مساءً تكنولوجيا المعلومات والعولمة. أسئلة مناقشة مجموعة cem ...
+
+FR: ette5 edra2! etasal be senatouratak w momatheleek 3ashan to2af el qanoun dah. sharek tejarobtek el shakhseya fe el estemta3 bel anhara elly masharee el tareka el kahromaya betewafarr feeh tafek 7arfey ...
+AR: اتخذ إجراء! اتصل بسناتوراتك وممثليك عشان توقف القانون ده. شارك تجربتك الشخصية في الاستمتاع بالأنهار اللي مشاريع الطاقة الكهرومائية بتوفر فيها تدفق ترفيهي. اطلب منهم يعارضوا أي قانون هيضعف قدرة الناس ع ...
+
+FR: el-seen-bor2ma-el-hend: 3amelya sreya A, el-fawj 124 men sal7 el-fersan (quwa mars) fe ma3raka nam-bak-kha, men 28 yanayer 1945 lel 2 febrayer 1945, khilal 7amlet bor2ma el-wosta, tajarob shakhsy le2a ...
+AR: الصين-بورما-الهند: عملية سرية أ، الفوج 124 من سلاح الفرسان (قوة مارس) في معركة نام-باك-خا، من 28 يناير 1945 إلى 2 فبراير 1945، خلال حملة بورما الوسطى، تجربة شخصية لقائد السرية، الرائد ويليام أ. #جونتر ...
+
+FR: #ma2al #mawdoo3 #mo7tawen
+AR: #مقال #موضوع #مواطن
+
+FR: el-wamada zahert el-sa3a 4:07 saba7an betawkeet greenwich (12:07 saba7an betawkeet sharq el-welayat el-mota7eda) wmaktesh aktr men thanya w nos, 7sb ma 2al 3alem el-felaak bob king fee taghteetoh fee  ...
+AR: الومضة ظهرت الساعة 4:07 صباحاً بتوقيت جرينتش (12:07 صباحاً بتوقيت شرق الولايات المتحدة) ومكثتش أكتر من ثانية ونص، حسب ما قال عالم الفلك بوب كينج في تغطيته في موقع "سكاي آند تيليسكوب". التصادم لسه محتا ...
+
+FR: sowraten le-kawkab #el-moshtery fee bdayet yoom 7 awgoost 2019 ma3 el-wamada ally sawterha. el-sora 3ala el-yasar betbeen lahza el-tasadem el-sa3a 4:07 betawkeet greenwich. wel-sora 3ala el-yameen hey ...
+AR: "اتوسعت من نقطة صغيرة إلى نقطة أكبر شوية قبل ما تختفي - دي علامات مميزة لتصادم محتمل بناءً على أحداث سابقة شفناها على كوكب المشتري"، حسب ما لاحظ كينج.
+
+FR: - El7osool 3al la3betak: afkar 3azema leldamj tasmeem el2al3ab fe manhagak #blackfootETC - 2012
+AR: - الحصول على لعبتك: أفكار عظيمة لدمج تصميم الألعاب في منهجك #blackfootETC - 2012
+
+FR: Ya nhar abyad! Ana msh 2adr asada2 elly by7sl fe el 3alam da! Ba2a el erhab ba2a zahra 3alamya, ldaraga en Amin 3am mnzmat el t3awn el eslamy nfso bytklm 3ano. El kalam da kan fe montdy shbab el 3alam ...
+AR: يا نهار أبيض! أنا مش قادر أصدق اللي بيحصل في العالم ده! بقى الإرهاب بقى ظاهرة عالمية، لدرجة إن أمين عام منظمة التعاون الإسلامي نفسه بيتكلم عنه. الكلام ده كان في منتدى شباب العالم اللي حصل في شرم الشيخ ...
+
+FR: markaz Kingston ll3oloom el-se7ya howa wa7ed men 23 mostashfa2 ba7'y fe Ontario w elly byesahmo fe ge3l el-mo7'ata3 akthar
+AR: مركز كينجستون للعلوم الصحية هو واحد من 23 مستشفى بحثي في أونتاريو واللي بيساهموا في جعل المقاطعة أكثر صحة وثراء وذكاء. ابحث عن مشاركات أخرى في سلسلة RESEARCH SPOTLIGHT على مدونتنا Healthier, Wealthier ...
+
+FR: mb2drsh n5fd btalet el shabab 3n tary2 el zera3a mn 3'eer ma ndyhom el tadreeb el talab. #armya 29: 5
+AR: مبقدرش نخفض بطالة الشباب عن طريق الزراعة من غير ما نديلهم التدريب المطلوب. #أرميا 29: 5
+
+FR: | saf7et elmawared 3abr elenternet #4628|
+AR: | صفحة الموارد عبر الإنترنت #4628|
+
+FR: Eltwasel been elzo3'ayn #2
+AR: التواصل بين الزوجين #2
+
+FR: يحتوي استدعاء سرير جيني ليند على 8 صور، بما في ذلك صورة سرير الأطفال المستدعى، سرير جيني ليند، استدعاء سرير جيني ليند جميل سرير جيني للأطفال لغرفة الأطفال أفكار جميلة سرير جيني الأبيض دافنشي. استدعاء  ...
+AR: يحتوي استدعاء سرير جيني ليند على 8 صور، بما في ذلك صورة سرير الأطفال المستدعى، سرير جيني ليند، استدعاء سرير جيني ليند جميل سرير جيني للأطفال لغرفة الأطفال أفكار جميلة سرير جيني الأبيض دافنشي. استدعاء  ...
+
+FR: Law 3ayez tetdarab 3ala est5dam a, an, and the, edfas 3ala el link dah: http://a4esl.org/q/h/grammar.html#ART
+AR: لو عايز تتدرب على استخدام a, an, and the، اضغط على اللينك ده: http://a4esl.org/q/h/grammar.html#ART
+
+FR: #1. 2ot'ar el 3'enawat elly 3ayez teddedhom lel 3alama el mar'g3'eya
+AR: #1. اختار العناوين اللي عايز تضيفها للعلامة المرجعية
+
+FR: #2. ro7 le 3'enawenak men 2'or'3 el 3alama el mar'g3'eya
+AR: #2. روح لعناوينك من خلال العلامة المرجعية
+
+FR: el 2wza w qawanen Newton 1. Tahdeed el 3laqa byn 2wza el e7tekak el sakn m3lomat aktar ##10. El dwan howa 7wl m7wr dwan. El mas2la 16 rsm el gesm el 7orr yzher adna7 F1 F2 N el mas2la 16 m3adlat el 2w ...
+AR: القوى وقوانين نيوتن 1. تحديد العلاقة بين قوة الاحتكاك الساكن معلومات أكتر ##10. الدوران هو حول محور دوران. المسألة 16 رسم الجسم الحر يظهر أدناه F1 F2 N المسألة 16 معادلات القوة بتاعتنا هي كالتالي.
+
+FR: #X-Y-Z. ya3ny ramz el geneh (#), w ba3do ra2m sa7e7 bym2el 3edad el genehat (X), w ba3d keda shorta, w ra2m sa7e7 bym2el 3edad el shalnen (Y) w ba3d keda shorta w ra2m sa7e7 bym2el 3edad el bns (Z). m ...
+AR: #X-Y-Z. يعني رمز الجنيه (#)، و بعده رقم صحيح بيمثل عدد الجنيهات (X)، و بعد كده شرطة، و رقم صحيح بيمثل عدد الشلن (Y) و بعد كده شرطة و رقم صحيح بيمثل عدد البنس (Z). مضمون ان Y < 20 و Z < 12.
+
+FR: 1 2 #1-1-1 #1-1-1
+AR: 1 2 #1-1-1 #1-1-1
+
+FR: #2-2-2
+AR: #2-2-2
+
+FR: 1 3 #3-9-8 #1-18-11 #17-19-10
+AR: 1 3 #3-9-8 #1-18-11 #17-19-10
+
+FR: Share elstory de belhashtag #3emala_elatfal
+AR: شارك القصة دي بالهاشتاج #عمالة_الأطفال
+
+FR: e3lan: yom el-7ad 28 febrayer el-sa3a 9 bel-layl be-tawqeet sharq el-welayat el-mot7eda, #ohiogtchat hat3mel moraja3a le-shoghl Ian 3an el-tamayoz 3ala Twitter. lelmazeed men el-ma3lomat, etba3 @jeff_ ...
+AR: إعلان: يوم الأحد 28 فبراير الساعة 9 مساءً بتوقيت شرق الولايات المتحدة، #ohiogtchat هتعمل مراجعة لشغل إيان عن التمايز على تويتر. للمزيد من المعلومات، اتبع @jeff_shoemaker و @HeatherCachat، أو زور موقعن ...
+
+FR: - #4: 25 etegah ta3leemy l-sena 2018 - 26 desember 2018
+AR: - #4: 25 اتجاه تعليمي لسنة 2018 - 26 ديسمبر 2018
+
+FR: brofail mowazein heya elms7 elgyology elamrekeia. elms7 elgyology elamrekeia, www.usgs.gov/staff-profiles/jayne-belnap?qt-staff_profile_science_products=0#qt-staff_profile_science_products.
+AR: بروفايل موظفي هيئة المسح الجيولوجي الأمريكية. هيئة المسح الجيولوجي الأمريكية، www.usgs.gov/staff-profiles/jayne-belnap?qt-staff_profile_science_products=0#qt-staff_profile_science_products.
+
+FR: Tajroba PALISADE: El montada el broteeny el mostakhlass mn el fool el soodany AR101 zwad kemya broteen elly et7ammalah el atfal wel morahekeen elly 3andohom 7assaasya shadeeda mn el fool el soodany fe ...
+AR: تجربة PALISADE: المنتج البروتيني المستخلص من الفول السوداني AR101 زود كمية البروتين اللي اتحملها الأطفال والمراهقين اللي عندهم حساسية شديدة من الفول السوداني في التجربة، مقارنة بواحد من كل 25 من المجم ...
+
+FR: Ketaba resala doktorah rakheesa, seera zaty, mawadee3 el-ma2al el-jedali el-sha3bya, wazaayef ketaba el-ma2al men el-beet, mosahama fe tasmem el-resala. el-ma2al el-jedali bey7taj mennak ennak te2arre ...
+AR: كتابة رسالة دكتوراه رخيصة، سيرة ذاتية، مواضيع المقال الجدلي الشعبية، وظائف كتابة المقال من البيت، مساعدة في تصميم الرسالة. المقال الجدلي بيحتاج منك إنك تقرر موضوع وتاخد موقف منه. هتحتاج تدعم وجهة نظرك ...
+
+FR: ta3allam elenglezy > doros w tamareen englezy > ekhtibaar englezy #69498: elmodaara3 elbaseet aw elmostamir
+AR: تعلم الإنجليزية > دروس وتمارين إنجليزية > اختبار إنجليزي #69498: المضارع البسيط أو المستمر
+
+FR: - 20 March howa el youm el 3alami lel sa7a el lofmyia. Wazaret el sa7a w khidmat kebar el sen fe Missouri, maktab el sa7a el lofmyia beyefaker el nas en taws el asnan momken yetafada. Shrab mayya mofl ...
+AR: - 20 مارس هو اليوم العالمي للصحة اللفمية. وزارة الصحة وخدمات كبار السن في ميسوري، مكتب الصحة اللفمية بيفكر الناس إن تسوس الأسنان ممكن يتفادى. شرب مياه مفلورة، وتنظيف الأسنان مرتين في اليوم بمعجون أسنا ...
+
+FR: kalma elsr lltsegel: k99Y&4#n
+AR: كلمة السر للتسجيل: k99Y&4#n
+
+FR: Ya salaam ya salaam, da el-e3lan?! Bosso ya gama3a, elnaharda wana ba2allib fi Instagram, la2eet moda gedida magnoona khales esmaha #Glassnails aw el-azafr elzagaagya. 7aga keda mesh tabi3ya! El moda  ...
+AR: يا سلام يا سلام، ده الإعلان؟! بصوا يا جماعة، النهاردة وأنا بقلّب في إنستجرام، لاقيت موضة جديدة مجنونة خالص اسمها #Glassnails أو الأظافر الزجاجية. حاجة كده مش طبيعية! الموضة دي ابتدت في كوريا، واختصاصي ...
+
+FR: Ezzay tela2y nsebeya mw2wya mn el en7eraf el ma3yari w el mota7awel: ay nsebeya mw2wya mn el w2t elly been remyat el la3eb elly been 30 w 34 sana? el en7eraf el ma3yari 0 w el mota7awel 1, bas el tawz ...
+AR: ازاي تلاقي نسبة مئوية من الانحراف المعياري والمتوسط: ايه النسبة المئوية من الوقت اللي بين رميات اللاعب اللي بين 30 و 34 ثانية؟ الانحراف المعياري 0 والمتوسط 1، بس التوزيع الطبيعي للوقت المعطى في الجدول ...
+
+FR: | اقتباس #1
+AR: | اقتباس #1
+
+FR: | اقتباس #2
+AR: | اقتباس #2
+
+FR: | اقتباس #3
+AR: | اقتباس #3
+
+FR: - Animal Diversity.org. 7'ot el-sai. http://animaldiversity.org/accounts/Balaenoptera_borealis/#behavior tem el-dokhol fe 11/3/2016
+AR: - Animal Diversity.org. حوت الساي. http://animaldiversity.org/accounts/Balaenoptera_borealis/#behavior تم الدخول في 11/3/2016
+
+FR: duglas DC-3 trans world airlines, aw2et el talateenat, rod #309 / 1:144 teyarat 7aditha
+AR: دوجلاس دي سي-3 ترانز ورلد ايرلاينز، أواخر التلاتيناترودن #309 / 1:144 طيارات حديثة
+
+FR: #1 - alsw2a2a fee maya 3om2aha le7ad almu7awer aw aktar. dokhol almaya lmu7amel al3agla hekhally tettalawweth belzeyt;
+AR: #1 - السواقة في مية عمقها لحد المحور أو أكتر. دخول المية لمحمل العجلة هيخليها تتلوث بالزيت؛
+
+FR: #2 - alsw2a2a almustamera 3ala 6oroo2 sa2ya hta2ther besor3a 3ala mu7amel 3aglatak;
+AR: #2 - السواقة المستمرة على طرق سيئة هتأثر بسرعة على محامل عجلاتك؛
+
+FR: #3 - 3arbetak m7amla zyada. law 3arbetak dayman m7amla zyada, hte7tag testabdil mu7amel al3aglat beta3tak beshkel motakerr;
+AR: #3 - عربيتك محملة زيادة. لو عربيتك دايماً محملة زيادة، هتحتاج تستبدل محامل العجلات بتاعتك بشكل متكرر؛
+
+FR: #4 - altrkyb alghalat aw mu7amel 3aglat rady2a algoda htesabab kamen ta2akel mubaker.
+AR: #4 - التركيب الغلط أو محامل عجلات رديئة الجودة هتسبب كمان تآكل مبكر.
+
+FR: al3alama #1 - aswat
+AR: العلامة #1 - أصوات
+
+FR: al3alama #2 - rja2 fel 3agla al2yeda
+AR: العلامة #2 - رجّة في عجلة القيادة
+
+FR: al3alama #3 - 3atl fee netham mna3 2ngl2q almkab7
+AR: العلامة #3 - عطل في نظام منع انغلاق المكابح
+
+FR: al3alama #4 - shadd janeby 3'eer tabee3y
+AR: العلامة #4 - شد جانبي غير طبيعي
+
+FR: elkshf elmaley: '2ojrt haza eldrasa btmwyl mn elmosasa elwatanya ll3oloum (mn7a raqm #0920837). wlm ykn llm'mwlyen '2ay dwr fe tswyr eldrasa '2aw gma3 elbeyanat wte7lylh'a '2aw '2tkhaz qrar elnshr '2a ...
+AR: الكشف المالي: أجريت هذه الدراسة بتمويل من المؤسسة الوطنية للعلوم (منحة رقم #0920837). ولم يكن للممولين أي دور في تصميم الدراسة أو جمع البيانات وتحليلها أو اتخاذ قرار النشر أو إعداد المخطوطة.
+
+FR: Nsaay7 lmo3almeen elmosiqa - #4 - 2owa2ed elfasl
+AR: نصايح لمعلمي الموسيقى - #4 - قواعد الفصل
+
+FR: Nsa7a mo3alem elmosiqa #4 - #2awa2ed_elfasl:
+AR: نصيحة معلم الموسيقى #4 - #قواعد_الفصل:
+
+FR: (Ma3a eltalaba el2asghar sena, momken te7taj towda7 lohom ma3na "fooran". El2awa2 da kwayes le2enno law taleb bey3mel 7aga mesh monasba, bas mesh 2ed el2awa2ed sar7an, kol elly 3aleek howa ennak te2ol ...
+AR: (مع الطلبة الأصغر سناً، ممكن تحتاج توضح لهم معنى "فورًا". القاعدة دي كويسة لأن لو طالب بيعمل حاجة مش مناسبة، لكن مش ضد القواعد صراحةً، كل اللي عليك هو إنك تقوله يعمل إيه، ولو معملش اللي قولته فوراً، ي ...
+
+FR: (Ma3a eltalaba el2a2al t7addy, el2awa2 da momken yeleghi el7aga lel2awa2 #4.)
+AR: (مع الطلبة الأقل تحدياً، القاعدة دي ممكن تلغي الحاجة للقاعدة رقم 4.)
+
+FR: Talaba elthanaweya momken mayekonosh me7tageen el2awa2 #2 aw #4. Ma3a eltalaba el2akthar taqaddom w el2a2al t7addy fel selook, momken te7taj bas el2awa2 #5.
+AR: طلبة الثانوية ممكن ميكونوش محتاجين القاعدة رقم 2 أو 4. مع الطلبة الأكثر تقدماً والأقل تحدياً في السلوك، ممكن تحتاج بس القاعدة رقم 5.
+
+FR: #amunt_valencia #OsasunaValencia #awsasona_falencia #CORVCF #ADNVCF
+AR: #أمونت_فالنسيا #OsasunaValencia #أوساسونا_فالنسيا #CORVCF #ADNVCF
+
+FR: الجرس ده فيه 5 نوتات، FGA#D, و مضبوط ع النغمة الأساسية في الصين – اللي بتعتبر أقدم و أعظم نغمة. مضبوط ع سلم خماسي صيني، مرتب بالترتيب ده: فا، صو، لا، دو، ري. الخمس نوتات دول مرتبطين بالخمس فضائل المهم ...
+AR: الجرس ده فيه 5 نوتات، إف جي إيه سي دي، ومظبوط على النغمة الأساسية في الصين – اللي بتعتبر أقدم وأعظم نغمة. مظبوط على سلم خماسي صيني، مرتب بالترتيب ده: فا، صو، لا، دو، ري. الخمس نوتات دول مرتبطين بالخمس ...
+
+FR: #201-124 shar3 sydny
+AR: #201-124 شارع سيدني
+
+FR: El lamba de masno3a men mycelium (f6r) w khaashab, etzar3o be3'ana fe ma3melna. Ma3a nenela efanova 2edna el 18 shahr elly fatoh fe tatewer mada morakeba gededa 2estekhdama makhlefat khaashab akhdar e ...
+AR: اللمبة دي مصنوعة من ميسيليوم (فطر) وخشب، اتزرعوا بعناية في معملنا. مع نينيلا إيفانوفا قضينا الـ18 شهر اللي فاتوا في تطوير مادة مركبة جديدة باستخدام مخلفات خشب أخضر اتربطت مع ميسيليوم. الشغل التجريبي د ...
+
+FR: Ma3'radna el tany fe somerset house @designfrontiers heybda elnaharda. Ehna hen3'rad ta3awona ma3 nenela efanova; mycelium + timber fe7n ehna benestekhdam el f6r 3ashan nerabet el khaashab w ne3mel 2a ...
+AR: معرضنا التاني في سومرست هاوس @designfrontiers هيبدأ النهاردة. إحنا هنعرض تعاوننا مع نينيلا إيفانوفا؛ Mycelium + Timber حيث إحنا بنستخدم الفطر عشان نربط الخشب ونعمل أشياء قابلة للتشكيل وخفيفة الوزن وبت ...
+
+FR: ta3 el-le2a el-3arady fe esbaña. el-fasl el-awal men moga3'amarat Gerard w Olodara met7'ad delwa2ty l-be3' fel-ketab el-elektronay 3ala mawke3 Sportola. "El-raya el-feel wel-makaaw" tetragam rasmyan l ...
+AR: تم إصدار "اللقاء العرضي" في إسبانيا. الفصل الأول من مغامرات جيرارد وأولودارا متاح الآن للبيع ككتاب إلكتروني على موقع سبورتولا. تم ترجمة "الراية الفيل والمكاو" رسميًا إلى أربع لغات حول العالم! #EaMB
+
+FR: bywaseet sanjeetmanna fe 19 Aghst, 2012 el sa3a 11:55 am (egaaba #1)
+AR: بواسطة sanjeetmanna في 19 أغسطس، 2012 الساعة 11:55 ص (إجابة #1)
+
+FR: bywaseet sanjeetmanna fe 19 Aghst, 2012 el sa3a 5:00 pm (egaaba #2)
+AR: بواسطة sanjeetmanna في 19 أغسطس، 2012 الساعة 5:00 م (إجابة #2)
+
+FR: #include <<fcntl.h>> /* ta3reef thwabet AT_* */
+AR: #include <<fcntl.h>> /* تعريف ثوابت AT_* */
+
+FR: alloon #95e846 betkoon mn 149 gza2 a7mar, w232 gza2 akhdar, w70 gza2 azra2. alnseb almywia l2l-qanat allonya di hi 58.4% a7mar, w91.0% akhdar, w27.5% azra2. t7'yeel alloon alsadaasy dah l HSL bydi zaw ...
+AR: اللون #95e846 بيتكون من 149 جزء أحمر، و232 جزء أخضر، و70 جزء أزرق. النسب المئوية للقنوات اللونية دي هي 58.4% أحمر، و91.0% أخضر، و27.5% أزرق. تحويل اللون السداسي ده لـ HSL بيدي زاوية لون 91 درجة، وكمان ...
+
+FR: Kan awel mashroo3 mehny lel-magmo3a bera3aya el-2akademeya el-wataneya lel-3oloom (NAS) w el-gaw el-gawwy lel-jaysh (AAF). Fee 3aqd 3am 1938 be-3onwan "Mashroo3 GALCIT #1", kollfet el-magmo3a be-tawfe ...
+AR: كان أول مشروع مهني للمجموعة برعاية الأكاديمية الوطنية للعلوم (NAS) والقوات الجوية للجيش (AAF). في عقد عام 1938 بعنوان "مشروع جالست #1"، كُلفت المجموعة بتوفير بحث في أنظمة الصواريخ للدفع المساعد للطائر ...
+
+FR: 3ashan tesma3 adaeey le "Madam Sosostors" men "Elard El Yebab" le T. S. Elliot, estakhdem el mashghal elly ta7t. Ehna henrag3 le Elard El Yebab tany lama April, shahr el sha3'r el kawmey (#npm2018), y ...
+AR: عشان تسمع أدائي لـ"مدام سوسوسترس" من "الأرض اليباب" لـ تي. إس. إليوت، استخدم المشغل اللي تحت. إحنا هنرجع للأرض اليباب تاني لما أبريل، شهر الشعر القومي (#npm2018)، يستمر، لكن البوست الجاي بتاعنا هيكون  ...
+
+FR: bal2dda lmsahda elenfjar elshmse fe elwa2t el7a2y, elmsahdyn y2dro ys2lo 3lm2a elflk fe slwh 3la twytr, b2st5dam elhashatg #Sloohflare, 2na2 elbth. Etfarag 3la elbth elmbashr hna, 2bt2a2 mn elsa3a 1:0 ...
+AR: بالإضافة لمشاهدة الانفجار الشمسي في الوقت الحقيقي، المشاهدين يقدروا يسألوا علماء الفلك في سلوه على تويتر، باستخدام الهاشتاج #Sloohflare، أثناء البث. اتفرج على البث المباشر هنا، ابتداء من الساعة 1:00 ع ...
+
+FR: Elmagala #12-21359: "T7leel el-DNA le ensan 7adith awely men kahf Tianyuan, elseen" by Kyawmy Foo w 2akheron.
+AR: المقالة #12-21359: "تحليل الدي إن إيه لإنسان حديث أولي من كهف تيانيوان، الصين" بواسطة كياومي فو وآخرون.
+
+FR: Etfarag 3la #TechfugeesLIVE fo2.
+AR: اتفرج على #TechfugeesLIVE فوق.
+
+FR: |el3nwan|knewai #472 - leh ketab mormon beygeb sera elsyof elmon7nya? (mosia 9:16)|
+AR: |العنوان|كنوواي #472 - ليه كتاب مورمون بيجيب سيرة السيوف المنحنية؟ (موسيا 9:16)|
+
+FR: el-maraje3: Van der Krogt (el-mujallad el-thani) #5818:2.
+AR: المراجع: فان دير كروغت (المجلد الثاني) #5818:2.
+
+FR: knway #422 - leh wsf ketab el-mormon llah el-mo7eb bytmashe m3 el-3ahd el-2adeem (2 nafi 26:24)
+AR: كنوواي #422 - ليه وصف كتاب المورمون لله المحب بيتماشى مع العهد القديم (2 نافي 26:24)
+
+FR: |el-3onwan|knway #422 - leh wsf ketab el-mormon llah el-mo7eb bytmashe m3 el-3ahd el-2adeem (2 nafi 26:24)|
+AR: |العنوان|كنوواي #422 - ليه وصف كتاب المورمون لله المحب بيتماشى مع العهد القديم (2 نافي 26:24)|
+
+FR: kayleb esm shay3 gedan lil-sba7'an. il-esm zadet sh3biyethoh min il-sittiniyat le-7ad il-alfiniyat. fi 2omet estekhdamo fi 2002, 0.564% min il-sba7'an it-sammu kayleb. kan tartiboh #35 sa3etaha. il-es ...
+AR: كالب اسم شائع جداً للصبيان. الاسم زادت شعبيته من الستينيات لحد الألفينات. في قمة استخدامه في 2002، 0.564% من الصبيان اتسموا كالب. كان ترتيبه #35 ساعتها. الاسم بقى أقل شعبية بعد كده. في 2018، استخدامه  ...
+
+FR: Sharek soretak 3ala Instagram b2estekhdam elhashtag #tanadeef_sa7'l_Santa_Monica.
+AR: شارك صورتك على انستجرام باستخدام الهاشتاج #تنضيف_ساحل_سانتا_مونيكا.
+
+FR: - 6 Mars 2014 1:04 m, el volume 343, #6175
+AR: - 6 مارس 2014 1:04 م، المجلد 343، #6175
+
+FR: - delwa2ty momken nestakhdem bas el element (zy el deef) w el ID (zy .id) w el class (zy #class) k selector, w ta7t el element dee hn3'amel el creation.
+AR: - دلوقتي ممكن نستخدم بس الايليمينت (زي الديف) والآي دي (زي .id) والكلاس (زي #class) كسيليكتور، وتحت الايليمينت دي هنعمل الكريشن.
+
+FR: el-kelma Q. ur "naar" zahret fe ketab el-asl el-loghy fe el-talateenat taht el-gadr √UR "skhoon", bas el-kelma de etshalet lama Tolkien raga3 ma3na el-gadr le "waase3, kbeer, 3azeem" (Ety/UR). Bas el- ...
+AR: الـكلمة ᴹQ. úr “نار” ظهرت في كتاب الـأصل اللغوي في التلاتينات تحت الـجذر ᴹ√UR “سخون”، بس الكلمة دي اتشالت لما تولكين راجع معنى الـجذر لـ “واسع، كبير، عظيم” (Ety/UR). بس الـجذر √UR “سخونة” ظهر تاني في  ...
+
+FR: el-Quenya el-7adetha: ben2an 3ala tatawor asma2 el-tengwa #36, yeb2a en ur "naar" fel-talateenat >> ur "naar, skhoona" fel-arba3eenat >> ur "skhoona" fel-khamsaenat >> ure "skhoona" fel-seteenat. Bas  ...
+AR: الكوينيا الحديثة: بناءً على تطور أسماء التنجوا #36، يبدو إن úr “نار” في التلاتينات >> úr “نار، سخونة” في الأربعينات >> úr “سخونة” في الخمسينات >> úre “سخونة” في الستينات. بس ممكن إدخال Q. úrë “سخونة”  ...
+
+FR: #tarbeyet_el3eyal #el3ebadat #qodwa_sa7 #mofty_elgomhoriya
+AR: #تربية_العيال #العبادات #قدوة_صالحه #مفتي_الجمهورية
+
+FR: 2arn elda7k #62: Faty w Mini Hi-Haw
+AR: قرن الضحك #62: فاتي وميني هي-هاو
+
+FR: "tqryban kl anwa3 aldeenaswart ally aktshft fe alnsb altzkary alwatany grand styryks-eskalanty gdeed 3la ale3lm, bma fihom akaenasifalws." aktshaaf gdeed fe ywta byfkrna en alnsb altzkary de m7tagh 7m ...
+AR: "تقريباً كل أنواع الديناصورات اللي اتكتشفت في النصب التذكاري الوطني جراند ستيركيس-إسكالانتي جديدة على العلم، بما فيهم أكايناسيفالوس." اكتشاف جديد في يوتا بيفكرنا إن النصب التذكارية دي محتاجة حماية htt ...
+
+FR: #Masr_ll6eran #r7lat_gaweya #5dma_mmtaza #eltzam_b_l-mwa3ed
+AR: #مصر_للطيران #رحلات_جوية #خدمة_متميزة #التزام_بالمواعيد
+
+FR: Yalla ya Ahly, 3ayzeen goon tany we talet, we rabena ma3akom! #ElAhly_Ghazl_ElMahalla #ElDawry_ElMasry
+AR: يلا يا أهلي، عايزين جون تاني وتالت، وربنا معاكم! #الأهلي_غزل_المحلة #الدوري_المصري
+
+FR: #Engleezey #m3'amroon #espaney #fate7oon
+AR: #انجليزي #مغامرون #اسباني #فاتحون
+
+FR: Essential Histories #69: el-7arb el-ahleya el-roseyya 1918-1921 be-qalam David Pollock
+AR: Essential Histories #69: الحرب الأهلية الروسية 1918-1921 بقلم ديفيد بولوك
+
+FR: fakreen el 7al2a elly fatet? etkalem feha 3an mobadara (#sana3_el 2amel) elly atla2aha sa7eb el samow el sheikh mohamed bin rashid 2al maktoum, na2eb ra2ees el dawla w ra2ees magles el wozara2 w 7akem ...
+AR: فاكرين الحلقة اللي فاتت؟ اتكلم فيها عن مبادرة (#صناع_الأمل) اللي أطلقها صاحب السمو الشيخ محمد بن راشد آل مكتوم، نائب رئيس الدولة ورئيس مجلس الوزراء وحاكم دبي. المبادرة دي كانت حاجة حلوة أوي، وخلقت تفا ...
+
+FR: Tareeq el rooh #1: Aktashaf el Mosar le Dr. Alan Morinis
+AR: طريق الروح #1: اكتشاف المصار للدكتور آلان مورينيس
+
+FR: Enta w 3ayltak lama bet5ate6o l-ra7latkom l-lshawat2, eftakro en dee Galveston beta3etna! Sa3edona ne7afez 3ala shawat2 Galveston nateefa! Worona ezay enta w 3ayltak bet3amlo far2 men khilal mosharaka ...
+AR: إنت وعيلتك لما بتخططوا لرحلاتكم للشواطئ في الصيف، افتكروا إن دي جالفيستون بتاعتنا! ساعدونا نحافظ على شواطئ جالفيستون نظيفة! ورونا إزاي إنت وعيلتك بتعملوا فرق من خلال مشاركة صوركم معانا باستخدام الهاشت ...
+
+FR: shof dalil monezmah EWG lesanat 2016 3an el mobidat el 7ashreya fe el montagat! #DirtyDozen #CleanFifteen http://bit.ly/1VxUO3i
+AR: شوف دليل منظمة EWG لسنة 2016 عن المبيدات الحشرية في المنتجات! #DirtyDozen #CleanFifteen http://bit.ly/1VxUO3i
+
+FR: #Elnoom #Else7a_Elnafseya #Else7a_Elnafseya_Mohima #El2al2 #Elاكتئاب #Leek_El2ekhtyar #2akhtar_Els3ada #Ezzay #Esterkha2 #Noom_Hady #Tatwor #3adat_Se7ya #Elgawda_Mohima #7ob_Nafsek #Kon_Maqsood #Ta3am ...
+AR: #النوم #الصحة_النفسية #الصحة_النفسية_مهمة #القلق #الاكتئاب #ليك_الاختيار #اختار_السعادة #ازاي #استرخاء #نوم_هادي #تطور #عادات_صحية #الجودة_مهمة #حب_نفسك #كن_مقصود #طعام_للمخ #أرض_الأحلام #نوم_أذكى #رع ...
+
+FR: A3mal 7aya wyah a3ed el nazr feha, #29
+AR: أعمال حيوية أعيد النظر فيها، #29
+
+FR: Fare2 LD@school 3amel magmo3a adawat l elmo3allemeen 3ashan yest5admoha khlal shahr el-taw3ya bsa3obat elta3lem (#LDmonth) 3ashan ysa3ed fe nashr el-taw3ya fe madrestak w fasal derasatek. Mamno2 takht ...
+AR: فريق LD@school عمل مجموعة أدوات للمعلمين عشان يستخدموها خلال شهر التوعية بصعوبات التعلم (#LDmonth) عشان يساعدوا في نشر التوعية في مدرستك وفصل دراستك. ممكن تختار تستخدم مصدر واحد أو كل المصادر، وتشاركه ...
+
+FR: taqreer ba7'y, be2a, NPB #02-195
+AR: تقرير بحثي، بيئة، NPB #02-195
+
+FR: (CRT #1) ft7a wa7da, 3ynh w 3ynh, w mr7la mtw7rka. nsf
+AR: (CRT #1) فتحة واحدة، عينة وعينة، ومرحلة متحركة. نصف
+
+FR: al-3rad: ywfr CRT #2 3rad shbyh ll-telefzyon. shasha flwry 2d5l
+AR: العرض: يوفر CRT #2 عرضًا مشابهًا للتلفزيون. شاشة فلورية داخل
+
+FR: Myth Munkaten #9: Munkaten vs Munkaten fe mawjat el 7ar
+AR: ميث مونكتن رقم ٩: مونكتن ضد مونكتن في موجات الحر
+
+FR: Beyakhod elcode elmasdary we yeshghl mo3aleg masbo2 beyefak elcode kolo, we yeta6abek eltawgeehat elly fe elcode. Te2dar te3raf eltawgeehat besholla, 3ashan homa beyebda2o be #, zy #include we 7agat t ...
+AR: بياخد الكود المصدري ويشغل معالج مسبق بيفك الكود كله، ويطبق التوجيهات اللي في الكود. تقدر تعرف التوجيهات بسهولة، لأنها بتبدأ بـ #، زي #include وحاجات تانية. أثناء مرحلة المعالجة المسبقة، الجمع بيكتشف أ ...
+
+FR: #elta3leem_awalan #Masr_bettatawor #elgame3at_elgededa
+AR: #التعليم_أولا #مصر_بتتطور #الجامعات_الجديدة
+
+FR: #5at_ta7t_akhdar #fawayed_malya #mmasarat_mostadama_fe_el23mal
+AR: #خط_تحت_أخضر #فوائد_ماليه #ممارسات_مستدامه_في_الأعمال
+
+FR: #اختبار_PMI_للأنابيب_السلسة_والقضبان_المجوفة
+AR: اختبار تحديد هوية المادة الإيجابي للأنابيب السلسة والقضبان المجوفة
+
+FR: Men 3'eer 3ashan ytsh'al mo3'amala ma, kan lazem tet7'alla awalan fe zekret jihaz BINAC men law7at el-mafate7. Ba3deen, momken tets7'a2 el-2'l6a2 w tets7'a7 el-ta3leemat fel-zekra, w t7'zanha 3ala el- ...
+AR: من أجل تشغيل مشكلة ما، كان يجب إدخالها أولاً في ذاكرة جهاز BINAC من لوحة المفاتيح. بعد ذلك، يمكن تصحيح الأخطاء وتصحيح التعليمات في الذاكرة، وحفظها على الأسلاك، وأخيرًا تشغيلها. كانت معظم البرامج تعمل  ...
+
+FR: El2arar dah kan akher 3ard le2ltzam elomam elmot7eda beko2ab khaly mn eltalooth, elomam elmot7eda lelbey2a 2atla2et 7amla #be7ar_nazeefa, elly hadofha takleel entag elplastik, fe wa2t sabeg elsanah de ...
+AR: القرار ده كان اخر عرض لالتزام الامم المتحدة بكوكب خالي من التلوث، الامم المتحدة للبيئة اطلقت حملة #بحار_نظيفة، اللي هدفها تقليل انتاج البلاستيك، في وقت سابق السنة دي. اهداف الامم المتحدة للتنمية المست ...
+
+FR: Baladeya Orange Park w Abna2 el-mo7arebeen el-2adeemeen el-konfedaraleen #1209
+AR: بلدية أورانج بارك وأبناء المحاربين القدامى الكونفدراليين #1209
+
+FR: #el3naya_belnafs #elatfal #eltrbya #elsa7'a_elnafsya
+AR: #العناية_بالنفس #الأطفال #التربية #الصحة_النفسية
+
+FR: 6'afrat maghlota fee el-gene el-moshfer le-wa7ed men na2elat el-Glutamate/el-proton el-mytokondryah fee el-sar3 el-ram3y el-3'adaly el-waledy el-motanahy (#15592994#)
+AR: طفرات مغلوطة في الجين المشفر لواحد من ناقلات الجلوتاميت/البروتون الميتوكوندرية في الصرع الرمعي العضلي الوليدي المتنحي (#15592994#)
+
+FR: Nicholls DG. derasa 5alel el-mytokondria we el-samyet el-este7'aryah lel-Glutamate fee el-thaqafat el-3asabyah el-awlyah. Curr Mol Med. 2004 Mar;4(2):149-77. PMID: #15032711#
+AR: Nicholls DG. دراسة خلل الميتوكوندريا والسمية الاستثارية للجلوتاميت في الثقافات العصبية الأولية. Curr Mol Med. 2004 Mar;4(2):149-77. PMID: #15032711#
+
+FR: Aarts MM, Tymianski M. el-mekanyat el-juz2y el-kamena war2a khosoosyyet el-esharaat el-este7'aryah fee el-khaleya el-3asabyah. Curr Mol Med. 2004 Mar;4(2):137-47. PMID: #15032710#
+AR: Aarts MM, Tymianski M. الآليات الجزيئية الكامنة وراء خصوصية الإشارات الاستثارية في الخلايا العصبية. Curr Mol Med. 2004 Mar;4(2):137-47. PMID: #15032710#
+
