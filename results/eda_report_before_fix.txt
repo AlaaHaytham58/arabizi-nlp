@@ -1,0 +1,614 @@
+EDA noise report
+data: data\dataset.csv   docs used: 50000
+docs skipped (line counts differ): 15429
+line pairs checked: 335169
+lines with SAME word count both sides: 99286 (29.62%)
+
+=== Groups (percent of line pairs), biggest first ===
+word_count_differs                      235619   70.30%
+franco_has_uppercase                    191727   57.20%
+arabic_has_diacritics                    86416   25.78%
+tip5_arabic_has_0-9                      70684   21.09%
+arabic_uses_arabic_question_mark         30951   9.23%
+tip3_arabic_has_some_latin               24206   7.22%
+franco_char_repeated_3+                  17489   5.22%
+tip2_franco_MOSTLY_arabic                13821   4.12%
+arabic_char_repeated_3+                  11845   3.53%
+tip5_arabic_has_arabic_digits            10417   3.11%
+arabic_has_tatweel                        6704   2.00%
+tip2_franco_has_some_arabic               5872   1.75%
+arabic_uses_english_comma                 3653   1.09%
+tip3_arabic_MOSTLY_latin                  2823   0.84%
+url                                       1882   0.56%
+number_written_as_arabic_WORD             1145   0.34%
+franco_has_arabic_digits                  1007   0.30%
+tip4_emoji_any_side                        650   0.19%
+mention_@                                  574   0.17%
+hashtag_#                                  326   0.10%
+arabic_laugh_hhh                           303   0.09%
+empty_one_side                             264   0.08%
+arabic_uses_english_question_mark          196   0.06%
+tip4_emoji_only_in_franco                    5   0.00%
+tip5_arabic_has_persian_digits               4   0.00%
+tip4_emoji_only_in_arabic                    3   0.00%
+
+=== Word level ===
+Franco words that are pure Arabic script: 346854 of 11471691 (3.02%)
+Arabic-column words with Latin letters:  59054 of 10253752 (0.58%)
+   ...of those, copied as-is from Franco: 48351 (81.88%)
+
+=== Franco tokens made only of digits (aligned lines) ===
+total: 20309
+  -> 0-9 digits in Arabic : 16558 (81.53%)
+  -> ٠-٩ digits in Arabic : 2599 (12.80%)
+  -> Arabic letters/word  : 1145 (5.64%)
+  -> other                : 7 (0.03%)
+
+=== Strange characters in FRANCO (not a-z A-Z 0-9 space) - top 60 ===
+  ','  U+002C  636775
+  '.'  U+002E  606155
+  '-'  U+002D  586285
+  "'"  U+0027  349339
+  'ا'  U+0627  282337
+  'ل'  U+0644  203822
+  'ي'  U+064A  164188
+  'م'  U+0645  117434
+  'و'  U+0648  108093
+  '"'  U+0022  102412
+  'ن'  U+0646  101932
+  'ت'  U+062A  94631
+  'ر'  U+0631  88110
+  'ب'  U+0628  75531
+  'د'  U+062F  57649
+  'ع'  U+0639  57389
+  ':'  U+003A  54293
+  'ة'  U+0629  51012
+  'س'  U+0633  50204
+  'ك'  U+0643  48774
+  'ه'  U+0647  48477
+  'ف'  U+0641  48335
+  ')'  U+0029  43677
+  '('  U+0028  42860
+  '?'  U+003F  39275
+  '!'  U+0021  34241
+  'ق'  U+0642  32545
+  'ح'  U+062D  30562
+  'ج'  U+062C  30037
+  '،'  U+060C  26114
+  'ش'  U+0634  23939
+  'ط'  U+0637  18191
+  'أ'  U+0623  17975
+  'ص'  U+0635  16365
+  'خ'  U+062E  15287
+  'ز'  U+0632  14211
+  '/'  U+002F  13765
+  '|'  U+007C  13676
+  'ض'  U+0636  10694
+  ';'  U+003B  10105
+  'ى'  U+0649  9508
+  '%'  U+0025  8850
+  'غ'  U+063A  7680
+  'ث'  U+062B  6757
+  'إ'  U+0625  6292
+  'ئ'  U+0626  5284
+  '’'  U+2019  5159
+  'ء'  U+0621  3784
+  'ظ'  U+0638  3709
+  'ذ'  U+0630  3498
+  '_'  U+005F  2947
+  'ً'  U+064B  2893
+  '='  U+003D  2246
+  ']'  U+005D  1905
+  '['  U+005B  1901
+  '+'  U+002B  1596
+  '*'  U+002A  1473
+  'َ'  U+064E  1449
+  'آ'  U+0622  1363
+  'ؤ'  U+0624  1281
+
+=== Strange characters in ARABIC (not Arabic letters / space) - top 60 ===
+  '،'  U+060C  654853
+  '.'  U+002E  605841
+  'ً'  U+064B  108839
+  '"'  U+0022  104382
+  '-'  U+002D  95107
+  '0'  U+0030  88105
+  '1'  U+0031  84055
+  '2'  U+0032  65390
+  ':'  U+003A  53981
+  ')'  U+0029  44186
+  '('  U+0028  43406
+  '؟'  U+061F  39889
+  '!'  U+0021  34098
+  '5'  U+0035  31765
+  '3'  U+0033  31692
+  '9'  U+0039  30996
+  'e'  U+0065  29872
+  '4'  U+0034  26185
+  '8'  U+0038  25720
+  '6'  U+0036  22759
+  'a'  U+0061  22754
+  't'  U+0074  21316
+  '7'  U+0037  21195
+  'o'  U+006F  20724
+  'i'  U+0069  20472
+  'r'  U+0072  18708
+  'n'  U+006E  17558
+  's'  U+0073  17058
+  '|'  U+007C  13940
+  '/'  U+002F  13883
+  'l'  U+006C  13288
+  'c'  U+0063  11895
+  'ّ'  U+0651  11649
+  'S'  U+0053  10779
+  '؛'  U+061B  10645
+  '٠'  U+0660  10541
+  '١'  U+0661  10506
+  'A'  U+0041  10336
+  'C'  U+0043  9523
+  'd'  U+0064  9235
+  'm'  U+006D  9106
+  '٢'  U+0662  9038
+  'h'  U+0068  8911
+  'p'  U+0070  8747
+  'ُ'  U+064F  8724
+  'u'  U+0075  8204
+  '%'  U+0025  7830
+  'P'  U+0050  7467
+  ','  U+002C  7129
+  'َ'  U+064E  7034
+  'w'  U+0077  6885
+  'g'  U+0067  6587
+  'I'  U+0049  6565
+  'D'  U+0044  6409
+  'E'  U+0045  6318
+  'T'  U+0054  5964
+  'M'  U+004D  5840
+  'R'  U+0052  5773
+  'N'  U+004E  5324
+  'ِ'  U+0650  4929
+
+=== Examples (first 5 per group; more in results/eda_examples/) ===
+
+----- tip5_arabic_has_0-9 -----
+FR: Haia7mayah elbyia bte2ool en est7'laak elbanzeen hayzid fee 2008
+AR: هيئة حماية البيئة بتقول إن استهلاك البنزين هيزيد في 2008
+
+FR: Sheftaha abl keda? elmafrood ennak tekoon sheftaha. ellogo da bymthal el6areeka lly masn3'y el3arabeyat kanu byest5'dmooha 3ashan y2olak ennak hatest5'adam kam gallon banzeen fee elmile. laken law kon ...
+AR: شفتها قبل كده؟ المفروض إنك تكون شفتها. اللوجو ده بيمثل الطريقة اللي مصنعي العربيات كانوا بيستخدموها عشان يقولولك إنك هتستخدم كام جالون بنزين في الميل. لكن لو كنت بدأت تدور على عربيات 2008، ممكن تكون ل ...
+
+FR: Leih eltaghyeer delwa2ty? awalan, el7'kooma ma7'dtesh 6areeka qyas est7'laak elbanzeen mn sana 1984. Haia7mayah elbyia betsheer le zyaadaat sera3't elsyaraat 3ala eltara2q elsayra3't w aktr mn nass el ...
+AR: ليه التغيير دلوقتي؟ أولاً، الحكومة محدثتش طريقة قياس استهلاك البنزين من سنة 1984. هيئة حماية البيئة بتشير لزيادة سرعة السيارات على الطرق السريعة وأكتر من نص العربيات دلوقتي فيها تكييف، ودي من الطرق ال ...
+
+FR: El5lasa: lama te2aarn '2arqaam est7'laak elbanzeen, 2aarn 3arabeyat 2008 be3arabeyat 2008, mesh be3arabeyat 2007 aw abl keda. ma3' en eltaghyeer da momken yakhod wa2t 3ala ma elnas tet3'awwad 3'aly, l ...
+AR: الخلاصة: لما تقارن أرقام استهلاك البنزين، قارن عربيات 2008 بعربيات 2008، مش بعربيات 2007 أو قبل كده. مع إن التغيير ده ممكن ياخد وقت على ما الناس تتعود عليه، لكن هيئة حماية البيئة أخدت خطوة ضرورية عشان ...
+
+FR: zrat: gsyemat sghayara btkon kol 7aga 7walena. el zrat s3'ayara ldaraga en 12 trylyon mnha mmkn ydwlwa fe 7ba rml.
+AR: ذرات: جسيمات صغيرة بتكون كل حاجة حوالينا. الذرات صغيرة لدرجة إن 12 تريليون منها ممكن يدخلوا في حبة رمل.
+
+
+----- franco_has_uppercase -----
+FR: Haia7mayah elbyia bte2ool en est7'laak elbanzeen hayzid fee 2008
+AR: هيئة حماية البيئة بتقول إن استهلاك البنزين هيزيد في 2008
+
+FR: Sheftaha abl keda? elmafrood ennak tekoon sheftaha. ellogo da bymthal el6areeka lly masn3'y el3arabeyat kanu byest5'dmooha 3ashan y2olak ennak hatest5'adam kam gallon banzeen fee elmile. laken law kon ...
+AR: شفتها قبل كده؟ المفروض إنك تكون شفتها. اللوجو ده بيمثل الطريقة اللي مصنعي العربيات كانوا بيستخدموها عشان يقولولك إنك هتستخدم كام جالون بنزين في الميل. لكن لو كنت بدأت تدور على عربيات 2008، ممكن تكون ل ...
+
+FR: Leih eltaghyeer delwa2ty? awalan, el7'kooma ma7'dtesh 6areeka qyas est7'laak elbanzeen mn sana 1984. Haia7mayah elbyia betsheer le zyaadaat sera3't elsyaraat 3ala eltara2q elsayra3't w aktr mn nass el ...
+AR: ليه التغيير دلوقتي؟ أولاً، الحكومة محدثتش طريقة قياس استهلاك البنزين من سنة 1984. هيئة حماية البيئة بتشير لزيادة سرعة السيارات على الطرق السريعة وأكتر من نص العربيات دلوقتي فيها تكييف، ودي من الطرق ال ...
+
+FR: El5lasa: lama te2aarn '2arqaam est7'laak elbanzeen, 2aarn 3arabeyat 2008 be3arabeyat 2008, mesh be3arabeyat 2007 aw abl keda. ma3' en eltaghyeer da momken yakhod wa2t 3ala ma elnas tet3'awwad 3'aly, l ...
+AR: الخلاصة: لما تقارن أرقام استهلاك البنزين، قارن عربيات 2008 بعربيات 2008، مش بعربيات 2007 أو قبل كده. مع إن التغيير ده ممكن ياخد وقت على ما الناس تتعود عليه، لكن هيئة حماية البيئة أخدت خطوة ضرورية عشان ...
+
+FR: - Nashraha Tay Ho Lim
+AR: - نشرها تاي هو ليم
+
+
+----- word_count_differs -----
+FR: Haia7mayah elbyia bte2ool en est7'laak elbanzeen hayzid fee 2008
+AR: هيئة حماية البيئة بتقول إن استهلاك البنزين هيزيد في 2008
+NOTE: 9 vs 10 words
+
+FR: Sheftaha abl keda? elmafrood ennak tekoon sheftaha. ellogo da bymthal el6areeka lly masn3'y el3arabeyat kanu byest5'dmooha 3ashan y2olak ennak hatest5'adam kam gallon banzeen fee elmile. laken law kon ...
+AR: شفتها قبل كده؟ المفروض إنك تكون شفتها. اللوجو ده بيمثل الطريقة اللي مصنعي العربيات كانوا بيستخدموها عشان يقولولك إنك هتستخدم كام جالون بنزين في الميل. لكن لو كنت بدأت تدور على عربيات 2008، ممكن تكون ل ...
+NOTE: 78 vs 79 words
+
+FR: Leih eltaghyeer delwa2ty? awalan, el7'kooma ma7'dtesh 6areeka qyas est7'laak elbanzeen mn sana 1984. Haia7mayah elbyia betsheer le zyaadaat sera3't elsyaraat 3ala eltara2q elsayra3't w aktr mn nass el ...
+AR: ليه التغيير دلوقتي؟ أولاً، الحكومة محدثتش طريقة قياس استهلاك البنزين من سنة 1984. هيئة حماية البيئة بتشير لزيادة سرعة السيارات على الطرق السريعة وأكتر من نص العربيات دلوقتي فيها تكييف، ودي من الطرق ال ...
+NOTE: 99 vs 94 words
+
+FR: El5lasa: lama te2aarn '2arqaam est7'laak elbanzeen, 2aarn 3arabeyat 2008 be3arabeyat 2008, mesh be3arabeyat 2007 aw abl keda. ma3' en eltaghyeer da momken yakhod wa2t 3ala ma elnas tet3'awwad 3'aly, l ...
+AR: الخلاصة: لما تقارن أرقام استهلاك البنزين، قارن عربيات 2008 بعربيات 2008، مش بعربيات 2007 أو قبل كده. مع إن التغيير ده ممكن ياخد وقت على ما الناس تتعود عليه، لكن هيئة حماية البيئة أخدت خطوة ضرورية عشان ...
+NOTE: 46 vs 47 words
+
+FR: hna shwya kalemat 3n el kahraba. shouf lw t2dar tl2yha fe el lghaz.
+AR: هنا شوية كلمات عن الكهرباء. شوف لو تقدر تلاقيها في اللغز.
+NOTE: 13 vs 11 words
+
+
+----- arabic_uses_arabic_question_mark -----
+FR: Sheftaha abl keda? elmafrood ennak tekoon sheftaha. ellogo da bymthal el6areeka lly masn3'y el3arabeyat kanu byest5'dmooha 3ashan y2olak ennak hatest5'adam kam gallon banzeen fee elmile. laken law kon ...
+AR: شفتها قبل كده؟ المفروض إنك تكون شفتها. اللوجو ده بيمثل الطريقة اللي مصنعي العربيات كانوا بيستخدموها عشان يقولولك إنك هتستخدم كام جالون بنزين في الميل. لكن لو كنت بدأت تدور على عربيات 2008، ممكن تكون ل ...
+
+FR: Leih eltaghyeer delwa2ty? awalan, el7'kooma ma7'dtesh 6areeka qyas est7'laak elbanzeen mn sana 1984. Haia7mayah elbyia betsheer le zyaadaat sera3't elsyaraat 3ala eltara2q elsayra3't w aktr mn nass el ...
+AR: ليه التغيير دلوقتي؟ أولاً، الحكومة محدثتش طريقة قياس استهلاك البنزين من سنة 1984. هيئة حماية البيئة بتشير لزيادة سرعة السيارات على الطرق السريعة وأكتر من نص العربيات دلوقتي فيها تكييف، ودي من الطرق ال ...
+
+FR: Bsara7a, ana za3lt awe mn rad fe3l el mas2oleen fe wzeert el sy7'a lamma kalmanahom, 2alolna blashe nft7 el mawdoo3 dah tany, w ntalem 3an barnameg tansheet el sy7'a! Ya gama3a ezay nensa elly 7asal w ...
+AR: بصراحة، أنا زعلت أوي من رد فعل المسؤولين في وزارة السياحة لما كلمناهم، قالولنا بلاش نفتح الموضوع ده تاني، ونتكلم عن برامج تنشيط السياحة! يا جماعة إزاي ننسى اللي حصل ونخبيه تحت السجادة؟ لازم نواجه المش ...
+
+FR: Bs elly m7yerny bgad, feen el rgola w el shahama w el mar2a? Ezay sam7na l3eyal dol ye3melo keda? Msh bas ben2tel sana3et el sy7'a, la w kaman benheen nafsena w benensa 2akhlakna w ma3ayerna. Leh sayb ...
+AR: بس اللي محيرني بجد، فين الرجولة والشهامة والمروءة؟ إزاي سمحنا للعيال دول يعملوا كده؟ مش بس بنقتل صناعة السياحة، لأ وكمان بنهين نفسنا وبننسى أخلاقنا ومعاييرنا. ليه سايبين الأخلاق دي تندثر وتتحول لفوضى  ...
+
+FR: - wallah ya om mohamed, ana mesh fahma ezay tarek 7amed ye3mel keda! ye3ny eh ye6l3 fe program ramz galal mn gher ma y5od ezn men elnady?
+AR: - والله يا أم محمد، أنا مش فاهمة إزاي طارق حامد يعمل كده! يعني إيه يطلع في برنامج رامز جلال من غير ما ياخد إذن من النادي؟
+
+
+----- arabic_has_diacritics -----
+FR: Leih eltaghyeer delwa2ty? awalan, el7'kooma ma7'dtesh 6areeka qyas est7'laak elbanzeen mn sana 1984. Haia7mayah elbyia betsheer le zyaadaat sera3't elsyaraat 3ala eltara2q elsayra3't w aktr mn nass el ...
+AR: ليه التغيير دلوقتي؟ أولاً، الحكومة محدثتش طريقة قياس استهلاك البنزين من سنة 1984. هيئة حماية البيئة بتشير لزيادة سرعة السيارات على الطرق السريعة وأكتر من نص العربيات دلوقتي فيها تكييف، ودي من الطرق ال ...
+
+FR: - aked tab3an, bs brdo lazma nefaker en tarek 7amed la3eb mohem fel fareeq, w mesh 3ayzeen n5sarah bsbb ghalta zy de.
+AR: - أكيد طبعًا، بس برضو لازم نفكر إن طارق حامد لاعب مهم في الفريق، ومش عايزين نخسره بسبب غلطة زي دي.
+
+FR: - sa7, bs el2awa2ed heya el2awa2ed, w menf3esh ntsahl m3aha. ana bas 3ayza a2olak en el mawdoo3 da maday2eny shwaya, khososan eny ba7eb elzamalek w beshawe3hom dayman.
+AR: - صحيح، بس القواعد هي القواعد، ومينفعش نتساهل معاها. أنا بس عايزة أقولك إن الموضوع ده مضايقني شوية، خصوصًا إني بحب الزمالك وبشجعهم دايماً.
+
+FR: - 3andek 7a2, ana bas kant 3ayza atkalem ma3aky fel mawdoo3 da 3shan enty kaman zamalkawya zyy.
+AR: - عندك حق، أنا بس كنت عايزة أتكلم معاكي في الموضوع ده عشان أنتِ كمان زملكاوية زيي.
+
+FR: fe mawdo3a titarboood zoolojee, dareen naysh bey2ool en fe e7temaal day3eef en il-ka2en illy fe ma2abra Re5meir yekoon mamoot qazm monqared men il-gezor il-yonaania bedal2an men enno yekoon feel qazm  ...
+AR: في مدونة تيتاربود زولوجي، دارين نايش بيقول إن في احتمال ضعيف إن الكائن اللي في مقبرة رخمير يكون ماموث قزم منقرض من الجزر اليونانية بدلًا من إنه يكون فيل قزم أو صغير. صحيح الاحتمال ده ضعيف، بس الماموثا ...
+
+
+----- arabic_has_tatweel -----
+FR: folt: 2ktsar l "foltya", w heya mqyas l 2wda tdf2 el kahraba. el foltya fe el dayra elkahraba zy el d5t elly byetla3 el mya lma tft7 el 7anfya.
+AR: فولت: اختصار لـ "فولتية"، وهي مقياس لقوة تدفق الكهرباء. الفولتية في الدايرة الكهربية زي الضغط اللي بيطلع المية لما تفتح الحنفية.
+
+FR: ghazw torkya fe october 2019 w-e7telalha el-mostamer le-masaha 5000 kylometr mrab3 fe mnte2at sree kaneet w-tel abyad damar el-eqtesad el-beda2el dah el-ly kan betatawor. el-gwat el-mada3oma men torky ...
+AR: غزو تركيا في أكتوبر 2019 واحتلالها المستمر لمساحة 5000 كيلومتر مربع في مناطق سري كانيه وتل أبيض دمر الاقتصاد البديل ده اللي كان بيتطور. القوات المدعومة من تركيا نهبت وسرقت ممتلكات خاصة وعامة، وأعمال و ...
+
+FR: Delwa2ty, zharet 7ala gededa w mol7a men "Abgadeyat me7'edra bel en9erad" fe menta2a fe ganob Bangladesh esmaha merta7'at Chittagong. el menta2a el 3alya w el ghabat de maw6en le 13 sha3b men el sha3' ...
+AR: الآن، ظهرت حالة جديدة وملحة من "الأبجديات المهددة بالانقراض" في منطقة جنوب بنجلاديش تسمى مرتفعات تشيتاجونج. هذه المنطقة المرتفعة والغابات هي موطن لـ 13 شعبًا من الشعوب الأصلية، لكل منها هويته الجينية  ...
+
+FR: al-'asma2 allatee tabda2 be-mod_ heya al-we7'aat al-f3'eleya allatee nata7addath 3anha w yomken ta3teelah 'aw tamkeenaha b-estekhdam meel httpd.conf.
+AR: الأسماء التي تبدأ بـ mod_ هي الوحدات الفعلية التي نتحدث عنها ويمكن تعطيلها أو تمكينها باستخدام ملف httpd.conf.
+
+FR: Amma belnesba lderagat el7arara elnaharda, fa elqahra hatwasel l 32 daraga wel3ozma 22, wel-iskandareya 30 wel3ozma 22, wmatrou7 29 wel3ozma 20, wsohag 37 wel3ozma 24, wqena 38 wel3ozma 25, waswan 39  ...
+AR: أما بالنسبة لدرجات الحرارة النهاردة، فالقاهرة هتوصل لـ 32 درجة والعظمى 22، والإسكندرية 30 والعظمى 22، ومطروح 29 والعظمى 20، وسوهاج 37 والعظمى 24، وقنا 38 والعظمى 25، وأسوان 39 والعظمى 26.
+
+
+----- franco_char_repeated_3+ -----
+FR: fe mawdo3a titarboood zoolojee, dareen naysh bey2ool en fe e7temaal day3eef en il-ka2en illy fe ma2abra Re5meir yekoon mamoot qazm monqared men il-gezor il-yonaania bedal2an men enno yekoon feel qazm  ...
+AR: في مدونة تيتاربود زولوجي، دارين نايش بيقول إن في احتمال ضعيف إن الكائن اللي في مقبرة رخمير يكون ماموث قزم منقرض من الجزر اليونانية بدلًا من إنه يكون فيل قزم أو صغير. صحيح الاحتمال ده ضعيف، بس الماموثا ...
+
+FR: fe sana 1994, barookh rozan nashar ma9ala 9'eerat fe magalet nature left feeh il-enteebaah lel-feel il-sagheer illy fe il-lo7'a, illy kan be khartoom we sha3r we tool was6oh zay tool was6 il-nas illy  ...
+AR: في سنة 1994، باروخ روزن نشر مقالة قصيرة في مجلة نيتشر لفت فيها الانتباه للفيل الصغير اللي في اللوحة، اللي كان بخرطوم وشعر وطول وسطه زي طول وسط الناس اللي حواليه. الناس اللي جنب الفيل شكلهم تجار سوريين ...
+
+FR: [...dah momken yekoon] rasem le wa7ed men anwa3 il-mamoot il-qazm illy 3aysha 3ala gezor il-bahr il-mutawasit. akser il-feel il-qazma illy 3aysha fe il-bahr il-mutawasit kanet men il-3asr il-balyestoo ...
+AR: [...ده ممكن يكون] رسم لواحد من أنواع الماموث القزم اللي عاشت على جزر البحر المتوسط. معظم الفيلة القزمة اللي عاشت في البحر المتوسط كانت من العصر البليستوسيني وانقرضت من زمان قبل عصر الفراعنة، بس ماركو  ...
+
+FR: law il-kalam dah tala3 sa7, a3tegid en dah bey5lee film 10,000 BC a2al eftikara lel-wa23eya il-tarikhya (bas mesh bekteer, le2anno film red sonja kan derasa adak lel-shaw3ob il-2adima). momken te2ra b ...
+AR: لو الكلام ده طلع صح، أعتقد إن ده بيخلي فيلم 10,000 BC أقل افتقارًا للواقعية التاريخية (بس مش بكتير، لأن فيلم ريد سونجا كان دراسة أدق للشعوب القديمة). ممكن تقرأ باقي تقييم دارين نايش المثير للاهتمام عن ...
+
+FR: altasreef almw3'y momken myetest3'melsh m3 alnas ally mesh 2ad'reen yt7'mel'oo alwd3'ya almtl'oba, aw ally bay5'odoo ad'wya mad'ada lltajly't, aw ally 2'2oo dam m2'2ran, aw ally 3nd'hom ksr 7adeeth fe ...
+AR: التصريف الموضعي ممكن ميستعملش مع الناس اللي مش قادرين يتحملوا الوضعية المطلوبة، أو اللي بياخدوا أدوية مضادة للتجلط، أو اللي قئوا دم مؤخرًا، أو اللي عندهم كسر حديث في الضلوع أو الفقرات، أو اللي عندهم ه ...
+
+
+----- tip3_arabic_has_some_latin -----
+FR: fe sana 1994, barookh rozan nashar ma9ala 9'eerat fe magalet nature left feeh il-enteebaah lel-feel il-sagheer illy fe il-lo7'a, illy kan be khartoom we sha3r we tool was6oh zay tool was6 il-nas illy  ...
+AR: في سنة 1994، باروخ روزن نشر مقالة قصيرة في مجلة نيتشر لفت فيها الانتباه للفيل الصغير اللي في اللوحة، اللي كان بخرطوم وشعر وطول وسطه زي طول وسط الناس اللي حواليه. الناس اللي جنب الفيل شكلهم تجار سوريين ...
+
+FR: [...dah momken yekoon] rasem le wa7ed men anwa3 il-mamoot il-qazm illy 3aysha 3ala gezor il-bahr il-mutawasit. akser il-feel il-qazma illy 3aysha fe il-bahr il-mutawasit kanet men il-3asr il-balyestoo ...
+AR: [...ده ممكن يكون] رسم لواحد من أنواع الماموث القزم اللي عاشت على جزر البحر المتوسط. معظم الفيلة القزمة اللي عاشت في البحر المتوسط كانت من العصر البليستوسيني وانقرضت من زمان قبل عصر الفراعنة، بس ماركو  ...
+
+FR: law il-kalam dah tala3 sa7, a3tegid en dah bey5lee film 10,000 BC a2al eftikara lel-wa23eya il-tarikhya (bas mesh bekteer, le2anno film red sonja kan derasa adak lel-shaw3ob il-2adima). momken te2ra b ...
+AR: لو الكلام ده طلع صح، أعتقد إن ده بيخلي فيلم 10,000 BC أقل افتقارًا للواقعية التاريخية (بس مش بكتير، لأن فيلم ريد سونجا كان دراسة أدق للشعوب القديمة). ممكن تقرأ باقي تقييم دارين نايش المثير للاهتمام عن ...
+
+FR: Fe America, Edaret El Aghzia w El Adwia (FDA) bet7addad daragat el 7arat el da5lia el donia lel akl el matbouk.
+AR: في أمريكا، إدارة الأغذية والعقاقير (FDA) بتحدد درجات الحرارة الداخلية الدنيا للأكل المطبوخ.
+
+FR: Momken telagi ma3lomat aktar 3an el tabkh fe qesm el masader fe dalil moshtarayat el taha el motakhas fe el eslah w elly motah lel gara2a 3al maw3'3 CooksCorrectional.com.
+AR: ممكن تلاقي معلومات أكتر عن الطبخ في قسم المصادر في دليل مشتريات الطهاة المتخصص في الإصلاح واللي متاح للقراءة على موقع CooksCorrectional.com.
+
+
+----- arabic_char_repeated_3+ -----
+FR: fe sana 1994, barookh rozan nashar ma9ala 9'eerat fe magalet nature left feeh il-enteebaah lel-feel il-sagheer illy fe il-lo7'a, illy kan be khartoom we sha3r we tool was6oh zay tool was6 il-nas illy  ...
+AR: في سنة 1994، باروخ روزن نشر مقالة قصيرة في مجلة نيتشر لفت فيها الانتباه للفيل الصغير اللي في اللوحة، اللي كان بخرطوم وشعر وطول وسطه زي طول وسط الناس اللي حواليه. الناس اللي جنب الفيل شكلهم تجار سوريين ...
+
+FR: [...dah momken yekoon] rasem le wa7ed men anwa3 il-mamoot il-qazm illy 3aysha 3ala gezor il-bahr il-mutawasit. akser il-feel il-qazma illy 3aysha fe il-bahr il-mutawasit kanet men il-3asr il-balyestoo ...
+AR: [...ده ممكن يكون] رسم لواحد من أنواع الماموث القزم اللي عاشت على جزر البحر المتوسط. معظم الفيلة القزمة اللي عاشت في البحر المتوسط كانت من العصر البليستوسيني وانقرضت من زمان قبل عصر الفراعنة، بس ماركو  ...
+
+FR: law il-kalam dah tala3 sa7, a3tegid en dah bey5lee film 10,000 BC a2al eftikara lel-wa23eya il-tarikhya (bas mesh bekteer, le2anno film red sonja kan derasa adak lel-shaw3ob il-2adima). momken te2ra b ...
+AR: لو الكلام ده طلع صح، أعتقد إن ده بيخلي فيلم 10,000 BC أقل افتقارًا للواقعية التاريخية (بس مش بكتير، لأن فيلم ريد سونجا كان دراسة أدق للشعوب القديمة). ممكن تقرأ باقي تقييم دارين نايش المثير للاهتمام عن ...
+
+FR: men 2'adam el-7adaraat fe shmal balad ma bayn el-nahrayn, el-mnte2a dee kant maskona men el-3asr el-7agry el-7adeeth 3ala el-2'al (7'awaly 8000 2'abl el-melaad). kant 2'arama, w-roomany, w-bazeentey.
+AR: من أقدم الحضارات في شمال بلاد ما بين النهرين، المنطقة دي كانت مسكونة من العصر الحجري الحديث على الأقل (حوالي 8000 قبل الميلاد). كانت آرامية، ورومانية، وبيزنطية.
+
+FR: el-gwat el-3askarya el-torkya w-el-melysheyaat el-gehadyya el-mota7alfe'a ma3aha bet-h'ajem madaneyeen, w-kaman mawak3 3askarya, bel-qasf el-gawy w-el-dabaabat 3ala el-2ard; betdamar mostashfayat w-be ...
+AR: القوات العسكرية التركية والميليشيات الجهادية المتحالفة معاها بتهاجم مدنيين، وكمان مواقع عسكرية، بالقصف الجوي والدبابات على الأرض؛ بتدمر مستشفيات وبيوت وكهرباء ومياه. الغزو غير القانوني ده لحد دلوقتي ق ...
+
+
+----- arabic_uses_english_comma -----
+FR: law il-kalam dah tala3 sa7, a3tegid en dah bey5lee film 10,000 BC a2al eftikara lel-wa23eya il-tarikhya (bas mesh bekteer, le2anno film red sonja kan derasa adak lel-shaw3ob il-2adima). momken te2ra b ...
+AR: لو الكلام ده طلع صح، أعتقد إن ده بيخلي فيلم 10,000 BC أقل افتقارًا للواقعية التاريخية (بس مش بكتير، لأن فيلم ريد سونجا كان دراسة أدق للشعوب القديمة). ممكن تقرأ باقي تقييم دارين نايش المثير للاهتمام عن ...
+
+FR: fe sana 2005, sree kaneet kan mes'h'l feeh 29,347 nesma men 3'arab w-akraad w-seryan, w-3adad 2'al men arman w-sheesh'an.
+AR: في سنة 2005، سري كانيه كان مسجل فيها 29,347 نسمة من عرب وأكراد وسريان، وعدد أقل من أرمن وشيشان.
+
+FR: el-gwat el-3askarya el-torkya w-el-melysheyaat el-gehadyya el-mota7alfe'a ma3aha bet-h'ajem madaneyeen, w-kaman mawak3 3askarya, bel-qasf el-gawy w-el-dabaabat 3ala el-2ard; betdamar mostashfayat w-be ...
+AR: القوات العسكرية التركية والميليشيات الجهادية المتحالفة معاها بتهاجم مدنيين، وكمان مواقع عسكرية، بالقصف الجوي والدبابات على الأرض؛ بتدمر مستشفيات وبيوت وكهرباء ومياه. الغزو غير القانوني ده لحد دلوقتي ق ...
+
+FR: 2'abl ghazw torkya le-sree kaneet w-tel abyad fe october 2019 be-wa2t qaseer, el-madenteen w-el-mnte2at 7awaleehom kanu beyt meleyeen ta3awoneeyat. 7awaly sree kaneet, akter men 12,000 hektar kanu maw ...
+AR: قبل غزو تركيا لسري كانيه وتل أبيض في أكتوبر 2019 بوقت قصير، المدينتين والمناطق حواليهم كانوا بيت مليانين تعاونيات. حوالي سري كانيه، أكتر من 12,000 هكتار كانوا مخصصين لتعاونيات زراعية. كل التعاونيات كا ...
+
+FR: Etlaft entebahy mo5ran moShro3 "Abgadeyat me7'edra bel en9erad" le Tim Brooks w meshro3oh el tany 3ala Kickstarter, "Abgadeyat me7'edra bel en9erad 2: en9ad lloghat fe Bangladesh". temkenk motaba3a el ...
+AR: اتلفت انتباهي مؤخرًا مشروع "أبجديات مهددة بالانقراض" لتيم بروكس ومشروعه الثاني على كيك ستارتر، "أبجديات مهددة بالانقراض 2: إنقاذ اللغات في بنجلاديش". يمكنك متابعة الروابط لمعرفة المزيد؛ النص أدناه من  ...
+
+
+----- tip2_franco_has_some_arabic -----
+FR: 2'abl ghazw torkya le-sree kaneet w-tel abyad fe october 2019 be-wa2t qaseer, el-madenteen w-el-mnte2at 7awaleehom kanu beyt meleyeen ta3awoneeyat. 7awaly sree kaneet, akter men 12,000 hektar kanu maw ...
+AR: قبل غزو تركيا لسري كانيه وتل أبيض في أكتوبر 2019 بوقت قصير، المدينتين والمناطق حواليهم كانوا بيت مليانين تعاونيات. حوالي سري كانيه، أكتر من 12,000 هكتار كانوا مخصصين لتعاونيات زراعية. كل التعاونيات كا ...
+
+FR: Houston, Texas - mawdoo3 el se7a elnafsya mawdoo3 mohem gedan fel mogtama3na elnaharda. 3edad akbar w akbar men elnas beyetm teshkhoshom be amrad zy elاكتئاب wel qala2 wel etterab thnany elqotb. 3yada ...
+AR: هيوستن، تكساس - موضوع الصحة النفسية موضوع مهم جدًا في مجتمعنا النهاردة. عدد أكبر وأكبر من الناس بيتم تشخيصهم بأمراض زي الاكتئاب والقلق والاضطراب ثنائي القطب. عيادة صان بيهيفيورال هلث هيوستن بتشتغل على ...
+
+FR: El etterab thnany elqotb howa etterab fel elmazag momken ye'ther 3ala mostawayat el taqa w el terkiz. beyetmeyez be wogood 7alat mazagya 3alya awy w menda. belnesba lel etterab elnafsy lama yet3ala2 b ...
+AR: الاضطراب ثنائي القطب هو اضطراب في المزاج ممكن يأثر على مستويات الطاقة والتركيز. بيتميز بوجود حالات مزاجية عالية جدًا ومنخفضة جدًا. بالنسبة للاضطراب النفسي لما يتعلق بالاضطراب ثنائي القطب، ده بيحصل بشك ...
+
+FR: "nooba el etterab elnafsy thnany elqotb mesh dayman momken tetshef abl ma te7sal, bas fe 7agat momken te3'ayyar fel e7temalya 7odootha. el etterab elnafsy kkol momken ye7sal fe nas mesh 3andhom ettera ...
+AR: "نوبة الاضطراب النفسي ثنائي القطب مش دايماً ممكن تتشاف قبل ما تحصل، بس في حاجات ممكن تلعب دور في احتمالية حدوثها. الاضطراب النفسي ككل ممكن يحصل في ناس مش عندهم اضطراب ثنائي القطب. حاجات تانية معروفة إ ...
+
+FR: A3rad el etterab thnany elqotb momken tetkhafel 7sb 7ala el shakhs. awel noubat el hos, mostawayat el taqa el 3alya momken te2ody leslokeiyat khatira w entajeya moshadda. awel noubat elاكتئاب, taqdeer ...
+AR: أعراض الاضطراب ثنائي القطب ممكن تختلف حسب حالة الشخص. في نوبات الهوس، مستويات الطاقة العالية ممكن تؤدي لسلوكيات خطرة وإنتاجية مكثفة. في نوبات الاكتئاب، تقدير الذات والمزاج بيكونوا منخفضين وممكن يؤدي إ ...
+
+
+----- tip5_arabic_has_arabic_digits -----
+FR: heya 2alet enhom shaghalen bkol ta2athom 3la 5ra2et elfo2r de, w by3mlo ba7th 3an eldaghl welenfak ll2osar elmasreya fe kol elmohafzat, khososan mohafzat elsa3eed. ana kent dayman 7assa en elsa3eed m7 ...
+AR: هي قالت إنهم شغالين بكل طاقتهم على خرائط الفقر دي، وبيعملوا بحث عن الدخل والإنفاق للأسر المصرية في كل المحافظات، خصوصي محافظات الصعيد. أنا كنت دايماً حاسة إن الصعيد محتاج دعم أكتر، وفرحت لما عرفت إن ٨ ...
+
+FR: Ya n7ar abyad! Ana 3abdel3zeez, ragel masry aseel mn Eskendereya, 3omry 57 sana, w b7eb balady gedan. Sam3 a5er akhbar elqanun elgdeed beta3 elswak elly 6ala3? El doctor elmorsey 7agazy, wazeer elmale ...
+AR: يا نهار أبيض! أنا عبدالعزيز، راجل مصري أصيل من إسكندرية، عمري ٥٧ سنة، وبحب بلدي جداً. سامع آخر أخبار القانون الجديد بتاع الصكوك اللي طلع؟ الدكتور المرسي حجازي، وزير المالية، قال إن القانون ده بيدي الح ...
+
+FR: Esmy Nahal, st beet Masreya mn el-Sa3eed, 3andy 55 sana w b7eb balady gedan. Elnaharda sm3t fe nashret el-akhbar 3al radio 5abar mohem gedan 5alany mabsouta. 2alaw en wazeer el-5arega beta3na, Sam7 Sh ...
+AR: اسمي نهال، ست بيت مصرية من الصعيد، عندي ٥٥ سنة وبحب بلدي جداً. النهارده سمعت في نشرة الأخبار على الراديو خبر مهم جداً خلاني مبسوطة. قالوا إن وزير الخارجية بتاعنا، سامح شكري، قابل ملك البحرين، حمد بن ع ...
+
+FR: - Aslhom 3ayzeen yet2akdo en el-7adeyya hatkoon jahza abl shahr September el-gay, 3ashan teb2a mftou7a lennas fel-Sheikh Zayed w 6 October wel-manate2 elly 7awaleehom.
+AR: - أصلهم عايزين يتأكدوا إن الحديقة هتكون جاهزة قبل شهر سبتمبر الجاي، عشان تبقى مفتوحة للناس في الشيخ زايد و٦ أكتوبر والمناطق اللي حواليها.
+
+FR: - Ayo w Allah, hatkoon masaha kbeyra 65 feddan, w feha khadra w shajar w nabatat nadera, w kaman mamrat lammaashi w masarat llderaagat, w mata3em w caffeyat, w b7eyrat sena3eya w nafouraat, w kol 7aga ...
+AR: - أيوة والله، هتبقى مساحة كبيرة ٦٥ فدان، وفيها خضرة وشجر ونباتات نادرة، وكمان ممرات للمشي ومسارات للدراجات، ومطاعم وكافيهات، وبحيرات صناعية ونافورات، وكل حاجة.
+
+
+----- tip3_arabic_MOSTLY_latin -----
+FR: $ apachectl -l
+AR: $ apachectl -l
+
+FR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //setam tathbeet Apache fee magled ludapache fee dalel al-manze ...
+AR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //سيتم تثبيت أباتشي في مجلد ludapache في دليل المنزل الخاص بك.  ...
+
+FR: $ <daleel HTTPD>/conf/httpd.conf
+AR: $ <دليل HTTPD>/conf/httpd.conf
+
+FR: El-nasher: SweetHaven Publishing Services
+AR: الناشر: SweetHaven Publishing Services
+
+FR: Qayema el-mosaawa - el-7'azan - En2asem/Azal: http://listserv.paho.org/Archives/equidad.html
+AR: قائمة المساواة - المحفوظات - انضم/أزل: http://listserv.paho.org/Archives/equidad.html
+
+
+----- url -----
+FR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //setam tathbeet Apache fee magled ludapache fee dalel al-manze ...
+AR: $ wget http://mirror.cloudera.com/apache//httpd/httpd-2.2.16.tar.gz $ tar xvfz http-* $ cd httpd* $ ./configure --prefix=$HOME/ludapache //سيتم تثبيت أباتشي في مجلد ludapache في دليل المنزل الخاص بك.  ...
+
+FR: Kam 2'abtan bas homma elly ma3ahom t5aryz llnzool marra wa7da fe elyom lmw23 elunesco llthar al3alami. Ro7 3la http://www.skelligexperience.com/ 3shan tshof 2'aema elr7lat mn may l2ktobar. Lazem trtb  ...
+AR: كام قبطان بس هما اللي معاهم تصاريح للهبوط مرة واحدة في اليوم لموقع اليونسكو للتراث العالمي. روح على http://www.skelligexperience.com/ عشان تشوف قائمة الرحلات من مايو لأكتوبر. لازم ترتب تواريخك قبلها ب ...
+
+FR: 7'2o2 eltb3 wlnshr 2023 NPR. llmazyd, zwrw https://www.npr.org.
+AR: حقوق الطبع والنشر 2023 NPR. للمزيد، زوروا https://www.npr.org.
+
+FR: Weka2a el7'as'a le2nto2 elby2a bet2ol eh 3an est5dam elmobyad le2nto2 el3afan? "Est5dam mobyad elchlor mesh mawsa bih k3ada 3'eer w2t tanzeef el3afan." men maw3'3 www.epa.gov
+AR: وكالة حماية البيئة الأمريكية بتقول إيه عن استخدام المبيض لقتل العفن؟ "استخدام مبيض الكلور مش موصى بيه كعادة أثناء تنظيف العفن." من موقع www.epa.gov
+
+FR: Madrasa Sant Kristofer w Share3 Montgomery PRU moltema be7'maya el atfal. Law 3andak ay makhawef aw 3ayez tetkalem ma3 a3'oz men a3'za2 heyet el tadres 3an mawdoo7 7'maya el atfal, etasal bewa7ed men  ...
+AR: مدرسة سانت كريستوفر وشارع مونتجمري بي آر يو ملتزمة بحماية الأطفال. لو عندك أي مخاوف أو عايز تتكلم مع عضو من أعضاء هيئة التدريس عن موضوع حماية الأطفال، اتصل بواحد من المسؤولين عن حماية الأطفال: http:// ...
+
+
+----- hashtag_# -----
+FR: # Listen: yosme7 lak be-reb6 Apache be-3anoan IP m7adada w/aw # al-manafez, badalan men al-eftirady. raje3 'aydan tawjeeh <VirtualHost>. # qom be-taghyeer haza lestema3 3ala 3anoan IP m7adada kama how ...
+AR: # Listen: يسمح لك بربط أباتشي بعناوين IP محددة و/أو # المنافذ، بدلاً من الافتراضي. راجع أيضاً توجيه <VirtualHost>. # قم بتغيير هذا للاستماع على عناوين IP محددة كما هو موضح أدناه لمنع # أباتشي من الارت ...
+
+FR: Momken tetfaragaw 3ala Mei Xiang 3ala cameras el panda fe 7adikat el 7ayawan el wataneya, w momken tetabe3o kol el akhbar el gededa 3an Mei Xiang lama tedawro 3ala #Qeset_Panda 3al Instagram.
+AR: ممكن تتفرجوا على مي شيانج على كاميرات الباندا في حديقة الحيوان الوطنية، وممكن تتابعوا كل الأخبار الجديدة عن مي شيانج لما تدوروا على #قصة_باندا على إنستجرام.
+
+FR: El7al2a #117 | tar5 elbth: 11 Aghustus 2020
+AR: الحلقة #117 | تاريخ البث: 11 أغسطس 2020
+
+FR: MOV R0, #0x20 ; 7ajm el ketla BL xmalloc MOV R3, R0 ; r0 = el 3awda
+AR: MOV R0, #0x20 ; حجم الكتلة BL xmalloc MOV R3, R0 ; r0 = العودة
+
+FR: El-sajel el-watany l'el-amaken el-tar5eeya, w ba3daha ma3alem tar5eeya fe California. Kan men el-monaseb en nbda be-ba3'thah San Juan Capistrano (CHL #200, NRHP #71000170), el-sabe3'a fe seereh el-ba3 ...
+AR: السجل الوطني للأماكن التاريخية، وبعضها معالم تاريخية في كاليفورنيا. كان من المناسب أن نبدأ ببعثة سان خوان كابسترانو (CHL #200، NRHP #71000170)، السابعة في سلسلة البعثات الفرنسيسكانية هنا في ألتا كاليف ...
+
+
+----- arabic_laugh_hhh -----
+FR: ana momna en el zawag rizk mn rabena, w elly rabena katbo hkon. bs ana dayman bdd3y rabena eno yrz2ny bzowj sal7, w rabena kareem. eh ra2yak b2a ya koka, mst3d tb2a kptn el beet bta3y? hhhhhhhh!
+AR: أنا مؤمنة إن الزواج رزق من ربنا، واللي ربنا كاتبه هيكون. بس أنا دايماً بدعي ربنا إنه يرزقني بزوج صالح، وربنا كريم. إيه رأيك بقى يا كوكا، مستعد تبقى كابتن البيت بتاعي؟ هههههههههه!
+
+FR: ana: hahahaha, wallah 7aga ted7ak! bas barado mesh mante2y, ya3ny eh 3elaka elkhayar bel5awf?
+AR: أنا: ههههههه، والله حاجة تضحك! بس برضو مش منطقي، يعني إيه علاقة الخيار بالخوف؟
+
+FR: ana: hahaha, garrab we eb2a sorha, bas mat5adoosh awe, el2ott barado leehom mash3'oor.
+AR: أنا: هههههه، جرب وإبقى صورها، بس متخضهاش أوي، القطط برضو ليها مشاعر.
+
+FR: sa7by: hhhhh, ma3lesh ya soma, en sha2 allah el omor hatb2a tamam. el mohem nfadeel mtabe3een el akhbar 3ashan n3raf ay gded.
+AR: صاحبي: هههههه، معلش يا سومة، إن شاء الله الأمور هتبقى تمام. المهم نفضل متابعين الأخبار عشان نعرف أي جديد.
+
+FR: - Hhhh, momken baradwo, bas el-7amd lelah 3adet 3ala kher. Tsada2y bel-lah, ana sa3at b-7es enna a7san men dol ketir, 3andena el-nadafa w el-tarteeb, 7atta law fe 7agat tanya mesh mazbootah.
+AR: - هههههه، ممكن برضو، بس الحمد لله عدت على خير. تصدقي بالله، أنا ساعات بحس إننا أحسن من دول كتير، عندنا النضافة والترتيب، حتى لو في حاجات تانية مش مظبوطة.
+
+
+----- empty_one_side -----
+FR: 
+AR: سمّي الأصوات دي! - لعبة سمع بسيطة
+
+FR: 
+AR: في برامج التدريب في الشركات، التعزيز الإيجابي ممكن يشجع المشاركين ويقوي الأداء المرغوب فيه أو يقلل من الأداء الغير مرغوب فيه. باستخدام التعزيز الإيجابي، المشاركين بيكونوا أكتر استعدادًا للمساهمة، والم ...
+
+FR: 
+AR: ٢. استخدم معززات غير لفظية (زي الابتسامات، هز الراس، التحرك ناحية المتحدث، التواصل البصري المطول، الإبهام لأعلى، إشارة أوكي، وهكذا).
+
+FR: 
+AR: ده رمز ديانة الطاوية. اسمه تايجيتو أو "يين ويانج". الناحية الغامقة من الدايرة، اليين، بتعتبر سلبية أو أنثوية، والناحية الفاتحة من الدايرة، اليانج، بتعتبر إيجابية أو ذكورية. هدف الرمز الديني الصيني ده  ...
+
+FR: 
+AR: - خدي بالك من الإملاء الصحيح: جاينية، مش جانيسيم. غير كده الإجابة كويسة.
+
+
+----- tip2_franco_MOSTLY_arabic -----
+FR: ايه هو الطّب الطّبيعي؟
+AR: ايه هو الطب الطبيعي؟
+
+FR: الطّب الطّبيعي هو نظام رعاية صحيّة مميّز بيخلط بين الطّب التّقليدي والطّبيعي مع المعرفة العلميّة الحديثه. والنّهج الطّبيعي للصّحة مبني على فهم ان كل الكائنات الحيّة عندها قدرة فطريّة على الشّفاء. وحكم ...
+AR: الطب الطبيعي هو نظام رعاية صحية مميز بيخلط بين الطب التقليدي والطبيعي مع المعرفة العلمية الحديثة. والنهج الطبيعي للصحة مبني على فهم ان كل الكائنات الحية عندها قدرة فطرية على الشفاء. وحكمة الشفاء دي بت ...
+
+FR: الدّكاترة المتخصّصين في الطّب الطّبيعي بيشتغلوا مع حكمة الشّفاء الموجودة في الجسم والعقل بطريقة شاملّة باستخدام علاجات طبيعيّة. ودي بتتضمّن العلاج الغذائي والتّمارين وتغيير نمط الحياة والعلاج المائي و ...
+AR: الدكاترة المتخصصين في الطب الطبيعي بيشتغلوا مع حكمة الشفاء الموجودة في الجسم والعقل بطريقة شاملة باستخدام علاجات طبيعية. ودي بتتضمن العلاج الغذائي والتمارين وتغيير نمط الحياة والعلاج المائي والطب المث ...
+
+FR: الطّب الطّبيعي بيلعب دور حيوي في الرّعاية الصحيّة المتكاملة. وعلاجات الطّب الطّبيعي ممكن تستخدم لوحدها أو مع العلاجات الطّبيّة التّقليديّة.
+AR: الطب الطبيعي بيلعب دور حيوي في الرعاية الصحية المتكاملة. وعلاجات الطب الطبيعي ممكن تستخدم لوحدها أو مع العلاجات الطبية التقليدية.
+
+FR: اعرف أكتر عن دكتور الطّب الطّبيعي بتاعنا: دكتور صن جاي لي
+AR: اعرف أكتر عن دكتور الطب الطبيعي بتاعنا: دكتور صن جاي لي
+
+
+----- arabic_uses_english_question_mark -----
+FR: Fynaro-wada, Mark. "Azma el wazn el 7rga: samna el atfal". ESPN.com. ESPN, 26 mars 2009. tm el wsool elyh fe 13 mars 2012. <http://sports.espn.go.com/espn/otl/news/story?id=4015831>.
+AR: فاينارو-وادا، مارك. "أزمة الوزن الحرجة: سمنة الأطفال". ESPN.com. ESPN، 26 مارس 2009. تم الوصول إليه في 13 مارس 2012. <http://sports.espn.go.com/espn/otl/news/story?id=4015831>.
+
+FR: - el-feedeo momken yekmel mawad CLEAN el-mokhtara eltanya: http://cleanet.org/clean/educational_resources/index.html?search_text=tree+ring&Search=search
+AR: - الفيديو ممكن يكمل موارد CLEAN المختارة التانية: http://cleanet.org/clean/educational_resources/index.html?search_text=tree+ring&Search=search
+
+FR: - shoof kaman 3al: http://www.lifeonterra.com/episode.php?id=37
+AR: - شوف كمان على: http://www.lifeonterra.com/episode.php?id=37
+
+FR: "tomas welooby newton". el dalel el byology le magles el shyo5 el amreky. http://bioguide.congress.gov/scripts/biodisplay.pl?index=n000077 (etwasel leeh fe 18 desember 2014).
+AR: "توماس ويلوبي نيوتن". الدليل البيولوجي لمجلس الشيوخ الأمريكي. http://bioguide.congress.gov/scripts/biodisplay.pl?index=N000077 (تم الوصول إليه في 18 ديسمبر 2014).
+
+FR: :::http://www.youtube.com/watch?v=L_utBSDDwvo::: 2a2ra aktar
+AR: :::http://www.youtube.com/watch?v=L_utBSDDwvo::: اقرأ أكتر
+
+
+----- franco_has_arabic_digits -----
+FR: كفاءة الطاقة: الطبخ بالانْدكشن بيستخدم طاقة اقل من الطبخ بالكهرباء او الغاز لان الطاقة مبتضيعش في تسخين البوتاجاز/الشعلة وبعدين الحلة. بدل كده، الطاقة بتروح مباشرة للحلة. حسب مجلة تجارية بريطانية اسمه ...
+AR: كفاءة الطاقة: الطبخ بالاستقراء بيستخدم طاقة اقل من الطبخ بالكهرباء او الغاز لان الطاقة مبتضيعش في تسخين البوتاجاز/الشعلة وبعدين الحلة. بدل كده، الطاقة بتروح مباشرة للحلة. حسب مجلة تجارية بريطانية اسمه ...
+
+FR: ١٤ yunyeh ٢٠١٩ - elm2al elmo2ne3 howa no3 mn elketaba elakademya elly betest5dem feha elman6o2 wel7ojaj 3shan te2ne3 el2ora2 bewe7a nazarak, be2est5dam adela 2aweya zy elab7'ath wzekr el7a2a2'el welam ...
+AR: ١٤ يونيه ٢٠١٩ - المقال المقنع هو نوع من الكتابة الأكاديمية اللي بتستخدم فيها المنطق والحجج عشان تقنع القراء بوجهة نظرك، باستخدام أدلة قوية زي الأبحاث وذكر الحقائق والأمثلة ونقل كلام الخبراء. الهدف كله ...
+
+FR: ١- est5dem kalemat w ta3beerat ta3zeezeya l el-rad 3ala el-musharekyn (zy ah, kwayyes, sa7, tamam, okay, 3azeem, momtaz, balzabt, moshawweq, ana mowaf2, w heka).
+AR: تلات نصايح لاستخدام التعزيز الإيجابي في برامج التدريب في الشركات
+
+FR: - نجاح سيزر ما بدأش غير على سن ٤١ لما خرج لغاليا عشان يبقى اعظم جنرال في التاريخ الروماني. (١٨٤)
+AR: - نجاح سيزر ما بدأش غير على سن 41 لما خرج لغاليا عشان يبقى أعظم جنرال في التاريخ الروماني. (184)
+
+FR: - كجنرال، كان قائد مذهل، وكان بيقود بالمثل: كان بيقود جنوده على رجليه زي اي جندي عادي. ما كانش بيتوقع من جنوده يعملوا حاجة هو نفسه ما يقدرش يعملها. (٢٣٥)
+AR: - كجنرال، كان قائد مذهل، وكان بيقود بالمثل: كان بيقود جنوده على رجليه زي أي جندي عادي. ما كانش بيتوقع من جنوده يعملوا حاجة هو نفسه ما يقدرش يعملها. (235)
+
+
+----- number_written_as_arabic_WORD -----
+FR: sohola alwosool: nezam se7y gawy bydman en kol al'frad lehom 72 alwosool al3adl l5demat alray3a als7ya al'asasya mn gher ma ywajhow 3wa2'ez zy alqyod almalya aw alb3d aljoghrafy aw altamyeez.
+AR: سهولة الوصول: نظام صحي قوي بيضمن إن كل الأفراد ليهم حق الوصول العادل لخدمات الرعاية الصحية الأساسية من غير ما يواجهوا عوائق زي القيود المالية أو البعد الجغرافي أو التمييز.
+NOTE: 72 -> حق
+
+FR: 7a2 elente3am lemoda 30 sana: ta7t 5yar el30 sana, 7a2 elente3am betetshara be 50 l 75% men el2a2amia elmo2akera lelmamlek, w el7okoma hatadef3 50 l 75% men takaleef eltarmem.
+AR: حق الانتفاع لمدة 30 سنة: تحت خيار الـ 30 سنة، حق الانتفاع بيتشرى بـ 50 لـ 75% من القيمة المقدرة للممتلكات، والحكومة هتدفع 50 لـ 75% من تكاليف الترميم.
+NOTE: 50 -> بـ
+
+FR: Byemarr eltaree2 el2amriki 20 w tareeq New York 5 3abr elmadina. Tareeq New York 14A howa tareeq shamal-janob fe elmadina. Tareeq New York 245 howa tareeq shar2-gharby fe elmadina. NY-14A w NY245 motl ...
+AR: يمر الطريق السريع الأمريكي 20 وطريق ولاية نيويورك 5 عبر المدينة. طريق ولاية نيويورك 14A هو طريق شمال-جنوب في المدينة. طريق ولاية نيويورك 245 هو طريق شرق-غرب في المدينة. NY-14A وNY245 متلاصقان لفترة وج ...
+NOTE: 20 -> الأمريكي
+
+FR: Wsel metwasat da5ol elosra fe elmadina le $48,007, w metwasat da5ol el3ayla le $51,705. Wsel metwasat da5ol eldokoor le $31,301 w $27,146 lel2onath. Wsel metwasat elda5ol lelshakhs fe elmadina le $19, ...
+AR: بلغ متوسط دخل الأسرة في المدينة 48,007 دولارًا، ومتوسط دخل العائلة 51,705 دولارًا. بلغ متوسط دخل الذكور 31,301 دولارًا مقابل 27,146 دولارًا للإناث. بلغ متوسط الدخل للفرد في المدينة 19,165 دولارًا. حوا ...
+NOTE: 18 -> عن
+
+FR: "zy ma tkoun fe awda kbyra mady2a gedan, lma tb2s 7walyy tla2y bas kam lambaa 40 watt", de kant tsre7at 3alma elflk Joona Kolmayr, ostaza fe mo2assa Carnegie l2l3oloum w katba eldrasa elgdedaa 3n elda ...
+AR: "زي ما تكون في أوضة كبيرة مضيئة جدا، لكن لما تبص حوالي تلاقي بس كام لمبة 40 وات"، دي كانت تصريحات عالمة الفلك جونا كولماير، أستاذة في مؤسسة كارنيجي للعلوم و كاتبة الدراسة الجديدة عن الضوء الغايب. "الض ...
+NOTE: 40 -> لمبة
+
+
+----- tip4_emoji_any_side -----
+FR: te7ya masr! w elly gay 7elw be2zn allah. 😊🤲
+AR: تحيا مصر! واللي جاي أحلى بإذن الله. 😊🤲
+
+FR: Ta7ya Masr! 🇪🇬❤️
+AR: تحيا مصر! 🇪🇬❤️
+
+FR: W bekda akon sharakt ma3akom 5abar 7elw, w atmanna enno yekoon mofid leekom w le ay 7ad m7tag y3raf 3an elmawdoo3 dah. W rabena yshafi kol mareed w y7fazna game3an. Salam! 😊🙏🏼
+AR: وبكده أكون شاركت معاكم خبر حلو، وأتمنى إنه يكون مفيد ليكم ولأي حد محتاج يعرف عن الموضوع ده. وربنا يشفي كل مريض ويحفظنا جميعاً. سلام! 😊🙏🏼
+
+FR: greenblat bey3raf sallemeyn ll-blues, wa7ed kbeer w el-tany sagheer. el-sallm el-kbeer ll-blues byetkwn mn el-notat: do, re, re♯/me♭, me, sol, la. w el-sallm el-sagheer byetkwn mn: do, re♯/me♭, fa, fa ...
+AR: جرينبلات بيعرف سلمين للبلوز، واحد كبير والتاني صغير. السلم الكبير للبلوز بيتكون من النوتات: دو، ري، ري♯/مي♭، مي، صول، لا. والسلم الصغير بيتكون من: دو، ري♯/مي♭، فا، فا♯/صول♭، صول، سي♭. السلم التاني ده  ...
+
+FR: - greenblat, dan (2011). mqaays el-blues - el-nskha me♭, s.؟ isbn 9781457101472.
+AR: - جرينبلات، دان (2011). مقاييس البلوز - النسخة مي♭، ص.؟ ISBN 9781457101472.
+
+
+----- mention_@ -----
+FR: Le2aktesa3 me3lomat aktar, yareet tezore mawke3 madraset tasmim el wasa2el el mot3'deda 3ala el web 3ala http://www.mediadesign.school.nz, aw teb3at email le Bernadette Peters 3ala bernadette@mediades ...
+AR: للحصول على مزيد من المعلومات، يرجى زيارة موقع مدرسة تصميم الوسائط المتعددة على الويب على http://www.mediadesign.school.nz، أو إرسال بريد إلكتروني إلى بيرناديت بيترز على bernadette@mediadesign.school.n ...
+
+FR: ll7sol 3la akthr me3lomat 3n hadh elmshro3, yrjaa el2etla2 beldoktora Lydia Herne 3la elbarid elektrony: lydia.herne@health.wa.gov.au
+AR: للحصول على مزيد من المعلومات حول هذا المشروع، يرجى الاتصال بالدكتورة ليديا هيرن على البريد الإلكتروني: firstname.lastname@example.org
+
+FR: @CRG Courses: Kurs Handasa El-Anseja: Men El-Khalaia El-Ghad3eya Lel-A3da2 El-Mosgara
+AR: كورسات@سي آر جي: كورس هندسة الأنسجة: من الخلايا الجذعية للأعضاء المصغرة
+
+FR: lel-tawasol: visualkanji@@@gmail.com. (sheel @@.)
+AR: للتواصل: visualkanji@@@gmail.com. (شيل @@.)
+
+FR: twasl m3 jwn makwy 3la 304-348-1231, aw johnmc...@wvgazette.com.
+AR: تواصل مع جون ماكوي على 304-348-1231، أو johnmc...@wvgazette.com.
+
+
+----- tip5_arabic_has_persian_digits -----
+FR: bs ya sedy, ana 7sain, ragl masry aseel mn sa3eed masr, sma3t 5abar mn wa7d sa7by 3an mawdo3 el arady elly fe madent el shorouk da. by2olk ya ma3lm en fe e3lan nzl mn el mohandz hatem mahmoud 7asan, n ...
+AR: بص يا سيدي، أنا حسين، راجل مصري أصيل من صعيد مصر، سمعت خبر من واحد صاحبي عن موضوع الأراضي اللي في مدينة الشروق ده. بيقولك يا معلم إن فيه إعلان نزل من المهندس حاتم محمود حسن، نائب رئيس هيئة المجتمعات ا ...
+
+FR: ٠ الحزن على إلخطيئة لأنها رفضت حب الله.
+AR: ۰ الحزن على الخطيئة لأنها رفضت حب الله.
+
+FR: ٠ الوعد بعدم عمل إلخطيئة تاني.
+AR: ۰ الوعد بعدم ارتكاب الخطيئة مرة أخرى.
+
+FR: ٠ تقديم تعويض عن أي ضرر اتسبب للآخرين.
+AR: ۰ تقديم تعويض عن أي ضرر تسبب للآخرين.
+
+
+----- tip4_emoji_only_in_franco -----
+FR: بابايا اللي من دومينيكا دايما بيغني الأغنية دي لما نتكلم عن كريستوفر كولومبس 😅 هو مستغرب ازاي واحد يقدر "يكتشف" مكان كان أصلاً مأهول بالناس! الراجل ده كان ليه تأثير كبير ع التاريخ، بس مش بالطريقة اللي ...
+AR: بابايا اللي من دومينيكا، دايما بيغني الأغنية دي لما نتكلم عن كريستوفر كولومبس. هو مستغرب ازاي واحد يقدر يكتشف مكان كان أصلاً مأهول بالناس. الراجل ده كان ليه تأثير كبير على التاريخ، بس مش بالطريقة اللي ...
+
+FR: فكروا تاني في يوم كولومبس 🤔
+AR: فكروا تاني في يوم كولومبس
+
+FR: ٣٥ نشاط حركي بسيط و ممتع للعيال؛ أفكار كتييير مسلية ممكن تتعمل في ثواني! اضغط ع اللينك ده عشان تشوف لعب حلوة و لعب حسية 👉 [لينك اللعب] راجعنا دايماً عشان تشوف العروض والقطع الجديدة. إيدين سعيدة بتعمل  ...
+AR: 35 نشاط حركي بسيط و ممتع للعيال؛ أفكار كتير مسلية ممكن تتعمل في ثواني! اضغط على اللينك عشان تشوف لعب حلوة و لعب حسية. راجعنا دايماً عشان تشوف العروض والقطع الجديدة. إيدين سعيدة بتعمل ناس سعيدة!
+
+FR: خرز وريش للمهارات الحركية الدقيقة وتعلم الألوان 👀
+AR: خرز وريش للمهارات الحركية الدقيقة وتعلم الألوان
+
+FR: - Elnorweej (🙂)
+AR: - النرويج ()
+
+
+----- tip4_emoji_only_in_arabic -----
+FR: ‫- "Fool, fool, 7elw ll2alb..."‬
+AR: ♫ "فول، فول، حلو للقلب..." ♫
+
+FR: elchord elsageer welchord elna2es lehom tarkeb 2areb gedan fhenst5dem chord B sagheer kno2ta marj3eya 3ashan n2ra2 chord B elna2es. b2est5dam taree2a elchord elsageer (thalth sagheer + thalth kbeer) c ...
+AR: الكورد الصغير والكورد الناقص ليهم تركيب قريب جداً فهنستخدم كورد B صغير كنقطة مرجعية عشان ندرس كورد B الناقص. باستخدام طريقة الكورد الصغير (ثالث صغير + ثالث كبير) كورد B الصغير بيستخدم النوتات B و D و  ...
+
+FR: w kont ta7'sob enna bas
+AR: وكنت تعتقد أننا فقط لعبنا طوال اليوم. 🙂
+
