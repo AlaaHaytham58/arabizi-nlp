@@ -1,0 +1,179 @@
+[train  doc 24  line 2]
+BEFORE FR: El-tomatem mahsool ghaza2y mohem we iqtesady, we modet sala7eyeto lel souq bet3tamed 3ala fetrato bo2ooh taze. Fetrato sala7eyet el-tomatem betta2ther 3ala 3ameleya el-lyoona el-ly bet7sal 2athna2 el-nadooj, we dee bet2ather 3ala el-ta3m we takzeen el-fakoora we naql el-7asol. El-lyoona dee bet7sal  ...
+BEFORE AR: الطماطم محصول غذائي مهم واقتصادي، ومدة صلاحيته للسوق بتعتمد على فترة بقائه طازج. فترة صلاحية الطماطم بتتأثر بعملية الليونة اللي بتحصل أثناء النضج، ودي بتأثر على الطعم وتخزين الفاكهة ونقل المحصول. الليونة دي بتحصل بسبب تغييرات في خصائص القشرة وجدار الخلية. عشان يفهموا الأساس الجزيئي للصفة دي في الطما ...
+AFTER  FR: El-tomatem mahsool ghaza2y mohem we iqtesady, we modet sala7eyeto lel souq bet3tamed 3ala fetrato bo2ooh taze. Fetrato sala7eyet el-tomatem betta2ther 3ala 3ameleya el-lyoona el-ly bet7sal 2athna2 el-nadooj, we dee bet2ather 3ala el-ta3m we takzeen el-fakoora we naql el-7asol. El-lyoona dee bet7sal  ...
+AFTER  AR: الطماطم محصول غذائي مهم واقتصادي، ومدة صلاحيته للسوق بتعتمد على فترة بقائه طازج. فترة صلاحية الطماطم بتتأثر بعملية الليونة اللي بتحصل أثناء النضج، ودي بتأثر على الطعم وتخزين الفاكهة ونقل المحصول. الليونة دي بتحصل بسبب تغييرات في خصائص القشرة وجدار الخلية. عشان يفهموا الأساس الجزيئي للصفة دي في الطما ...
+NOTE: Latin left in Arabic: وPG2a وTBG4،
+
+[train  doc 24  line 3]
+BEFORE FR: El-nataayeg 2azheret en el-nabatat el-ly feeha 6ofra fe gene PL beykoon leha khasayess a2wa, bema en el-nabatat el-ly feeha 6ofra fe PG2a we TBG4 beykoon leha loon we wazn fakoora mokhtalef. El-ba7ethen kaman la2o en el-jenaat dee bet2ather 3ala amaken mokhtalefa fe gedaar el-khelya. El-drasa dee be ...
+BEFORE AR: النتايج أظهرت إن النباتات اللي فيها طفرة في جين PL بيكون ليها خصائص أقوى، بينما النباتات اللي فيها طفرة في PG2a وTBG4 بيكون ليها لون ووزن فاكهة مختلف. الباحثين كمان لقوا إن الجينات دي بتأثر على أماكن مختلفة في جدار الخلية. الدراسة دي بتوضح أكتر أدوار الجينات دي في نضج الطماطم، وممكن تكون أساس لتعديل ...
+AFTER  FR: El-nataayeg 2azheret en el-nabatat el-ly feeha 6ofra fe gene beykoon leha khasayess a2wa, bema en el-nabatat el-ly feeha 6ofra fe we TBG4 beykoon leha loon we wazn fakoora mokhtalef. El-ba7ethen kaman la2o en el-jenaat dee bet2ather 3ala amaken mokhtalefa fe gedaar el-khelya. El-drasa dee betwadd7 a ...
+AFTER  AR: النتايج أظهرت إن النباتات اللي فيها طفرة في جين بيكون ليها خصائص أقوى، بينما النباتات اللي فيها طفرة في وTBG4 بيكون ليها لون ووزن فاكهة مختلف. الباحثين كمان لقوا إن الجينات دي بتأثر على أماكن مختلفة في جدار الخلية. الدراسة دي بتوضح أكتر أدوار الجينات دي في نضج الطماطم، وممكن تكون أساس لتعديل الطماطم ...
+NOTE: Latin left in Arabic: وTBG4
+
+[train  doc 50  line 2]
+BEFORE FR: Wby2olou en elmeza de kant mta7a abl keda bs lmoshtareky Youtyoub Premium, lkn delwa2ty b2a mta7a lkol elmst5demyn, sw2a mganey aw mmezz, w3la kol elajhza, Android, s67 elktb, wiOS.
+BEFORE AR: وبيقولوا إن الميزة دي كانت متاحة قبل كده بس لمشتركي يوتيوب Premium، لكن دلوقتي بقى متاحة لكل المستخدمين، سواء مجاني أو مميز، وعلى كل الأجهزة، أندرويد، سطح المكتب، وiOS.
+AFTER  FR: Wby2olou en elmeza de kant mta7a abl keda bs lmoshtareky Youtyoub lkn delwa2ty b2a mta7a lkol elmst5demyn, sw2a mganey aw mmezz, w3la kol elajhza, Android, s67 elktb, wiOS.
+AFTER  AR: وبيقولوا إن الميزة دي كانت متاحة قبل كده بس لمشتركي يوتيوب لكن دلوقتي بقى متاحة لكل المستخدمين، سواء مجاني أو مميز، وعلى كل الأجهزة، أندرويد، سطح المكتب، وiOS.
+NOTE: Latin left in Arabic: وiOS.
+
+[train  doc 155  line 2]
+BEFORE FR: oracle lesa ma wafartesh malfat thanweya mabniya mn code OpenJDK bas. badal keda, elben2a beta3hom mabni 3ala khalet mn shagar OpenJDK w shaghram eli7tekari elda5ely. dol lehom nafs elmotatalabat zy elawal, fe eli3temad 3ala a2al haga momken tekon mawgoda 3ala elnezam elmostahdaf. 3ashan nwasel le k ...
+BEFORE AR: أوراكل لسة ما وفرتش ملفات ثنائية مبنية من كود OpenJDK بس. بدل كدة، البناء بتاعهم مبني على خليط من شجر OpenJDK وشجرهم الاحتكاري الداخلي. دول ليهم نفس المتطلبات زي الأول، في الاعتماد على أقل حاجة ممكنة تكون موجودة على النظام المستهدف. عشان نوصل لكدة على نظام جنو/لينكس، المكتبة ++C بتتضمن في الملفات ال ...
+AFTER  FR: oracle lesa ma wafartesh malfat thanweya mabniya mn code bas. badal keda, elben2a beta3hom mabni 3ala khalet mn shagar w shaghram eli7tekari elda5ely. dol lehom nafs elmotatalabat zy elawal, fe eli3temad 3ala a2al haga momken tekon mawgoda 3ala elnezam elmostahdaf. 3ashan nwasel le keda 3ala nezam g ...
+AFTER  AR: أوراكل لسة ما وفرتش ملفات ثنائية مبنية من كود بس. بدل كدة، البناء بتاعهم مبني على خليط من شجر وشجرهم الاحتكاري الداخلي. دول ليهم نفس المتطلبات زي الأول، في الاعتماد على أقل حاجة ممكنة تكون موجودة على النظام المستهدف. عشان نوصل لكدة على نظام جنو/لينكس، المكتبة بتتضمن في الملفات الثنائية بتاعة بدل ما  ...
+NOTE: Latin left in Arabic: وgiflib وlibpng وLCMS)
+
+[train  doc 155  line 7]
+BEFORE FR: nete2a kol dah en 7ad gedeed 3ala IcedTea momken yefaker enha leha e3temadat aktar mn OpenJDK. laken aktar el3etmadat di betet2'ad mn code OpenJDK w betekoun msh wa2e7a lama betetabny bshakl mosta2lel. 3ala 2'eram en dah ma3nah en ben2a IcedTea as3ab shwaya, lama t5ales elben2a, hate3raf en kol elma ...
+BEFORE AR: نتيجة كل ده إن حد جديد على IcedTea ممكن يفكر إنها ليها اعتمادات أكتر من OpenJDK. لكن معظم الاعتمادات دي بتتاخد من كود OpenJDK وبتكون مش واضحة لما بتتبني بشكل مستقل. على الرغم من إن ده معناه إن بناء IcedTea أصعب شوية، لما تخلص البناء، هتعرف إن كل المكتبات اللي JDK ممكن تحتاجها موجودة واتبنت ضدها، وده ...
+AFTER  FR: nete2a kol dah en 7ad gedeed 3ala momken yefaker enha leha e3temadat aktar mn laken aktar el3etmadat di betet2'ad mn code w betekoun msh wa2e7a lama betetabny bshakl mosta2lel. 3ala 2'eram en dah ma3nah en ben2a as3ab shwaya, lama t5ales elben2a, hate3raf en kol elmaktabat elly momken te7tageha mawg ...
+AFTER  AR: نتيجة كل ده إن حد جديد على ممكن يفكر إنها ليها اعتمادات أكتر من لكن معظم الاعتمادات دي بتتاخد من كود وبتكون مش واضحة لما بتتبني بشكل مستقل. على الرغم من إن ده معناه إن بناء أصعب شوية، لما تخلص البناء، هتعرف إن كل المكتبات اللي ممكن تحتاجها موجودة واتبنت ضدها، وده بيدي ضمان أكبر للنجاح في وقت التشغيل ...
+NOTE: Latin left in Arabic: Gtk+
+
+[train  doc 159  line 13]
+BEFORE FR: Dah esdar Haiku w R5 men BeLife. BeLife by2adem nafs el-wazayef lel-Zeta w Haiku w R5.
+BEFORE AR: ده إصدار Haiku و R5 من BeLife. BeLife بيقدم نفس الوظائف لـ Zeta و Haiku و R5.
+AFTER  FR: Dah esdar w men by2adem nafs el-wazayef lel-Zeta w w
+AFTER  AR: ده إصدار و من بيقدم نفس الوظائف لـ Zeta و و
+NOTE: Latin left in Arabic: Zeta
+
+[val  doc 40  line 4]
+BEFORE FR: - Eltaare5 byewas2 awel hagm 3ala gherar el7erman men el5edma elly nemooh waled 3omro 15 sana beyet3araf be esm "Mafia Boy". fe 7'am 2000, nem elshab elkanadee selet hagmat el7erman men el5edma tjeh Amazon.com w eBay.com. hagmato tsebbt fe nesba kbeera ...
+BEFORE AR: توثق التاريخ أول هجوم على غرار الحرمان من الخدمة الذي نفذه صبي يبلغ من العمر 15 عامًا يُعرف باسم "مافيا بوي". في 7 فبراير 2000، نفذ الشاب الكندي سلسلة من هجمات الحرمان من الخدمة تجاه Amazon.com وeBay.com. تسببت هجماته في نسبة كبيرة ...
+AFTER  FR: - Eltaare5 byewas2 awel hagm 3ala gherar el7erman men el5edma elly nemooh waled 3omro 15 sana beyet3araf be esm "Mafia Boy". fe 7'am 2000, nem elshab elkanadee selet hagmat el7erman men el5edma tjeh w eBay.com. hagmato tsebbt fe nesba kbeera ...
+AFTER  AR: توثق التاريخ أول هجوم على غرار الحرمان من الخدمة الذي نفذه صبي يبلغ من العمر 15 عامًا يُعرف باسم "مافيا بوي". في 7 فبراير 2000، نفذ الشاب الكندي سلسلة من هجمات الحرمان من الخدمة تجاه وeBay.com. تسببت هجماته في نسبة كبيرة ...
+NOTE: Latin left in Arabic: وeBay.com.
+
+[val  doc 139  line 2]
+BEFORE FR: Moraqaba el-enfegarat de heya el-me7ma el-2asasyya le-Swift, w-bay2adyha be-emteyaz. Shaf yemken ab3ad enfegarat koonyya etsha2fat 3ala el-2italaq, 3ala ba3d 13.14 meelyar sana daweya men el-2ard. W-shaf a2wa enfejar Ash3'a Gama etredad 3ala el-2italaq. W-kaman mas7 el-sama, w-bas 3ala el-daw2 el-3a ...
+BEFORE AR: مراقبة الانفجارات دي هي المهمة الأساسية لسويفت، وبيؤديها بامتياز. شاف يمكن أبعد انفجارات كونية اتشافت على الإطلاق، على بعد 13.14 مليار سنة ضوئية من الأرض. وشاف أقوى انفجار أشعة جاما اترصد على الإطلاق. وكمان مسح السما، وبص على الضوء العالي الطاقة من مصادر قريبة وبعيدة. ورسم خريطة لجيراننا المجريين ال ...
+NOTE: Latin left in Arabic: وTriangulum
+
+[val  doc 139  line 10]
+BEFORE FR: El-sora: SN: NASA/CXC/M.Weiss; TARDIS: BBC; El-takween: Megan Argo
+BEFORE AR: الصورة: SN: ناسا/CXC/M.Weiss؛ تارديس: بي بي سي؛ التكوين: ميجان أرجو
+AFTER  FR: El-sora: NASA/CXC/M.Weiss; TARDIS: BBC; El-takween: Megan Argo
+AFTER  AR: الصورة: ناسا/CXC/M.Weiss؛ تارديس: بي بي سي؛ التكوين: ميجان أرجو
+NOTE: Latin left in Arabic: ناسا/CXC/M.Weiss؛
+
+[val  doc 145  line 12]
+BEFORE FR: El elta7'9 b fosol Ready2Read mft7 delwa2ty! Fe fsl t'gryby mgan. L elmzeed mn el m3lomat, twasel ma3 firstname.lastname@example.org
+BEFORE AR: الالتحاق بفصول ريدي تو ريد مفتوح دلوقتي! في فصل تجريبي مجاني. للمزيد من المعلومات، تواصل مع email@example.com
+NOTE: Latin left in Arabic: email@example.com
+
+[val  doc 446  line 17]
+BEFORE FR: 2lala elnoom momken ta'ther 3la wazayef kteer llmo5, zy tary2a m3alaga elmalomat w tary2a tfkerek w et5az elqarat w tary2a t3lm elmham elbsyta. 2lala elnoom kmn momken ta'ther 3la zakrtk. Khlal mr7la noom 7araka el3en elsyra3a (REM), elmo5 by2om btarteb w tanzem zakraytak, flw enta msh btkhod kfaia  ...
+BEFORE AR: قلة النوم ممكن تأثر على وظائف كتير للمخ، زي طريقة معالجة المعلومات وطريقة تفكيرك واتخاذ القرارات وطريقة تعلمك للمهام البسيطة. قلة النوم كمان ممكن تأثر على ذاكرتك. خلال مرحلة نوم حركة العين السريعة (REM)، المخ بيقوم بترتيب وتنظيم ذكرياتك، فلو أنت مش بتاخد كفاية من نوم الـREM، ده ممكن يأثر على قدرتك ع ...
+AFTER  FR: 2lala elnoom momken ta'ther 3la wazayef kteer llmo5, zy tary2a m3alaga elmalomat w tary2a tfkerek w et5az elqarat w tary2a t3lm elmham elbsyta. 2lala elnoom kmn momken ta'ther 3la zakrtk. Khlal mr7la noom 7araka el3en elsyra3a elmo5 by2om btarteb w tanzem zakraytak, flw enta msh btkhod kfaia mn noom ...
+AFTER  AR: قلة النوم ممكن تأثر على وظائف كتير للمخ، زي طريقة معالجة المعلومات وطريقة تفكيرك واتخاذ القرارات وطريقة تعلمك للمهام البسيطة. قلة النوم كمان ممكن تأثر على ذاكرتك. خلال مرحلة نوم حركة العين السريعة المخ بيقوم بترتيب وتنظيم ذكرياتك، فلو أنت مش بتاخد كفاية من نوم الـREM، ده ممكن يأثر على قدرتك على التذ ...
+NOTE: Latin left in Arabic: الـREM،
+
+[val  doc 470  line 12]
+BEFORE FR: "Daisies 3eed el Malak Mikhaeel, wast el 7asha2 el mayeta,
+BEFORE AR: "دaisies عيد الملاك ميخائيل، وسط الحشائش الميتة،
+NOTE: Latin left in Arabic: "دaisies
+
+[val  doc 775  line 14]
+BEFORE FR: A7mar 6 howa rabe3 mokawn fe balsam elshefaif el2asly men elpetrol. 7alya mawgood 3al2ama2a elFDA lel mawad elmulona elly mesh mesra7 beha aw etman3et besabab mawakhaf se7eya (9).
+BEFORE AR: أحمر 6 هو رابع مكون في بلسم الشفايف الأصلي من البترول. حالياً موجود على قائمة إدارة الغذاء و الدواء الأمريكية (FDA) للمواد الملونة اللي مش مصرح بيها أو اتمنعت بسبب مخاوف صحية (9).
+NOTE: Latin left in Arabic: (FDA)
+
+[val  doc 854  line 0]
+BEFORE FR: yungwan wang, s. 139. DSN/madrasa eltakhteet wtasmeem ele3lam, 2011.
+BEFORE AR: يونجوان وانج، ص. 139. DSN/مدرسة التخطيط وتصميم الإعلام، 2011.
+NOTE: Latin left in Arabic: DSN/مدرسة
+
+[test  doc 475  line 0]
+BEFORE FR: - ehya hya elinterfaces fe Hypernet?
+BEFORE AR: - إيه هيا الinterfaces في هايبرنيت؟
+NOTE: Latin left in Arabic: الinterfaces
+
+[test  doc 475  line 2]
+BEFORE FR: - eh howa elentity w anwa3oh?
+BEFORE AR: - إيه هو الentity وأنواعه؟
+NOTE: Latin left in Arabic: الentity
+
+[test  doc 475  line 3]
+BEFORE FR: - leh elcascade betetsta5dem fe Hypernet?
+BEFORE AR: - ليه الcascade بتستخدم في هايبرنيت؟
+NOTE: Latin left in Arabic: الcascade
+
+[test  doc 475  line 4]
+BEFORE FR: - eh howa el@ID fe Hypernet?
+BEFORE AR: - إيه هو ال@ID في هايبرنيت؟
+NOTE: Latin left in Arabic: ال@ID
+
+[test  doc 475  line 5]
+BEFORE FR: - ezay elannotation betetshagel fe Spring?
+BEFORE AR: - إزاي الannotation بتشتغل في سبرينج؟
+NOTE: Latin left in Arabic: الannotation
+
+[test  doc 475  line 9]
+BEFORE FR: - eh fayda elannotation fe Spring?
+BEFORE AR: - إيه فايدة الannotation في سبرينج؟
+NOTE: Latin left in Arabic: الannotation
+
+[test  doc 475  line 11]
+BEFORE FR: - eh elfar2 ben elentity w elobject?
+BEFORE AR: - إيه الفرق بين الentity والobject؟
+NOTE: Latin left in Arabic: الentity والobject؟
+
+[test  doc 475  line 15]
+BEFORE FR: - eh elfar2 ben elentity w eltable?
+BEFORE AR: - إيه الفرق بين الentity والtable؟
+NOTE: Latin left in Arabic: الentity والtable؟
+
+[test  doc 475  line 16]
+BEFORE FR: - eh howa elEntity ma3 mithal?
+BEFORE AR: - إيه هو الEntity مع مثال؟
+NOTE: Latin left in Arabic: الEntity
+
+[test  doc 475  line 17]
+BEFORE FR: - eh howa el@entity fe Java?
+BEFORE AR: - إيه هو ال@entity في جافا؟
+NOTE: Latin left in Arabic: ال@entity
+
+[test  doc 475  line 18]
+BEFORE FR: - elinterfaces elasyasya fe etar 3amal Hypernet hya: Configuration.SessionFactory.Session.Query.Criteria.Transaction.
+BEFORE AR: - الinterfaces الأساسية في إطار عمل هايبرنيت هي: Configuration.SessionFactory.Session.Query.Criteria.Transaction.
+AFTER  FR: - elinterfaces elasyasya fe etar 3amal Hypernet hya:
+AFTER  AR: - الinterfaces الأساسية في إطار عمل هايبرنيت هي:
+NOTE: Latin left in Arabic: الinterfaces
+
+[test  doc 475  line 19]
+BEFORE FR: - 3ad yeb2a dah kakhtelaf baset, bas darory. 3alama @Column(nullable = false) mesh 3andha ta'theer law Hypernet mesh bywaled ta3reef eltable. w dah ye3ni enak lazem tewelly ehtemam ezayad le nos 2a2eda elbaseeta law kont bet3mel mkhata6 baseeta elbaseeta bet3tek.
+BEFORE AR: - قد يبدو هذا كاختلاف بسيط، ولكنه ضروري. علامة @Column(nullable = false) ليس لها تأثير إذا لم يولد هايبرنيت تعريف الجدول. وهذا يعني أنه يجب عليك إيلاء اهتمام إضافي لنص قاعدة البيانات إذا كنت تقوم بإنشاء مخطط قاعدة البيانات الخاصة بك باستخدام Flyway أو Liquibase.
+AFTER  FR: - 3ad yeb2a dah kakhtelaf baset, bas darory. 3alama = mesh 3andha ta'theer law Hypernet mesh bywaled ta3reef eltable. w dah ye3ni enak lazem tewelly ehtemam ezayad le nos 2a2eda elbaseeta law kont bet3mel mkhata6 baseeta elbaseeta bet3tek.
+AFTER  AR: - قد يبدو هذا كاختلاف بسيط، ولكنه ضروري. علامة = ليس لها تأثير إذا لم يولد هايبرنيت تعريف الجدول. وهذا يعني أنه يجب عليك إيلاء اهتمام إضافي لنص قاعدة البيانات إذا كنت تقوم بإنشاء مخطط قاعدة البيانات الخاصة بك باستخدام Flyway أو Liquibase.
+NOTE: Latin left in Arabic: Flyway Liquibase.
+
+[test  doc 475  line 21]
+BEFORE FR: - betetsta5dem elcascade fe Hypernet le tawfeer meza marya le tawfeer sotour elcode ellazem le edara 7ala elganeb eltany yadween. gawda betban kelmet "Cascade" 3ala rasm elkhara2et lelmagmo3at le edara 7ala elmagmo3a awtony.
+BEFORE AR: - يستخدم الcascade في هايبرنيت لتوفير ميزة مريحة لتوفير سطور الكود اللازمة لإدارة حالة الجانب الآخر يدويا. غالبا ما تظهر كلمة "Cascade" على رسم الخرائط للمجموعات لإدارة حالة المجموعة تلقائيا.
+AFTER  FR: - betetsta5dem elcascade fe Hypernet le tawfeer meza marya le tawfeer sotour elcode ellazem le edara 7ala elganeb eltany yadween. gawda betban kelmet 3ala rasm elkhara2et lelmagmo3at le edara 7ala elmagmo3a awtony.
+AFTER  AR: - يستخدم الcascade في هايبرنيت لتوفير ميزة مريحة لتوفير سطور الكود اللازمة لإدارة حالة الجانب الآخر يدويا. غالبا ما تظهر كلمة على رسم الخرائط للمجموعات لإدارة حالة المجموعة تلقائيا.
+NOTE: Latin left in Arabic: الcascade
+
+[test  doc 475  line 33]
+BEFORE FR: - elkeian fe model elbaseeta howa bena2 logy, w eltable fe elbaseeta howa bena2 mady. el2etnen ta3beer 3an nafs elmofhom. 3ala tool, eltable "person" byemathal elly benet3'ar 3aleh logyan k-"person".
+BEFORE AR: - الكيان في نموذج قاعدة البيانات هو بناء منطقي، بينما الجدول في قاعدة البيانات هو بناء مادي. كلاهما تعبير عن نفس المفهوم. على سبيل المثال، يمثل الجدول "person" ما نعتبره منطقيا كـ "person".
+AFTER  FR: - elkeian fe model elbaseeta howa bena2 logy, w eltable fe elbaseeta howa bena2 mady. el2etnen ta3beer 3an nafs elmofhom. 3ala tool, eltable byemathal elly benet3'ar 3aleh logyan k-"person".
+AFTER  AR: - الكيان في نموذج قاعدة البيانات هو بناء منطقي، بينما الجدول في قاعدة البيانات هو بناء مادي. كلاهما تعبير عن نفس المفهوم. على سبيل المثال، يمثل الجدول ما نعتبره منطقيا كـ "person".
+NOTE: Latin left in Arabic: "person".
+
+[test  doc 648  line 1]
+BEFORE FR: Shebhet gazeera el qotb el ghenoubi heya wa7da men asra3 el manate2 e7'tera2an 3alard, laken tare5'ha el beyya el 2adeem gnoub khat 3ard 63 daraja mowathak besyeta 2ablan, w bey3temed asasan 3al sayjel el geologi el bahry w noy el gelid el 2aseera. Fe el wara2a de, ben2adem 2adela 3al taghyir el bey ...
+BEFORE AR: شبه جزيرة القطب الجنوبي هي واحدة من أسرع المناطق احتراراً على الأرض، لكن تاريخها البيئي القديم جنوب خط عرض 63 درجة موثق بشكل سيئ نسبيًا، ويعتمد بشكل أساسي على السجل الجيولوجي البحري ونوى الجليد القصيرة. في هذه الورقة، نقدم أدلة على التغير البيئي في العصر الرباعي المتأخر من منطقة خليج مارغريت، من خلا ...
+AFTER  FR: Shebhet gazeera el qotb el ghenoubi heya wa7da men asra3 el manate2 e7'tera2an 3alard, laken tare5'ha el beyya el 2adeem gnoub khat 3ard 63 daraja mowathak besyeta 2ablan, w bey3temed asasan 3al sayjel el geologi el bahry w noy el gelid el 2aseera. Fe el wara2a de, ben2adem 2adela 3al taghyir el bey ...
+AFTER  AR: شبه جزيرة القطب الجنوبي هي واحدة من أسرع المناطق احتراراً على الأرض، لكن تاريخها البيئي القديم جنوب خط عرض 63 درجة موثق بشكل سيئ نسبيًا، ويعتمد بشكل أساسي على السجل الجيولوجي البحري ونوى الجليد القصيرة. في هذه الورقة، نقدم أدلة على التغير البيئي في العصر الرباعي المتأخر من منطقة خليج مارغريت، من خلا ...
+NOTE: Latin left in Arabic: وδ13C
+
+[test  doc 658  line 1]
+BEFORE FR: ash'hr tansye2en le da3'6 elvideo fe masgelaat elvideo elragmeia gab H.264 kano Motion JPEG, aw M-JPEG (magmo3a khobara' eltasweer elfotograafi elmoshtarka), w MPEG-4 (magmo3a khobara' elsoor elmot7'araka). eltalata dol bey2adro ye3'rdo w yesgelo le 7ad 30 e6ar fe elthanya. bas fe ba3' el7agat elly  ...
+BEFORE AR: أشهر تنسيقين لضغط الفيديو في مسجلات الفيديو الرقمية قبل H.264 كانو Motion JPEG، أو M-JPEG (مجموعة خبراء التصوير الفوتوغرافي المشتركة)، وMPEG-4 (مجموعة خبراء الصور المتحركة). التلاتة دول بيقدرو يعرضو ويسجلو لحد 30 إطار في الثانية. بس في بعض الحاجات اللي بيختلفو فيها بشكل كبير.
+AFTER  FR: ash'hr tansye2en le da3'6 elvideo fe masgelaat elvideo elragmeia gab kano aw (magmo3a khobara' eltasweer elfotograafi elmoshtarka), w MPEG-4 (magmo3a khobara' elsoor elmot7'araka). eltalata dol bey2adro ye3'rdo w yesgelo le 7ad 30 e6ar fe elthanya. bas fe ba3' el7agat elly bey5talfo feha beshkel kbe ...
+AFTER  AR: أشهر تنسيقين لضغط الفيديو في مسجلات الفيديو الرقمية قبل كانو أو (مجموعة خبراء التصوير الفوتوغرافي المشتركة)، وMPEG-4 (مجموعة خبراء الصور المتحركة). التلاتة دول بيقدرو يعرضو ويسجلو لحد 30 إطار في الثانية. بس في بعض الحاجات اللي بيختلفو فيها بشكل كبير.
+NOTE: Latin left in Arabic: وMPEG-4

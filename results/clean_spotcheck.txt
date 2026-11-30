@@ -1,0 +1,83 @@
+20 random KEPT pairs. Check by eye: is AR really the Arabic of FR?
+
+[train  doc 106  line 4]
+BEFORE FR: Fe 7ayatenna fe 2owa mo3areda kteer - ba3dha 6ab3'y, zy elry7 aw elamtar, welb3d el2ar nateget llesharr. Botros el2wla 5:8 btshbeh elshy6an b"2asd za3'2". Hykon fe awqat hy7'lom feha el3'dw 3la 7ayatenna, za3'2 bghadbo, m7awel y5ofna wyth'bot 3zemetna. Lama tygy awqat elmo3areda de - mhma kant 2wa z ...
+BEFORE AR: في حياتنا في قوى معارضة كتير - بعضها طبيعي، زي الرياح أو الأمطار، والبعض الآخر نتيجة للشر. بطرس الأولى 5:8 بتشبه الشيطان ب"أسد زاعق". هيكون في أوقات هيهجم فيها العدو على حياتنا، زاعق بغضبه، محاولاً يخوفنا ويثبط عزيمتنا. لما تيجي أوقات المعارضة دي - مهما كانت قوة الزئير - ممكن نلاقي راحة في رقة الخرو ...
+
+[train  doc 101  line 1]
+BEFORE FR: Ta5ayalo ba2a, elnas nazlet bel alfyat fel share3 dah 3ashan e7tfel belmsada2a 3ala eldostor elgedeed elly elra2ees Saeed kan 3amlo estefta2 3aleh. Wedah kollo ba3d ma est6la3at elray 2azhart en elaghlebya elsa7qa men elnakhebeen waf2o 3ala eldostor dah. Ya3ny nseba 92.3% men elnas sawtaw be na3am!  ...
+BEFORE AR: تخيلوا بقى، الناس نزلت بالآلاف في الشارع ده عشان تحتفل بالمصادقة على الدستور الجديد اللي الرئيس سعيد كان عامله استفتاء عليه. وده كله بعد ما استطلاعات الرأي أظهرت إن الأغلبية الساحقة من الناخبين وافقوا على الدستور ده. يعني نسبة 92.3% من الناس صوتوا بنعم! حاجة كده زي الفضيحة للمعارضين بتاع الرئيس، وبت ...
+
+[val  doc 303  line 0]
+BEFORE FR: Ya nhar abyad! Elboorsa elmasreya kanat 3amla zy eltars elly baz fe makina kbeera, yom el-etneen elly fat, 14 yanayer 2019. Elmo2asharat kolha nazlet, wel sabab kan da3'6 bey3 men elmot3amelin el3'arab wel'agaaneb. Ras elmal elso2i khesar 8.4 melyar geneih, wab2a 761.5 melyar geneih bas.
+BEFORE AR: يا نهار أبيض! البورصة المصرية كانت عاملة زي الترس اللي باظ في ماكينة كبيرة، يوم الاتنين اللي فات، 14 يناير 2019. المؤشرات كلها نزلت، والسبب كان ضغط بيع من المتعاملين العرب والأجانب. رأس المال السوقي خسر 8.4 مليار جنيه، وبقى 761.5 مليار جنيه بس.
+
+[train  doc 5  line 5]
+BEFORE FR: meshal: 50 ba2ara x 30 ratl teben lekol ba2ara x 100 yom = 150,000 ratl.
+BEFORE AR: مثال: 50 بقرة × 30 رطل تبن لكل بقرة × 100 يوم = 150,000 رطل.
+
+[train  doc 89  line 2]
+BEFORE FR: El mohandes Tamer Hedayat bey2ol en Masr 3andha forsa wa3da fi tasdeer el teknologia lel afreeka, w dah kalam mazboot. Ana shayef en Afreeka ard khasba l el estethmar fi el teknologia, khososan ma3 enteshar el internet w el khidmat el ra2meyya hnak. Ya3ny zy ma bey2olo, Kenya 3andha mashro3 Silicon  ...
+BEFORE AR: المهندس تامر هدايت بيقول إن مصر عندها فرص واعدة في تصدير التكنولوجيا لأفريقيا، وده كلام مظبوط. أنا شايف إن أفريقيا أرض خصبة للاستثمار في التكنولوجيا، خصوصًا مع انتشار الإنترنت والخدمات الرقمية هناك. يعني زي ما بيقولوا، كينيا عندها مشروع سيليكون سافانا، ونيجيريا عندها مركز يابا التكنولوجي، وأوغندا بت ...
+
+[val  doc 543  line 3]
+BEFORE FR: Reeks, Kristofer. "Tennyson Tennyson". ma9aleat fe el taqdeer. Oksford: matba3a game3et Oksford, 1998. 172-205. matboo3.
+BEFORE AR: ريكس، كريستوفر. "تنيسون تنيسون". مقالات فى التقدير. اوكسفورد: مطبعة جامعة اوكسفورد، 1998. 172-205. مطبوع.
+
+[test  doc 208  line 19]
+BEFORE FR: -El malek el qediss Fernando III, waled ba3d 100
+BEFORE AR: - الملك القديس فرناندو الثالث، ولد بعد ١٠٠
+AFTER  FR: -El malek el qediss Fernando III, waled ba3d 100
+AFTER  AR: - الملك القديس فرناندو الثالث، ولد بعد 100
+
+[train  doc 63  line 10]
+BEFORE FR: bost el m3adala
+BEFORE AR: بسط المعادلة
+
+[train  doc 24  line 18]
+BEFORE FR: - Gene el-qoton bey7assen gawda el-2alef el-bany
+BEFORE AR: - جين القطن بيحسن جودة الألياف البنية
+
+[train  doc 20  line 0]
+BEFORE FR: Ya nhar abyad! Ana Ibraheem, men el-sa3eed, w 3andy 22 sana, w 3ayez asharakkom rayye fel khabar dah elly shoftoh 3ala Bawabet el-Gomhoreya Online.
+BEFORE AR: يا نهار أبيض! أنا ابراهيم، من الصعيد، وعندي 22 سنة، وعايز أشارككم رأيي في الخبر ده اللي شفته على بوابة الجمهورية أون لاين.
+
+[test  doc 182  line 2]
+BEFORE FR: Sa7by: aywa keda, akheeran hib2a fe tanzim w kol 7aga htmashe zy el sa3a.
+BEFORE AR: صاحبي: أيوا كده، أخيراً هيبقى في تنظيم وكل حاجة هتمشي زي الساعة.
+
+[train  doc 14  line 7]
+BEFORE FR: Seeb elplaystation w etla3 barra shwaya - htettafa2e2 belly htshofoh - bork, gadawel, anhar, w 7atta masat7at mayya kbera esmaha mo7eet... w b7ar. Bas mat2al2esh men elwa23 - mesh htta2ezy. Law kont ma7zoz bgd, momken tshof 7aga bt2a3 men elsama. Mat2al2esh, mesh htta2ezy, di 7aga esmaha matar w bet ...
+BEFORE AR: سيّب البلايستيشن واطلع بره شوية - هتتفاجئ باللي هتشوفه - برك، جداول، أنهار، وحتى مسطحات مائية كبيرة اسمها محيطات... وبحار. بس متقلقش من الواقع - مش هتتأذي. لو كنت محظوظ بجد، ممكن تشوف حاجة بتقع من السما. متقلقش، مش هتتأذي، دي حاجة اسمها مطر وبتتكون من مية سايلة!
+
+[test  doc 892  line 13]
+BEFORE FR: • 3dm elnozr fe el3yn
+BEFORE AR: • عدم النظر في العين
+
+[train  doc 14  line 6]
+BEFORE FR: 2al men 3% men maya el3alam 3azba.
+BEFORE AR: أقل من 3% من مية العالم عذبة.
+
+[test  doc 922  line 1]
+BEFORE FR: - Ahla ya benty, el7amdellah, rabena ydayem 3alena nemah. Ba2aly kteer ma 7adartsh mo7adra zay de, eh el mawdoo3 elly hntkalem feeh elnaharda?
+BEFORE AR: - أهلا يا بنتي، الحمد لله، ربنا يديم علينا نعمه. بقالي كتير ما حضرتش محاضرة زي دي، إيه الموضوع اللي هنتكلم فيه النهاردة؟
+
+[val  doc 768  line 15]
+BEFORE FR: almsdr: ma3had ohayo llt2meen
+BEFORE AR: المصدر: معهد أوهايو للتأمين
+
+[val  doc 446  line 7]
+BEFORE FR: L2n mstwa hormonat eltwtr 3ndak 3aly bsbb 2lala elnoom, dah byzod 5atar esabetak berta3a' dmo3 eldam, aw ma y3rf beldmo3 el3aly. Fel7'a2ya, b3d eldrasat 2zhrt en 2lala elnoom momken ta'ther 3la dmo3 damk khlal 24 sa3a. 3la elmada eltwel, dah momken y2ody l2mrad el2alb. Flw enta btnm akal mn set sa3a ...
+BEFORE AR: لأن مستوى هرمونات التوتر عندك عالي بسبب قلة النوم، ده بيزود خطر إصابتك بارتفاع ضغط الدم، أو ما يُعرف بالضغط العالي. في الحقيقة، بعض الدراسات أظهرت إن قلة النوم ممكن تأثر على ضغط دمك خلال 24 ساعة. على المدى الطويل، ده ممكن يؤدي لأمراض القلب. فلو أنت بتنام أقل من ست ساعات كل ليلة، فرصتك في الإصابة بار ...
+
+[train  doc 159  line 19]
+BEFORE FR: - Moqadem men:
+BEFORE AR: - مقدم من:
+
+[train  doc 90  line 0]
+BEFORE FR: - Walla ya g3dan, ana sam3t 5abar mohem elnaharda, 7aga keda tefre7 ay masry aseel.
+BEFORE AR: - والله يا جدعان، أنا سمعت خبر مهم النهاردة، حاجة كده تفرح أي مصري أصيل.
+
+[val  doc 419  line 6]
+BEFORE FR: Rabena yebarak fe kol elly beyesa3ed we yektar men amthalhom, we Rabena yeg3alna dayman sabab fel sa3ada gherena. We Rabena yektebna men 2ol el 3amleen el 5eer. Ameen.
+BEFORE AR: ربنا يبارك في كل اللي بيساعدوا ويكتر من أمثالهم، وربنا يجعلنا دايماً سبب في سعادة غيرنا. وربنا يتقبل منا صالح الأعمال. آمين.

@@ -1,0 +1,6 @@
+[val  doc 481  line 28]
+BEFORE FR: RE: Re: Easy question: Infinite Series, Infinite Sequences
+BEFORE AR: RE: Re: Easy question: Infinite Series, Infinite Sequences
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed

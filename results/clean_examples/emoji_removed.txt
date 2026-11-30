@@ -1,0 +1,11 @@
+[val  doc 400  line 16]
+BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
+BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
+AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
+AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+
+[val  doc 584  line 7]
+BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
+BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
+AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
+AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!

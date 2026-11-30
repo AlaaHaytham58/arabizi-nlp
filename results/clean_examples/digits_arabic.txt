@@ -1,0 +1,557 @@
+[train  doc 7  line 0]
+BEFORE FR: Ya gama3a, elnaharda elahad 26 December 2021, welrayyes Abdelfattah El-Sisi talab men el-e3'lam 7aga mohema gedan. How 3ayez el-e3'lam yowadha7 lennas khareetet el-mashro3at elly eldawla betanfezha, wdi 7aga hayla 3ashan na3raf ezzay el-mashro3at di betet3'amel w leeh ba3dha et2a5ar. Ya3ny mathalan  ...
+BEFORE AR: يا جماعة، النهاردة الأحد ٢٦ ديسمبر ٢٠٢١، والرئيس عبد الفتاح السيسي طلب من الإعلام حاجة مهمة جدا. هو عايز الإعلام يوضح للناس خرائط المشروعات اللي الدولة بتنفذها، ودي حاجة هايلة عشان نعرف إزاي المشاريع دي بتتعمل وليه بعضها اتأخر. يعني مثلا مشروع توشكى ليه متعملش قبل كده، ولازم الإعلام يشرح للناس كمان  ...
+AFTER  FR: Ya gama3a, elnaharda elahad 26 December 2021, welrayyes Abdelfattah El-Sisi talab men el-e3'lam 7aga mohema gedan. How 3ayez el-e3'lam yowadha7 lennas khareetet el-mashro3at elly eldawla betanfezha, wdi 7aga hayla 3ashan na3raf ezzay el-mashro3at di betet3'amel w leeh ba3dha et2a5ar. Ya3ny mathalan  ...
+AFTER  AR: يا جماعة، النهاردة الأحد 26 ديسمبر 2021، والرئيس عبد الفتاح السيسي طلب من الإعلام حاجة مهمة جدا. هو عايز الإعلام يوضح للناس خرائط المشروعات اللي الدولة بتنفذها، ودي حاجة هايلة عشان نعرف إزاي المشاريع دي بتتعمل وليه بعضها اتأخر. يعني مثلا مشروع توشكى ليه متعملش قبل كده، ولازم الإعلام يشرح للناس كمان  ...
+
+[train  doc 37  line 0]
+BEFORE FR: ya nhar abyad! el ahly fe 7ala mesh w labod 5ales! ana ka ahlawy semem, mtaba3 l korra el masreya w el 3arabiya, msdom mn elly by7sl fe el nady el ahly 7abib el malayeen. ya3ny eh y5ser botola afre2ya 2odam el taragy el tounsy, w y5rog mn el botola el 3arabiya 2odam el wasl, w kamn yta3adel ma3 el m ...
+BEFORE AR: يا نهار أبيض! الأهلي في حالة مش ولابد خالص! أنا كأهلاوي صميم، متابع للكورة المصرية والعربية، مصدوم من اللي بيحصل في النادي الأهلي حبيب الملايين. يعني إيه يخسر بطولة أفريقيا قدام الترجي التونسي، ويخرج من البطولة العربية قدام الوصل، وكمان يتعادل مع المقاولون في الدوري المحلي؟ ده كتير على فريق زي الأهل ...
+AFTER  FR: ya nhar abyad! el ahly fe 7ala mesh w labod 5ales! ana ka ahlawy semem, mtaba3 l korra el masreya w el 3arabiya, msdom mn elly by7sl fe el nady el ahly 7abib el malayeen. ya3ny eh y5ser botola afre2ya 2odam el taragy el tounsy, w y5rog mn el botola el 3arabiya 2odam el wasl, w kamn yta3adel ma3 el m ...
+AFTER  AR: يا نهار أبيض! الأهلي في حالة مش ولابد خالص! أنا كأهلاوي صميم، متابع للكورة المصرية والعربية، مصدوم من اللي بيحصل في النادي الأهلي حبيب الملايين. يعني إيه يخسر بطولة أفريقيا قدام الترجي التونسي، ويخرج من البطولة العربية قدام الوصل، وكمان يتعادل مع المقاولون في الدوري المحلي؟ ده كتير على فريق زي الأهل ...
+
+[train  doc 68  line 0]
+BEFORE FR: 6 Desembr 2010 • Fel mo7adathat el-omam el-mot7eda 3an el-manakh fe Cancun, fe el-meksik, fe brotokol 2ayem 3al 2a2amar el-sena3'eya le motaba3'a ezaalat el-ghabaat, feeh tafa2ol. Fel mobadara el-gdedah di le tegyiz 7emayat el-ghabaat fel dowal el-na2ema, beyaanat le Landsat hatestakhdem 3ashan tet2 ...
+BEFORE AR: ٦ ديسمبر ٢٠١٠ • في محادثات الأمم المتحدة عن المناخ في كانكون، في المكسيك، في بروتوكول قائم على الأقمار الصناعية لمتابعة إزالة الغابات، فيه تفاؤل. في المبادرة الجديدة دي لتشجيع حماية الغابات في الدول النامية، بيانات لاندسات هتستخدم عشان تتأكد من معدلات إزالة الغابات. المبادرة دي اسمها تقليل الانبعاثا ...
+AFTER  FR: 6 Desembr 2010 • Fel mo7adathat el-omam el-mot7eda 3an el-manakh fe Cancun, fe el-meksik, fe brotokol 2ayem 3al 2a2amar el-sena3'eya le motaba3'a ezaalat el-ghabaat, feeh tafa2ol. Fel mobadara el-gdedah di le tegyiz 7emayat el-ghabaat fel dowal el-na2ema, beyaanat le Landsat hatestakhdem 3ashan tet2 ...
+AFTER  AR: 6 ديسمبر 2010 • في محادثات الأمم المتحدة عن المناخ في كانكون، في المكسيك، في بروتوكول قائم على الأقمار الصناعية لمتابعة إزالة الغابات، فيه تفاؤل. في المبادرة الجديدة دي لتشجيع حماية الغابات في الدول النامية، بيانات لاندسات هتستخدم عشان تتأكد من معدلات إزالة الغابات. المبادرة دي اسمها تقليل الانبعاثا ...
+
+[train  doc 68  line 3]
+BEFORE FR: Doug Morton, men markaz Goddard le ra7laat el-fada2 el-taabe2 le NASA, beyetkalem 3an ezzay el-sowar elly bey3melha 2amar Landsat el-sena3'y betestakhdem k2a2eda 3elmeya le etefaqeyet hatetfawed 3aleha fe mo2tamar el-omam el-mot7eda lel taghyir el-manakhy fe Desembr 2010. El-etefaqeyet di esmaha RED ...
+BEFORE AR: دوج مورتون، من مركز جودارد لرحلات الفضاء التابع لناسا، بيتكلم عن إزاي الصور اللي بيعملها قمر لاندسات الصناعي بتستخدم كقاعدة علمية لاتفاقية هتتفاوض عليها في مؤتمر الأمم المتحدة للتغير المناخي في ديسمبر ٢٠١٠. الاتفاقية دي اسمها REDD، اختصار لتقليل الانبعاثات من إزالة الغابات وتدهورها – بالتحديد، في ال ...
+AFTER  FR: Doug Morton, men markaz Goddard le ra7laat el-fada2 el-taabe2 le NASA, beyetkalem 3an ezzay el-sowar elly bey3melha 2amar Landsat el-sena3'y betestakhdem k2a2eda 3elmeya le etefaqeyet hatetfawed 3aleha fe mo2tamar el-omam el-mot7eda lel taghyir el-manakhy fe Desembr 2010. El-etefaqeyet di esmaha 2ek ...
+AFTER  AR: دوج مورتون، من مركز جودارد لرحلات الفضاء التابع لناسا، بيتكلم عن إزاي الصور اللي بيعملها قمر لاندسات الصناعي بتستخدم كقاعدة علمية لاتفاقية هتتفاوض عليها في مؤتمر الأمم المتحدة للتغير المناخي في ديسمبر 2010. الاتفاقية دي اسمها اختصار لتقليل الانبعاثات من إزالة الغابات وتدهورها – بالتحديد، في الغابات  ...
+
+[train  doc 68  line 5]
+BEFORE FR: Morton byesta5dem soor Landsat 3al modar arba3een sana 3ashan yeshouf fen el-ghabaat elly etshalet, w izza kanet raget tani wala la2. El-ghabaat el-2estwa2eya betekhazen kamya kbeera men el-karbon, w ab7ath Morton beteqter7 en ezaalat el-ghabaat mes2ola 3an 12% men kol enba3'aat el-gazaat el-dafe2a  ...
+BEFORE AR: مورتون بيستخدم صور لاندسات على مدار أربعين سنة عشان يشوف فين الغابات اللي اتشالت، وإذا كانت رجعت تاني ولا لأ. الغابات الاستوائية بتخزن كمية كبيرة من الكربون، وأبحاث مورتون بتقترح إن إزالة الغابات مسئولة عن ١٢٪ من كل انبعاثات الغازات الدفيئة من النشاط البشري. مورتون قال لو REDD اتضمنت في معاهدة مناخ  ...
+AFTER  FR: Morton byesta5dem soor Landsat 3al modar arba3een sana 3ashan yeshouf fen el-ghabaat elly etshalet, w izza kanet raget tani wala la2. El-ghabaat el-2estwa2eya betekhazen kamya kbeera men el-karbon, w ab7ath Morton beteqter7 en ezaalat el-ghabaat mes2ola 3an 12% men kol enba3'aat el-gazaat el-dafe2a  ...
+AFTER  AR: مورتون بيستخدم صور لاندسات على مدار أربعين سنة عشان يشوف فين الغابات اللي اتشالت، وإذا كانت رجعت تاني ولا لأ. الغابات الاستوائية بتخزن كمية كبيرة من الكربون، وأبحاث مورتون بتقترح إن إزالة الغابات مسئولة عن 12٪ من كل انبعاثات الغازات الدفيئة من النشاط البشري. مورتون قال لو اتضمنت في معاهدة مناخ جديدة ...
+
+[train  doc 68  line 6]
+BEFORE FR: Doug Morton: asasan, lazmem ne3raf izza modarat taghyirat el-ghabaat zeadet aw 2alet, moqarana bel-fetarat el-saba2a. W dah el-makan elly 2arshif Landsat byed5ol feh. REDD, w elly betet2asem kaman REDD+, betetfawed fe mo2tamar el-2atraf el-sadis 3ashar men 29 Novembr le 7ad 10 Desembr 2010, fe Cancu ...
+BEFORE AR: دوج مورتون: أساسا، لازم نعرف إذا معدلات تغيرات الغابات زادت أو قلت، مقارنة بالفترات السابقة. وده المكان اللي أرشيف لاندسات بيدخل فيه. REDD، واللي بتتسمى كمان REDD+، بتتفاوض عليها في مؤتمر الأطراف السادس عشر من ٢٩ نوفمبر لحد ١٠ ديسمبر ٢٠١٠، في كانكون، المكسيك.
+AFTER  FR: Doug Morton: asasan, lazmem ne3raf izza modarat taghyirat el-ghabaat zeadet aw 2alet, moqarana bel-fetarat el-saba2a. W dah el-makan elly 2arshif Landsat byed5ol feh. w elly betet2asem kaman betetfawed fe mo2tamar el-2atraf el-sadis 3ashar men 29 Novembr le 7ad 10 Desembr 2010, fe Cancun, el-meksik.
+AFTER  AR: دوج مورتون: أساسا، لازم نعرف إذا معدلات تغيرات الغابات زادت أو قلت، مقارنة بالفترات السابقة. وده المكان اللي أرشيف لاندسات بيدخل فيه. واللي بتتسمى كمان بتتفاوض عليها في مؤتمر الأطراف السادس عشر من 29 نوفمبر لحد 10 ديسمبر 2010، في كانكون، المكسيك.
+
+[train  doc 73  line 2]
+BEFORE FR: 2anat NightHawkInLight 3al YouTube 7awelt tegaub 3al so2al dah, wenfakh fo23at fe gaw darajat 7aratetoh 4- Fahrenheit (20- Celsius).
+BEFORE AR: قناة NightHawkInLight على يوتيوب حاولت تجاوب على السؤال ده، ونفخ فقاعات في جو درجة حرارته ٤- فهرنهايت (٢٠- سيليزيوس).
+AFTER  FR: 2anat 3al YouTube 7awelt tegaub 3al so2al dah, wenfakh fo23at fe gaw darajat 7aratetoh 4- Fahrenheit (20- Celsius).
+AFTER  AR: قناة على يوتيوب حاولت تجاوب على السؤال ده، ونفخ فقاعات في جو درجة حرارته 4- فهرنهايت (20- سيليزيوس).
+
+[train  doc 75  line 0]
+BEFORE FR: Regenz, Idaho, 3adad sokanha 410, de balad gamela, 3ala manto2af fe nahr salmon. El nahr, 3ala 7sb kalam el sakaneen el mahalyeen, kan mlyan samak salmon king l daraga en el nas kant bthazer enak te3di el nahr 3ala dahrhom. Fe mawsem el takather, "kanu by3mlo dawsha l daraga enak mt2drsh tnam bel le ...
+BEFORE AR: ريجينز، أيداهو، عدد سكانها ٤١٠، دي بلدة جميلة، على منعطف في نهر سالمون. النهر، على حسب كلام السكان المحليين، كان مليان سمك سلمون كينج لدرجة إن الناس كانت بتهزر إنك تقدر تعدي النهر على ضهرهم. في موسم التكاثر، "كانوا بيعملوا دوشة لدرجة إنك متقدرش تنام بالليل"، ده على لسان ريكسان زيمرمان، صاحبة الـ٥٩ س ...
+AFTER  FR: Regenz, Idaho, 3adad sokanha 410, de balad gamela, 3ala manto2af fe nahr salmon. El nahr, 3ala 7sb kalam el sakaneen el mahalyeen, kan mlyan samak salmon king l daraga en el nas kant bthazer enak te3di el nahr 3ala dahrhom. Fe mawsem el takather, "kanu by3mlo dawsha l daraga enak mt2drsh tnam bel le ...
+AFTER  AR: ريجينز، أيداهو، عدد سكانها 410، دي بلدة جميلة، على منعطف في نهر سالمون. النهر، على حسب كلام السكان المحليين، كان مليان سمك سلمون كينج لدرجة إن الناس كانت بتهزر إنك تقدر تعدي النهر على ضهرهم. في موسم التكاثر، "كانوا بيعملوا دوشة لدرجة إنك متقدرش تنام بالليل"، ده على لسان ريكسان زيمرمان، صاحبة الـ59 س ...
+
+[train  doc 75  line 1]
+BEFORE FR: 7awed nahr Colombia, elly byedam agza2 men Washington, Montana, Idaho, w Oregon, kan beet l samak salmon king aktar men ay makan tany fe el 3alam, be adad byetraw7 men 8 mlyon l 7ad 15 mlyon samaka fe el sana. El naharda 3edad el samak fe el 7awed 7waly 2 mlyon. Ma en el sayed el gayer w tadmmer el  ...
+BEFORE AR: حوض نهر كولومبيا، اللي بيضم أجزاء من واشنطن، مونتانا، أيداهو، وأوريجون، كان بيت للسمك سلمون كينج أكتر من أي مكان تاني في العالم، بأعداد بتتراوح من ٨ مليون لحد ١٥ مليون سمكة في السنة. النهاردة عدد السمك في الحوض حوالي ٢ مليون. مع إن الصيد الجائر وتدمير البيئة الطبيعية للسمك جزء من المشكلة، لكن التهدي ...
+AFTER  FR: 7awed nahr Colombia, elly byedam agza2 men Washington, Montana, Idaho, w Oregon, kan beet l samak salmon king aktar men ay makan tany fe el 3alam, be adad byetraw7 men 8 mlyon l 7ad 15 mlyon samaka fe el sana. El naharda 3edad el samak fe el 7awed 7waly 2 mlyon. Ma en el sayed el gayer w tadmmer el  ...
+AFTER  AR: حوض نهر كولومبيا، اللي بيضم أجزاء من واشنطن، مونتانا، أيداهو، وأوريجون، كان بيت للسمك سلمون كينج أكتر من أي مكان تاني في العالم، بأعداد بتتراوح من 8 مليون لحد 15 مليون سمكة في السنة. النهاردة عدد السمك في الحوض حوالي 2 مليون. مع إن الصيد الجائر وتدمير البيئة الطبيعية للسمك جزء من المشكلة، لكن التهدي ...
+
+[train  doc 75  line 2]
+BEFORE FR: El modaf3een 3n el by2a w el 7okoma el etneen m3terfeen bel darar elly el sodood 3mltoh l 3edad el samak, laken mokhtlfeen 3la eh el 7al. Fe Aghstos elly fat, kady fe m7kma et7adeya fe Portland 7akam - l el mara el talta fe 3ashr sneen - en go2od el 7okoma lest3ada 3edad el samak 3n tary2 barmaj tam ...
+BEFORE AR: المدافعين عن البيئة والحكومة الاتنين معترفين بالضرر اللي السدود عملته لعدد السمك، لكن مختلفين على إيه الحل. في أغسطس اللي فات، قاضي في محكمة اتحادية في بورتلاند حكم - للمرة التالتة في عشر سنين - إن جهود الحكومة لاستعادة عدد السمك عن طريق برامج تخفيف زي المفرخات كانت مش بس غير كافية، لكن كمان مخالفة  ...
+AFTER  FR: El modaf3een 3n el by2a w el 7okoma el etneen m3terfeen bel darar elly el sodood 3mltoh l 3edad el samak, laken mokhtlfeen 3la eh el 7al. Fe Aghstos elly fat, kady fe m7kma et7adeya fe Portland 7akam - l el mara el talta fe 3ashr sneen - en go2od el 7okoma lest3ada 3edad el samak 3n tary2 barmaj tam ...
+AFTER  AR: المدافعين عن البيئة والحكومة الاتنين معترفين بالضرر اللي السدود عملته لعدد السمك، لكن مختلفين على إيه الحل. في أغسطس اللي فات، قاضي في محكمة اتحادية في بورتلاند حكم - للمرة التالتة في عشر سنين - إن جهود الحكومة لاستعادة عدد السمك عن طريق برامج تخفيف زي المفرخات كانت مش بس غير كافية، لكن كمان مخالفة  ...
+
+[train  doc 75  line 3]
+BEFORE FR: bana2 el sodood fe el 7awed byrga3 l el talateenat, lma fel2 el mohandseen fe el gesh bada2 bena2ha 3shan yestghl el kdra el kahromahya l nahr el mnte2a. 7alya fe aktar men 400 sod fe el mnte2a, beyw3'o beet el sakaneen el mahalyeen, w byshaghl el mora7' w el snd3at el mahalya, w by5al2o mamrat mayy ...
+BEFORE AR: بناء السدود في الحوض بيرجع للثلاثينات، لما فيلق المهندسين في الجيش بدأ بناءها عشان يستغل القدرة الكهرومائية لنهر المنطقة. حاليا فيه أكتر من ٤٠٠ سد في المنطقة، بيولعوا بيوت السكان المحليين، وبيشغلوا المرافق والصناعات المحلية، وبيخلقوا ممرات مائية للشحن بتمنع مئات الأميال من السفر البطيء والغالي للأرا ...
+AFTER  FR: bana2 el sodood fe el 7awed byrga3 l el talateenat, lma fel2 el mohandseen fe el gesh bada2 bena2ha 3shan yestghl el kdra el kahromahya l nahr el mnte2a. 7alya fe aktar men 400 sod fe el mnte2a, beyw3'o beet el sakaneen el mahalyeen, w byshaghl el mora7' w el snd3at el mahalya, w by5al2o mamrat mayy ...
+AFTER  AR: بناء السدود في الحوض بيرجع للثلاثينات، لما فيلق المهندسين في الجيش بدأ بناءها عشان يستغل القدرة الكهرومائية لنهر المنطقة. حاليا فيه أكتر من 400 سد في المنطقة، بيولعوا بيوت السكان المحليين، وبيشغلوا المرافق والصناعات المحلية، وبيخلقوا ممرات مائية للشحن بتمنع مئات الأميال من السفر البطيء والغالي للأرا ...
+
+[train  doc 75  line 4]
+BEFORE FR: Fe nahr Snake el sofaly - akbar rafed l nahr Colombia - arba3 sodood bel zata, etbnu ma ben 1961 w 1975, kan lehom ta'ther madmer 3la 3edad el samak. Hom byeman3o el tary2 l 7waly 2.4 mlyon feddan men amaken el takather el naga fe mahmeya barya fe wost Idaho. Bsbab el sodood de bel asas, el 7okoma e ...
+BEFORE AR: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد السمك. هم بيمنعوا الطريق لحوالي ٢.٤ مليون فدان من أماكن التكاثر النقية في محمية برية في وسط أيداهو. بسبب السدود دي بالأساس، الحكومة الفيدرالية اضطرت إنها تحط سمك السلمون الأحمر في ن ...
+AFTER  FR: Fe nahr Snake el sofaly - akbar rafed l nahr Colombia - arba3 sodood bel zata, etbnu ma ben 1961 w 1975, kan lehom ta'ther madmer 3la 3edad el samak. Hom byeman3o el tary2 l 7waly 2.4 mlyon feddan men amaken el takather el naga fe mahmeya barya fe wost Idaho. Bsbab el sodood de bel asas, el 7okoma e ...
+AFTER  AR: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين 1961 و1975، كان ليهم تأثير مدمر على عدد السمك. هم بيمنعوا الطريق لحوالي 2.4 مليون فدان من أماكن التكاثر النقية في محمية برية في وسط أيداهو. بسبب السدود دي بالأساس، الحكومة الفيدرالية اضطرت إنها تحط سمك السلمون الأحمر في ن ...
+
+[train  doc 75  line 7]
+BEFORE FR: "Akbar masaha men el barya fe el wlayat el 48 momken tekon mlyana samak salmon bery", dah 3la lsan Stephen Hawley, mrshed nahry mo7traf w mo2lef ketab "est3ada nahr mafkood". "Laken mosh dah elly bey7sal. El motaham howa el sodood de el dakhela."
+BEFORE AR: "أكبر مساحة من البرية في الولايات الـ٤٨ المفروض تكون مليانة سمك سلمون بري"، ده على لسان ستيفن هوولي، مرشد نهري محترف ومؤلف كتاب "استعادة نهر مفقود". "لكن مش ده اللي بيحصل. المتهم هو السدود دي الضخمة."
+AFTER  FR: "Akbar masaha men el barya fe el wlayat el 48 momken tekon mlyana samak salmon bery", dah 3la lsan Stephen Hawley, mrshed nahry mo7traf w mo2lef ketab "est3ada nahr mafkood". "Laken mosh dah elly bey7sal. El motaham howa el sodood de el dakhela."
+AFTER  AR: "أكبر مساحة من البرية في الولايات الـ48 المفروض تكون مليانة سمك سلمون بري"، ده على لسان ستيفن هوولي، مرشد نهري محترف ومؤلف كتاب "استعادة نهر مفقود". "لكن مش ده اللي بيحصل. المتهم هو السدود دي الضخمة."
+
+[train  doc 83  line 0]
+BEFORE FR: digetal glob, wa7da mn akbar elsharekat elly betwafar sowar le Google Earth, hatetla2 gamrha elsan3'y elgdeed WorldView-3 khلال sa3at. elmafrod enno yetla2 elsa3a 11:29 sabahan btewet elme7eet elhady elnaharda mn 2a2det Vandenbarge elgaweya, w momken tetfarag 3al beta elmobasher lel etla2 men hena.
+BEFORE AR: ديچيتال جلوب، واحدة من أكبر الشركات اللي بتوفر صور لجوجل إيرث، هتطلق قمرها الصناعي الجديد وورلد فيو-٣ خلال ساعات. المفروض إنه ينطلق الساعة ١١:٢٩ صباحاً بتوقيت المحيط الهادي النهاردة من قاعدة فاندنبرج الجوية، وممكن تتفرج على البث المباشر للإطلاق من هنا.
+AFTER  FR: digetal glob, wa7da mn akbar elsharekat elly betwafar sowar le Google Earth, hatetla2 gamrha elsan3'y elgdeed WorldView-3 khلال sa3at. elmafrod enno yetla2 elsa3a 11:29 sabahan btewet elme7eet elhady elnaharda mn 2a2det Vandenbarge elgaweya, w momken tetfarag 3al beta elmobasher lel etla2 men hena.
+AFTER  AR: ديچيتال جلوب، واحدة من أكبر الشركات اللي بتوفر صور لجوجل إيرث، هتطلق قمرها الصناعي الجديد وورلد فيو-3 خلال ساعات. المفروض إنه ينطلق الساعة 11:29 صباحاً بتوقيت المحيط الهادي النهاردة من قاعدة فاندنبرج الجوية، وممكن تتفرج على البث المباشر للإطلاق من هنا.
+
+[train  doc 83  line 2]
+BEFORE FR: - hayesawar sowar bedaka 31 sm, we heya a3la da2a motawfera fel sou2. dah hay5aleek tshof mesh bas 3arabeya, laken kamen elzaga2 el2amamy w el2etgah elly el3arabeya mashya feh. 7aga soghayara zy 2a2det elbasebol momken tetshaf bedaka 31 sm.
+BEFORE AR: - هيصور صور بدقة ٣١ سم، وهي أعلى دقة متوفرة في السوق. ده هيخليك تشوف مش بس عربية، لكن كمان الزجاج الأمامي والاتجاه اللي العربية ماشية فيه. حاجة صغيرة زي قاعدة البيسبول ممكن تتشاف بدقة ٣١ سم.
+AFTER  FR: - hayesawar sowar bedaka 31 sm, we heya a3la da2a motawfera fel sou2. dah hay5aleek tshof mesh bas 3arabeya, laken kamen elzaga2 el2amamy w el2etgah elly el3arabeya mashya feh. 7aga soghayara zy 2a2det elbasebol momken tetshaf bedaka 31 sm.
+AFTER  AR: - هيصور صور بدقة 31 سم، وهي أعلى دقة متوفرة في السوق. ده هيخليك تشوف مش بس عربية، لكن كمان الزجاج الأمامي والاتجاه اللي العربية ماشية فيه. حاجة صغيرة زي قاعدة البيسبول ممكن تتشاف بدقة 31 سم.
+
+[train  doc 89  line 0]
+BEFORE FR: Ya n7ar abyad! Howa ana b2et meshhoor wala eh? Ba2a el mohandes Tamer Hedayat byetkalem 3anni w 3an engeezati fi magal el teknologia? Ana Saad el Daly, elly kant shaghil fi 3az 7arb 56, 3amelt eh ya3ni?
+BEFORE AR: يا نهار أبيض! هو أنا بقيت مشهور ولا إيه؟ بقى المهندس تامر هدايت بيتكلم عني وعن إنجازاتي في مجال التكنولوجيا؟ أنا سعد الدالي، اللي كنت شغال في عز حرب ٥٦، عملت إيه يعني؟
+AFTER  FR: Ya n7ar abyad! Howa ana b2et meshhoor wala eh? Ba2a el mohandes Tamer Hedayat byetkalem 3anni w 3an engeezati fi magal el teknologia? Ana Saad el Daly, elly kant shaghil fi 3az 7arb 56, 3amelt eh ya3ni?
+AFTER  AR: يا نهار أبيض! هو أنا بقيت مشهور ولا إيه؟ بقى المهندس تامر هدايت بيتكلم عني وعن إنجازاتي في مجال التكنولوجيا؟ أنا سعد الدالي، اللي كنت شغال في عز حرب 56، عملت إيه يعني؟
+
+[train  doc 144  line 1]
+BEFORE FR: سوك ١٢٠: مقدمة في الاخلاق والمسؤولية الاجتماعية
+BEFORE AR: سوك ١٢٠: مقدمة في الاخلاق والمسؤولية الاجتماعية
+AFTER  FR: سوك 120: مقدمة في الاخلاق والمسؤولية الاجتماعية
+AFTER  AR: سوك 120: مقدمة في الاخلاق والمسؤولية الاجتماعية
+
+[train  doc 144  line 3]
+BEFORE FR: ٣٠ مايو ٢٠١٠
+BEFORE AR: ٣٠ مايو ٢٠١٠
+AFTER  FR: 30 مايو 2010
+AFTER  AR: 30 مايو 2010
+
+[val  doc 27  line 1]
+BEFORE FR: ana nehal, set beet mn 2eetrt nazaly dawood, mabsoota gedan bel-5abar dah, 3ashan el-sarf el-se7'y dah 7aga mohema gedan l-se7'tna w l-nezafat 2eetrtna. el-ma7'ta dee ht5dem nas keteer, 7'awly 12 alf mowaten le7ad sana 2055, w dah 3adad kbeer ya3ny. w kaman mas7'a el-ma7'ta kwayesa, 625 meter mraby3 ...
+BEFORE AR: أنا نيهال، ست بيت من قرية نزالي داوود، مبسوطة جداً بالخبر ده، لأن الصرف الصحي ده حاجة مهمة جداً لصحتنا ولنظافة قريتنا. المحطة دي هتخدم ناس كتير، حوالي 12 ألف مواطن لحد سنة ٢٠٥٥، وده عدد كبير يعني. وكمان مساحة المحطة كويسة، ٦٢٥ متر مربع، وفيها كل اللي محتاجينه عشان تشغل كويس.
+AFTER  FR: ana nehal, set beet mn 2eetrt nazaly dawood, mabsoota gedan bel-5abar dah, 3ashan el-sarf el-se7'y dah 7aga mohema gedan l-se7'tna w l-nezafat 2eetrtna. el-ma7'ta dee ht5dem nas keteer, 7'awly 12 alf mowaten le7ad sana 2055, w dah 3adad kbeer ya3ny. w kaman mas7'a el-ma7'ta kwayesa, 625 meter mraby3 ...
+AFTER  AR: أنا نيهال، ست بيت من قرية نزالي داوود، مبسوطة جداً بالخبر ده، لأن الصرف الصحي ده حاجة مهمة جداً لصحتنا ولنظافة قريتنا. المحطة دي هتخدم ناس كتير، حوالي 12 ألف مواطن لحد سنة 2055، وده عدد كبير يعني. وكمان مساحة المحطة كويسة، 625 متر مربع، وفيها كل اللي محتاجينه عشان تشغل كويس.
+
+[val  doc 27  line 2]
+BEFORE FR: 2alo en el-ma7'ta feha 3anbar tsh3'al w mazla l-elmawled w m7awelat kaman w ghorfa amn, w dee 7aga m6mennany en sha2 allah enha htkoon aamna. w el-gameel en feha 3 tlambat, ya3ny 7atta law wa7'da 3atlet, el-tanya sh3'ala, w dee 7aga kwayesa 3ashan mttw2afsh 3an el-sh3'l.
+BEFORE AR: قالوا إن المحطة فيها عنبر تشغيل ومظلة للمولد ومحولات وكمان غرفة أمن، ودي حاجة مطمناني إن شاء الله إنها هتكون آمنة. والجميل إن فيها ٣ طلمبات، يعني حتى لو واحدة عطلت، التانية شغالة، ودي حاجة كويسة عشان متتوقفش عن الشغل.
+AFTER  FR: 2alo en el-ma7'ta feha 3anbar tsh3'al w mazla l-elmawled w m7awelat kaman w ghorfa amn, w dee 7aga m6mennany en sha2 allah enha htkoon aamna. w el-gameel en feha 3 tlambat, ya3ny 7atta law wa7'da 3atlet, el-tanya sh3'ala, w dee 7aga kwayesa 3ashan mttw2afsh 3an el-sh3'l.
+AFTER  AR: قالوا إن المحطة فيها عنبر تشغيل ومظلة للمولد ومحولات وكمان غرفة أمن، ودي حاجة مطمناني إن شاء الله إنها هتكون آمنة. والجميل إن فيها 3 طلمبات، يعني حتى لو واحدة عطلت، التانية شغالة، ودي حاجة كويسة عشان متتوقفش عن الشغل.
+
+[val  doc 27  line 3]
+BEFORE FR: el-mohandes mohamed salah, rabna ybareklo, shar7 bel-tafseel en el-tlamba htsraf 55 liter fel-thanya, w dah hzyed fel-mosta2bal 3ashan y3'aty e7tyagatna. w kaman shabka el-mwaser kbeera, 7500 meter, w qot'rha kbeer 3ashan test7'mel.
+BEFORE AR: المهندس محمد صلاح، ربنا يباركله، شرح بالتفصيل إن الطلمبة هتصرف ٥٥ لتر في الثانية، وده هيزيد في المستقبل عشان يغطي احتياجاتنا. وكمان شبكة المواسير كبيرة، ٧٥٠٠ متر، وقطرها كبير عشان تستحمل.
+AFTER  FR: el-mohandes mohamed salah, rabna ybareklo, shar7 bel-tafseel en el-tlamba htsraf 55 liter fel-thanya, w dah hzyed fel-mosta2bal 3ashan y3'aty e7tyagatna. w kaman shabka el-mwaser kbeera, 7500 meter, w qot'rha kbeer 3ashan test7'mel.
+AFTER  AR: المهندس محمد صلاح، ربنا يباركله، شرح بالتفصيل إن الطلمبة هتصرف 55 لتر في الثانية، وده هيزيد في المستقبل عشان يغطي احتياجاتنا. وكمان شبكة المواسير كبيرة، 7500 متر، وقطرها كبير عشان تستحمل.
+
+[val  doc 132  line 0]
+BEFORE FR: el5abar 3an taw3'at thowran marabi lissa w 7ash. elsyool elborkaneya 2'alat 3ala 2'al 33 shakhs (bema feehom "7aras marabi" elly 3amal dawsha 7ata ba3d mawto) w delwa2ty bada2na me7met dafn el mawta. de 7aga mohema gedan fe balad estwa2y zy endonesia 3ashan eftakro, en akbar 2'atel fe most el kaware ...
+BEFORE AR: الخبر عن توابع ثوران مرابي لسه وحش. السيول البركانية قتلت على الأقل ٣٣ شخص (بما فيهم "حارس مرابي" اللي عمل دوشة حتى بعد موته) ودلوقتي بدأنا مهمة دفن الموتى. دي حاجة مهمة جداً في بلد استوائي زي إندونيسيا عشان افتكروا، إن أكبر قاتل في معظم الكوارث مش الحدث نفسه (زي زلزال أو ثوران أو تسونامي) لكن المرض ...
+AFTER  FR: el5abar 3an taw3'at thowran marabi lissa w 7ash. elsyool elborkaneya 2'alat 3ala 2'al 33 shakhs (bema feehom "7aras marabi" elly 3amal dawsha 7ata ba3d mawto) w delwa2ty bada2na me7met dafn el mawta. de 7aga mohema gedan fe balad estwa2y zy endonesia 3ashan eftakro, en akbar 2'atel fe most el kaware ...
+AFTER  AR: الخبر عن توابع ثوران مرابي لسه وحش. السيول البركانية قتلت على الأقل 33 شخص (بما فيهم "حارس مرابي" اللي عمل دوشة حتى بعد موته) ودلوقتي بدأنا مهمة دفن الموتى. دي حاجة مهمة جداً في بلد استوائي زي إندونيسيا عشان افتكروا، إن أكبر قاتل في معظم الكوارث مش الحدث نفسه (زي زلزال أو ثوران أو تسونامي) لكن المرض ...
+
+[val  doc 132  line 5]
+BEFORE FR: fook 3al shamal: marabi yom 26 october 2010.
+BEFORE AR: فوق على الشمال: مرابي يوم ٢٦ أكتوبر ٢٠١٠.
+AFTER  FR: fook 3al shamal: marabi yom 26 october 2010.
+AFTER  AR: فوق على الشمال: مرابي يوم 26 أكتوبر 2010.
+
+[val  doc 305  line 0]
+BEFORE FR: El gom3a, 15 febrayer 2013
+BEFORE AR: الجمعة، ١٥ فبراير ٢٠١٣
+AFTER  FR: El gom3a, 15 febrayer 2013
+AFTER  AR: الجمعة، 15 فبراير 2013
+
+[val  doc 305  line 2]
+BEFORE FR: 1- 3amelyet 7esab el 2a2ema el 7adya le tadafok n2edy mostaqbaly tefsem tarkeeb?
+BEFORE AR: ١- عملية حساب القيمة الحالية لتدفق نقدي مستقبلي تسمى تركيب؟
+AFTER  FR: 1- 3amelyet 7esab el 2a2ema el 7adya le tadafok n2edy mostaqbaly tefsem tarkeeb?
+AFTER  AR: 1- عملية حساب القيمة الحالية لتدفق نقدي مستقبلي تسمى تركيب؟
+
+[val  doc 305  line 3]
+BEFORE FR: 2- IRR howa 2ekhtesar moddel el 3a2ed el da5ely.
+BEFORE AR: ٢- IRR هو اختصار معدل العائد الداخلي.
+AFTER  FR: 2- howa 2ekhtesar moddel el 3a2ed el da5ely.
+AFTER  AR: 2- هو اختصار معدل العائد الداخلي.
+
+[val  doc 305  line 4]
+BEFORE FR: 3- El mo9tarred el 3aqary howa mo9tarred 3aqary.
+BEFORE AR: ٣- المقترض العقاري هو مقترض عقاري.
+AFTER  FR: 3- El mo9tarred el 3aqary howa mo9tarred 3aqary.
+AFTER  AR: 3- المقترض العقاري هو مقترض عقاري.
+
+[val  doc 305  line 5]
+BEFORE FR: 4- Sety el 2a2ema el 7adya bey25od fe el 2e3tebar el tadafokat el n2edyya el da5la w el 5arja.
+BEFORE AR: ٤- صافي القيمة الحالية يأخذ في الاعتبار التدفقات النقدية الداخلة والخارجة.
+AFTER  FR: 4- Sety el 2a2ema el 7adya bey25od fe el 2e3tebar el tadafokat el n2edyya el da5la w el 5arja.
+AFTER  AR: 4- صافي القيمة الحالية يأخذ في الاعتبار التدفقات النقدية الداخلة والخارجة.
+
+[val  doc 305  line 6]
+BEFORE FR: 5- 3amelyet 7esab el 2a2ema el mostaqbelya le tadafok n2edy 7adry tefsem tarkeeb?
+BEFORE AR: ٥- عملية حساب القيمة المستقبلية لتدفق نقدي حالي تسمى تركيب؟
+AFTER  FR: 5- 3amelyet 7esab el 2a2ema el mostaqbelya le tadafok n2edy 7adry tefsem tarkeeb?
+AFTER  AR: 5- عملية حساب القيمة المستقبلية لتدفق نقدي حالي تسمى تركيب؟
+
+[val  doc 305  line 7]
+BEFORE FR: 6- 2as 2akhed 2a5ed 3aqary be 2a2ema 136,000 dollar bsor fa2eda 4.9%. El 2a5ed thabet le modet 30 sana, fa eh el daf3at el shahreya? (2areb el ejaba le 2a2rab dollar)
+BEFORE AR: ٦- شخص يأخذ قرض عقاري بقيمة ١٣٦,٠٠٠ دولار بسعر فائدة ٤.٩%. القرض ثابت لمدة ٣٠ سنة، فما هي الدفعات الشهرية؟ (قرب الإجابة لأقرب دولار)
+AFTER  FR: 6- 2as 2akhed 2a5ed 3aqary be 2a2ema 136,000 dollar bsor fa2eda 4.9%. El 2a5ed thabet le modet 30 sana, fa eh el daf3at el shahreya? (2areb el ejaba le 2a2rab dollar)
+AFTER  AR: 6- شخص يأخذ قرض عقاري بقيمة 136,000 دولار بسعر فائدة 4.9%. القرض ثابت لمدة 30 سنة، فما هي الدفعات الشهرية؟ (قرب الإجابة لأقرب دولار)
+
+[val  doc 305  line 8]
+BEFORE FR: 7- law nafs el 2a5ed men el so2al el saba2 byetda3 kedaft wa7da sanawya, fa eh 2a2ema el daf3a el sanawya?
+BEFORE AR: ٧- إذا كان نفس القرض من السؤال السابق يدفع كدفعة واحدة سنويا، فما هي قيمة الدفعة السنوية؟
+AFTER  FR: 7- law nafs el 2a5ed men el so2al el saba2 byetda3 kedaft wa7da sanawya, fa eh 2a2ema el daf3a el sanawya?
+AFTER  AR: 7- إذا كان نفس القرض من السؤال السابق يدفع كدفعة واحدة سنويا، فما هي قيمة الدفعة السنوية؟
+
+[val  doc 305  line 9]
+BEFORE FR: 8- no3 mo3ayn men tadafok el da5l beyetmeyez bedaf3at dawryya motasawyya tool modet el 2a5ed yefsemo:
+BEFORE AR: ٨- نوع معين من تدفق الدخل يتميز بدفعات دورية متساوية طوال فترة القرض يسمى:
+AFTER  FR: 8- no3 mo3ayn men tadafok el da5l beyetmeyez bedaf3at dawryya motasawyya tool modet el 2a5ed yefsemo:
+AFTER  AR: 8- نوع معين من تدفق الدخل يتميز بدفعات دورية متساوية طوال فترة القرض يسمى:
+
+[val  doc 305  line 12]
+BEFORE FR: 1) 5ata2 2) sa7ee7 3) 5ata2 4) sa7ee7 5) sa7ee7 6) d 7) d 8) a
+BEFORE AR: ١) خطأ ٢) صحيح ٣) خطأ ٤) صحيح ٥) صحيح ٦) د ٧) د ٨) أ
+AFTER  FR: 1) 5ata2 2) sa7ee7 3) 5ata2 4) sa7ee7 5) sa7ee7 6) d 7) d 8) a
+AFTER  AR: 1) خطأ 2) صحيح 3) خطأ 4) صحيح 5) صحيح 6) د 7) د 8) أ
+
+[val  doc 385  line 3]
+BEFORE FR: elabhath elly betest5dem tareeqa MLA liltasneef lazzem te2shem 1) 2a2emat maraje3 w 2) tasneefat fe nas elbahth.
+BEFORE AR: الأبحاث اللي بتستخدم طريقة MLA للاقتباس لازم تشمل ١) قائمة مراجع و ٢) اقتباسات في نص البحث.
+AFTER  FR: elabhath elly betest5dem tareeqa liltasneef lazzem te2shem 1) 2a2emat maraje3 w 2) tasneefat fe nas elbahth.
+AFTER  AR: الأبحاث اللي بتستخدم طريقة للاقتباس لازم تشمل 1) قائمة مراجع و 2) اقتباسات في نص البحث.
+
+[val  doc 385  line 6]
+BEFORE FR: 7sb ma 2al Ronberg, "el3alem elswedy Karl Von Lin 3aml sareer zohoor fe 7aneeneto elly kan bey3mel zy elsa3a" (247).
+BEFORE AR: حسب ما قال رونبيرج، "العالِم السويدي كارل فون لين عمل سرير زهور في جنينته اللي كان بيعمل زي الساعة" (٢٤٧).
+AFTER  FR: 7sb ma 2al Ronberg, "el3alem elswedy Karl Von Lin 3aml sareer zohoor fe 7aneeneto elly kan bey3mel zy elsa3a" (247).
+AFTER  AR: حسب ما قال رونبيرج، "العالِم السويدي كارل فون لين عمل سرير زهور في جنينته اللي كان بيعمل زي الساعة" (247).
+
+[val  doc 385  line 8]
+BEFORE FR: "el3alem elswedy Karl Von Lin 3aml sareer zohoor fe 7aneeneto elly kan bey3mel zy elsa3a, b2est5dam awqat mo7adada fe elnahar lama elzohoor elmokhtalefa betefta7 w tet2afel" (Ronberg, 247).
+BEFORE AR: "العالِم السويدي كارل فون لين عمل سرير زهور في جنينته اللي كان بيعمل زي الساعة، باستخدام أوقات محددة في اليوم لما الزهور المختلفة بتفتح وتتقفل" (رونبيرج، ٢٤٧).
+AFTER  FR: "el3alem elswedy Karl Von Lin 3aml sareer zohoor fe 7aneeneto elly kan bey3mel zy elsa3a, b2est5dam awqat mo7adada fe elnahar lama elzohoor elmokhtalefa betefta7 w tet2afel" (Ronberg, 247).
+AFTER  AR: "العالِم السويدي كارل فون لين عمل سرير زهور في جنينته اللي كان بيعمل زي الساعة، باستخدام أوقات محددة في اليوم لما الزهور المختلفة بتفتح وتتقفل" (رونبيرج، 247).
+
+[val  doc 385  line 9]
+BEFORE FR: fe eltasneefat eltwela, bdl ma test5dem 3alamat tansee2, hatest5dem masafa bade2a 5 masafat 3shan twade7 ennak bet2tesh men masdar kharegy:
+BEFORE AR: في الاقتباسات الطويلة، بدل ما تستخدم علامات تنصيص، هتستخدم مسافة بادئة ٥ مسافات عشان توضح إنك بتقتبس من مصدر خارجي:
+AFTER  FR: fe eltasneefat eltwela, bdl ma test5dem 3alamat tansee2, hatest5dem masafa bade2a 5 masafat 3shan twade7 ennak bet2tesh men masdar kharegy:
+AFTER  AR: في الاقتباسات الطويلة، بدل ما تستخدم علامات تنصيص، هتستخدم مسافة بادئة 5 مسافات عشان توضح إنك بتقتبس من مصدر خارجي:
+
+[val  doc 385  line 14]
+BEFORE FR: men maktebet gam3et welaayet Pensylvania w khadamat elta3alem (2012)
+BEFORE AR: من مكتبة جامعة ولاية بنسلفانيا وخدمات التعلم (٢٠١٢)
+AFTER  FR: men maktebet gam3et welaayet Pensylvania w khadamat elta3alem (2012)
+AFTER  AR: من مكتبة جامعة ولاية بنسلفانيا وخدمات التعلم (2012)
+
+[val  doc 387  line 0]
+BEFORE FR: botyeda et2aset 7waly 600 abl el melad 3la eed most3mreyn mn kornts. l3'bt dwr mhm fe el 7roob el farasaya, w tmrdha 5alas edet le 7arb el beloponez. el mdr ent2hert 3la eed el athenyen w el esprtyen w fe el nehya etdmdrt 3la eed felip el tany fe 356 abl el melad.
+BEFORE AR: بوتيديا اتأسست حوالي ٦٠٠ قبل الميلاد على ايد مستعمرين من كورنث. لعبت دور مهم في الحروب الفارسية، و تمردها ضد عصبة أثينا الأولى في ٤٣٢-٣١ قبل الميلاد كان من الأسباب اللي أدت لحرب البيلوبونيز. المدينة دي اتقهرت مراراً وتكراراً على ايد الأثينيين والاسبرطيين وفي النهاية اتدمرت على ايد فيليب التاني في ٣٥ ...
+AFTER  FR: botyeda et2aset 7waly 600 abl el melad 3la eed most3mreyn mn kornts. l3'bt dwr mhm fe el 7roob el farasaya, w tmrdha 5alas edet le 7arb el beloponez. el mdr ent2hert 3la eed el athenyen w el esprtyen w fe el nehya etdmdrt 3la eed felip el tany fe 356 abl el melad.
+AFTER  AR: بوتيديا اتأسست حوالي 600 قبل الميلاد على ايد مستعمرين من كورنث. لعبت دور مهم في الحروب الفارسية، و تمردها ضد عصبة أثينا الأولى في 432-31 قبل الميلاد كان من الأسباب اللي أدت لحرب البيلوبونيز. المدينة دي اتقهرت مراراً وتكراراً على ايد الأثينيين والاسبرطيين وفي النهاية اتدمرت على ايد فيليب التاني في 35 ...
+
+[val  doc 387  line 1]
+BEFORE FR: fe 316-15 abl el melad, asasa kasandr mdrsa gdeda 3la nfs el mkan, w elly etsmt kasandria, w azhrt 5lal el ftrytn el helenstya w el romanya.
+BEFORE AR: في ٣١٦-١٥ قبل الميلاد، أسس كاساندر مدينة جديدة على نفس الموقع، واللي اتسمت كاساندريا، وازدهرت خلال الفترتين الهيلينستية والرومانية.
+AFTER  FR: fe 316-15 abl el melad, asasa kasandr mdrsa gdeda 3la nfs el mkan, w elly etsmt kasandria, w azhrt 5lal el ftrytn el helenstya w el romanya.
+AFTER  AR: في 316-15 قبل الميلاد، أسس كاساندر مدينة جديدة على نفس الموقع، واللي اتسمت كاساندريا، وازدهرت خلال الفترتين الهيلينستية والرومانية.
+
+[val  doc 482  line 2]
+BEFORE FR: 14 2brl 2011
+BEFORE AR: ١٤ أبريل ٢٠١١
+AFTER  FR: 14 2brl 2011
+AFTER  AR: 14 أبريل 2011
+
+[val  doc 492  line 1]
+BEFORE FR: Elnaharda, betar5 24 Ynayer 2023, mo7afza el-Giza 3mlt 7mlat mkthfa fe el-2eyaa wel-markaz wel-mdn 3shan tzil el-t3deyat elly bte3mlha el-m7alat el-3amma wel-mat3m wel-kafeehat 3la el-tareeq el-3am. Ya3ny bsr7a, ana shaifa en dah 7aga kwayesa 3shan t7afez 3la el-netham wtmna3 el-fawda.
+BEFORE AR: النهاردة، بتاريخ ٢٤ يناير ٢٠٢٣، محافظة الجيزة عملت حملات مكثفة في الأحياء والمراكز والمدن عشان تزيل التعديات اللي بتعملها المحلات العامة والمطاعم والكافيهات على الطريق العام. يعني بصراحة، أنا شايفة إن ده حاجة كويسة عشان تحافظ على النظام وتمنع الفوضى.
+AFTER  FR: Elnaharda, betar5 24 Ynayer 2023, mo7afza el-Giza 3mlt 7mlat mkthfa fe el-2eyaa wel-markaz wel-mdn 3shan tzil el-t3deyat elly bte3mlha el-m7alat el-3amma wel-mat3m wel-kafeehat 3la el-tareeq el-3am. Ya3ny bsr7a, ana shaifa en dah 7aga kwayesa 3shan t7afez 3la el-netham wtmna3 el-fawda.
+AFTER  AR: النهاردة، بتاريخ 24 يناير 2023، محافظة الجيزة عملت حملات مكثفة في الأحياء والمراكز والمدن عشان تزيل التعديات اللي بتعملها المحلات العامة والمطاعم والكافيهات على الطريق العام. يعني بصراحة، أنا شايفة إن ده حاجة كويسة عشان تحافظ على النظام وتمنع الفوضى.
+
+[val  doc 492  line 2]
+BEFORE FR: Wana b2ra fe el-25bar, l2eet en mas2oly madynet el-Badrshyn azalou 4 7alat t3dy bel-bna2 el-mkhalaf fe qarya el-Shobak el-Gharby, w7ala fe Abu Rgwan, w7ala fe Abu Sair. Ya3ny el-nas de mesh wakhda balha en dah mkhalaf llkanoon wby2ther 3la shakl el-mnte2a?!
+BEFORE AR: وأنا بقرا في الأخبار، لقيت إن مسؤولي مدينة البدرشين أزالوا ٤ حالات تعدي بالبناء المخالف في قرية الشوبك الغربي، وحالة في أبو رجوان، وحالة في أبو صير. يعني الناس دي مش واخدة بالها إن ده مخالف للقانون وبيأثر على شكل المنطقة؟!
+AFTER  FR: Wana b2ra fe el-25bar, l2eet en mas2oly madynet el-Badrshyn azalou 4 7alat t3dy bel-bna2 el-mkhalaf fe qarya el-Shobak el-Gharby, w7ala fe Abu Rgwan, w7ala fe Abu Sair. Ya3ny el-nas de mesh wakhda balha en dah mkhalaf llkanoon wby2ther 3la shakl el-mnte2a?!
+AFTER  AR: وأنا بقرا في الأخبار، لقيت إن مسؤولي مدينة البدرشين أزالوا 4 حالات تعدي بالبناء المخالف في قرية الشوبك الغربي، وحالة في أبو رجوان، وحالة في أبو صير. يعني الناس دي مش واخدة بالها إن ده مخالف للقانون وبيأثر على شكل المنطقة؟!
+
+[val  doc 492  line 3]
+BEFORE FR: W kman el-7amla de 3mlt ma7dar lemat3m ma2kolat mashhoor 3shan ma3ndosh tr5ees, wsadrou 13 ostwana ghaz sghayara, ya3ny el-nas de betst5dem el-gaz bet3 el-beet fel-mat3m! Wba3deen l2ou 321 kes sokar mn ghyr fawatyr fe m7al "Gma3ety" w et7agzou le7ad ma el-nyaaba te2rrar msyrhom.
+BEFORE AR: وكمان الحملة دي عملت محضر لمطعم مأكولات مشهور عشان ماعندوش ترخيص، وصادروا ١٣ أسطوانة غاز صغيرة، يعني الناس دي بتستخدم الغاز بتاع البيت في المطعم! وبعدين لقوا ٣٢١ كيس سكر من غير فواتير في محل "جمعيتي" واتحجزوا لحد ما النيابة تقرر مصيرهم.
+AFTER  FR: W kman el-7amla de 3mlt ma7dar lemat3m ma2kolat mashhoor 3shan ma3ndosh tr5ees, wsadrou 13 ostwana ghaz sghayara, ya3ny el-nas de betst5dem el-gaz bet3 el-beet fel-mat3m! Wba3deen l2ou 321 kes sokar mn ghyr fawatyr fe m7al "Gma3ety" w et7agzou le7ad ma el-nyaaba te2rrar msyrhom.
+AFTER  AR: وكمان الحملة دي عملت محضر لمطعم مأكولات مشهور عشان ماعندوش ترخيص، وصادروا 13 أسطوانة غاز صغيرة، يعني الناس دي بتستخدم الغاز بتاع البيت في المطعم! وبعدين لقوا 321 كيس سكر من غير فواتير في محل "جمعيتي" واتحجزوا لحد ما النيابة تقرر مصيرهم.
+
+[val  doc 503  line 0]
+BEFORE FR: yaaaaah, elnaharda kan yom mohem gedan fe gam3et so7ag, kan fe worshet 3aml 3an eltalaba elwafedeen, wedah mawdoo3 yhmny gedan kam masreya aseela. ana sherry, set masreya sa3eedy, 3omry 61 sana, men marakez margam, mo7afzet eldaqlaya. ana armela w3andy talata wlad, wb3eesh ma3ahom fe betna elsagheer ...
+BEFORE AR: يااااااه، النهاردة كان يوم مهم جداً في جامعة سوهاج، كان في ورشة عمل عن الطلبة الوافدين، وده موضوع يهمني جداً كأم مصرية أصيلة. أنا شيري، ست مصرية صعيدية، وعمري ٦١ سنة، من مراكز مرغم، محافظة الدقهلية. أنا أرملة وعندي تلاتة ولاد، وبعيش معاهم في بيتنا الصغير. أنا مبعرفش أقرا ولا أكتب، بس ده ميمنعش إني م ...
+AFTER  FR: yaaaaah, elnaharda kan yom mohem gedan fe gam3et so7ag, kan fe worshet 3aml 3an eltalaba elwafedeen, wedah mawdoo3 yhmny gedan kam masreya aseela. ana sherry, set masreya sa3eedy, 3omry 61 sana, men marakez margam, mo7afzet eldaqlaya. ana armela w3andy talata wlad, wb3eesh ma3ahom fe betna elsagheer ...
+AFTER  AR: يااااااه، النهاردة كان يوم مهم جداً في جامعة سوهاج، كان في ورشة عمل عن الطلبة الوافدين، وده موضوع يهمني جداً كأم مصرية أصيلة. أنا شيري، ست مصرية صعيدية، وعمري 61 سنة، من مراكز مرغم، محافظة الدقهلية. أنا أرملة وعندي تلاتة ولاد، وبعيش معاهم في بيتنا الصغير. أنا مبعرفش أقرا ولا أكتب، بس ده ميمنعش إني م ...
+
+[val  doc 610  line 0]
+BEFORE FR: bsy ya sety, ana yosra, st beet masrya mn asyout, w 3omry 40 sana, w 3aysha fe beetna m3 gawzy w 3'ayyal arba3a, w ba2y el 3ayela. ana mo2mena en el 3ayela de aham haga fe el donia, w el so7'ba w el so7'ab brdo mhmyn bs msh awe. el syasa msh mn ehtemamaty, bs el deen w el sala bs elly bydony ra7a na ...
+BEFORE AR: بصي يا ستي، أنا يسرا، ست بيت مصرية من أسيوط، وعمري ٤٠ سنة، وعايشة في بيتنا مع جوزي وأربعة عيال، وباقي العيلة. أنا مؤمنة إن العيلة دي أهم حاجة في الدنيا، والصحبة والأصحاب برضه مهمين بس مش أوي. السياسة مش من اهتماماتي، بس الدين والصلاة هما اللي بيدوني راحة نفسية. بصي، أنا بحس إن فيه حاجات كتير غلط بتح ...
+AFTER  FR: bsy ya sety, ana yosra, st beet masrya mn asyout, w 3omry 40 sana, w 3aysha fe beetna m3 gawzy w 3'ayyal arba3a, w ba2y el 3ayela. ana mo2mena en el 3ayela de aham haga fe el donia, w el so7'ba w el so7'ab brdo mhmyn bs msh awe. el syasa msh mn ehtemamaty, bs el deen w el sala bs elly bydony ra7a na ...
+AFTER  AR: بصي يا ستي، أنا يسرا، ست بيت مصرية من أسيوط، وعمري 40 سنة، وعايشة في بيتنا مع جوزي وأربعة عيال، وباقي العيلة. أنا مؤمنة إن العيلة دي أهم حاجة في الدنيا، والصحبة والأصحاب برضه مهمين بس مش أوي. السياسة مش من اهتماماتي، بس الدين والصلاة هما اللي بيدوني راحة نفسية. بصي، أنا بحس إن فيه حاجات كتير غلط بتح ...
+
+[val  doc 782  line 0]
+BEFORE FR: ya nhar abyad! ana msh msd2 elly by7sl fe elsama elnaharda! bgadna kteer mstnyn el7adas dah, welnaharda wsl elyoum elly kawkab zahal hyetghyr masaroh. elgame3a elfalakeya bgdah bet2ol en elzahra de bt7sal lkol elkawa2 elkharegeya fe elnezam elshamsy, zy ma 7asal ma3 zahal youm 23 may 2021.
+BEFORE AR: يا نهار أبيض! أنا مش مصدق اللي بيحصل في السما النهاردة! بقالنا كتير مستنين الحدث ده، والنهاردة وصل اليوم اللي كوكب زحل هيتغير مساره. الجمعية الفلكية بجدة بتقول إن الظاهرة دي بتحصل لكل الكواكب الخارجية في النظام الشمسي، زي ما حصل مع زحل يوم ٢٣ مايو ٢٠٢١.
+AFTER  FR: ya nhar abyad! ana msh msd2 elly by7sl fe elsama elnaharda! bgadna kteer mstnyn el7adas dah, welnaharda wsl elyoum elly kawkab zahal hyetghyr masaroh. elgame3a elfalakeya bgdah bet2ol en elzahra de bt7sal lkol elkawa2 elkharegeya fe elnezam elshamsy, zy ma 7asal ma3 zahal youm 23 may 2021.
+AFTER  AR: يا نهار أبيض! أنا مش مصدق اللي بيحصل في السما النهاردة! بقالنا كتير مستنين الحدث ده، والنهاردة وصل اليوم اللي كوكب زحل هيتغير مساره. الجمعية الفلكية بجدة بتقول إن الظاهرة دي بتحصل لكل الكواكب الخارجية في النظام الشمسي، زي ما حصل مع زحل يوم 23 مايو 2021.
+
+[val  doc 796  line 1]
+BEFORE FR: Taqneya gededa le deraset eltaghyirat elgeneya elly momken to2ody le sara7an elthady momken tekon khotwa garaiba. Game3a Nottingham 7aslet 3ala 15 alf geneh esterlenee (22500 dollar) men game3et sara7an elthady elkhayreya 3ashan tesadd wa7da men faghaat elabhath elly 7addetha khobara2 sara7an elthad ...
+BEFORE AR: تقنية جديدة لدراسة التغيرات الجينية اللي ممكن تؤدي لسرطان الثدي ممكن تكون خطوة قريبة. جامعة نوتنغهام حصلت على ١٥ ألف جنيه استرليني (٢٢٥٠٠ دولار) من جمعية سرطان الثدي الخيرية عشان تسد واحدة من فجوات الأبحاث اللي حددتها خبراء سرطان الثدي في دراسة حديثة عملتها الجمعية. الهدف هو تحديد الجينات الغير مكتش ...
+AFTER  FR: Taqneya gededa le deraset eltaghyirat elgeneya elly momken to2ody le sara7an elthady momken tekon khotwa garaiba. Game3a Nottingham 7aslet 3ala 15 alf geneh esterlenee (22500 dollar) men game3et sara7an elthady elkhayreya 3ashan tesadd wa7da men faghaat elabhath elly 7addetha khobara2 sara7an elthad ...
+AFTER  AR: تقنية جديدة لدراسة التغيرات الجينية اللي ممكن تؤدي لسرطان الثدي ممكن تكون خطوة قريبة. جامعة نوتنغهام حصلت على 15 ألف جنيه استرليني (22500 دولار) من جمعية سرطان الثدي الخيرية عشان تسد واحدة من فجوات الأبحاث اللي حددتها خبراء سرطان الثدي في دراسة حديثة عملتها الجمعية. الهدف هو تحديد الجينات الغير مكتش ...
+
+[val  doc 796  line 2]
+BEFORE FR: Elmon7a elly etman7et leldoctor Ian Ellis, ostaz 3elm amrad el sara7an, heya gaz2 men 2.3 million geneh esterlenee (3.5 million dollar) etman7ou le 20 mochroa fe an7a2 el mamleka el mot7eda. El doctor Ellis 2al: "befadel tamoel game3et sara7an elthady, batew3a atawwer taqneya tesma7 bederaset el ma3 ...
+BEFORE AR: المنحة اللي اتمنحت للدكتور إيان إليس، أستاذ علم أمراض السرطان، هي جزء من ٢.٣ مليون جنيه استرليني (٣.٥ مليون دولار) اتمنحوا ل٢٠ مشروع في أنحاء المملكة المتحدة. الدكتور إليس قال: "بفضل تمويل جمعية سرطان الثدي، بأتمنى أطور تقنية تسمح بدراسة المعلومات الجينية لآلاف العينات من سرطان الثدي، وده هيكون مهم  ...
+AFTER  FR: Elmon7a elly etman7et leldoctor Ian Ellis, ostaz 3elm amrad el sara7an, heya gaz2 men 2.3 million geneh esterlenee (3.5 million dollar) etman7ou le 20 mochroa fe an7a2 el mamleka el mot7eda. El doctor Ellis 2al: "befadel tamoel game3et sara7an elthady, batew3a atawwer taqneya tesma7 bederaset el ma3 ...
+AFTER  AR: المنحة اللي اتمنحت للدكتور إيان إليس، أستاذ علم أمراض السرطان، هي جزء من 2.3 مليون جنيه استرليني (3.5 مليون دولار) اتمنحوا ل20 مشروع في أنحاء المملكة المتحدة. الدكتور إليس قال: "بفضل تمويل جمعية سرطان الثدي، بأتمنى أطور تقنية تسمح بدراسة المعلومات الجينية لآلاف العينات من سرطان الثدي، وده هيكون مهم  ...
+
+[val  doc 796  line 3]
+BEFORE FR: Ma3roof en sara7an elthady momken yetatawor lama elgeneat fe khaleya elthady tetaghayar w tebtal tetshagel beshkel sa7ee7. El3eyob elwaretheya fe elgeneat betsa2b 7awaly men 5 le 10 fe el meeya men kol 7alat sara7an elthady, laken kol ashkal sara7an elthady bet7sal feha 3eyob geneya khلال elmar7al e ...
+BEFORE AR: معروف إن سرطان الثدي ممكن يتطور لما الجينات في خلايا الثدي تتغير وتبطل تشتغل بشكل صحيح. العيوب الوراثية في الجينات بتسبب حوالي من ٥ لـ١٠ في المية من كل حالات سرطان الثدي، لكن كل أشكال سرطان الثدي بتحصل فيها عيوب جينية خلال المراحل الأولية من التطور، وكتير من الجينات دي لسه متكتشفة. الجينات المعيبة د ...
+AFTER  FR: Ma3roof en sara7an elthady momken yetatawor lama elgeneat fe khaleya elthady tetaghayar w tebtal tetshagel beshkel sa7ee7. El3eyob elwaretheya fe elgeneat betsa2b 7awaly men 5 le 10 fe el meeya men kol 7alat sara7an elthady, laken kol ashkal sara7an elthady bet7sal feha 3eyob geneya khلال elmar7al e ...
+AFTER  AR: معروف إن سرطان الثدي ممكن يتطور لما الجينات في خلايا الثدي تتغير وتبطل تشتغل بشكل صحيح. العيوب الوراثية في الجينات بتسبب حوالي من 5 لـ10 في المية من كل حالات سرطان الثدي، لكن كل أشكال سرطان الثدي بتحصل فيها عيوب جينية خلال المراحل الأولية من التطور، وكتير من الجينات دي لسه متكتشفة. الجينات المعيبة د ...
+
+[val  doc 796  line 5]
+BEFORE FR: Pamela Goldberg, elmodir el tanfezee le game3et sara7an elthady, 2alet: "kol sana sara7an elthady bey2tel 12500 set fe el mamleka el mot7eda. 3ashan keda men el darory enna n7added elgeneat el gededa el motawarta fe tatawor sara7an elthady 3ashan el setat elly beyretho elgeneat el ma3eeba de w beyb2 ...
+BEFORE AR: باميلا جولدبيرج، المدير التنفيذي لجمعية سرطان الثدي، قالت: "كل سنة سرطان الثدي بيقتل ١٢٥٠٠ ست في المملكة المتحدة. عشان كده من الضروري إننا نحدد الجينات الجديدة المتورطة في تطور سرطان الثدي عشان الستات اللي بيرثوا الجينات المعيبة دي وبيبقوا معرضين لخطر أعلى من سرطان الثدي، ممكن يتعملهم متابعة في مرحل ...
+AFTER  FR: Pamela Goldberg, elmodir el tanfezee le game3et sara7an elthady, 2alet: "kol sana sara7an elthady bey2tel 12500 set fe el mamleka el mot7eda. 3ashan keda men el darory enna n7added elgeneat el gededa el motawarta fe tatawor sara7an elthady 3ashan el setat elly beyretho elgeneat el ma3eeba de w beyb2 ...
+AFTER  AR: باميلا جولدبيرج، المدير التنفيذي لجمعية سرطان الثدي، قالت: "كل سنة سرطان الثدي بيقتل 12500 ست في المملكة المتحدة. عشان كده من الضروري إننا نحدد الجينات الجديدة المتورطة في تطور سرطان الثدي عشان الستات اللي بيرثوا الجينات المعيبة دي وبيبقوا معرضين لخطر أعلى من سرطان الثدي، ممكن يتعملهم متابعة في مرحل ...
+
+[val  doc 904  line 2]
+BEFORE FR: El-ma3had el-kawmy llbo7'outh el-fekya wel-geofezykeya 2alet en helal shahr Rajab hayetwald ba3d el-eqtiran el-sa3a 7 w 46 da2e2a sabahan btewet el-kahra 2al-thalatha' 29 Ghamady el-2akhra, elly how elnaharda ya3ny. Wdah ma3naho en ghera shahr Rajab hatb2a youm el-arba3'a 2 Febrayer en sha2 allah.
+BEFORE AR: المعهد القومي للبحوث الفلكية والجيوفيزيقية قال إن هلال شهر رجب هيتولد بعد الاقتران الساعة سبعة و٤٦ دقيقة صباحاً بتوقيت القاهرة يوم الثلاثاء ٢٩ جمادى الآخرة، اللي هو النهاردة يعني. وده معناه إن غرة شهر رجب هتبقى يوم الأربعاء ٢ فبراير إن شاء الله.
+AFTER  FR: El-ma3had el-kawmy llbo7'outh el-fekya wel-geofezykeya 2alet en helal shahr Rajab hayetwald ba3d el-eqtiran el-sa3a 7 w 46 da2e2a sabahan btewet el-kahra 2al-thalatha' 29 Ghamady el-2akhra, elly how elnaharda ya3ny. Wdah ma3naho en ghera shahr Rajab hatb2a youm el-arba3'a 2 Febrayer en sha2 allah.
+AFTER  AR: المعهد القومي للبحوث الفلكية والجيوفيزيقية قال إن هلال شهر رجب هيتولد بعد الاقتران الساعة سبعة و46 دقيقة صباحاً بتوقيت القاهرة يوم الثلاثاء 29 جمادى الآخرة، اللي هو النهاردة يعني. وده معناه إن غرة شهر رجب هتبقى يوم الأربعاء 2 فبراير إن شاء الله.
+
+[test  doc 13  line 0]
+BEFORE FR: Ya nhar abyad! Elnaharda el khamees 23 yoolyo 2015, el sa3a 3adet 10 el sob7 beshwaya, w ana ga3ed fe sh2ty fe 2esm Damanhour, 2areet 5abar fe el gornal bey2ool en el doctor Mamdooh el Damaty, wazeer el athaar, hay2om beefteta7 meshroo3 enarat ma3bad el Ramseum w talat maqaber fe wadi el molook youm ...
+BEFORE AR: يا نهار أبيض! النهاردة الخميس ٢٣ يوليه ٢٠١٥، الساعة عدت ١٠ الصبح بشوية، وأنا قاعد في شقتي في قسْم دمنهور، قريت خبر في الجرنال بيقول إن الدكتور ممدوح الدماطي، وزير الآثار، هيقوم بافتتاح مشروع إنارة معبد الرامسيوم وتلات مقابر في وادي الملوك يوم السبت الجاي، ٢٥ يوليه.
+AFTER  FR: Ya nhar abyad! Elnaharda el khamees 23 yoolyo 2015, el sa3a 3adet 10 el sob7 beshwaya, w ana ga3ed fe sh2ty fe 2esm Damanhour, 2areet 5abar fe el gornal bey2ool en el doctor Mamdooh el Damaty, wazeer el athaar, hay2om beefteta7 meshroo3 enarat ma3bad el Ramseum w talat maqaber fe wadi el molook youm ...
+AFTER  AR: يا نهار أبيض! النهاردة الخميس 23 يوليه 2015، الساعة عدت 10 الصبح بشوية، وأنا قاعد في شقتي في قسْم دمنهور، قريت خبر في الجرنال بيقول إن الدكتور ممدوح الدماطي، وزير الآثار، هيقوم بافتتاح مشروع إنارة معبد الرامسيوم وتلات مقابر في وادي الملوك يوم السبت الجاي، 25 يوليه.
+
+[test  doc 13  line 1]
+BEFORE FR: El 5abar bey2ool en el meshroo3 dah gez2 men khetet kbeera le 7ameyet men2et el bar el gharby fe el 2aksar, w hayrkooboo cameraat morakaba thaabeta w mot7araka. El doctor el Damaty akad en el meshroo3 dah mohim gedan w haysahem fe tansheet el saye7a w tashge3 el zawar enhom yezoro el men2a bel layl, ...
+BEFORE AR: الخبر بيقول إن المشروع ده جزء من خطة كبيرة لحماية منطقة البر الغربي في الأقصر، وهيركبوا كاميرات مراقبة ثابتة ومتحركة. الدكتور الدماطي أكد إن المشروع ده مهم جداً وهيساهم في تنشيط السياحة وتشجيع الزوار إنهم يزوروا المنطقة بالليل، ومواعيد الزيارة هتتمد لحد الساعة ١١ بالليل في الصيف ولحد الساعة ٩ بالليل ...
+AFTER  FR: El 5abar bey2ool en el meshroo3 dah gez2 men khetet kbeera le 7ameyet men2et el bar el gharby fe el 2aksar, w hayrkooboo cameraat morakaba thaabeta w mot7araka. El doctor el Damaty akad en el meshroo3 dah mohim gedan w haysahem fe tansheet el saye7a w tashge3 el zawar enhom yezoro el men2a bel layl, ...
+AFTER  AR: الخبر بيقول إن المشروع ده جزء من خطة كبيرة لحماية منطقة البر الغربي في الأقصر، وهيركبوا كاميرات مراقبة ثابتة ومتحركة. الدكتور الدماطي أكد إن المشروع ده مهم جداً وهيساهم في تنشيط السياحة وتشجيع الزوار إنهم يزوروا المنطقة بالليل، ومواعيد الزيارة هتتمد لحد الساعة 11 بالليل في الصيف ولحد الساعة 9 بالليل ...
+
+[test  doc 78  line 2]
+BEFORE FR: W bey2oulou enhom estethmarou 7awaly 425 meelyon yewro fe ketaa elmayah fe masr fe elseneen el2akhera, w dah wafar aktar men 400 fursa 3aml fe masharee3 mokhtalefa. Ya3ny mesh bas mhtmyn belmawdoo3, la2 w kaman byed3mou masharee3 betsa3ed fe 7al elmoshkela de.
+BEFORE AR: وبيقولوا إنهم استثمروا حوالي ٤٢٥ مليون يورو في قطاع المياه في مصر في السنين الأخيرة، وده وفر أكتر من ٤٠٠ فرصة عمل في مشاريع مختلفة. يعني مش بس مهتمين بالموضوع، لأ وكمان بيدعموا مشاريع بتساعد في حل المشكلة دي.
+AFTER  FR: W bey2oulou enhom estethmarou 7awaly 425 meelyon yewro fe ketaa elmayah fe masr fe elseneen el2akhera, w dah wafar aktar men 400 fursa 3aml fe masharee3 mokhtalefa. Ya3ny mesh bas mhtmyn belmawdoo3, la2 w kaman byed3mou masharee3 betsa3ed fe 7al elmoshkela de.
+AFTER  AR: وبيقولوا إنهم استثمروا حوالي 425 مليون يورو في قطاع المياه في مصر في السنين الأخيرة، وده وفر أكتر من 400 فرصة عمل في مشاريع مختلفة. يعني مش بس مهتمين بالموضوع، لأ وكمان بيدعموا مشاريع بتساعد في حل المشكلة دي.
+
+[test  doc 168  line 0]
+BEFORE FR: men fawayed el derasa de enaha 3amlet e5tebarat abl w ba3d el tajarob 3ala kol el atfal fe el magmo3atayn, magmo3a el atfal el as7a2 w magmo3a el atfal el badan2. wel motaghyar elly et7akam feeh howa 3ard 120 sh3ar l el atfal el 3ashra w 3aml e5tebarat abl w ba3d el tajaroba b estekhdam asha3a el re ...
+BEFORE AR: من فوائد الدراسة دي انها عملت اختبارات قبل وبعد التجربة على كل الاطفال في المجموعتين، مجموعة الاطفال الاصحاء ومجموعة الاطفال البدناء. والمتغير اللي تم التحكم فيه هو عرض ١٢٠ شعار للاطفال العشرة وعمل اختبارات قبل وبعد التجربة باستخدام اشعة الرنين المغناطيسي.
+AFTER  FR: men fawayed el derasa de enaha 3amlet e5tebarat abl w ba3d el tajarob 3ala kol el atfal fe el magmo3atayn, magmo3a el atfal el as7a2 w magmo3a el atfal el badan2. wel motaghyar elly et7akam feeh howa 3ard 120 sh3ar l el atfal el 3ashra w 3aml e5tebarat abl w ba3d el tajaroba b estekhdam asha3a el re ...
+AFTER  AR: من فوائد الدراسة دي انها عملت اختبارات قبل وبعد التجربة على كل الاطفال في المجموعتين، مجموعة الاطفال الاصحاء ومجموعة الاطفال البدناء. والمتغير اللي تم التحكم فيه هو عرض 120 شعار للاطفال العشرة وعمل اختبارات قبل وبعد التجربة باستخدام اشعة الرنين المغناطيسي.
+
+[test  doc 208  line 0]
+BEFORE FR: 20 Mars: Sayidatna de Kalifort, belqorb men Brussels, Belgium (1454)
+BEFORE AR: ٢٠ مارس: سيدتنا دي كاليفورت، بالقرب من بروكسل، بلجيكا (١٤٥٤)
+AFTER  FR: 20 Mars: Sayidatna de Kalifort, belqorb men Brussels, Belgium (1454)
+AFTER  AR: 20 مارس: سيدتنا دي كاليفورت، بالقرب من بروكسل، بلجيكا (1454)
+
+[test  doc 208  line 1]
+BEFORE FR: Ketab el raheb Matthew Orsini: "Sayidatna de Kalifort, fe Ockelien, belqorb men Brussels. Bedet el sora di fe sana' el mo'jizat fe 3am 1451, moma ada ela qarar bena2 kaneesa ra2e3a tekreeman le sayidatna el mobaraka, fe 3am 1623, welly zeerataha Ingana Espanea, Isabella Clara Eugenia, be taqwa fe na ...
+BEFORE AR: كتب الراهب ماثيو أورسيني: "سيدتنا دي كاليفورت، في أوكيلين، بالقرب من بروكسل. بدأت هذه الصورة في صنع المعجزات في عام ١٤٥١، مما أدى إلى قرار بناء كنيسة رائعة تكريماً لسيدتنا المباركة، في عام ١٦٢٣، والتي زارتها إينجانا إسبانيا، إيزابيلا كلارا يوجينيا، بتقوى في نفس العام."
+AFTER  FR: Ketab el raheb Matthew Orsini: "Sayidatna de Kalifort, fe Ockelien, belqorb men Brussels. Bedet el sora di fe sana' el mo'jizat fe 3am 1451, moma ada ela qarar bena2 kaneesa ra2e3a tekreeman le sayidatna el mobaraka, fe 3am 1623, welly zeerataha Ingana Espanea, Isabella Clara Eugenia, be taqwa fe na ...
+AFTER  AR: كتب الراهب ماثيو أورسيني: "سيدتنا دي كاليفورت، في أوكيلين، بالقرب من بروكسل. بدأت هذه الصورة في صنع المعجزات في عام 1451، مما أدى إلى قرار بناء كنيسة رائعة تكريماً لسيدتنا المباركة، في عام 1623، والتي زارتها إينجانا إسبانيا، إيزابيلا كلارا يوجينيا، بتقوى في نفس العام."
+
+[test  doc 208  line 4]
+BEFORE FR: Fe 3am 1623, et2a5ed tamthal Espani ma3 ta3leemat be wodo3o fe eedy el Archduchess Isabella. Wodo3 el tamthal le Brussels mertabit be 7awadeth ketera. Fe nafs el youm elly wag3et feeh el safena, kaset el Infanta Isabella ma3raka ded el Hollandyeen. El amira bet2atel el tamthal tany le Brussels, we 2 ...
+BEFORE AR: في عام ١٦٢٣، تم إعطاء تمثال إسباني مع تعليمات بوضعه في أيدي الأرشيدوقة إيزابيلا. يرتبط وصول التمثال إلى بروكسل بعدة حوادث. في نفس اليوم الذي وصلت فيه السفينة، فازت إنفانتا إيزابيلا بمعركة ضد الهولنديين. أرسلت الأميرة التمثال مرة أخرى إلى بروكسل، وقدمت الأموال اللازمة لملاذ كانت تنوي تسميته بسيدة أبر ...
+AFTER  FR: Fe 3am 1623, et2a5ed tamthal Espani ma3 ta3leemat be wodo3o fe eedy el Archduchess Isabella. Wodo3 el tamthal le Brussels mertabit be 7awadeth ketera. Fe nafs el youm elly wag3et feeh el safena, kaset el Infanta Isabella ma3raka ded el Hollandyeen. El amira bet2atel el tamthal tany le Brussels, we 2 ...
+AFTER  AR: في عام 1623، تم إعطاء تمثال إسباني مع تعليمات بوضعه في أيدي الأرشيدوقة إيزابيلا. يرتبط وصول التمثال إلى بروكسل بعدة حوادث. في نفس اليوم الذي وصلت فيه السفينة، فازت إنفانتا إيزابيلا بمعركة ضد الهولنديين. أرسلت الأميرة التمثال مرة أخرى إلى بروكسل، وقدمت الأموال اللازمة لملاذ كانت تنوي تسميته بسيدة أبر ...
+
+[test  doc 208  line 5]
+BEFORE FR: Men zaman de, saferet Maryam men makan le makan, laken sora di daiman betetensaf. Khilal aw3'at el thawra el faransawia, et2a5ed el tamthal le Katholiki Englezy elly 7afez 3aleh be amaan le 3am 1805, lama etrada le Belgium. Ba3d kam sana, el Protestants etgabar 3aleh enohom yen2elo el sora le kanees ...
+BEFORE AR: منذ ذلك الوقت، سافرت مريم من مكان إلى آخر، لكن صورتها دائمًا ما كانت تُنقذ. خلال أهوال الثورة الفرنسية، تم إعطاء التمثال إلى كاثوليكي إنجليزي الذي احتفظ به بأمان حتى عام ١٨٠٥، عندما تم إعادته إلى بلجيكا. بعد بضع سنوات، أجبر البروتستانت على نقل الصورة إلى كنيسة أبرشية في فينيستير، حيث تحكم الصورة الآ ...
+AFTER  FR: Men zaman de, saferet Maryam men makan le makan, laken sora di daiman betetensaf. Khilal aw3'at el thawra el faransawia, et2a5ed el tamthal le Katholiki Englezy elly 7afez 3aleh be amaan le 3am 1805, lama etrada le Belgium. Ba3d kam sana, el Protestants etgabar 3aleh enohom yen2elo el sora le kanees ...
+AFTER  AR: منذ ذلك الوقت، سافرت مريم من مكان إلى آخر، لكن صورتها دائمًا ما كانت تُنقذ. خلال أهوال الثورة الفرنسية، تم إعطاء التمثال إلى كاثوليكي إنجليزي الذي احتفظ به بأمان حتى عام 1805، عندما تم إعادته إلى بلجيكا. بعد بضع سنوات، أجبر البروتستانت على نقل الصورة إلى كنيسة أبرشية في فينيستير، حيث تحكم الصورة الآ ...
+
+[test  doc 208  line 15]
+BEFORE FR: El ketab dah bel 7'alet el 2a7'er be 18.95$
+BEFORE AR: الآن متاح بسعر ١٨.٩٥ دولارًا
+AFTER  FR: El ketab dah bel 7'alet el 2a7'er be 18.95$
+AFTER  AR: الآن متاح بسعر 18.95 دولارًا
+
+[test  doc 208  line 18]
+BEFORE FR: Motawafeer bas be 16.95$
+BEFORE AR: متاح فقط بسعر ١٦.٩٥ دولارًا
+AFTER  FR: Motawafeer bas be 16.95$
+AFTER  AR: متاح فقط بسعر 16.95 دولارًا
+
+[test  doc 208  line 19]
+BEFORE FR: -El malek el qediss Fernando III, waled ba3d 100
+BEFORE AR: - الملك القديس فرناندو الثالث، ولد بعد ١٠٠
+AFTER  FR: -El malek el qediss Fernando III, waled ba3d 100
+AFTER  AR: - الملك القديس فرناندو الثالث، ولد بعد 100
+
+[test  doc 208  line 23]
+BEFORE FR: Motawafeer bel 7'alet el 2a7'er be 18.95$
+BEFORE AR: متاح الآن بسعر ١٨.٩٥ دولارًا
+AFTER  FR: Motawafeer bel 7'alet el 2a7'er be 18.95$
+AFTER  AR: متاح الآن بسعر 18.95 دولارًا
+
+[test  doc 334  line 1]
+BEFORE FR: "el wardeeya 3adaan bteseeb el nas ma been sen 30 w 60 sana, w momken fel awal tbann zay 7arook shams el baseeta aw khelal malohosh tafseer."
+BEFORE AR: "الوردية عادةً بتصيب الناس ما بين سن ٣٠ و٦٠ سنة، و ممكن في الأول تبان زي حروق الشمس البسيطة أو خجل مالهوش تفسير."
+AFTER  FR: "el wardeeya 3adaan bteseeb el nas ma been sen 30 w 60 sana, w momken fel awal tbann zay 7arook shams el baseeta aw khelal malohosh tafseer."
+AFTER  AR: "الوردية عادةً بتصيب الناس ما بين سن 30 و60 سنة، و ممكن في الأول تبان زي حروق الشمس البسيطة أو خجل مالهوش تفسير."
+
+[test  doc 334  line 5]
+BEFORE FR: el wasma el egtema3eya btwasl le7ad 85% men elly 3andohom wardeeya
+BEFORE AR: الوصمة الاجتماعية بتوصل لحد ٨٥٪ من اللي عندهم وردية
+AFTER  FR: el wasma el egtema3eya btwasl le7ad 85% men elly 3andohom wardeeya
+AFTER  AR: الوصمة الاجتماعية بتوصل لحد 85٪ من اللي عندهم وردية
+
+[test  doc 334  line 6]
+BEFORE FR: el wasma el egtema3eya elly momken tegi men el wardeeya aw el wardeeya el 7ata6eya btkoon maz3eja bshakl khas, w el derasat bet2ol enn men 61% le7ad 85% men elly 3andohom wardeeya by2oolo ennaha bet2ather belsalb 3ala 7ayathom el egtema3eya (dah by3temed 3ala no3 el 7ala el mosamna w a3radha - shoof ...
+BEFORE AR: الوصمة الاجتماعية اللي ممكن تيجي من الوردية أو الوردية الحطاطية بتكون مزعجة بشكل خاص، والدراسات بتقول إن من ٦١٪ لحد ٨٥٪ من اللي عندهم وردية بيقولوا إنها بتأثر بالسلب على حياتهم الاجتماعية (ده بيعتمد على نوع الحالة المزمنة و أعراضها - شوف مدونة الجمعية الكاملة عن الوردية هنا).
+AFTER  FR: el wasma el egtema3eya elly momken tegi men el wardeeya aw el wardeeya el 7ata6eya btkoon maz3eja bshakl khas, w el derasat bet2ol enn men 61% le7ad 85% men elly 3andohom wardeeya by2oolo ennaha bet2ather belsalb 3ala 7ayathom el egtema3eya (dah by3temed 3ala no3 el 7ala el mosamna w a3radha - shoof ...
+AFTER  AR: الوصمة الاجتماعية اللي ممكن تيجي من الوردية أو الوردية الحطاطية بتكون مزعجة بشكل خاص، والدراسات بتقول إن من 61٪ لحد 85٪ من اللي عندهم وردية بيقولوا إنها بتأثر بالسلب على حياتهم الاجتماعية (ده بيعتمد على نوع الحالة المزمنة و أعراضها - شوف مدونة الجمعية الكاملة عن الوردية هنا).
+
+[test  doc 381  line 0]
+BEFORE FR: ١٧ ديسمبر ٢٠٠٨
+BEFORE AR: ١٧ ديسمبر ٢٠٠٨
+AFTER  FR: 17 ديسمبر 2008
+AFTER  AR: 17 ديسمبر 2008
+
+[test  doc 381  line 5]
+BEFORE FR: فريق بحث كاربيتا قدم نتائجه في العدد المبكر يوم الاتنين (١٥ ديسمبر) من وقائع الاكاديميه الوطنيه للعلوم.
+BEFORE AR: وقدم فريق بحث كاربيتا نتائجه في العدد المبكر يوم الاثنين (١٥ ديسمبر) من وقائع الأكاديمية الوطنية للعلوم.
+AFTER  FR: فريق بحث كاربيتا قدم نتائجه في العدد المبكر يوم الاتنين (15 ديسمبر) من وقائع الاكاديميه الوطنيه للعلوم.
+AFTER  AR: وقدم فريق بحث كاربيتا نتائجه في العدد المبكر يوم الاثنين (15 ديسمبر) من وقائع الأكاديمية الوطنية للعلوم.
+
+[test  doc 381  line 15]
+BEFORE FR: الكاتب: بيث فوربس، (٧٦٥) ٤٩٤-٢٧٢٢، bforbes@purdue.edu
+BEFORE AR: الكاتب: بيث فوربس، (٧٦٥) ٤٩٤-٢٧٢٢، bforbes@purdue.edu
+AFTER  FR: الكاتب: بيث فوربس، (765) 494-2722،
+AFTER  AR: الكاتب: بيث فوربس، (765) 494-2722،
+
+[test  doc 381  line 16]
+BEFORE FR: المصدر: نيكولاس كاربيتا، (٧٦٥) ٤٩٤-٤٦٥٣، ncarpita@purdue.edu
+BEFORE AR: المصدر: نيكولاس كاربيتا، (٧٦٥) ٤٩٤-٤٦٥٣، ncarpita@purdue.edu
+AFTER  FR: المصدر: نيكولاس كاربيتا، (765) 494-4653،
+AFTER  AR: المصدر: نيكولاس كاربيتا، (765) 494-4653،
+
+[test  doc 381  line 18]
+BEFORE FR: ستيف سكوفيلد، مكتب: (٧٦٥) ٤٩٤-٣٦٧٤؛ معمل: (٧٦٥) ٤٩٦-٢٢٣٢، sascofield@purdue.edu
+BEFORE AR: ستيف سكوفيلد، مكتب: (٧٦٥) ٤٩٤-٣٦٧٤؛ مختبر: (٧٦٥) ٤٩٦-٢٢٣٢، sascofield@purdue.edu
+AFTER  FR: ستيف سكوفيلد، مكتب: (765) 494-3674؛ معمل: (765) 496-2232،
+AFTER  AR: ستيف سكوفيلد، مكتب: (765) 494-3674؛ مختبر: (765) 496-2232،
+
+[test  doc 381  line 19]
+BEFORE FR: ملاحظه للصحفيين: نسخه من الورقه البحثيه متاحه على http://www.pnas.org/cgi/doi/10.1073/pnas.0809408105 او عن طريق الاتصال بمكتب اخبار الاكاديميه الوطنيه للعلوم على (٢٠٢) ٣٣٤-١٣١٠، PNASNews@nas.edu
+BEFORE AR: ملاحظة للصحفيين: نسخة من الورقة البحثية متاحة على http://www.pnas.org/cgi/doi/10.1073/pnas.0809408105 أو عن طريق الاتصال بمكتب أخبار الأكاديمية الوطنية للعلوم على (٢٠٢) ٣٣٤-١٣١٠، PNASNews@nas.edu
+AFTER  FR: ملاحظه للصحفيين: نسخه من الورقه البحثيه متاحه على او عن طريق الاتصال بمكتب اخبار الاكاديميه الوطنيه للعلوم على (202) 334-1310،
+AFTER  AR: ملاحظة للصحفيين: نسخة من الورقة البحثية متاحة على أو عن طريق الاتصال بمكتب أخبار الأكاديمية الوطنية للعلوم على (202) 334-1310،
+
+[test  doc 381  line 23]
+BEFORE FR: الرنا الصغير المتداخل (siRNAs) من ازواج المعاكس الطبيعي المشتقه من منطقه الترميز 3' لجين سينثاز السليلوز الشعير (Hordeum vulgare) CesA6 بيزيد بشكل كبير خلال استطاله الورقه. تفاعل البوليميراز المتسلسل الخاص بالطرف (RT-PCR) اكد وجود نسخه معاكسه من HvCesA6 بتمتد لاكتر من ١٢٣٠ قاعده من نهايه 3' لتسلسل ت ...
+BEFORE AR: يزداد الرنا الصغير المتداخل (siRNAs) من أزواج المعاكس الطبيعي المشتقة من منطقة الترميز 3' لجين سينثاز السليلوز الشعير (Hordeum vulgare) CesA6 بشكل كبير خلال استطالة الورقة. أكد تفاعل البوليميراز المتسلسل الخاص بالطرف (RT-PCR) وجود نسخة معاكسة من HvCesA6 تمتد لأكثر من ١٢٣٠ قاعدة من نهاية 3' لتسلسل تر ...
+AFTER  FR: الرنا الصغير المتداخل من ازواج المعاكس الطبيعي المشتقه من منطقه الترميز 3' لجين سينثاز السليلوز الشعير بيزيد بشكل كبير خلال استطاله الورقه. تفاعل البوليميراز المتسلسل الخاص بالطرف اكد وجود نسخه معاكسه من بتمتد لاكتر من 1230 قاعده من نهايه 3' لتسلسل ترميز الزيادات في وفرة النسخه المعاكسه من والرنا ال ...
+AFTER  AR: يزداد الرنا الصغير المتداخل من أزواج المعاكس الطبيعي المشتقة من منطقة الترميز 3' لجين سينثاز السليلوز الشعير بشكل كبير خلال استطالة الورقة. أكد تفاعل البوليميراز المتسلسل الخاص بالطرف وجود نسخة معاكسة من تمتد لأكثر من 1230 قاعدة من نهاية 3' لتسلسل ترميز تتوافق الزيادات في وفرة النسخة المعاكسة من وال ...
+
+[test  doc 464  line 1]
+BEFORE FR: Ketab momtaz we mofeed w malyan 100 7a2e2a moshah w 3'areeba 3n el fada2, mn ezay te7'rob mn th2b aswad leeh rawad el fada2 byet3allamo meharat el bo2a2 fel baria. Wel ketab malyan rasoomat tawde7ya mobahaga 3la tare2a el infograph, w ma3lomat tafseelya fe kol saf7a, w qamoos w mo2ashr, w links lel  ...
+BEFORE AR: كتاب ممتع ومفيد مليان ١٠٠ حقيقة مدهشة عن الفضاء، من ازاي تهرب من ثقب أسود ليه رواد الفضاء بيتعلموا مهارات البقاء في البرية. والكتاب مليان رسومات توضيحية مبهجة على طريقة الانفوجرافيك، ومعلومات تفصيلية في كل صفحة، وقاموس ومؤشر، ولينكات للانترنت لمواقع مختارة بعناية للمزيد من المعلومات.
+AFTER  FR: Ketab momtaz we mofeed w malyan 100 7a2e2a moshah w 3'areeba 3n el fada2, mn ezay te7'rob mn th2b aswad leeh rawad el fada2 byet3allamo meharat el bo2a2 fel baria. Wel ketab malyan rasoomat tawde7ya mobahaga 3la tare2a el infograph, w ma3lomat tafseelya fe kol saf7a, w qamoos w mo2ashr, w links lel  ...
+AFTER  AR: كتاب ممتع ومفيد مليان 100 حقيقة مدهشة عن الفضاء، من ازاي تهرب من ثقب أسود ليه رواد الفضاء بيتعلموا مهارات البقاء في البرية. والكتاب مليان رسومات توضيحية مبهجة على طريقة الانفوجرافيك، ومعلومات تفصيلية في كل صفحة، وقاموس ومؤشر، ولينكات للانترنت لمواقع مختارة بعناية للمزيد من المعلومات.
+
+[test  doc 536  line 0]
+BEFORE FR: Esmy May, stat beet Masreya mn gism Girga fe mo7afza Sohag, w3andy 26 sana. Ana mtgawza w3andy tflain, wb3eesh fe beytna elly howa 3ibara 3n osra s3'ayara mkonah mn arba3' afrad. 5alast ta3leemy elgame3y w5adt shahada elbakaloryos, wb2addy w2ty fe elbeet m3 3aylty.
+BEFORE AR: اسمي ماي، ست بيت مصرية من قِسم جرجا في محافظة سوهاج، وعندي ٢٦ سنة. أنا متجوزة وعندي طفلين، وبعيش في بيتنا اللي هو عبارة عن أسرة صغيرة مكونة من أربعة أفراد. خلصت تعليمي الجامعي واخدت شهادة البكالوريوس، وبقضي وقتي في البيت مع عيلتي.
+AFTER  FR: Esmy May, stat beet Masreya mn gism Girga fe mo7afza Sohag, w3andy 26 sana. Ana mtgawza w3andy tflain, wb3eesh fe beytna elly howa 3ibara 3n osra s3'ayara mkonah mn arba3' afrad. 5alast ta3leemy elgame3y w5adt shahada elbakaloryos, wb2addy w2ty fe elbeet m3 3aylty.
+AFTER  AR: اسمي ماي، ست بيت مصرية من قِسم جرجا في محافظة سوهاج، وعندي 26 سنة. أنا متجوزة وعندي طفلين، وبعيش في بيتنا اللي هو عبارة عن أسرة صغيرة مكونة من أربعة أفراد. خلصت تعليمي الجامعي واخدت شهادة البكالوريوس، وبقضي وقتي في البيت مع عيلتي.
+
+[test  doc 536  line 2]
+BEFORE FR: B5aly kteer fe elyom wbhdr elsloat fe elmasged fe elmnasebat eldenya elmohema, wdy 7aga mohema gedan lya. Ana mo2mena en aktar elnas momken elwa7ed yet2 fehm, wb7es besa3ada kbera fe 7yaty, wbqym mostwa sa3adty b 4 mn 10, wrday 3n wady elmaley b 5 mn 10. 7yaty kwayesa el7amdolelah, wb7es eny msetrra ...
+BEFORE AR: بصلي كتير في اليوم وبحضر الصلوات في المسجد في المناسبات الدينية المهمة، ودي حاجة مهمة جداً بالنسبة لي. أنا مؤمنة إن معظم الناس ممكن الواحد يثق فيهم، وبحس بسعادة كبيرة في حياتي، وبقيم مستوى سعادتي ب ٤ من ١٠، ورضاي عن وضعي المالي ب ٥ من ١٠. صحتي كويسة الحمد لله، وبحس إني مسيطرة على حياتي بشكل كامل.
+AFTER  FR: B5aly kteer fe elyom wbhdr elsloat fe elmasged fe elmnasebat eldenya elmohema, wdy 7aga mohema gedan lya. Ana mo2mena en aktar elnas momken elwa7ed yet2 fehm, wb7es besa3ada kbera fe 7yaty, wbqym mostwa sa3adty b 4 mn 10, wrday 3n wady elmaley b 5 mn 10. 7yaty kwayesa el7amdolelah, wb7es eny msetrra ...
+AFTER  AR: بصلي كتير في اليوم وبحضر الصلوات في المسجد في المناسبات الدينية المهمة، ودي حاجة مهمة جداً بالنسبة لي. أنا مؤمنة إن معظم الناس ممكن الواحد يثق فيهم، وبحس بسعادة كبيرة في حياتي، وبقيم مستوى سعادتي ب 4 من 10، ورضاي عن وضعي المالي ب 5 من 10. صحتي كويسة الحمد لله، وبحس إني مسيطرة على حياتي بشكل كامل.
+
+[test  doc 550  line 1]
+BEFORE FR: ana sm3t kman enhom by3mlo worsha sayana gedida le 3arabat el 2etirabat di fe mnte2a el farz bel qahira, w el worsha di htkon mgeza be a7adth el teknologia. takhily ba2a, hy5lsow el worsha di abl ma el 2etirabat twasel, w elly klftaha 126 mlyon ywro!
+BEFORE AR: أنا سمعت كمان إنهم بيعملوا ورشة صيانة جديدة لعربات القطارات دي في منطقة الفرز بالقاهرة، والورشة دي هتكون مجهزة بأحدث التكنولوجيا. تخيلي بقى، هيخلصوا الورشة دي قبل ما القطارات توصل، واللي كلفتها ١٢٦ مليون يورو!
+AFTER  FR: ana sm3t kman enhom by3mlo worsha sayana gedida le 3arabat el 2etirabat di fe mnte2a el farz bel qahira, w el worsha di htkon mgeza be a7adth el teknologia. takhily ba2a, hy5lsow el worsha di abl ma el 2etirabat twasel, w elly klftaha 126 mlyon ywro!
+AFTER  AR: أنا سمعت كمان إنهم بيعملوا ورشة صيانة جديدة لعربات القطارات دي في منطقة الفرز بالقاهرة، والورشة دي هتكون مجهزة بأحدث التكنولوجيا. تخيلي بقى، هيخلصوا الورشة دي قبل ما القطارات توصل، واللي كلفتها 126 مليون يورو!
+
+[test  doc 629  line 3]
+BEFORE FR: 1. El etehab mazmen.
+BEFORE AR: ١. التهاب مزمن.
+AFTER  FR: 1. El etehab mazmen.
+AFTER  AR: 1. التهاب مزمن.
+
+[test  doc 629  line 5]
+BEFORE FR: 2. 5alal fe 3mleya el tamtheel el gaza2y ll sba3'a.
+BEFORE AR: ٢. خلل في عملية التمثيل الغذائي للصبغة.
+AFTER  FR: 2. 5alal fe 3mleya el tamtheel el gaza2y ll sba3'a.
+AFTER  AR: 2. خلل في عملية التمثيل الغذائي للصبغة.
+
+[test  doc 629  line 7]
+BEFORE FR: 3. 3adat m3yshia sa2a.
+BEFORE AR: ٣. عادات معيشية سيئة.
+AFTER  FR: 3. 3adat m3yshia sa2a.
+AFTER  AR: 3. عادات معيشية سيئة.
+
+[test  doc 629  line 9]
+BEFORE FR: 4. 5talat el ghdd el smaa.
+BEFORE AR: ٤. اضطرابات الغدد الصماء.
+AFTER  FR: 4. 5talat el ghdd el smaa.
+AFTER  AR: 4. اضطرابات الغدد الصماء.
+
+[test  doc 629  line 12]
+BEFORE FR: 1. El at3'ma el mdayda lloksda.
+BEFORE AR: ١. الأطعمة المضادة للأكسدة.
+AFTER  FR: 1. El at3'ma el mdayda lloksda.
+AFTER  AR: 1. الأطعمة المضادة للأكسدة.
+
+[test  doc 629  line 13]
+BEFORE FR: El akl el montadm lb3d el at3'ma el mdayda lloksda mmkn y7sn 2dra el gld 3la el t5alas mn el jdhor el 7orra w mdda el oksda. Elkalf 3moman byzhr b3d sen 25, l2no 2dra el gsm 3la moqawma el jdhor el 7orra bt2al b3d sen 25. El akl msh bs mmkn ysa3d fe tfty7 elkalf, lkn kman by2al mn el shykho5a.
+BEFORE AR: الأكل المنتظم لبعض الأطعمة المضادة للأكسدة ممكن يحسن قدرة الجلد على التخلص من الجذور الحرة ومضادات الأكسدة. الكلف عموماً بيظهر بعد سن ٢٥، لأن قدرة الجسم على مقاومة الجذور الحرة بتقل بعد سن ٢٥. الأكل مش بس ممكن يساعد في تفتيح الكلف، لكن كمان بيقلل من الشيخوخة.
+AFTER  FR: El akl el montadm lb3d el at3'ma el mdayda lloksda mmkn y7sn 2dra el gld 3la el t5alas mn el jdhor el 7orra w mdda el oksda. Elkalf 3moman byzhr b3d sen 25, l2no 2dra el gsm 3la moqawma el jdhor el 7orra bt2al b3d sen 25. El akl msh bs mmkn ysa3d fe tfty7 elkalf, lkn kman by2al mn el shykho5a.
+AFTER  AR: الأكل المنتظم لبعض الأطعمة المضادة للأكسدة ممكن يحسن قدرة الجلد على التخلص من الجذور الحرة ومضادات الأكسدة. الكلف عموماً بيظهر بعد سن 25، لأن قدرة الجسم على مقاومة الجذور الحرة بتقل بعد سن 25. الأكل مش بس ممكن يساعد في تفتيح الكلف، لكن كمان بيقلل من الشيخوخة.
+
+[test  doc 629  line 15]
+BEFORE FR: 2. At3'ma el flavanoidat.
+BEFORE AR: ٢. أطعمة الفلافونويدات.
+AFTER  FR: 2. At3'ma el flavanoidat.
+AFTER  AR: 2. أطعمة الفلافونويدات.
+
+[test  doc 629  line 17]
+BEFORE FR: Wfqan ll byanat el 3lemiya, lw asrt 3la tna2ol el flavonoidat le modet 3 shhor, el hormonat el jnsya el estrogin w el progestron mmkn yrgo3o tbe3eyen bshakl asasy, w el tsabghat el wjhya ll kalf mmkn t2al bshakl ml7oz lw akhtaha le aktar mn 5 shhor.
+BEFORE AR: وفقاً للبيانات السريرية، لو أصررت على تناول الفلافونويدات لمدة ٣ شهور، الهرمونات الجنسية الإستروجين والبروجستيرون ممكن يرجعوا طبيعيين بشكل أساسي، والتصبغات الوجهية للكلف ممكن تقل بشكل ملحوظ لو أخدتها لأكثر من ٥ شهور.
+AFTER  FR: Wfqan ll byanat el 3lemiya, lw asrt 3la tna2ol el flavonoidat le modet 3 shhor, el hormonat el jnsya el estrogin w el progestron mmkn yrgo3o tbe3eyen bshakl asasy, w el tsabghat el wjhya ll kalf mmkn t2al bshakl ml7oz lw akhtaha le aktar mn 5 shhor.
+AFTER  AR: وفقاً للبيانات السريرية، لو أصررت على تناول الفلافونويدات لمدة 3 شهور، الهرمونات الجنسية الإستروجين والبروجستيرون ممكن يرجعوا طبيعيين بشكل أساسي، والتصبغات الوجهية للكلف ممكن تقل بشكل ملحوظ لو أخدتها لأكثر من 5 شهور.
+
+[test  doc 629  line 18]
+BEFORE FR: Mkmelat el kolajeen darorya 3shan tfdl nsheet kol yom. El kolajeen howa el broteen el ra2esy ll shbab, w el setat by5sro el kolajeen bsr3a b3d sen 25. 3shan kda darory takhod kolajeen fe el 7ya el yomya, w da howa el matlob el yomya ll shbab.
+BEFORE AR: مكملات الكولاجين ضرورية عشان تفضل نشيط كل يوم. الكولاجين هو البروتين الرئيسي للشباب، والستات بيخسروا الكولاجين بسرعة بعد سن ٢٥. عشان كده ضروري تاخد كولاجين في الحياة اليومية، وده هو المطلوب اليومي للشباب.
+AFTER  FR: Mkmelat el kolajeen darorya 3shan tfdl nsheet kol yom. El kolajeen howa el broteen el ra2esy ll shbab, w el setat by5sro el kolajeen bsr3a b3d sen 25. 3shan kda darory takhod kolajeen fe el 7ya el yomya, w da howa el matlob el yomya ll shbab.
+AFTER  AR: مكملات الكولاجين ضرورية عشان تفضل نشيط كل يوم. الكولاجين هو البروتين الرئيسي للشباب، والستات بيخسروا الكولاجين بسرعة بعد سن 25. عشان كده ضروري تاخد كولاجين في الحياة اليومية، وده هو المطلوب اليومي للشباب.
+
+[test  doc 745  line 0]
+BEFORE FR: ta2leba el-diploma el-3aly Matilda Brindl gabet entebah el-2et2aam benashertaha el-gedeeda fe wa2a2e3 el-game3a el-malakeeya B2, elly betestekshaf ttwor el-3azma el-qadeebeya fe el-ra2esyat wel-law7'em. mel5asaha el-mumtaz elly ketbeto lel-conversation, bent2a2 "ezay 3azma el-qadeeb bet5ally el-ra2e ...
+BEFORE AR: طالبة الدبلوم العالي ماتيلدا بريندل جابت انتباه الإعلام بنشرتها الجديدة في وقائع الجمعية الملكية باء، اللي بتستكشف تطور العظمة القضيبية في الرئيسيات واللواحم. ملخصها الممتاز اللي كتبته للكونفرسايشن، بعنوان "ازاي عظمة القضيب بتخلي الرئيسيات تكسب لعبة التزاوج - وليه البشر ممكن يكونوا فقدوا عظمتهم" جاب ...
+AFTER  FR: ta2leba el-diploma el-3aly Matilda Brindl gabet entebah el-2et2aam benashertaha el-gedeeda fe wa2a2e3 el-game3a el-malakeeya B2, elly betestekshaf ttwor el-3azma el-qadeebeya fe el-ra2esyat wel-law7'em. mel5asaha el-mumtaz elly ketbeto lel-conversation, bent2a2 "ezay 3azma el-qadeeb bet5ally el-ra2e ...
+AFTER  AR: طالبة الدبلوم العالي ماتيلدا بريندل جابت انتباه الإعلام بنشرتها الجديدة في وقائع الجمعية الملكية باء، اللي بتستكشف تطور العظمة القضيبية في الرئيسيات واللواحم. ملخصها الممتاز اللي كتبته للكونفرسايشن، بعنوان "ازاي عظمة القضيب بتخلي الرئيسيات تكسب لعبة التزاوج - وليه البشر ممكن يكونوا فقدوا عظمتهم" جاب ...
+
+[test  doc 745  line 1]
+BEFORE FR: Matilda Brindl, Christopher Opie (2016) el-ente2a2 el-jensi ba3d el-gam3a by2ather 3al-ttwor el-3azma el-qadeebeya fe el-ra2esyat wel-law7'em. Proceedings of the Royal Society B 2016 283 20161736.
+BEFORE AR: ماتيلدا بريندل، كريستوفر أوبي (٢٠١٦) الانتقاء الجنسي بعد الجماع بيأثر على تطور العظمة القضيبية في الرئيسيات واللواحم. بروسيدينجز أوف ذا رويال سوسايتي بي ٢٠١٦ ٢٨٣ ٢٠١٦١٧٣٦.
+AFTER  FR: Matilda Brindl, Christopher Opie (2016) el-ente2a2 el-jensi ba3d el-gam3a by2ather 3al-ttwor el-3azma el-qadeebeya fe el-ra2esyat wel-law7'em. Proceedings of the Royal Society B 2016 283 20161736.
+AFTER  AR: ماتيلدا بريندل، كريستوفر أوبي (2016) الانتقاء الجنسي بعد الجماع بيأثر على تطور العظمة القضيبية في الرئيسيات واللواحم. بروسيدينجز أوف ذا رويال سوسايتي بي 2016 283 20161736.
+
+[test  doc 784  line 0]
+BEFORE FR: Emta 3eed el om 2014?
+BEFORE AR: إمتى عيد الأم ٢٠١٤؟
+AFTER  FR: Emta 3eed el om 2014?
+AFTER  AR: إمتى عيد الأم 2014؟
+
+[test  doc 784  line 1]
+BEFORE FR: 3eed el om - aw 7ad el omahat - el sana de haykoon youm 30 Mars, ya3ny lessa 2oddamak wa2t te2ta7 el e7tifal el sanaawy.
+BEFORE AR: عيد الأم - أو أحد الأمهات - السنة دي هيكون يوم ٣٠ مارس، يعني لسه قدامك وقت تخطط للاحتفال السنوي.
+AFTER  FR: 3eed el om - aw 7ad el omahat - el sana de haykoon youm 30 Mars, ya3ny lessa 2oddamak wa2t te2ta7 el e7tifal el sanaawy.
+AFTER  AR: عيد الأم - أو أحد الأمهات - السنة دي هيكون يوم 30 مارس، يعني لسه قدامك وقت تخطط للاحتفال السنوي.
+
+[test  doc 784  line 4]
+BEFORE FR: Aslo beyerga3 lel kaneesa we beyb2a youm el 7ad el rab3 fe el sawm el kbeer. Momkn yeb2a fee a2rab wa2t youm 1 Mars we fee akher wa2t youm 4 April.
+BEFORE AR: أصله بيرجع للكنيسة وبيبقى يوم الأحد الرابع في الصوم الكبير. ممكن يبقى في أقرب وقت يوم ١ مارس وفي آخر وقت يوم ٤ أبريل.
+AFTER  FR: Aslo beyerga3 lel kaneesa we beyb2a youm el 7ad el rab3 fe el sawm el kbeer. Momkn yeb2a fee a2rab wa2t youm 1 Mars we fee akher wa2t youm 4 April.
+AFTER  AR: أصله بيرجع للكنيسة وبيبقى يوم الأحد الرابع في الصوم الكبير. ممكن يبقى في أقرب وقت يوم 1 مارس وفي آخر وقت يوم 4 أبريل.
+
+[test  doc 784  line 9]
+BEFORE FR: Dah kaman be2a wa2t le taga3 el 3ayla. Makansh 3'areeb en atfal 3andohom 10 sneen yesebbo el beet 3ashan el shoghool fe el ayam de, we kano bey5odo el youm e7gazah 3ashan yergo3o lel kaneesa el om beta3tom.
+BEFORE AR: ده كمان بقى وقت لتجمع العيلة. ماكانش غريب إن أطفال عندهم ١٠ سنين يسيبوا البيت عشان الشغل في الأيام دي، وكانوا بياخدوا اليوم أجازة عشان يرجعوا للكنيسة الأم بتاعتهم.
+AFTER  FR: Dah kaman be2a wa2t le taga3 el 3ayla. Makansh 3'areeb en atfal 3andohom 10 sneen yesebbo el beet 3ashan el shoghool fe el ayam de, we kano bey5odo el youm e7gazah 3ashan yergo3o lel kaneesa el om beta3tom.
+AFTER  AR: ده كمان بقى وقت لتجمع العيلة. ماكانش غريب إن أطفال عندهم 10 سنين يسيبوا البيت عشان الشغل في الأيام دي، وكانوا بياخدوا اليوم أجازة عشان يرجعوا للكنيسة الأم بتاعتهم.

@@ -1,0 +1,288 @@
+CLEAN REPORT   (TEST RUN: first 1000 lines of each split)
+settings: DIGITS=western   ratio 0.7-2.0   max Franco length (train) 600
+
+=== Lines before / after ===
+split          before        after      kept
+train           1,000          909    90.90%
+val             1,000          935    93.50%
+test            1,000          917    91.70%
+TOTAL           3,000        2,761    92.03%
+
+=== CHANGED (a line can be changed by several rules) ===
+rule                         train         val        test       total   % lines
+nfkc_franco                      0           0           0           0     0.00%
+emoji_removed                    0           2           0           2     0.07%
+digits_franco                    5           0           7          12     0.40%
+digits_arabic                   18          34          41          93     3.10%
+spaces_fixed                     0           3           2           5     0.17%
+tip3_copied_english            110         100          92         302    10.07%
+
+tip 3: 693 copied English words removed from the Arabic side (and the same from Franco)
+
+=== DROPPED (each line counted once, under the FIRST rule that drops it) ===
+rule                         train         val        test       total   % lines
+empty_side                       0           1           0           1     0.03%
+franco_has_arabic               47          54          67         168     5.60%
+arabic_has_latin                 6           8          16          30     1.00%
+length_ratio                     0           2           0           2     0.07%
+franco_too_long                 38           0           0          38     1.27%
+
+=== Examples (first 5 per rule; up to 200 in results/clean_examples/) ===
+
+----- nfkc_franco -----
+
+----- emoji_removed -----
+[val  doc 400  line 16]
+BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
+BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
+AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
+AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+
+[val  doc 584  line 7]
+BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
+BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
+AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
+AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!
+
+
+----- digits_franco -----
+[train  doc 79  line 2]
+BEFORE FR: كان الوضع يبدو زي انفراجة من ظروف الجفاف في ٢٠١١ لما جابت الامطار الشتوية والربيعية مش بس الرطوبة اللازمة لكن كمان الامل في الصيف ومحصول وفير من نباتات الموسم البارد. معظم النباتات دي - البروم السنوي او العشب الشيطاني، وعشب القمح الغربي، والبروم الناعم - قدرت تنبت او تنمو بسرعة بسبب الظروف الادفى من ...
+BEFORE AR: كان الوضع يبدو وكأنه انفراجة من ظروف الجفاف في 2011 عندما جلبت الأمطار الشتوية والربيعية ليس فقط الرطوبة اللازمة ولكن أيضًا الأمل في الصيف ومحصول وفير من نباتات الموسم البارد. تمكنت معظم هذه النباتات - البروم السنوي أو العشب الشيطاني، وعشب القمح الغربي، والبروم الناعم - من الإنبات أو النمو بسرعة بسب ...
+AFTER  FR: كان الوضع يبدو زي انفراجة من ظروف الجفاف في 2011 لما جابت الامطار الشتوية والربيعية مش بس الرطوبة اللازمة لكن كمان الامل في الصيف ومحصول وفير من نباتات الموسم البارد. معظم النباتات دي - البروم السنوي او العشب الشيطاني، وعشب القمح الغربي، والبروم الناعم - قدرت تنبت او تنمو بسرعة بسبب الظروف الادفى من ...
+AFTER  AR: كان الوضع يبدو وكأنه انفراجة من ظروف الجفاف في 2011 عندما جلبت الأمطار الشتوية والربيعية ليس فقط الرطوبة اللازمة ولكن أيضًا الأمل في الصيف ومحصول وفير من نباتات الموسم البارد. تمكنت معظم هذه النباتات - البروم السنوي أو العشب الشيطاني، وعشب القمح الغربي، والبروم الناعم - من الإنبات أو النمو بسرعة بسب ...
+
+[train  doc 79  line 7]
+BEFORE FR: واحدة من الطرق الفعالة للتحكم في نوبات العشب الشيطاني وتوسع الانواع التانية من الموسم البارد زي عشب القمح الغربي والبروم الناعم هي تقسيم المنطقة المتأثرة لحقول اصغر (من ٣ ل ٨) وتحريك الماشية عبرها بمعدل يرجعها لحقل معين بعد حوالي ٢١ يوم من ازالتها. اتباع التناوب ده هيساعد في الحفاظ على انواع الموسم  ...
+BEFORE AR: تتمثل إحدى الطرق الفعالة للتحكم في نوبات العشب الشيطاني وتوسع الأنواع الأخرى من الموسم البارد مثل عشب القمح الغربي والبروم الناعم في تقسيم المنطقة المتأثرة إلى حقول أصغر (من 3 إلى 8) وتحريك الماشية عبرها بمعدل يعيدها إلى حقل معين بعد حوالي 21 يومًا من إزالتها. سيساعد اتباع هذا التناوب في الحفاظ على  ...
+AFTER  FR: واحدة من الطرق الفعالة للتحكم في نوبات العشب الشيطاني وتوسع الانواع التانية من الموسم البارد زي عشب القمح الغربي والبروم الناعم هي تقسيم المنطقة المتأثرة لحقول اصغر (من 3 ل 8) وتحريك الماشية عبرها بمعدل يرجعها لحقل معين بعد حوالي 21 يوم من ازالتها. اتباع التناوب ده هيساعد في الحفاظ على انواع الموسم  ...
+AFTER  AR: تتمثل إحدى الطرق الفعالة للتحكم في نوبات العشب الشيطاني وتوسع الأنواع الأخرى من الموسم البارد مثل عشب القمح الغربي والبروم الناعم في تقسيم المنطقة المتأثرة إلى حقول أصغر (من 3 إلى 8) وتحريك الماشية عبرها بمعدل يعيدها إلى حقل معين بعد حوالي 21 يومًا من إزالتها. سيساعد اتباع هذا التناوب في الحفاظ على  ...
+
+[train  doc 79  line 8]
+BEFORE FR: من خلال توفير وسيلة للتحكم في انواع الموسم البارد، انواع الموسم الدافيء مش بتواجه منافسة كبيرة على الرطوبة والعناصر الغذائية المتاحة، وده بيديها فرصة احسن للبقاء والتعافي. كمان الحصول على راحة اضافية خلال فترة نمو الموسم الدافيء (من ١ مايو ل ١ نوفمبر) هيساعد كمان في تعافي النباتات العلفية المهمة دي  ...
+BEFORE AR: من خلال توفير وسيلة للتحكم في أنواع الموسم البارد، لا تواجه أنواع الموسم الدافئ الكثير من المنافسة على الرطوبة والعناصر الغذائية المتاحة، مما يعطيها فرصة أفضل للبقاء والتعافي. كما أن الحصول على راحة إضافية خلال فترة نمو الموسم الدافئ (من 1 مايو إلى 1 نوفمبر) سيساعد أيضًا في تعافي هذه النباتات العلفي ...
+AFTER  FR: من خلال توفير وسيلة للتحكم في انواع الموسم البارد، انواع الموسم الدافيء مش بتواجه منافسة كبيرة على الرطوبة والعناصر الغذائية المتاحة، وده بيديها فرصة احسن للبقاء والتعافي. كمان الحصول على راحة اضافية خلال فترة نمو الموسم الدافيء (من 1 مايو ل 1 نوفمبر) هيساعد كمان في تعافي النباتات العلفية المهمة دي  ...
+AFTER  AR: من خلال توفير وسيلة للتحكم في أنواع الموسم البارد، لا تواجه أنواع الموسم الدافئ الكثير من المنافسة على الرطوبة والعناصر الغذائية المتاحة، مما يعطيها فرصة أفضل للبقاء والتعافي. كما أن الحصول على راحة إضافية خلال فترة نمو الموسم الدافئ (من 1 مايو إلى 1 نوفمبر) سيساعد أيضًا في تعافي هذه النباتات العلفي ...
+
+[train  doc 144  line 1]
+BEFORE FR: سوك ١٢٠: مقدمة في الاخلاق والمسؤولية الاجتماعية
+BEFORE AR: سوك ١٢٠: مقدمة في الاخلاق والمسؤولية الاجتماعية
+AFTER  FR: سوك 120: مقدمة في الاخلاق والمسؤولية الاجتماعية
+AFTER  AR: سوك 120: مقدمة في الاخلاق والمسؤولية الاجتماعية
+
+[train  doc 144  line 3]
+BEFORE FR: ٣٠ مايو ٢٠١٠
+BEFORE AR: ٣٠ مايو ٢٠١٠
+AFTER  FR: 30 مايو 2010
+AFTER  AR: 30 مايو 2010
+
+
+----- digits_arabic -----
+[train  doc 7  line 0]
+BEFORE FR: Ya gama3a, elnaharda elahad 26 December 2021, welrayyes Abdelfattah El-Sisi talab men el-e3'lam 7aga mohema gedan. How 3ayez el-e3'lam yowadha7 lennas khareetet el-mashro3at elly eldawla betanfezha, wdi 7aga hayla 3ashan na3raf ezzay el-mashro3at di betet3'amel w leeh ba3dha et2a5ar. Ya3ny mathalan  ...
+BEFORE AR: يا جماعة، النهاردة الأحد ٢٦ ديسمبر ٢٠٢١، والرئيس عبد الفتاح السيسي طلب من الإعلام حاجة مهمة جدا. هو عايز الإعلام يوضح للناس خرائط المشروعات اللي الدولة بتنفذها، ودي حاجة هايلة عشان نعرف إزاي المشاريع دي بتتعمل وليه بعضها اتأخر. يعني مثلا مشروع توشكى ليه متعملش قبل كده، ولازم الإعلام يشرح للناس كمان  ...
+AFTER  FR: Ya gama3a, elnaharda elahad 26 December 2021, welrayyes Abdelfattah El-Sisi talab men el-e3'lam 7aga mohema gedan. How 3ayez el-e3'lam yowadha7 lennas khareetet el-mashro3at elly eldawla betanfezha, wdi 7aga hayla 3ashan na3raf ezzay el-mashro3at di betet3'amel w leeh ba3dha et2a5ar. Ya3ny mathalan  ...
+AFTER  AR: يا جماعة، النهاردة الأحد 26 ديسمبر 2021، والرئيس عبد الفتاح السيسي طلب من الإعلام حاجة مهمة جدا. هو عايز الإعلام يوضح للناس خرائط المشروعات اللي الدولة بتنفذها، ودي حاجة هايلة عشان نعرف إزاي المشاريع دي بتتعمل وليه بعضها اتأخر. يعني مثلا مشروع توشكى ليه متعملش قبل كده، ولازم الإعلام يشرح للناس كمان  ...
+
+[train  doc 37  line 0]
+BEFORE FR: ya nhar abyad! el ahly fe 7ala mesh w labod 5ales! ana ka ahlawy semem, mtaba3 l korra el masreya w el 3arabiya, msdom mn elly by7sl fe el nady el ahly 7abib el malayeen. ya3ny eh y5ser botola afre2ya 2odam el taragy el tounsy, w y5rog mn el botola el 3arabiya 2odam el wasl, w kamn yta3adel ma3 el m ...
+BEFORE AR: يا نهار أبيض! الأهلي في حالة مش ولابد خالص! أنا كأهلاوي صميم، متابع للكورة المصرية والعربية، مصدوم من اللي بيحصل في النادي الأهلي حبيب الملايين. يعني إيه يخسر بطولة أفريقيا قدام الترجي التونسي، ويخرج من البطولة العربية قدام الوصل، وكمان يتعادل مع المقاولون في الدوري المحلي؟ ده كتير على فريق زي الأهل ...
+AFTER  FR: ya nhar abyad! el ahly fe 7ala mesh w labod 5ales! ana ka ahlawy semem, mtaba3 l korra el masreya w el 3arabiya, msdom mn elly by7sl fe el nady el ahly 7abib el malayeen. ya3ny eh y5ser botola afre2ya 2odam el taragy el tounsy, w y5rog mn el botola el 3arabiya 2odam el wasl, w kamn yta3adel ma3 el m ...
+AFTER  AR: يا نهار أبيض! الأهلي في حالة مش ولابد خالص! أنا كأهلاوي صميم، متابع للكورة المصرية والعربية، مصدوم من اللي بيحصل في النادي الأهلي حبيب الملايين. يعني إيه يخسر بطولة أفريقيا قدام الترجي التونسي، ويخرج من البطولة العربية قدام الوصل، وكمان يتعادل مع المقاولون في الدوري المحلي؟ ده كتير على فريق زي الأهل ...
+
+[train  doc 68  line 0]
+BEFORE FR: 6 Desembr 2010 • Fel mo7adathat el-omam el-mot7eda 3an el-manakh fe Cancun, fe el-meksik, fe brotokol 2ayem 3al 2a2amar el-sena3'eya le motaba3'a ezaalat el-ghabaat, feeh tafa2ol. Fel mobadara el-gdedah di le tegyiz 7emayat el-ghabaat fel dowal el-na2ema, beyaanat le Landsat hatestakhdem 3ashan tet2 ...
+BEFORE AR: ٦ ديسمبر ٢٠١٠ • في محادثات الأمم المتحدة عن المناخ في كانكون، في المكسيك، في بروتوكول قائم على الأقمار الصناعية لمتابعة إزالة الغابات، فيه تفاؤل. في المبادرة الجديدة دي لتشجيع حماية الغابات في الدول النامية، بيانات لاندسات هتستخدم عشان تتأكد من معدلات إزالة الغابات. المبادرة دي اسمها تقليل الانبعاثا ...
+AFTER  FR: 6 Desembr 2010 • Fel mo7adathat el-omam el-mot7eda 3an el-manakh fe Cancun, fe el-meksik, fe brotokol 2ayem 3al 2a2amar el-sena3'eya le motaba3'a ezaalat el-ghabaat, feeh tafa2ol. Fel mobadara el-gdedah di le tegyiz 7emayat el-ghabaat fel dowal el-na2ema, beyaanat le Landsat hatestakhdem 3ashan tet2 ...
+AFTER  AR: 6 ديسمبر 2010 • في محادثات الأمم المتحدة عن المناخ في كانكون، في المكسيك، في بروتوكول قائم على الأقمار الصناعية لمتابعة إزالة الغابات، فيه تفاؤل. في المبادرة الجديدة دي لتشجيع حماية الغابات في الدول النامية، بيانات لاندسات هتستخدم عشان تتأكد من معدلات إزالة الغابات. المبادرة دي اسمها تقليل الانبعاثا ...
+
+[train  doc 68  line 3]
+BEFORE FR: Doug Morton, men markaz Goddard le ra7laat el-fada2 el-taabe2 le NASA, beyetkalem 3an ezzay el-sowar elly bey3melha 2amar Landsat el-sena3'y betestakhdem k2a2eda 3elmeya le etefaqeyet hatetfawed 3aleha fe mo2tamar el-omam el-mot7eda lel taghyir el-manakhy fe Desembr 2010. El-etefaqeyet di esmaha RED ...
+BEFORE AR: دوج مورتون، من مركز جودارد لرحلات الفضاء التابع لناسا، بيتكلم عن إزاي الصور اللي بيعملها قمر لاندسات الصناعي بتستخدم كقاعدة علمية لاتفاقية هتتفاوض عليها في مؤتمر الأمم المتحدة للتغير المناخي في ديسمبر ٢٠١٠. الاتفاقية دي اسمها REDD، اختصار لتقليل الانبعاثات من إزالة الغابات وتدهورها – بالتحديد، في ال ...
+AFTER  FR: Doug Morton, men markaz Goddard le ra7laat el-fada2 el-taabe2 le NASA, beyetkalem 3an ezzay el-sowar elly bey3melha 2amar Landsat el-sena3'y betestakhdem k2a2eda 3elmeya le etefaqeyet hatetfawed 3aleha fe mo2tamar el-omam el-mot7eda lel taghyir el-manakhy fe Desembr 2010. El-etefaqeyet di esmaha 2ek ...
+AFTER  AR: دوج مورتون، من مركز جودارد لرحلات الفضاء التابع لناسا، بيتكلم عن إزاي الصور اللي بيعملها قمر لاندسات الصناعي بتستخدم كقاعدة علمية لاتفاقية هتتفاوض عليها في مؤتمر الأمم المتحدة للتغير المناخي في ديسمبر 2010. الاتفاقية دي اسمها اختصار لتقليل الانبعاثات من إزالة الغابات وتدهورها – بالتحديد، في الغابات  ...
+
+[train  doc 68  line 5]
+BEFORE FR: Morton byesta5dem soor Landsat 3al modar arba3een sana 3ashan yeshouf fen el-ghabaat elly etshalet, w izza kanet raget tani wala la2. El-ghabaat el-2estwa2eya betekhazen kamya kbeera men el-karbon, w ab7ath Morton beteqter7 en ezaalat el-ghabaat mes2ola 3an 12% men kol enba3'aat el-gazaat el-dafe2a  ...
+BEFORE AR: مورتون بيستخدم صور لاندسات على مدار أربعين سنة عشان يشوف فين الغابات اللي اتشالت، وإذا كانت رجعت تاني ولا لأ. الغابات الاستوائية بتخزن كمية كبيرة من الكربون، وأبحاث مورتون بتقترح إن إزالة الغابات مسئولة عن ١٢٪ من كل انبعاثات الغازات الدفيئة من النشاط البشري. مورتون قال لو REDD اتضمنت في معاهدة مناخ  ...
+AFTER  FR: Morton byesta5dem soor Landsat 3al modar arba3een sana 3ashan yeshouf fen el-ghabaat elly etshalet, w izza kanet raget tani wala la2. El-ghabaat el-2estwa2eya betekhazen kamya kbeera men el-karbon, w ab7ath Morton beteqter7 en ezaalat el-ghabaat mes2ola 3an 12% men kol enba3'aat el-gazaat el-dafe2a  ...
+AFTER  AR: مورتون بيستخدم صور لاندسات على مدار أربعين سنة عشان يشوف فين الغابات اللي اتشالت، وإذا كانت رجعت تاني ولا لأ. الغابات الاستوائية بتخزن كمية كبيرة من الكربون، وأبحاث مورتون بتقترح إن إزالة الغابات مسئولة عن 12٪ من كل انبعاثات الغازات الدفيئة من النشاط البشري. مورتون قال لو اتضمنت في معاهدة مناخ جديدة ...
+
+
+----- spaces_fixed -----
+[val  doc 374  line 8]
+BEFORE FR: teknologia FDM betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2  momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam b ...
+BEFORE AR: تكنولوجيا FDM بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر (C ...
+AFTER  FR: teknologia betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2 momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam bedaww ...
+AFTER  AR: تكنولوجيا بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر يتم إن ...
+
+[val  doc 400  line 16]
+BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
+BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
+AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
+AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+
+[val  doc 584  line 7]
+BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
+BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
+AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
+AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!
+
+[test  doc 450  line 3]
+BEFORE FR: Sha3'  fe el tfoo7la
+BEFORE AR: شائع في الطفولة
+AFTER  FR: Sha3' fe el tfoo7la
+AFTER  AR: شائع في الطفولة
+
+[test  doc 792  line 3]
+BEFORE FR: Fel waqe3, fe akser el amaken, el gheta2 el gelidy el 2obori rak2'  nesbiyaan, w ahyanan mabyet3adsh 3an kam metr, khososan fel seef. fe ba3d el amaken ely beywsel feeh samk el gelid le 1 km, laken fel 3aam, ymken wesf samk el gheta2 bel teba2' el shadeed, bmo3'tarf samk akal bekatheer men meel wa7e ...
+BEFORE AR: في الواقع، في معظم الأماكن، الغطاء الجليدي القطبي الشمالي رقيق نسبيًا، وأحيانًا لا يتجاوز سمكه بضعة أمتار، خاصة في الصيف. هناك بعض الأماكن التي يصل فيها سمك الجليد إلى كيلومتر واحد، ولكن بشكل عام، يمكن وصف سمك الغطاء الجليدي بأنه شديد التباين، بمتوسط سمك أقل بكثير من ميل واحد.
+AFTER  FR: Fel waqe3, fe akser el amaken, el gheta2 el gelidy el 2obori rak2' nesbiyaan, w ahyanan mabyet3adsh 3an kam metr, khososan fel seef. fe ba3d el amaken ely beywsel feeh samk el gelid le 1 km, laken fel 3aam, ymken wesf samk el gheta2 bel teba2' el shadeed, bmo3'tarf samk akal bekatheer men meel wa7ed ...
+AFTER  AR: في الواقع، في معظم الأماكن، الغطاء الجليدي القطبي الشمالي رقيق نسبيًا، وأحيانًا لا يتجاوز سمكه بضعة أمتار، خاصة في الصيف. هناك بعض الأماكن التي يصل فيها سمك الجليد إلى كيلومتر واحد، ولكن بشكل عام، يمكن وصف سمك الغطاء الجليدي بأنه شديد التباين، بمتوسط سمك أقل بكثير من ميل واحد.
+
+
+----- tip3_copied_english -----
+[train  doc 4  line 9]
+BEFORE FR: momken te7eb takhally eltalaba ye3mlo taqreer ma3mel b2estekhdam TI-Nspire ba3d nafad elma3mel dah. taqreer ma3mel nmodji mawgood fel tahmeelat.
+BEFORE AR: ممكن تحب تخلي الطلبة يعملوا تقرير معمل باستخدام TI-Nspire بعد نشاط المعمل ده. تقرير معمل نموذجي متوفر في التحميلات.
+AFTER  FR: momken te7eb takhally eltalaba ye3mlo taqreer ma3mel b2estekhdam ba3d nafad elma3mel dah. taqreer ma3mel nmodji mawgood fel tahmeelat.
+AFTER  AR: ممكن تحب تخلي الطلبة يعملوا تقرير معمل باستخدام بعد نشاط المعمل ده. تقرير معمل نموذجي متوفر في التحميلات.
+NOTE: 1 copied word(s) removed
+
+[train  doc 14  line 5]
+BEFORE FR: La, el2amar mafihosh ay masdar lilmaya elsa2ela khales. Rawad elfada2 lafu el2amar kolo w mesh la2yeen ay maya. Dah kol elly a3rafoh :D
+BEFORE AR: لا، القمر مافيهوش أي مصدر للمية السايلة خالص. رواد الفضاء لفوا القمر كله ومش لاقيين أي مية. ده كل اللي أعرفه :D
+AFTER  FR: La, el2amar mafihosh ay masdar lilmaya elsa2ela khales. Rawad elfada2 lafu el2amar kolo w mesh la2yeen ay maya. Dah kol elly a3rafoh
+AFTER  AR: لا، القمر مافيهوش أي مصدر للمية السايلة خالص. رواد الفضاء لفوا القمر كله ومش لاقيين أي مية. ده كل اللي أعرفه
+NOTE: 1 copied word(s) removed
+
+[train  doc 14  line 15]
+BEFORE FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha. El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny... elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af... 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala e ...
+BEFORE AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها. القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني... اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف... عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر. كمان مافيش جو على القمر عشان يحافظ  ...
+AFTER  FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha. El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny... elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af... 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala e ...
+AFTER  AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها. القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني... اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف... عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر. كمان مافيش جو على القمر عشان يحافظ  ...
+NOTE: 2 copied word(s) removed
+
+[train  doc 16  line 0]
+BEFORE FR: Wlay2 el amoor wel talaba byet3'alaw 3ala ershadat el taqyeem el rab3y lel madrasa EPISD
+BEFORE AR: أولياء الأمور والطلاب يطّلعون على إرشادات التقييم الربيعية لمدرسة EPISD
+AFTER  FR: Wlay2 el amoor wel talaba byet3'alaw 3ala ershadat el taqyeem el rab3y lel madrasa
+AFTER  AR: أولياء الأمور والطلاب يطّلعون على إرشادات التقييم الربيعية لمدرسة
+NOTE: 1 copied word(s) removed
+
+[train  doc 16  line 3]
+BEFORE FR: 1. Haytetsajal daraja el taqaddom (P) aw 3adam el taqaddom (NP) marra wa7da fel osboo3 le modat 8 asabe3.
+BEFORE AR: 1. سيتم تسجيل درجة التقدم (P) أو عدم التقدم (NP) مرة واحدة في الأسبوع لمدة 8 أسابيع.
+AFTER  FR: 1. Haytetsajal daraja el taqaddom aw 3adam el taqaddom marra wa7da fel osboo3 le modat 8 asabe3.
+AFTER  AR: 1. سيتم تسجيل درجة التقدم أو عدم التقدم مرة واحدة في الأسبوع لمدة 8 أسابيع.
+NOTE: 2 copied word(s) removed
+
+
+----- empty_side -----
+[val  doc 481  line 28]
+BEFORE FR: RE: Re: Easy question: Infinite Series, Infinite Sequences
+BEFORE AR: RE: Re: Easy question: Infinite Series, Infinite Sequences
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+
+----- franco_has_arabic -----
+[train  doc 4  line 0]
+BEFORE FR: felدرس dah، eltalaba hayest5admolna terkizat mokhtalafa men ma7lool mal7y 3ashan yela7'zo el enteshar khlal ghesma.
+BEFORE AR: في الدرس ده، الطلبة هيستخدمولنا تركيزات مختلفة من محلول ملحي عشان يلاحظوا الانتشار خلال غشاء.
+
+[train  doc 4  line 4]
+BEFORE FR: 3an elدرس
+BEFORE AR: عن الدرس
+
+[train  doc 15  line 3]
+BEFORE FR: bmwجب el2tfaqyia dee, 194 dawla hayso3o latfaqyia thd lzayada el2jra2at 5d ghaazat el7tebas el7rari ally bttsbb fee darar lnzam elmn5a2 elhsh llard.
+BEFORE AR: بموجب الاتفاقية دي، 194 دولة هيسعوا لاتفاقية تهدف لزيادة الإجراءات ضد غازات الاحتباس الحراري اللي بتتسبب في ضرر للنظام المناخي الهش للأرض.
+
+[train  doc 16  line 1]
+BEFORE FR: Men zaman eghla2 el madares be sabab tafshee 2awres corona, el atfal fe El Paso byet3almo 3an ba3d 3al enternet. W etsadrat ershadat el taqyeem lel talaba fe madrasat El Paso el mostaqella khلال fatra el ba2a2 fel beet:
+BEFORE AR: منذ إغلاق المدارس بسبب تفشي فيروس كورونا، يقوم الأطفال في إل باسو بالتعلم عن بعد عبر الإنترنت. وقد تم إصدار إرشادات التقييم للطلاب في مدرسة إل باسو المستقلة خلال فترة البقاء في المنزل:
+
+[train  doc 16  line 4]
+BEFORE FR: 2. Momken mesh haytedeey 2adad 2aw ra9m kameel khلال el jalsa el rab3a le modat 9 asabe3 lel safouf men el thane lel khames.
+BEFORE AR: 2. لن يتم إعطاء درجة رقمية إجمالية خلال الجلسة الرابعة لمدة 9 أسابيع للصفوف من الثاني إلى الخامس.
+
+
+----- arabic_has_latin -----
+[train  doc 24  line 2]
+BEFORE FR: El-tomatem mahsool ghaza2y mohem we iqtesady, we modet sala7eyeto lel souq bet3tamed 3ala fetrato bo2ooh taze. Fetrato sala7eyet el-tomatem betta2ther 3ala 3ameleya el-lyoona el-ly bet7sal 2athna2 el-nadooj, we dee bet2ather 3ala el-ta3m we takzeen el-fakoora we naql el-7asol. El-lyoona dee bet7sal  ...
+BEFORE AR: الطماطم محصول غذائي مهم واقتصادي، ومدة صلاحيته للسوق بتعتمد على فترة بقائه طازج. فترة صلاحية الطماطم بتتأثر بعملية الليونة اللي بتحصل أثناء النضج، ودي بتأثر على الطعم وتخزين الفاكهة ونقل المحصول. الليونة دي بتحصل بسبب تغييرات في خصائص القشرة وجدار الخلية. عشان يفهموا الأساس الجزيئي للصفة دي في الطما ...
+AFTER  FR: El-tomatem mahsool ghaza2y mohem we iqtesady, we modet sala7eyeto lel souq bet3tamed 3ala fetrato bo2ooh taze. Fetrato sala7eyet el-tomatem betta2ther 3ala 3ameleya el-lyoona el-ly bet7sal 2athna2 el-nadooj, we dee bet2ather 3ala el-ta3m we takzeen el-fakoora we naql el-7asol. El-lyoona dee bet7sal  ...
+AFTER  AR: الطماطم محصول غذائي مهم واقتصادي، ومدة صلاحيته للسوق بتعتمد على فترة بقائه طازج. فترة صلاحية الطماطم بتتأثر بعملية الليونة اللي بتحصل أثناء النضج، ودي بتأثر على الطعم وتخزين الفاكهة ونقل المحصول. الليونة دي بتحصل بسبب تغييرات في خصائص القشرة وجدار الخلية. عشان يفهموا الأساس الجزيئي للصفة دي في الطما ...
+NOTE: Latin left in Arabic: وPG2a وTBG4،
+
+[train  doc 24  line 3]
+BEFORE FR: El-nataayeg 2azheret en el-nabatat el-ly feeha 6ofra fe gene PL beykoon leha khasayess a2wa, bema en el-nabatat el-ly feeha 6ofra fe PG2a we TBG4 beykoon leha loon we wazn fakoora mokhtalef. El-ba7ethen kaman la2o en el-jenaat dee bet2ather 3ala amaken mokhtalefa fe gedaar el-khelya. El-drasa dee be ...
+BEFORE AR: النتايج أظهرت إن النباتات اللي فيها طفرة في جين PL بيكون ليها خصائص أقوى، بينما النباتات اللي فيها طفرة في PG2a وTBG4 بيكون ليها لون ووزن فاكهة مختلف. الباحثين كمان لقوا إن الجينات دي بتأثر على أماكن مختلفة في جدار الخلية. الدراسة دي بتوضح أكتر أدوار الجينات دي في نضج الطماطم، وممكن تكون أساس لتعديل ...
+AFTER  FR: El-nataayeg 2azheret en el-nabatat el-ly feeha 6ofra fe gene beykoon leha khasayess a2wa, bema en el-nabatat el-ly feeha 6ofra fe we TBG4 beykoon leha loon we wazn fakoora mokhtalef. El-ba7ethen kaman la2o en el-jenaat dee bet2ather 3ala amaken mokhtalefa fe gedaar el-khelya. El-drasa dee betwadd7 a ...
+AFTER  AR: النتايج أظهرت إن النباتات اللي فيها طفرة في جين بيكون ليها خصائص أقوى، بينما النباتات اللي فيها طفرة في وTBG4 بيكون ليها لون ووزن فاكهة مختلف. الباحثين كمان لقوا إن الجينات دي بتأثر على أماكن مختلفة في جدار الخلية. الدراسة دي بتوضح أكتر أدوار الجينات دي في نضج الطماطم، وممكن تكون أساس لتعديل الطماطم ...
+NOTE: Latin left in Arabic: وTBG4
+
+[train  doc 50  line 2]
+BEFORE FR: Wby2olou en elmeza de kant mta7a abl keda bs lmoshtareky Youtyoub Premium, lkn delwa2ty b2a mta7a lkol elmst5demyn, sw2a mganey aw mmezz, w3la kol elajhza, Android, s67 elktb, wiOS.
+BEFORE AR: وبيقولوا إن الميزة دي كانت متاحة قبل كده بس لمشتركي يوتيوب Premium، لكن دلوقتي بقى متاحة لكل المستخدمين، سواء مجاني أو مميز، وعلى كل الأجهزة، أندرويد، سطح المكتب، وiOS.
+AFTER  FR: Wby2olou en elmeza de kant mta7a abl keda bs lmoshtareky Youtyoub lkn delwa2ty b2a mta7a lkol elmst5demyn, sw2a mganey aw mmezz, w3la kol elajhza, Android, s67 elktb, wiOS.
+AFTER  AR: وبيقولوا إن الميزة دي كانت متاحة قبل كده بس لمشتركي يوتيوب لكن دلوقتي بقى متاحة لكل المستخدمين، سواء مجاني أو مميز، وعلى كل الأجهزة، أندرويد، سطح المكتب، وiOS.
+NOTE: Latin left in Arabic: وiOS.
+
+[train  doc 155  line 2]
+BEFORE FR: oracle lesa ma wafartesh malfat thanweya mabniya mn code OpenJDK bas. badal keda, elben2a beta3hom mabni 3ala khalet mn shagar OpenJDK w shaghram eli7tekari elda5ely. dol lehom nafs elmotatalabat zy elawal, fe eli3temad 3ala a2al haga momken tekon mawgoda 3ala elnezam elmostahdaf. 3ashan nwasel le k ...
+BEFORE AR: أوراكل لسة ما وفرتش ملفات ثنائية مبنية من كود OpenJDK بس. بدل كدة، البناء بتاعهم مبني على خليط من شجر OpenJDK وشجرهم الاحتكاري الداخلي. دول ليهم نفس المتطلبات زي الأول، في الاعتماد على أقل حاجة ممكنة تكون موجودة على النظام المستهدف. عشان نوصل لكدة على نظام جنو/لينكس، المكتبة ++C بتتضمن في الملفات ال ...
+AFTER  FR: oracle lesa ma wafartesh malfat thanweya mabniya mn code bas. badal keda, elben2a beta3hom mabni 3ala khalet mn shagar w shaghram eli7tekari elda5ely. dol lehom nafs elmotatalabat zy elawal, fe eli3temad 3ala a2al haga momken tekon mawgoda 3ala elnezam elmostahdaf. 3ashan nwasel le keda 3ala nezam g ...
+AFTER  AR: أوراكل لسة ما وفرتش ملفات ثنائية مبنية من كود بس. بدل كدة، البناء بتاعهم مبني على خليط من شجر وشجرهم الاحتكاري الداخلي. دول ليهم نفس المتطلبات زي الأول، في الاعتماد على أقل حاجة ممكنة تكون موجودة على النظام المستهدف. عشان نوصل لكدة على نظام جنو/لينكس، المكتبة بتتضمن في الملفات الثنائية بتاعة بدل ما  ...
+NOTE: Latin left in Arabic: وgiflib وlibpng وLCMS)
+
+[train  doc 155  line 7]
+BEFORE FR: nete2a kol dah en 7ad gedeed 3ala IcedTea momken yefaker enha leha e3temadat aktar mn OpenJDK. laken aktar el3etmadat di betet2'ad mn code OpenJDK w betekoun msh wa2e7a lama betetabny bshakl mosta2lel. 3ala 2'eram en dah ma3nah en ben2a IcedTea as3ab shwaya, lama t5ales elben2a, hate3raf en kol elma ...
+BEFORE AR: نتيجة كل ده إن حد جديد على IcedTea ممكن يفكر إنها ليها اعتمادات أكتر من OpenJDK. لكن معظم الاعتمادات دي بتتاخد من كود OpenJDK وبتكون مش واضحة لما بتتبني بشكل مستقل. على الرغم من إن ده معناه إن بناء IcedTea أصعب شوية، لما تخلص البناء، هتعرف إن كل المكتبات اللي JDK ممكن تحتاجها موجودة واتبنت ضدها، وده ...
+AFTER  FR: nete2a kol dah en 7ad gedeed 3ala momken yefaker enha leha e3temadat aktar mn laken aktar el3etmadat di betet2'ad mn code w betekoun msh wa2e7a lama betetabny bshakl mosta2lel. 3ala 2'eram en dah ma3nah en ben2a as3ab shwaya, lama t5ales elben2a, hate3raf en kol elmaktabat elly momken te7tageha mawg ...
+AFTER  AR: نتيجة كل ده إن حد جديد على ممكن يفكر إنها ليها اعتمادات أكتر من لكن معظم الاعتمادات دي بتتاخد من كود وبتكون مش واضحة لما بتتبني بشكل مستقل. على الرغم من إن ده معناه إن بناء أصعب شوية، لما تخلص البناء، هتعرف إن كل المكتبات اللي ممكن تحتاجها موجودة واتبنت ضدها، وده بيدي ضمان أكبر للنجاح في وقت التشغيل ...
+NOTE: Latin left in Arabic: Gtk+
+
+
+----- length_ratio -----
+[val  doc 443  line 0]
+BEFORE FR: - 7awadeth fe 7ayat fatat 3abeda le Harriet Jacobs (1861)
+BEFORE AR: الاحتجاجات العالمية ضد وحشية الشرطة والعنصرية المؤسسية بعد مقتل جورج فلويد أثناء احتجازه من قبل الشرطة في 25 مايو ألهمت الكثير من الناس من جميع الخلفيات لمعرفة المزيد عن تاريخ وثقافة وأدب السود. كمعلم، أعتقد أن القراءة والمناقشة والتفكير الذاتي ضرورية لكل من التحول الفردي والثورة الجماعية. ومن هذا ا ...
+NOTE: ratio = 0.06
+
+[val  doc 443  line 5]
+BEFORE FR: El e7teja2at el 3alameya elli kanet ded w7shyt el shorta wel 3onsorya el mo2sessya ba3d ma George Floyd et2atel w howa fe 7'ed 7'ez el shorta fe 25 Mayo, 2albet 7amas kteer men el nas men kol el khalafeyat 3ashan yet3alemo aktar 3an tar5 el sood w 7'eltyhom w adabhom. Kmo3alem, ba2ol en el 2era2a, e ...
+BEFORE AR: - بين العالم وبيني لتا-نيهيسي كوتس (2015)
+NOTE: ratio = 27.63
+
+
+----- franco_too_long -----
+[train  doc 9  line 0]
+BEFORE FR: El daghet el nafsi dah haga kolena benta3amel ma3aha: men el 3eyal el soghayareen le7ad kebar el son. Wedah manshar be sha2al kbeer been talaba el game3a elly dayman bey7awelou ya3melo a7san haga men ghair noom kefaya aw taghzeeya kwayesa. We 3amelyet el ta3amol ma3 el daghet el nafsi betzid s3obeth ...
+BEFORE AR: الضغط النفسي ده حاجة كلنا بنتعامل معاها: من العيال الصغيرين لحد كبار السن. وده منتشر بشكل كبير بين طلبة الجامعة اللي دايماً بيحاولوا يعملوا أحسن حاجة من غير نوم كفاية أو تغذية كويسة. وعملية التعامل مع الضغط النفسي بتزيد صعوبتها بسبب آليات التعامل الغلط أو الغير موجودة عند الناس. يمكن ده سبب شهرة الم ...
+NOTE: Franco length = 606
+
+[train  doc 14  line 15]
+BEFORE FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha. El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny... elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af... 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala e ...
+BEFORE AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها. القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني... اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف... عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر. كمان مافيش جو على القمر عشان يحافظ  ...
+AFTER  FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha. El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny... elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af... 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala e ...
+AFTER  AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها. القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني... اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف... عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر. كمان مافيش جو على القمر عشان يحافظ  ...
+NOTE: Franco length = 687
+
+[train  doc 23  line 0]
+BEFORE FR: 3ashan el nezam el basry y7addad el mawaqe3 el nesbya lel agsam fe magal el ro2ya, lazma yekhasis makan le kol mo2asar basry. el takhsees da betetkhar bas 3ala asas mawqe3 el gasm 3al shabkya, w etgaha el nazar, w 7arakat el 3een, w 7arakat el gasm nafso. hena e7na benwade7 en el mawqe3 el modrak be ...
+BEFORE AR: عشان النظام البصري يحدد المواقع النسبية للأجسام في مجال الرؤية، لازم يخصص مكان لكل مؤثر بصري. التخصيص ده بيتقرر بناءً على موقع الجسم على الشبكية، واتجاه النظر، وحركة العين، وحركة الجسم نفسه. هنا إحنا بنوضح إن الموقع المُدرَك بيتأثر كمان بإشارات الحركة اللي بتيجي من مناطق بعيدة في مجال الرؤية. لما زو ...
+NOTE: Franco length = 888
+
+[train  doc 26  line 2]
+BEFORE FR: barnamg el omam el mot7eda lel be2a by3raf el ektesad dah 3la enno "ektesad by2ody le ta7seen refahyet el ensan wel 3adala el egtema3ya, ma3a taqleel el makhare6 el be2eya w nadrate el mawared el eykologya bshkel kbeer" (barnamg el omam el mot7eda lel be2a, 2011). el ta3reef dah byedam el ahdaaf el  ...
+BEFORE AR: برنامج الأمم المتحدة للبيئة بيعرف الاقتصاد ده على إنه "اقتصاد بيؤدي لتحسين رفاهية الإنسان والعدالة الاجتماعية، مع تقليل المخاطر البيئية وندرة الموارد الإيكولوجية بشكل كبير" (برنامج الأمم المتحدة للبيئة، 2011). التعريف ده بيضم الأهداف الاقتصادية لنمو الدخل مع الأهداف الاجتماعية لتخفيف الفقر وتوفير فر ...
+NOTE: Franco length = 762
+
+[train  doc 30  line 0]
+BEFORE FR: El mawdoo3 da beyfekerny bektab "Leh Johnny mesh 3aref yegra" ally ketbo Fleesh fe 1955, laken fe el 7a2ee2a, el ketab ally be7'd elly shar7 wagt'ha Fleesh be3'eer 3elmy w manti2y kan ketab "El fawda fe el 2era2a wel 3ela2" ally ketbo Terman w Walcott fe 1958. El ketab da 7allal wagt'ha Fleesh ally  ...
+BEFORE AR: الموضوع ده بيفكرني بكتاب "ليه جوني مش عارف يقرا" اللي كتبه فليش في 1955، لكن في الحقيقة، الكتاب اللي بجد شرح وجهة نظر فليش بشكل علمي ومنطقي كان كتاب "الفوضى في القراءة والعلاج" اللي كتبه تيرمان ووالكوت في 1958. الكتاب ده حلل وجهة نظر فليش اللي كانت مجرد هجوم على نظرية الجشتالت اللي بتقول إن الطفل بي ...
+NOTE: Franco length = 901
+
