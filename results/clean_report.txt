@@ -1,48 +1,99 @@
-CLEAN REPORT   (TEST RUN: first 1000 lines of each split)
+CLEAN REPORT   (FULL RUN)
 settings: DIGITS=western   ratio 0.7-2.0   max Franco length (train) 600
 
 === Lines before / after ===
-split          before        after      kept
-train           1,000          909    90.90%
-val             1,000          935    93.50%
-test            1,000          917    91.70%
-TOTAL           3,000        2,761    92.03%
+(rows written > lines kept, because a split long line gives several rows)
+split        lines in   lines kept      kept   rows written
+train       3,608,029    3,327,691    92.23%      3,912,417
+val           608,253      562,236    92.43%        562,236
+test          601,990      556,238    92.40%        556,238
+TOTAL       4,818,272    4,446,165    92.28%      5,030,891
 
 === CHANGED (a line can be changed by several rules) ===
 rule                         train         val        test       total   % lines
-nfkc_franco                      0           0           0           0     0.00%
-emoji_removed                    0           2           0           2     0.07%
-digits_franco                    5           0           7          12     0.40%
-digits_arabic                   18          34          41          93     3.10%
-spaces_fixed                     0           3           2           5     0.17%
-tip3_copied_english            110         100          92         302    10.07%
+nfkc_franco                  2,793         535         514       3,842     0.08%
+emoji_removed                6,068       1,072         977       8,117     0.17%
+digits_franco               11,661       1,908       2,110      15,679     0.33%
+digits_arabic              113,311      19,099      19,153     151,563     3.15%
+spaces_fixed                 6,983       1,239       1,150       9,372     0.19%
+tip3_copied_english        296,059      49,261      48,848     394,168     8.18%
+long_line_split            110,381           0           0     110,381     2.29%
 
-tip 3: 693 copied English words removed from the Arabic side (and the same from Franco)
+tip 3: 952,774 copied English words removed from the Arabic side (and the same from Franco)
+long lines: 110,381 train lines split into 695,107 sentence pairs; 5,203 could not be split and were dropped
 
 === DROPPED (each line counted once, under the FIRST rule that drops it) ===
 rule                         train         val        test       total   % lines
-empty_side                       0           1           0           1     0.03%
-franco_has_arabic               47          54          67         168     5.60%
-arabic_has_latin                 6           8          16          30     1.00%
-length_ratio                     0           2           0           2     0.07%
-franco_too_long                 38           0           0          38     1.27%
+empty_side                   3,200         499         542       4,241     0.09%
+franco_has_arabic          233,344      39,012      38,993     311,349     6.46%
+arabic_has_latin            32,448       5,389       5,205      43,042     0.89%
+length_ratio                 6,143       1,117       1,012       8,272     0.17%
+franco_too_long              5,203           0           0       5,203     0.11%
 
 === Examples (first 5 per rule; up to 200 in results/clean_examples/) ===
 
 ----- nfkc_franco -----
+[train  doc 1058  line 7]
+BEFORE FR: 5alet el baking soda w elnasha w elmaya fe 7ala. delwa2ty wa2t ennak tedeef el'alwan aw momken tedeef'ha ba3d ma el3'ayna testawy w tebard. 2aleb 3la nar hadya lemoda 15 da2e2a taqreeban le7ad ma tb2a zy qawam elbata6es elmahrosa. lama tebard, el3'ayna momken tet3ajan 3shan tb2a na3ema aktar, w/aw 3 ...
+BEFORE AR: اخلط البيكنج صودا والنشا والمية في حلة. دلوقتي وقت إنك تضيف الألوان أو ممكن تضيفها بعد ما العجينة تستوي وتبرد. قلّب على نار هادية لمدة 15 دقيقة تقريباً لحد ما تبقى زي قوام البطاطس المهروسة. لما تبرد، العجينة ممكن تتعجن عشان تبقى ناعمة أكتر، و/أو عشان تضيف ألوان. اعمل أربع كور صغيرة من العجينة. ضيف ل ...
+AFTER  FR: 5alet el baking soda w elnasha w elmaya fe 7ala. delwa2ty wa2t ennak tedeef el'alwan aw momken tedeef'ha ba3d ma el3'ayna testawy w tebard. 2aleb 3la nar hadya lemoda 15 da2e2a taqreeban le7ad ma tb2a zy qawam elbata6es elmahrosa. lama tebard, el3'ayna momken tet3ajan 3shan tb2a na3ema aktar, w/aw 3 ...
+AFTER  AR: اخلط البيكنج صودا والنشا والمية في حلة. دلوقتي وقت إنك تضيف الألوان أو ممكن تضيفها بعد ما العجينة تستوي وتبرد. قلّب على نار هادية لمدة 15 دقيقة تقريباً لحد ما تبقى زي قوام البطاطس المهروسة. لما تبرد، العجينة ممكن تتعجن عشان تبقى ناعمة أكتر، و/أو عشان تضيف ألوان. اعمل أربع كور صغيرة من العجينة. ضيف ل ...
+
+[train  doc 1432  line 5]
+BEFORE FR: 2019, 8½x11, war2y, 294 saf7a
+BEFORE AR: 2019، 8½x11، ورقي، 294 صفحة
+AFTER  FR: 2019, 81⁄2x11, war2y, 294 saf7a
+AFTER  AR: 2019، 8½x11، ورقي، 294 صفحة
+
+[train  doc 1720  line 1]
+BEFORE FR: Nezam Opticom™ GPS, barnamg gedeed etanfed fe etnain taqata3at mazd7ema fe el-balad, beyedi el-awlaweya le morakebat el-tawarie2.
+BEFORE AR: نظام Opticom™ GPS، برنامج جديد اتنفذ في اتنين تقاطعات مزدحمة في البلد، بيدي الأولوية لمركبات الطوارئ.
+AFTER  FR: Nezam OpticomTM barnamg gedeed etanfed fe etnain taqata3at mazd7ema fe el-balad, beyedi el-awlaweya le morakebat el-tawarie2.
+AFTER  AR: نظام Opticom™ برنامج جديد اتنفذ في اتنين تقاطعات مزدحمة في البلد، بيدي الأولوية لمركبات الطوارئ.
+
+[train  doc 1720  line 4]
+BEFORE FR: "El-morour fe tari2 130 mmken yeb2a zahma gedan. Nezam Opticom™ beyedi aman akter w estejaba asrar lel-enzarat", dah elly 2alah Bob Tomson, 3odw magles edaret el-matafi w motatawe3 2adeem fe el-matafi. "Motatawe3ena bey7awelou men zaman yeshteghlou 3ashan yemorro el-mawdo3 dah. Dah bas beyedi aman a ...
+BEFORE AR: "المرور في طريق 130 ممكن يبقى زحمة جداً. نظام Opticom™ بيدي أمان أكتر واستجابة أسرع للإنذارات"، ده اللي قاله بوب تومسون، عضو مجلس إدارة المطافي ومتطوع قديم في المطافي. "متطوعينا بيحاولوا من زمان يشتغلوا عشان يمرروا الموضوع ده. ده بس بيدي أمان أكتر في المرور من التقاطع."
+AFTER  FR: "El-morour fe tari2 130 mmken yeb2a zahma gedan. Nezam OpticomTM beyedi aman akter w estejaba asrar lel-enzarat", dah elly 2alah Bob Tomson, 3odw magles edaret el-matafi w motatawe3 2adeem fe el-matafi. "Motatawe3ena bey7awelou men zaman yeshteghlou 3ashan yemorro el-mawdo3 dah. Dah bas beyedi aman  ...
+AFTER  AR: "المرور في طريق 130 ممكن يبقى زحمة جداً. نظام Opticom™ بيدي أمان أكتر واستجابة أسرع للإنذارات"، ده اللي قاله بوب تومسون، عضو مجلس إدارة المطافي ومتطوع قديم في المطافي. "متطوعينا بيحاولوا من زمان يشتغلوا عشان يمرروا الموضوع ده. ده بس بيدي أمان أكتر في المرور من التقاطع."
+
+[train  doc 1720  line 5]
+BEFORE FR: Khamset men asl 16 3arabeyet fe el-edara maghazzein bel-7asasat de, bel-2afada le 3arabeyat el-es3af. 3arabeyat matafi Hamilton Township w esh'arat el-morour maghazzein bel-f3l be7asasat Opticom™, 7asb kalam Tomson.
+BEFORE AR: خمسة من أصل 16 عربية في الإدارة مجهزين بالحساسات دي، بالإضافة لعربيات الإسعاف. عربيات مطافي هاملتون تاونشيب وإشارات المرور مجهزين بالفعل بحساسات Opticom™، حسب كلام تومسون.
+AFTER  FR: Khamset men asl 16 3arabeyet fe el-edara maghazzein bel-7asasat de, bel-2afada le 3arabeyat el-es3af. 3arabeyat matafi Hamilton Township w esh'arat el-morour maghazzein bel-f3l be7asasat OpticomTM, 7asb kalam Tomson.
+AFTER  AR: خمسة من أصل 16 عربية في الإدارة مجهزين بالحساسات دي، بالإضافة لعربيات الإسعاف. عربيات مطافي هاملتون تاونشيب وإشارات المرور مجهزين بالفعل بحساسات Opticom™، حسب كلام تومسون.
+
 
 ----- emoji_removed -----
-[val  doc 400  line 16]
-BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
-BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
-AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
-AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+[train  doc 649  line 8]
+BEFORE FR: fadel morkez fe ezay enta betet3alem. fadel fodool we wa3y le ezay el nas eltanya betet3alem 🙂
+BEFORE AR: فضل مركز في إزاي إنت بتتعلم. فضل فضولي وواعي لإزاي الناس التانية بتتعلم 🙂
+AFTER  FR: fadel morkez fe ezay enta betet3alem. fadel fodool we wa3y le ezay el nas eltanya betet3alem
+AFTER  AR: فضل مركز في إزاي إنت بتتعلم. فضل فضولي وواعي لإزاي الناس التانية بتتعلم
 
-[val  doc 584  line 7]
-BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
-BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
-AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
-AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!
+[train  doc 706  line 0]
+BEFORE FR: ya nhar abyad! howa ana b2et wazeer el thakafa wla eh? tb momken akhd el sagayer? 😅
+BEFORE AR: يا نهار ابيض! هو انا بقيت وزير الثقافة ولا ايه؟ طب ممكن أخد السجاير؟ 😅
+AFTER  FR: ya nhar abyad! howa ana b2et wazeer el thakafa wla eh? tb momken akhd el sagayer?
+AFTER  AR: يا نهار ابيض! هو انا بقيت وزير الثقافة ولا ايه؟ طب ممكن أخد السجاير؟
+
+[train  doc 765  line 6]
+BEFORE FR: Rabena ydeem 3lena el3yad welfr7a, wyktr mn elayam el7lwa di. Wkoll sana wento taybeen! 😊🌷🎉
+BEFORE AR: ربنا يديم علينا الأعياد والفرحة، ويكتر من الأيام الحلوة دي. وكل سنة وإنتوا طيبين! 😊🌷🎉
+AFTER  FR: Rabena ydeem 3lena el3yad welfr7a, wyktr mn elayam el7lwa di. Wkoll sana wento taybeen!
+AFTER  AR: ربنا يديم علينا الأعياد والفرحة، ويكتر من الأيام الحلوة دي. وكل سنة وإنتوا طيبين!
+
+[train  doc 861  line 5]
+BEFORE FR: Salaam! 😊
+BEFORE AR: سلام! 😊
+AFTER  FR: Salaam!
+AFTER  AR: سلام!
+
+[train  doc 1000  line 2]
+BEFORE FR: fee el video da, benty kristena, btshra7 ezay 3alamna 7afidty zoy ezay teqsher w te2ta3 el moz. da wa7ed men el videos el mafdalet leya! rad fa3l zoy byda7kony kol marra. 🙂
+BEFORE AR: في الفيديو ده، بنتي كريستينا، بتشرح ازاي علمنا حفيدتي زوي ازاي تقشر وتقطع الموز. ده واحد من الفيديوهات المفضلة ليا! رد فعل زوي بيضحكني كل مرة. 🙂
+AFTER  FR: fee el video da, benty kristena, btshra7 ezay 3alamna 7afidty zoy ezay teqsher w te2ta3 el moz. da wa7ed men el videos el mafdalet leya! rad fa3l zoy byda7kony kol marra.
+AFTER  AR: في الفيديو ده، بنتي كريستينا، بتشرح ازاي علمنا حفيدتي زوي ازاي تقشر وتقطع الموز. ده واحد من الفيديوهات المفضلة ليا! رد فعل زوي بيضحكني كل مرة.
 
 
 ----- digits_franco -----
@@ -110,35 +161,35 @@ AFTER  AR: مورتون بيستخدم صور لاندسات على مدار أ�
 
 
 ----- spaces_fixed -----
-[val  doc 374  line 8]
-BEFORE FR: teknologia FDM betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2  momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam b ...
-BEFORE AR: تكنولوجيا FDM بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر (C ...
-AFTER  FR: teknologia betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2 momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam bedaww ...
-AFTER  AR: تكنولوجيا بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر يتم إن ...
+[train  doc 474  line 1]
+BEFORE FR: w-wgeed ba7ethoon men el-dnamark en etba3 el-twseyaat el-m3leqa bel-nshat el-bady  w m7eet el-khasr w el-tdkheen w esthlak el-k7ool w el-nezam el-ghizay ymken an y9'3l mn 5atar el-2saba b-srtan el-23maa2 b-nsba twsal 2la 23 fe el-meya.
+BEFORE AR: ووجد باحثون من الدنمارك أن اتباع التوصيات المتعلقة بالنشاط البدني ومحيط الخصر والتدخين واستهلاك الكحول والنظام الغذائي يمكن أن يقلل من خطر الإصابة بسرطان الأمعاء بنسبة تصل إلى 23 في المائة.
+AFTER  FR: w-wgeed ba7ethoon men el-dnamark en etba3 el-twseyaat el-m3leqa bel-nshat el-bady w m7eet el-khasr w el-tdkheen w esthlak el-k7ool w el-nezam el-ghizay ymken an y9'3l mn 5atar el-2saba b-srtan el-23maa2 b-nsba twsal 2la 23 fe el-meya.
+AFTER  AR: ووجد باحثون من الدنمارك أن اتباع التوصيات المتعلقة بالنشاط البدني ومحيط الخصر والتدخين واستهلاك الكحول والنظام الغذائي يمكن أن يقلل من خطر الإصابة بسرطان الأمعاء بنسبة تصل إلى 23 في المائة.
 
-[val  doc 400  line 16]
-BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
-BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
-AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
-AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+[train  doc 649  line 8]
+BEFORE FR: fadel morkez fe ezay enta betet3alem. fadel fodool we wa3y le ezay el nas eltanya betet3alem 🙂
+BEFORE AR: فضل مركز في إزاي إنت بتتعلم. فضل فضولي وواعي لإزاي الناس التانية بتتعلم 🙂
+AFTER  FR: fadel morkez fe ezay enta betet3alem. fadel fodool we wa3y le ezay el nas eltanya betet3alem
+AFTER  AR: فضل مركز في إزاي إنت بتتعلم. فضل فضولي وواعي لإزاي الناس التانية بتتعلم
 
-[val  doc 584  line 7]
-BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
-BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
-AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
-AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!
+[train  doc 706  line 0]
+BEFORE FR: ya nhar abyad! howa ana b2et wazeer el thakafa wla eh? tb momken akhd el sagayer? 😅
+BEFORE AR: يا نهار ابيض! هو انا بقيت وزير الثقافة ولا ايه؟ طب ممكن أخد السجاير؟ 😅
+AFTER  FR: ya nhar abyad! howa ana b2et wazeer el thakafa wla eh? tb momken akhd el sagayer?
+AFTER  AR: يا نهار ابيض! هو انا بقيت وزير الثقافة ولا ايه؟ طب ممكن أخد السجاير؟
 
-[test  doc 450  line 3]
-BEFORE FR: Sha3'  fe el tfoo7la
-BEFORE AR: شائع في الطفولة
-AFTER  FR: Sha3' fe el tfoo7la
-AFTER  AR: شائع في الطفولة
+[train  doc 765  line 6]
+BEFORE FR: Rabena ydeem 3lena el3yad welfr7a, wyktr mn elayam el7lwa di. Wkoll sana wento taybeen! 😊🌷🎉
+BEFORE AR: ربنا يديم علينا الأعياد والفرحة، ويكتر من الأيام الحلوة دي. وكل سنة وإنتوا طيبين! 😊🌷🎉
+AFTER  FR: Rabena ydeem 3lena el3yad welfr7a, wyktr mn elayam el7lwa di. Wkoll sana wento taybeen!
+AFTER  AR: ربنا يديم علينا الأعياد والفرحة، ويكتر من الأيام الحلوة دي. وكل سنة وإنتوا طيبين!
 
-[test  doc 792  line 3]
-BEFORE FR: Fel waqe3, fe akser el amaken, el gheta2 el gelidy el 2obori rak2'  nesbiyaan, w ahyanan mabyet3adsh 3an kam metr, khososan fel seef. fe ba3d el amaken ely beywsel feeh samk el gelid le 1 km, laken fel 3aam, ymken wesf samk el gheta2 bel teba2' el shadeed, bmo3'tarf samk akal bekatheer men meel wa7e ...
-BEFORE AR: في الواقع، في معظم الأماكن، الغطاء الجليدي القطبي الشمالي رقيق نسبيًا، وأحيانًا لا يتجاوز سمكه بضعة أمتار، خاصة في الصيف. هناك بعض الأماكن التي يصل فيها سمك الجليد إلى كيلومتر واحد، ولكن بشكل عام، يمكن وصف سمك الغطاء الجليدي بأنه شديد التباين، بمتوسط سمك أقل بكثير من ميل واحد.
-AFTER  FR: Fel waqe3, fe akser el amaken, el gheta2 el gelidy el 2obori rak2' nesbiyaan, w ahyanan mabyet3adsh 3an kam metr, khososan fel seef. fe ba3d el amaken ely beywsel feeh samk el gelid le 1 km, laken fel 3aam, ymken wesf samk el gheta2 bel teba2' el shadeed, bmo3'tarf samk akal bekatheer men meel wa7ed ...
-AFTER  AR: في الواقع، في معظم الأماكن، الغطاء الجليدي القطبي الشمالي رقيق نسبيًا، وأحيانًا لا يتجاوز سمكه بضعة أمتار، خاصة في الصيف. هناك بعض الأماكن التي يصل فيها سمك الجليد إلى كيلومتر واحد، ولكن بشكل عام، يمكن وصف سمك الغطاء الجليدي بأنه شديد التباين، بمتوسط سمك أقل بكثير من ميل واحد.
+[train  doc 861  line 5]
+BEFORE FR: Salaam! 😊
+BEFORE AR: سلام! 😊
+AFTER  FR: Salaam!
+AFTER  AR: سلام!
 
 
 ----- tip3_copied_english -----
@@ -178,13 +229,109 @@ AFTER  AR: 1. سيتم تسجيل درجة التقدم أو عدم التقدم
 NOTE: 2 copied word(s) removed
 
 
+----- long_line_split -----
+[train  doc 9  line 0]  split into 6 sentence pairs
+ 1 FR: El daghet el nafsi dah haga kolena benta3amel ma3aha: men el 3eyal el soghayareen le7ad kebar el son.
+ 1 AR: الضغط النفسي ده حاجة كلنا بنتعامل معاها: من العيال الصغيرين لحد كبار السن.
+ 2 FR: Wedah manshar be sha2al kbeer been talaba el game3a elly dayman bey7awelou ya3melo a7san haga men ghair noom kefaya aw taghzeeya kwayesa.
+ 2 AR: وده منتشر بشكل كبير بين طلبة الجامعة اللي دايماً بيحاولوا يعملوا أحسن حاجة من غير نوم كفاية أو تغذية كويسة.
+ 3 FR: We 3amelyet el ta3amol ma3 el daghet el nafsi betzid s3obetha besabab 2alyat el ta3amol el 3'alat aw el ghair mawgoda 3and el nas.
+ 3 AR: وعملية التعامل مع الضغط النفسي بتزيد صعوبتها بسبب آليات التعامل الغلط أو الغير موجودة عند الناس.
+ 4 FR: Yekon dah sabab shohret el mawdoo3 dah been el doctoura fe majalat mokhtalafa.
+ 4 AR: يمكن ده سبب شهرة الموضوع ده بين الدكاترة في مجالات مختلفة.
+ 5 FR: Lama el doctoura bey6alebou men el talaba yektabou ma9al, homma beykono 3ayzeen y3allemouhom.
+ 5 AR: لما الدكاترة بيطلبوا من الطلبة يكتبوا مقال، همّا بيكونوا عايزين يعلموهم.
+ 6 FR: De ba3d el nasa2eh 3ashan tektab ma9al 3an el daghet el nafsi.
+ 6 AR: دي بعض النصايح عشان تكتب مقال عن الضغط النفسي.
+
+[train  doc 14  line 15]  split into 8 sentence pairs
+ 1 FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha.
+ 1 AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها.
+ 2 FR: El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny...
+ 2 AR: القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني...
+ 3 FR: elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af...
+ 3 AR: اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف...
+ 4 FR: 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala el2amar.
+ 4 AR: عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر.
+ 5 FR: Kaman mafish jaw 3ala el2amar 3ashan y7afez 3ala elmaya fe 7ala sa2ela.
+ 5 AR: كمان مافيش جو على القمر عشان يحافظ على المية في حالة سايلة.
+ 6 FR: 3ashan keda rawad elfada2 belabsu badal melyana oxygen men astwanat eloxygen 3ashan y2dro ytanafaso.
+ 6 AR: عشان كده رواد الفضاء بيلبسوا بدل مليانة أكسجين من اسطوانات الأكسجين عشان يقدروا يتنفسوا.
+ 7 FR: Kaman, elramz elkemyawy lilmaya howa: Bema en mafish oxygen wala hydrogyn 3ala el2amar, elmaya mesh hte3eesh (law 3ayz tgool te3eesh bs mesh htstamr).
+ 7 AR: كمان، الرمز الكيميائي للمية هو: بما إن مافيش أكسجين ولا هيدروجين على القمر، المية مش هتعيش (لو عايز تقول تعيش بس مش هتستمر).
+ 8 FR: Atmanna 2gabty w 2gabat elshakhs elly fo2 tkoun sa3dak.
+ 8 AR: أتمنى إجابتي وإجابة الشخص اللي فوق تكون ساعدتك.
+
+[train  doc 23  line 0]  split into 5 sentence pairs
+ 1 FR: 3ashan el nezam el basry y7addad el mawaqe3 el nesbya lel agsam fe magal el ro2ya, lazma yekhasis makan le kol mo2asar basry.
+ 1 AR: عشان النظام البصري يحدد المواقع النسبية للأجسام في مجال الرؤية، لازم يخصص مكان لكل مؤثر بصري.
+ 2 FR: el takhsees da betetkhar bas 3ala asas mawqe3 el gasm 3al shabkya, w etgaha el nazar, w 7arakat el 3een, w 7arakat el gasm nafso.
+ 2 AR: التخصيص ده بيتقرر بناءً على موقع الجسم على الشبكية، واتجاه النظر، وحركة العين، وحركة الجسم نفسه.
+ 3 FR: hena e7na benwade7 en el mawqe3 el modrak bet2asar kamen be esharat el 7araka elly betegi men mnte2at ba3eeda fe magal el ro2ya.
+ 3 AR: هنا إحنا بنوضح إن الموقع المُدرَك بيتأثر كمان بإشارات الحركة اللي بتيجي من مناطق بعيدة في مجال الرؤية.
+ 4 FR: lama zog men el khotout el thabeta yezharu be shakl mofag2, bashekl yekono motakate3een ma3 shabka sha33eya dawara mn 3'eer ma ytedakhlo m3aha, el khotout de betezhar wakanha et7arakt fe etgah motawafe2 ma3 7arakat el shabka, 7atta law kanu ba3edeen 3an el shabka be shakl kbeer.
+ 4 AR: لما زوج من الخطوط الثابتة يظهروا بشكل مفاجئ، بحيث يكونوا متقاطعين مع شبكة شعاعية دوارة بدون ما يتداخلوا معاها، الخطوط دي بتظهر وكأنها اتحركت في اتجاه متوافق مع حركة الشبكة، حتى لو كانوا بعيدين عن الشبكة بشكل كبير.
+ 5 FR: el nata2ej de betbeen en ta2seer el 7araka 3al mawqe3 mesh mo2tasr 3al gasm el mot7arak nafso, w en 7atta mawaqe3 el agsam el thabeta betet7add 3an tare2 mekaneyat betestaqbel madkhalat men khalaya 3asabya 7assa bel 7araka.
+ 5 AR: النتائج دي بتبين إن تأثير الحركة على الموقع مش مقتصر على الجسم المتحرك نفسه، وإن حتى مواقع الأجسام الثابتة بتتحدد عن طريق آليات بتستقبل مدخلات من خلايا عصبية حساسة للحركة.
+
+[train  doc 26  line 2]  split into 3 sentence pairs
+ 1 FR: barnamg el omam el mot7eda lel be2a by3raf el ektesad dah 3la enno "ektesad by2ody le ta7seen refahyet el ensan wel 3adala el egtema3ya, ma3a taqleel el makhare6 el be2eya w nadrate el mawared el eykologya bshkel kbeer" (barnamg el omam el mot7eda lel be2a, 2011).
+ 1 AR: برنامج الأمم المتحدة للبيئة بيعرف الاقتصاد ده على إنه "اقتصاد بيؤدي لتحسين رفاهية الإنسان والعدالة الاجتماعية، مع تقليل المخاطر البيئية وندرة الموارد الإيكولوجية بشكل كبير" (برنامج الأمم المتحدة للبيئة، 2011).
+ 2 FR: el ta3reef dah byedam el ahdaaf el ektesadya le nmo el dakhl ma3a el ahdaaf el egtema3ya le tkhfeef el fo2r w tewfeer forsa el 3aml, w kaman el ahdaaf el be2eya elly betetmen 2a2al enba3at el ghazat el dafe2a w el talooth, w el 7efaz 3ala el tano3 el beyo2ogy w khdemat el nzam el be2y.
+ 2 AR: التعريف ده بيضم الأهداف الاقتصادية لنمو الدخل مع الأهداف الاجتماعية لتخفيف الفقر وتوفير فرص العمل، وكمان الأهداف البيئية اللي بتتضمن تقليل انبعاثات الغازات الدفيئة والتلوث، والحفاظ على التنوع البيولوجي وخدمات النظم البيئية.
+ 3 FR: el mafhoom dah bey7addy el fekretin dol: (1) en fe tadreeya 7atmeeya ben el estedama el be2eya w el taqdom el ektesady, w (2) en el ektesad el akhdar hay2eed el nmo w by6awel amad el fo2r fe el 3alam el nadamy.
+ 3 AR: المفهوم ده بيتحدى الفكرتين دول: (1) إن في تضحية حتمية بين الاستدامة البيئية والتقدم الاقتصادي، و(2) إن الاقتصاد الأخضر هيقيد النمو وبيطيل أمد الفقر في العالم النامي.
+
+[train  doc 30  line 0]  split into 6 sentence pairs
+ 1 FR: El mawdoo3 da beyfekerny bektab "Leh Johnny mesh 3aref yegra" ally ketbo Fleesh fe 1955, laken fe el 7a2ee2a, el ketab ally be7'd elly shar7 wagt'ha Fleesh be3'eer 3elmy w manti2y kan ketab "El fawda fe el 2era2a wel 3ela2" ally ketbo Terman w Walcott fe 1958.
+ 1 AR: الموضوع ده بيفكرني بكتاب "ليه جوني مش عارف يقرا" اللي كتبه فليش في 1955، لكن في الحقيقة، الكتاب اللي بجد شرح وجهة نظر فليش بشكل علمي ومنطقي كان كتاب "الفوضى في القراءة والعلاج" اللي كتبه تيرمان ووالكوت في 1958.
+ 2 FR: El ketab da 7allal wagt'ha Fleesh ally kanet mogra bas 3ala nazaryet el Gestalt ally bet2ool en el tifl beyta3lam men el kol lel ajza2, w khososan fe el 2era2a.
+ 2 AR: الكتاب ده حلل وجهة نظر فليش اللي كانت مجرد هجوم على نظرية الجشتالت اللي بتقول إن الطفل بيتعلم من الكل للأجزاء، وخصوصاً في القراءة.
+ 3 FR: El ketab khallas le nata2'a en fe etehad ghyr manti2y ben el nazarya de w derasa 7arakat el 3een.
+ 3 AR: الكتاب خلص لنتيجة إن في اتحاد غير منطقي بين النظرية دي ودراسة حركة العين.
+ 4 FR: W 2alo en da ady le 2asas nazary ghalat le tare2a el 2era2a ally betdamar nezam el ta3leem beta3na.
+ 4 AR: وقالوا إن ده أدى لأساس نظري غلط لطريقة القراءة اللي بتدمر نظام التعليم بتاعنا.
+ 5 FR: W da le2no homa taghallo 7a2e2a asaseya en el kalemaat el matbo3a heya ramouz lel aswat.
+ 5 AR: وده لأنهم تجاهلوا حقيقة أساسية إن الكلمات المطبوعة هي رموز للأصوات.
+ 6 FR: W law me7tageen delil akter, fa 2alo en Cronbach fe ketabo "3elm el nafs el ta3leemy" 2al en el 2are2 el kways beyshof el kalema kolha aw el gomla kolha fe nazra wa7da w bey3rafha men sha5lha.
+ 6 AR: ولو محتاجين دليل أكتر، فقالوا إن كرونباخ في كتابه "علم النفس التعليمي" قال إن القارئ الكويس بيشوف الكلمة كلها أو الجملة كلها في نظرة واحدة وبيعرفها من شكلها.
+
+
 ----- empty_side -----
-[val  doc 481  line 28]
-BEFORE FR: RE: Re: Easy question: Infinite Series, Infinite Sequences
-BEFORE AR: RE: Re: Easy question: Infinite Series, Infinite Sequences
+[train  doc 333  line 2]
+BEFORE FR: require :zlib
+BEFORE AR: require :zlib
 AFTER  FR: 
 AFTER  AR: 
-NOTE: 8 copied word(s) removed
+NOTE: 2 copied word(s) removed
+
+[train  doc 333  line 7]
+BEFORE FR: :zlib.close(gz)
+BEFORE AR: :zlib.close(gz)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 333  line 9]
+BEFORE FR: end
+BEFORE AR: end
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 333  line 10]
+BEFORE FR: end
+BEFORE AR: end
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 894  line 14]
+BEFORE FR: Me ‘oukou pākahi ke aloha o ko Hawai‘i Pae ‘Āina a hiki i ka ho‘i hou ‘ana mai o ua mau wa‘a kaulua ‘elua nei ma ka moana mālinolino o Polenekia Palani—me he mau ‘iwa ala e kīkaha ha‘aheo ai ma ka hokua o ka ‘ale i ka ‘ili o ka moana uliuli.
+BEFORE AR: Me ‘oukou pākahi ke aloha o ko Hawai‘i Pae ‘Āina a hiki i ka ho‘i hou ‘ana mai o ua mau wa‘a kaulua ‘elua nei ma ka moana mālinolino o Polenekia Palani—me he mau ‘iwa ala e kīkaha ha‘aheo ai ma ka hokua o ka ‘ale i ka ‘ili o ka moana uliuli.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 53 copied word(s) removed
 
 
 ----- franco_has_arabic -----
@@ -247,42 +394,57 @@ NOTE: Latin left in Arabic: Gtk+
 
 
 ----- length_ratio -----
-[val  doc 443  line 0]
-BEFORE FR: - 7awadeth fe 7ayat fatat 3abeda le Harriet Jacobs (1861)
-BEFORE AR: الاحتجاجات العالمية ضد وحشية الشرطة والعنصرية المؤسسية بعد مقتل جورج فلويد أثناء احتجازه من قبل الشرطة في 25 مايو ألهمت الكثير من الناس من جميع الخلفيات لمعرفة المزيد عن تاريخ وثقافة وأدب السود. كمعلم، أعتقد أن القراءة والمناقشة والتفكير الذاتي ضرورية لكل من التحول الفردي والثورة الجماعية. ومن هذا ا ...
-NOTE: ratio = 0.06
+[train  doc 220  line 12]
+BEFORE FR: Hatta el wa2t dah, barnamaj tabadel el 7akn fe Colorado mawgooda bshakl ra2eesi 3ala tol el gabha el amamia, ma3 wogood barnamaj tany fe Grand Junction 3ala el mon7'ad el ghar
+BEFORE AR: حتى الآن، برامج تبادل الحقن في كولورادو موجودة بشكل رئيسي على طول الجبهة الأمامية، مع وجود برنامج آخر في جراند جنكشن على المنحدر الغربي للولاية. ومع ذلك، ليس من غير المألوف أن تجذب هذه البرامج أشخاص من المناطق الريفية، والتي تفتقر إلى برامج تبادل الحقن الخاصة بها. مقاطعة بروورز، على السهول الشرقية ل ...
+NOTE: ratio = 0.31
 
-[val  doc 443  line 5]
-BEFORE FR: El e7teja2at el 3alameya elli kanet ded w7shyt el shorta wel 3onsorya el mo2sessya ba3d ma George Floyd et2atel w howa fe 7'ed 7'ez el shorta fe 25 Mayo, 2albet 7amas kteer men el nas men kol el khalafeyat 3ashan yet3alemo aktar 3an tar5 el sood w 7'eltyhom w adabhom. Kmo3alem, ba2ol en el 2era2a, e ...
-BEFORE AR: - بين العالم وبيني لتا-نيهيسي كوتس (2015)
-NOTE: ratio = 27.63
+[train  doc 222  line 5]
+BEFORE FR: fee alsha'oon el5'arejiya, da3'at el7okoma elsofyat, elly tsb7' l'9'9a roosya mn al7'arb el3'almya el'9'9ly, al9'9wat elmot7'arba ela hdna w salaam doon '9'9m arady. r'9'9at al9'9wat elmot7'arba haza elneda2', lkn 'almanya w 7'al'f'ha waf'9'9o 3la w'9'9 elnaar. bdaat almfaw'9'9at fee desember 1917.  ...
+BEFORE AR: في الشؤون الخارجية، دعت الحكومة السوفيتية، التي تسعى إلى إبعاد روسيا عن الحرب العالمية الأولى، القوى المتحاربة إلى هدنة وسلام دون ضم أراضي. رفضت القوى المتحالفة هذا النداء، لكن ألمانيا وحلفاءها وافقوا على وقف إطلاق النار. بدأت المفاوضات في ديسمبر 1917. بعد إملاء شروط قاسية لم تقبلها الحكومة السوفيتي ...
+NOTE: ratio = 0.49
+
+[train  doc 351  line 1]
+BEFORE FR: El-mo2alefoon we tatawor el-ta3leem el-mostamir: Winifred Sholtz-Kron, PhD, OTR/L, OTD, FAOTA we Helen Polatajko, PhD, OT, FCAOT, FCAHS
+BEFORE AR: المؤلفون وتطوير التعليم المستمر: وينفريد شولتز-كرون، دكتوراه، أخصائية العلاج المهني المرخصة، بكالوريوس في العلاج المهني، زميلة الجمعية الأمريكية للعلاج المهني وهيلين بولاتاجكو، دكتوراه، أخصائية العلاج المهني، زميلة الجمعية الكندية للعلاج المهني، زميلة الجمعية الكندية للعلوم الصحية
+NOTE: ratio = 0.48
+
+[train  doc 351  line 10]
+BEFORE FR: Moharero el-ta3leem el-mostamir: Gloria Frolek Clark, PhD, OTR/L, OTD, FAOTA we Barbara E. Chandler, PhD, OTR/L, FAOTA
+BEFORE AR: محررو التعليم المستمر: جلوريا فروليك كلارك، دكتوراه، أخصائية العلاج المهني المرخصة، بكالوريوس في العلاج المهني، زميلة الجمعية الأمريكية للعلاج المهني وباربرا إي تشاندلر، دكتوراه، أخصائية العلاج المهني المرخصة، زميلة الجمعية الأمريكية للعلاج المهني
+NOTE: ratio = 0.48
+
+[train  doc 449  line 21]
+BEFORE FR: ydb 'an ytlb mn almzar3yn al7fAz 3la khtA mktoba lslAma al'25'Am, wyjb 'an tD
+BEFORE AR: يجب أن يُطلب من المزارعين الحفاظ على خطة مكتوبة لسلامة الأغذية، وينبغي لإدارة الغذاء والدواء وضع معايير موحدة لتلك الخطط وتفتيشها بشكل روتيني، وفقًا لما ذكرته مجموعة الدعوة غير الربحية في بيان لها.
+NOTE: ratio = 0.39
 
 
 ----- franco_too_long -----
-[train  doc 9  line 0]
-BEFORE FR: El daghet el nafsi dah haga kolena benta3amel ma3aha: men el 3eyal el soghayareen le7ad kebar el son. Wedah manshar be sha2al kbeer been talaba el game3a elly dayman bey7awelou ya3melo a7san haga men ghair noom kefaya aw taghzeeya kwayesa. We 3amelyet el ta3amol ma3 el daghet el nafsi betzid s3obeth ...
-BEFORE AR: الضغط النفسي ده حاجة كلنا بنتعامل معاها: من العيال الصغيرين لحد كبار السن. وده منتشر بشكل كبير بين طلبة الجامعة اللي دايماً بيحاولوا يعملوا أحسن حاجة من غير نوم كفاية أو تغذية كويسة. وعملية التعامل مع الضغط النفسي بتزيد صعوبتها بسبب آليات التعامل الغلط أو الغير موجودة عند الناس. يمكن ده سبب شهرة الم ...
-NOTE: Franco length = 606
+[train  doc 77  line 2]
+BEFORE FR: Ta5ayalo ba2a, men masr kan fi nas mohima awy betetkalem fi elfa3aliya di, zy eldoctora hala elsa3eed, wazeera elta5teet w eltaneeya eliqtisadiya, w eldoctor khaled el3enany, wazeer elsay7a w el2athar, dol kanou mesgelleen raseel et3radet fi elmontada. W kaman kan fi mosharakat tatfeleya men nas zy  ...
+BEFORE AR: تخيلوا بقى، من مصر كان في ناس مهمة أوي بتتكلم في الفعالية دي، زي الدكتورة هالة السعيد، وزيرة التخطيط والتنمية الاقتصادية، والدكتور خالد العناني، وزير السياحة والآثار، دول كانوا مسجلين رسايل اتعرضت في المنتدى. وكمان كان في مشاركات تفاعلية من ناس زي اللواء عمرو حنفي، محافظ البحر الأحمر، والمهندس يحيى  ...
+NOTE: Franco length = 1130
 
-[train  doc 14  line 15]
-BEFORE FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha. El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny... elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af... 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala e ...
-BEFORE AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها. القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني... اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف... عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر. كمان مافيش جو على القمر عشان يحافظ  ...
-AFTER  FR: "El2amar mafihosh da2t kfaya 3ashan y7afez 3ala elmaya fe 7ala sa2ela, laken elard feha. El2amar kaman mafihosh gathbya kfaya 3ashan y7afez 3ala elmaya 3ala so7boh." Ya3ny... elly 2alah elshakhs elly fo2 da, 3ala el2amar elgathbya ad3af... 3ashan keda btshof fe elvedyohat rawad elfada2 by2foz 3ala e ...
-AFTER  AR: "القمر مافيهوش ضغط كفاية عشان يحافظ على المية في حالة سايلة، لكن الأرض فيها. القمر كمان مافيهوش جاذبية كفاية عشان يحافظ على المية على سطحه." يعني... اللي قاله الشخص اللي فوق ده، على القمر الجاذبية أضعف... عشان كده بتشوف في الفيديوهات رواد الفضاء بيقفزوا على القمر. كمان مافيش جو على القمر عشان يحافظ  ...
+[train  doc 160  line 14]
+BEFORE FR: kanet el portegal awel dowla awropeya te2'em mosta3'marat fe afre2ya, laken kanet kaman a5er men g'arat el 2aqsa. fe 3am 1961, 2andalet a3'mal shaghab fe Angola w Mozambique w Guinea-Bissau, laken el portegal rafadat el esteslam w sa7'at el 7arakat de b we7shy. b2at el entefadat tadregeyan akter ent ...
+BEFORE AR: كانت البرتغال أول دولة أوروبية تقيم مستعمرات في أفريقيا، لكنها كانت أيضاً آخر من غادر القارة. في عام 1961، اندلعت أعمال شغب في أنغولا وموزمبيق وغينيا بيساو، لكن البرتغال رفضت الاستسلام وسحقت هذه الحركات بوحشية. أصبحت الانتفاضات تدريجياً أكثر انتشاراً وتم تنظيمها حول حركات وطنية تدعو إلى الاستقلال. و ...
 NOTE: Franco length = 687
 
-[train  doc 23  line 0]
-BEFORE FR: 3ashan el nezam el basry y7addad el mawaqe3 el nesbya lel agsam fe magal el ro2ya, lazma yekhasis makan le kol mo2asar basry. el takhsees da betetkhar bas 3ala asas mawqe3 el gasm 3al shabkya, w etgaha el nazar, w 7arakat el 3een, w 7arakat el gasm nafso. hena e7na benwade7 en el mawqe3 el modrak be ...
-BEFORE AR: عشان النظام البصري يحدد المواقع النسبية للأجسام في مجال الرؤية، لازم يخصص مكان لكل مؤثر بصري. التخصيص ده بيتقرر بناءً على موقع الجسم على الشبكية، واتجاه النظر، وحركة العين، وحركة الجسم نفسه. هنا إحنا بنوضح إن الموقع المُدرَك بيتأثر كمان بإشارات الحركة اللي بتيجي من مناطق بعيدة في مجال الرؤية. لما زو ...
-NOTE: Franco length = 888
+[train  doc 235  line 3]
+BEFORE FR: sukar/lemoon - el soker beyet7'at fe el kobaia awl, we ba3deen sharay7 rf3'a men el lemoon we mesh ma3 ba3d abadan. el laban beyet7'at ba3d el shay - fe nqash keteeer 7'ool el mawdoh da, laken 7sb madreset washington llbrwtokol, el laban beyet7'at fe el akher. 3ada et7'at el laban fe el shay jat men ...
+BEFORE AR: سكر/ليمون - السكر بيتحط في الكوباية الأول، وبعدين شرايح رفيعة من الليمون ومش مع بعض أبدًا. اللبن بيتحط بعد الشاي - فيه نقاش كتير حول الموضوع ده، لكن حسب مدرسة واشنطن للبروتوكول، اللبن بيتحط في الآخر. عادة حط اللبن في الشاي جت من الفرنسيين. "حط اللبن في الشاي قبل السكر معناه إنك بتعدي طريق الحب، وممك ...
+NOTE: Franco length = 677
 
-[train  doc 26  line 2]
-BEFORE FR: barnamg el omam el mot7eda lel be2a by3raf el ektesad dah 3la enno "ektesad by2ody le ta7seen refahyet el ensan wel 3adala el egtema3ya, ma3a taqleel el makhare6 el be2eya w nadrate el mawared el eykologya bshkel kbeer" (barnamg el omam el mot7eda lel be2a, 2011). el ta3reef dah byedam el ahdaaf el  ...
-BEFORE AR: برنامج الأمم المتحدة للبيئة بيعرف الاقتصاد ده على إنه "اقتصاد بيؤدي لتحسين رفاهية الإنسان والعدالة الاجتماعية، مع تقليل المخاطر البيئية وندرة الموارد الإيكولوجية بشكل كبير" (برنامج الأمم المتحدة للبيئة، 2011). التعريف ده بيضم الأهداف الاقتصادية لنمو الدخل مع الأهداف الاجتماعية لتخفيف الفقر وتوفير فر ...
-NOTE: Franco length = 762
+[train  doc 284  line 2]
+BEFORE FR: kan macdowell m3roof eno ragol 7azeer, w3la 2a7'er eno kan hay7'os be mazyed 15,000 2ndy fe bool renn 3la 2u2wat el confederate el mdaf3a, ella eno 7as eno kan lazem lincoln ye2ajel el hjwm le t2men el tadreeb el mnasb le 2ndato. w3la 2a7'er en lincoln raf'd el talab wa2mr el 2u2wat belbda2 fe el ma ...
+BEFORE AR: كان ماكدويل معروفًا بأنه رجل حذر، وعلى الرغم من أنه كان سيحظى بميزة 15,000 جندي في بول رن على قوات الكونفدرالية المدافعة، إلا أنه شعر أنه كان ينبغي على لينكولن تأجيل الهجوم لضمان التدريب المناسب لجنوده. وعلى الرغم من أن لينكولن رفض الطلب وأمر القوات بالبدء في المسير في 16 يوليو، إلا أن الوقت الإضافي ...
+NOTE: Franco length = 661
 
-[train  doc 30  line 0]
-BEFORE FR: El mawdoo3 da beyfekerny bektab "Leh Johnny mesh 3aref yegra" ally ketbo Fleesh fe 1955, laken fe el 7a2ee2a, el ketab ally be7'd elly shar7 wagt'ha Fleesh be3'eer 3elmy w manti2y kan ketab "El fawda fe el 2era2a wel 3ela2" ally ketbo Terman w Walcott fe 1958. El ketab da 7allal wagt'ha Fleesh ally  ...
-BEFORE AR: الموضوع ده بيفكرني بكتاب "ليه جوني مش عارف يقرا" اللي كتبه فليش في 1955، لكن في الحقيقة، الكتاب اللي بجد شرح وجهة نظر فليش بشكل علمي ومنطقي كان كتاب "الفوضى في القراءة والعلاج" اللي كتبه تيرمان ووالكوت في 1958. الكتاب ده حلل وجهة نظر فليش اللي كانت مجرد هجوم على نظرية الجشتالت اللي بتقول إن الطفل بي ...
-NOTE: Franco length = 901
+[train  doc 344  line 3]
+BEFORE FR: [moqadema]. fe 30 yanayer 2020, 2a3lnt monezmah el-se7a el-3alameya (WHO) en tafshee COVID-19 byshkl 7ala 2etwar2 7eia 3amooma te7t el-2entebah el-dawly. COVID-19 howa marad tanefosy 7ad (ARI) sababo fayroos corona el-merta6et bel-motalazma el-tanefosia el-7ada (SARS-CoV-2). akther el-ashkhas el-mas ...
+BEFORE AR: [مقدمة]. في 30 يناير 2020، أعلنت منظمة الصحة العالمية (WHO) أن تفشي كوفيد-19 يشكل حالة طوارئ صحية عامة تثير قلقًا دوليًا. كوفيد-19 هو مرض تنفسي حاد (ARI) يسببه فيروس كورونا المرتبط بالمتلازمة التنفسية الحادة الشديدة 2 (SARS-CoV-2). معظم الأشخاص المصابين بهذا الفيروس سيعانون من أعراض تنفسية خفيفة إلى ...
+AFTER  FR: [moqadema]. fe 30 yanayer 2020, 2a3lnt monezmah el-se7a el-3alameya en tafshee COVID-19 byshkl 7ala 2etwar2 7eia 3amooma te7t el-2entebah el-dawly. COVID-19 howa marad tanefosy 7ad sababo fayroos corona el-merta6et bel-motalazma el-tanefosia el-7ada akther el-ashkhas el-masbeen be-ha el-fayroos hay3 ...
+AFTER  AR: [مقدمة]. في 30 يناير 2020، أعلنت منظمة الصحة العالمية أن تفشي كوفيد-19 يشكل حالة طوارئ صحية عامة تثير قلقًا دوليًا. كوفيد-19 هو مرض تنفسي حاد يسببه فيروس كورونا المرتبط بالمتلازمة التنفسية الحادة الشديدة 2 معظم الأشخاص المصابين بهذا الفيروس سيعانون من أعراض تنفسية خفيفة إلى متوسطة وسيتعافون دون الحا ...
+NOTE: Franco length = 1591
 

@@ -768,632 +768,632 @@ AFTER  FR: Ba7th etnasr fe magalet esmoh "Me3alaga el-oxytocin el-anfy bet2asar 
 AFTER  AR: بحث اتنشر في مجلة اسمه "معالجة الأوكسيتوسين الأنفي بتأثر على انتباه الكلاب البصري واستجابتهم العاطفية تجاه تعبيرات الوجه الإنسانية الإيجابية"، اتنشر في أكتوبر 2017، وذكر: "أول دليل على أن الأوكسيتوسين ممكن يأثر على معالجة الكلاب البصرية لتعبيرات الوجه العاطفية للكائنات المختلفة، وده متوافق مع الملاح ...
 NOTE: 3 copied word(s) removed
 
-[val  doc 40  line 1]
-BEFORE FR: - Hagmat el7erman men el5edma (DoS) w hagmat el7erman men el5edma elmwaz3a (DDoS) hy waseela lelsaytra 3ala mahattat kompyooter aw mawared elshabka leta3teel etsalat mosta5dem elkompyooter ma3 etsal belinternet. DDoS howa hagm byetrsal aktar men mosta5demey kompyooter aw aghezzet kompyooter "zombie" ...
-BEFORE AR: هجمات الحرمان من الخدمة (DoS) وهجمات الحرمان من الخدمة الموزعة (DDoS) هي وسيلة للسيطرة على محطة كمبيوتر أو موارد الشبكة لتعطيل اتصالات مضيف الكمبيوتر مع اتصال بالإنترنت. DDoS هو هجوم يرسله أكثر من مضيفين للكمبيوتر أو أجهزة كمبيوتر زومبي مجندة في شبكة بوتنت، وهجوم DoS هو هجوم من مضيف كمبيوتر واحد. سي ...
-AFTER  FR: - Hagmat el7erman men el5edma w hagmat el7erman men el5edma elmwaz3a hy waseela lelsaytra 3ala mahattat kompyooter aw mawared elshabka leta3teel etsalat mosta5dem elkompyooter ma3 etsal belinternet. howa hagm byetrsal aktar men mosta5demey kompyooter aw aghezzet kompyooter "zombie" metgndeen fe shab ...
-AFTER  AR: هجمات الحرمان من الخدمة وهجمات الحرمان من الخدمة الموزعة هي وسيلة للسيطرة على محطة كمبيوتر أو موارد الشبكة لتعطيل اتصالات مضيف الكمبيوتر مع اتصال بالإنترنت. هو هجوم يرسله أكثر من مضيفين للكمبيوتر أو أجهزة كمبيوتر زومبي مجندة في شبكة بوتنت، وهجوم هو هجوم من مضيف كمبيوتر واحد. سيؤدي أي من الهجومين إلى ...
+[train  doc 164  line 6]
+BEFORE FR: llmazed men elma3lomat 3n el7day2a, etasal 3la 248-541-5717 aw zor mawke3 detroitzoo.org.
+BEFORE AR: للمزيد من المعلومات عن الحديقة، اتصل على 248-541-5717 أو زور موقع detroitzoo.org.
+AFTER  FR: llmazed men elma3lomat 3n el7day2a, etasal 3la 248-541-5717 aw zor mawke3
+AFTER  AR: للمزيد من المعلومات عن الحديقة، اتصل على 248-541-5717 أو زور موقع
+NOTE: 1 copied word(s) removed
+
+[train  doc 172  line 3]
+BEFORE FR: 2.99 Dollar StoryPages HD
+BEFORE AR: 2.99 دولار StoryPages HD
+AFTER  FR: 2.99 Dollar
+AFTER  AR: 2.99 دولار
+NOTE: 2 copied word(s) removed
+
+[train  doc 172  line 4]
+BEFORE FR: - Byesm7lak ta3mel 2eset aw 2aw7et 2eset bel nass w el sor (tarsem jo2 el tatebeq aw testawred sor men maktebet el sor). Howa mokmel 7elw le barnamg iMovie fe 3mel el 2esat el r2meeya, 3ashan el talaba y2adro yektbo w y7a2do le 2esatohom el r2meeya.
+BEFORE AR: - بيسمحلك تعمل قصة أو لوحة قصة بالنص والصور (ترسم جوه التطبيق أو تستورد صور من مكتبة الصور). هو مكمل حلو لبرنامج iMovie في عمل القصص الرقمية، عشان الطلبة يقدروا يخططوا ويجهزوا لقصتهم الرقمية.
+AFTER  FR: - Byesm7lak ta3mel 2eset aw 2aw7et 2eset bel nass w el sor (tarsem jo2 el tatebeq aw testawred sor men maktebet el sor). Howa mokmel 7elw le barnamg fe 3mel el 2esat el r2meeya, 3ashan el talaba y2adro yektbo w y7a2do le 2esatohom el r2meeya.
+AFTER  AR: - بيسمحلك تعمل قصة أو لوحة قصة بالنص والصور (ترسم جوه التطبيق أو تستورد صور من مكتبة الصور). هو مكمل حلو لبرنامج في عمل القصص الرقمية، عشان الطلبة يقدروا يخططوا ويجهزوا لقصتهم الرقمية.
+NOTE: 1 copied word(s) removed
+
+[train  doc 172  line 6]
+BEFORE FR: 2.99 Dollar Strip Designer
+BEFORE AR: 2.99 دولار Strip Designer
+AFTER  FR: 2.99 Dollar
+AFTER  AR: 2.99 دولار
+NOTE: 2 copied word(s) removed
+
+[train  doc 172  line 8]
+BEFORE FR: - iMovie howa tatebeq men tasmem Apple momken yest5dem le 3mel aflem, 3'roos shor7at, shor7 sor w 3mel taqyeemat. El talaba byest5admoh fe 7agat ketir men CTs, ta3leem mobakr, tarbeya badaneya, w manahg thanaweya 3ashan yoraw enohom fahmeen, ya3melo taqyeemat lel zamayel w le nafsohom, w bas 3ashan  ...
+BEFORE AR: - iMovie هو تطبيق من تصميم آبل ممكن يستخدم لعمل أفلام، عروض شرائح، شرح صور وعمل تقييمات. الطلبة بيستخدموه في حاجات كتير من سي تي إس، تعليم مبكر، تربية بدنية، ومناهج ثانوية عشان يوروا إنهم فاهمين، يعملوا تقييمات للزمايل ولنفسهم، وبس عشان يبقوا مبدعين.
+AFTER  FR: - howa tatebeq men tasmem Apple momken yest5dem le 3mel aflem, 3'roos shor7at, shor7 sor w 3mel taqyeemat. El talaba byest5admoh fe 7agat ketir men CTs, ta3leem mobakr, tarbeya badaneya, w manahg thanaweya 3ashan yoraw enohom fahmeen, ya3melo taqyeemat lel zamayel w le nafsohom, w bas 3ashan yeb2o m ...
+AFTER  AR: - هو تطبيق من تصميم آبل ممكن يستخدم لعمل أفلام، عروض شرائح، شرح صور وعمل تقييمات. الطلبة بيستخدموه في حاجات كتير من سي تي إس، تعليم مبكر، تربية بدنية، ومناهج ثانوية عشان يوروا إنهم فاهمين، يعملوا تقييمات للزمايل ولنفسهم، وبس عشان يبقوا مبدعين.
+NOTE: 1 copied word(s) removed
+
+[train  doc 172  line 9]
+BEFORE FR: Maganey Sundry Notes
+BEFORE AR: مجاني Sundry Notes
+AFTER  FR: Maganey
+AFTER  AR: مجاني
+NOTE: 2 copied word(s) removed
+
+[train  doc 172  line 10]
+BEFORE FR: - Sundry howa tatebeq mola7'zat byesm7lak tektb, ted5ol sor, rosoom bayanya, tesjelat sawteyya, alat 7asaba, gdawel w rosoom. Momken yest5dem 3ashan y5ally el mola7'zat besarya akter. W dynamekeya akter. Momken kaman yest5dem fel ra7lat aw el tajareb el 3elmeya 3ashan yemsak el sawt w el sora ka2ese ...
+BEFORE AR: - Sundry هو تطبيق ملاحظات بيسمحلك تكتب، تدخل صور، رسوم بيانية، تسجيلات صوتية، آلات حاسبة، جداول ورسوم. ممكن يستخدم عشان يخلي الملاحظات بصرية أكتر. وديناميكية أكتر. ممكن كمان يستخدم في الرحلات أو التجارب العلمية عشان يمسك الصوت والصورة كجزء من التوثيق والملاحظة.
+AFTER  FR: - howa tatebeq mola7'zat byesm7lak tektb, ted5ol sor, rosoom bayanya, tesjelat sawteyya, alat 7asaba, gdawel w rosoom. Momken yest5dem 3ashan y5ally el mola7'zat besarya akter. W dynamekeya akter. Momken kaman yest5dem fel ra7lat aw el tajareb el 3elmeya 3ashan yemsak el sawt w el sora ka2esem men e ...
+AFTER  AR: - هو تطبيق ملاحظات بيسمحلك تكتب، تدخل صور، رسوم بيانية، تسجيلات صوتية، آلات حاسبة، جداول ورسوم. ممكن يستخدم عشان يخلي الملاحظات بصرية أكتر. وديناميكية أكتر. ممكن كمان يستخدم في الرحلات أو التجارب العلمية عشان يمسك الصوت والصورة كجزء من التوثيق والملاحظة.
+NOTE: 1 copied word(s) removed
+
+[train  doc 172  line 11]
+BEFORE FR: - Tare2a leek tekteb w ta3mel 3alamat 3al melaft PDF. Keda momken tedeyhom rodod, ta3mel mola7'zatak el khasa 3ala wathyeqa, aw 7ata test5dem 2osol mola7'zat zay Cornell Notes. Fe memyazat motakadema ketir mawgooda lelly mo7tagha.
+BEFORE AR: - طريقة ليك تكتب وتعمل علامات على ملفات بي دي إف. كده ممكن تديلهم ردود، تعمل ملاحظاتك الخاصة على وثيقة، أو حتى تستخدم قوالب ملاحظات زي Cornell Notes. في مميزات متقدمة كتير موجودة للي محتاجها.
+AFTER  FR: - Tare2a leek tekteb w ta3mel 3alamat 3al melaft PDF. Keda momken tedeyhom rodod, ta3mel mola7'zatak el khasa 3ala wathyeqa, aw 7ata test5dem 2osol mola7'zat zay Fe memyazat motakadema ketir mawgooda lelly mo7tagha.
+AFTER  AR: - طريقة ليك تكتب وتعمل علامات على ملفات بي دي إف. كده ممكن تديلهم ردود، تعمل ملاحظاتك الخاصة على وثيقة، أو حتى تستخدم قوالب ملاحظات زي في مميزات متقدمة كتير موجودة للي محتاجها.
+NOTE: 2 copied word(s) removed
+
+[train  doc 172  line 12]
+BEFORE FR: Maganey iMotion HD
+BEFORE AR: مجاني iMotion HD
+AFTER  FR: Maganey
+AFTER  AR: مجاني
+NOTE: 2 copied word(s) removed
+
+[train  doc 172  line 13]
+BEFORE FR: - iMotion HD howa barnamg t7'reem 2eqafi le 3mel aflem zay aflem el salal zay film el salal el klasyky beta3 el kreesmas. 3al el computer, 3mel t7'reem zay dah mot3eb, w 2ashel men el mosta7eel bel nazar lel wa2t el talab. Bel camera el medmaga fel iPad w 2a2wa el 7'asoba el sere3'a, 3mel mashad 2as ...
+BEFORE AR: - iMotion HD هو برنامج تحريك إيقافي لعمل أفلام زي أفلام الصلصال زي فيلم الصلصال الكلاسيكي بتاع الكريسماس. على الكمبيوتر، عمل تحريك زي ده متعب، وقريب من المستحيل بالنظر للوقت المطلوب. بالكاميرا المدمجة في الآيباد وقوة الحوسبة السريعة، عمل مشاهد قصيرة ممكن يحصل في ثواني.
+AFTER  FR: - howa barnamg t7'reem 2eqafi le 3mel aflem zay aflem el salal zay film el salal el klasyky beta3 el kreesmas. 3al el computer, 3mel t7'reem zay dah mot3eb, w 2ashel men el mosta7eel bel nazar lel wa2t el talab. Bel camera el medmaga fel iPad w 2a2wa el 7'asoba el sere3'a, 3mel mashad 2as'ar momken  ...
+AFTER  AR: - هو برنامج تحريك إيقافي لعمل أفلام زي أفلام الصلصال زي فيلم الصلصال الكلاسيكي بتاع الكريسماس. على الكمبيوتر، عمل تحريك زي ده متعب، وقريب من المستحيل بالنظر للوقت المطلوب. بالكاميرا المدمجة في الآيباد وقوة الحوسبة السريعة، عمل مشاهد قصيرة ممكن يحصل في ثواني.
+NOTE: 2 copied word(s) removed
+
+[train  doc 172  line 14]
+BEFORE FR: Maganey Dragon Dictation
+BEFORE AR: مجاني Dragon Dictation
+AFTER  FR: Maganey
+AFTER  AR: مجاني
+NOTE: 2 copied word(s) removed
+
+[train  doc 179  line 3]
+BEFORE FR: 7alool emte7anat saaba2a fe el-masafawat wel-t7aweelat - reyadeyat el-marahal el-thanaweya - manahj Edexcel FP1
+BEFORE AR: حلول امتحانات سابقة في المصفوفات والتحويلات - رياضيات المرحلة الثانوية - منهج إيدكسيل FP1
+AFTER  FR: 7alool emte7anat saaba2a fe el-masafawat wel-t7aweelat - reyadeyat el-marahal el-thanaweya - manahj Edexcel
+AFTER  AR: حلول امتحانات سابقة في المصفوفات والتحويلات - رياضيات المرحلة الثانوية - منهج إيدكسيل
+NOTE: 1 copied word(s) removed
+
+[train  doc 179  line 4]
+BEFORE FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (5) - reyadeyat el-marahal el-thanaweya - manahj Edexcel FP1
+BEFORE AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (5) - رياضيات المرحلة الثانوية - منهج إيدكسيل FP1
+AFTER  FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (5) - reyadeyat el-marahal el-thanaweya - manahj Edexcel
+AFTER  AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (5) - رياضيات المرحلة الثانوية - منهج إيدكسيل
+NOTE: 1 copied word(s) removed
+
+[train  doc 179  line 6]
+BEFORE FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (6) - reyadeyat el-marahal el-thanaweya - manahj Edexcel FP1
+BEFORE AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (6) - رياضيات المرحلة الثانوية - منهج إيدكسيل FP1
+AFTER  FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (6) - reyadeyat el-marahal el-thanaweya - manahj Edexcel
+AFTER  AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (6) - رياضيات المرحلة الثانوية - منهج إيدكسيل
+NOTE: 1 copied word(s) removed
+
+[train  doc 179  line 9]
+BEFORE FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (7) - reyadeyat el-marahal el-thanaweya - manahj Edexcel FP1
+BEFORE AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (7) - رياضيات المرحلة الثانوية - منهج إيدكسيل FP1
+AFTER  FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (7) - reyadeyat el-marahal el-thanaweya - manahj Edexcel
+AFTER  AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (7) - رياضيات المرحلة الثانوية - منهج إيدكسيل
+NOTE: 1 copied word(s) removed
+
+[train  doc 179  line 11]
+BEFORE FR: El-t7aweel elly yemthelo AB howa el-t7aweel elly yemthelo B yleeh el-t7aweel elly yemthelo A.
+BEFORE AR: التحويل الذي يمثله AB هو التحويل الذي يمثله B يليه التحويل الذي يمثله A.
+AFTER  FR: El-t7aweel elly yemthelo howa el-t7aweel elly yemthelo yleeh el-t7aweel elly yemthelo
+AFTER  AR: التحويل الذي يمثله هو التحويل الذي يمثله يليه التحويل الذي يمثله
+NOTE: 3 copied word(s) removed
+
+[train  doc 179  line 12]
+BEFORE FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (8) - reyadeyat el-marahal el-thanaweya - manahj Edexcel FP1
+BEFORE AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (8) - رياضيات المرحلة الثانوية - منهج إيدكسيل FP1
+AFTER  FR: El-masafawat - reyadeyat el-marahal el-thanaweya - manahj Edexcel (8) - reyadeyat el-marahal el-thanaweya - manahj Edexcel
+AFTER  AR: المصفوفات - رياضيات المرحلة الثانوية - منهج إيدكسيل (8) - رياضيات المرحلة الثانوية - منهج إيدكسيل
+NOTE: 1 copied word(s) removed
+
+[train  doc 179  line 15]
+BEFORE FR: Lof telefoonak el-mobile aw el-tablet el-sagheer le-wad3 el-shasha2a el-ofeyya lestekhmaal ada Mathway el-maganeya, we heya 7asaba we 7alala masael reyadeya teshra7lak el-khotwat khotwa be-khotwa.
+BEFORE AR: لف تليفونك المحمول أو التابلت الصغير إلى وضع الشاشة الأفقية لاستخدام أداة Mathway المجانية، وهي حاسبة وحلّالة مسائل رياضية تشرح لك الخطوات خطوة بخطوة.
+AFTER  FR: Lof telefoonak el-mobile aw el-tablet el-sagheer le-wad3 el-shasha2a el-ofeyya lestekhmaal ada el-maganeya, we heya 7asaba we 7alala masael reyadeya teshra7lak el-khotwat khotwa be-khotwa.
+AFTER  AR: لف تليفونك المحمول أو التابلت الصغير إلى وضع الشاشة الأفقية لاستخدام أداة المجانية، وهي حاسبة وحلّالة مسائل رياضية تشرح لك الخطوات خطوة بخطوة.
+NOTE: 1 copied word(s) removed
+
+[train  doc 179  line 16]
+BEFORE FR: Temkenak estekhmaal 7asaba Mathway el-maganeya we 7alala el-masael adnaah lemmarasa el-jebr aw mawadee3 reyadeya tanya. Jarrab el-amthela el-m3taya, aw aktib maseeltak el-khasa we af7as ejabetak ma3a el-sharh khotwa be-khotwa.
+BEFORE AR: يمكنك استخدام حاسبة Mathway المجانية وحلّالة المسائل أدناه لممارسة الجبر أو مواضيع رياضية أخرى. جرب الأمثلة المعطاة، أو اكتب مسألتك الخاصة وافحص إجابتك مع الشرح خطوة بخطوة.
+AFTER  FR: Temkenak estekhmaal 7asaba el-maganeya we 7alala el-masael adnaah lemmarasa el-jebr aw mawadee3 reyadeya tanya. Jarrab el-amthela el-m3taya, aw aktib maseeltak el-khasa we af7as ejabetak ma3a el-sharh khotwa be-khotwa.
+AFTER  AR: يمكنك استخدام حاسبة المجانية وحلّالة المسائل أدناه لممارسة الجبر أو مواضيع رياضية أخرى. جرب الأمثلة المعطاة، أو اكتب مسألتك الخاصة وافحص إجابتك مع الشرح خطوة بخطوة.
+NOTE: 1 copied word(s) removed
+
+[train  doc 180  line 7]
+BEFORE FR: Fe el 7ala dee, el ensolin, w howa hormoon beyfet7 el khaleya 3ashan yed5ol el glukoze aw el wa2od, mesh beyshte3'l kwayyes. W bta3ban, kel el glukoze dah beyetgama3 fe damk badeel ma yed5ol el khaleya zy ma el mafrood ye7sal. W dah byedmar el beshara. Ezay? 3an tare2 el tafa3ol ma3 shabka elyaf el  ...
+BEFORE AR: في الحالة دي، الإنسولين، وهو هرمون بيفتح الخلايا عشان يدخل الجلوكوز أو الوقود، مش بيشتغل كويس. وبالتالي، كل الجلوكوز ده بيتجمع في دمك بدل ما يدخل الخلايا زي ما المفروض يحصل. وده بيدمر البشرة. إزاي؟ عن طريق التفاعل مع شبكة ألياف البروتين (زي الكولاجين وبروتينات تانية) اللي بتدي البشرة المرونة. التفاع ...
+AFTER  FR: Fe el 7ala dee, el ensolin, w howa hormoon beyfet7 el khaleya 3ashan yed5ol el glukoze aw el wa2od, mesh beyshte3'l kwayyes. W bta3ban, kel el glukoze dah beyetgama3 fe damk badeel ma yed5ol el khaleya zy ma el mafrood ye7sal. W dah byedmar el beshara. Ezay? 3an tare2 el tafa3ol ma3 shabka elyaf el  ...
+AFTER  AR: في الحالة دي، الإنسولين، وهو هرمون بيفتح الخلايا عشان يدخل الجلوكوز أو الوقود، مش بيشتغل كويس. وبالتالي، كل الجلوكوز ده بيتجمع في دمك بدل ما يدخل الخلايا زي ما المفروض يحصل. وده بيدمر البشرة. إزاي؟ عن طريق التفاعل مع شبكة ألياف البروتين (زي الكولاجين وبروتينات تانية) اللي بتدي البشرة المرونة. التفاع ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 187  line 0]
+BEFORE FR: El tasneef el-amreeki lel-gataa el-nabati (USNVC) w el-tasneef el-kandi lel-gataa el-nabati (CNVC) byestakhdmo nafs taree2a "EcoVeg" fel tasneef el-nezam el-be2eya. Wel-haddaf men taree2a EcoVeg di enaha towsef taw3ooz el-nezam el-be2eya el-ardeya fel kol 7etta fel 3alam w tes3ed fe etekhaz el-qarar ...
+BEFORE AR: التصنيف الأمريكي للغطاء النباتي (USNVC) والتصنيف الكندي للغطاء النباتي (CNVC) بيستخدموا نفس طريقة "إيكو فيج" في تصنيف النظم البيئية. والهدف من طريقة إيكو فيج دي إنها توصف تنوع النظم البيئية الأرضية في كل حتة في العالم وتساعد في اتخاذ القرارات المتعلقة بحماية البيئة وإدارة الموارد. الطريقة دي بتقدم ه ...
+AFTER  FR: El tasneef el-amreeki lel-gataa el-nabati w el-tasneef el-kandi lel-gataa el-nabati byestakhdmo nafs taree2a "EcoVeg" fel tasneef el-nezam el-be2eya. Wel-haddaf men taree2a EcoVeg di enaha towsef taw3ooz el-nezam el-be2eya el-ardeya fel kol 7etta fel 3alam w tes3ed fe etekhaz el-qararat el-met3le2a  ...
+AFTER  AR: التصنيف الأمريكي للغطاء النباتي والتصنيف الكندي للغطاء النباتي بيستخدموا نفس طريقة "إيكو فيج" في تصنيف النظم البيئية. والهدف من طريقة إيكو فيج دي إنها توصف تنوع النظم البيئية الأرضية في كل حتة في العالم وتساعد في اتخاذ القرارات المتعلقة بحماية البيئة وإدارة الموارد. الطريقة دي بتقدم هيكل هرمي من 8 م ...
+NOTE: 2 copied word(s) removed
+
+[train  doc 187  line 1]
+BEFORE FR: El-tasneef el-amreeki (USNVC) beyghty kol anwa3 el-gataa el-nabati el-tabee3y w el-thaqafi elly mawgooda fe amreeka, bema fe da5l el-welayat w el-2eqalim. El-anwa3 di betetwasaf benayeb 3ala khaso2esha 3ala n6a7 wase3. Fel welayat el-48 el-seflia, el-anwa3 el-tabee3eya el-ma3rofa 3abr kol el-mostawa ...
+BEFORE AR: التصنيف الأمريكي (USNVC) بيغطي كل أنواع الغطاء النباتي الطبيعي والثقافي اللي موجودة في أمريكا، بما في ذلك الولايات والأقاليم. الأنواع دي بتتوصف بناءً على خصائصها على نطاق واسع. في الولايات الـ48 السفلية، الأنواع الطبيعية المعروفة عبر كل المستويات الهرمية التمانية اتوصفوا، بشكل كبير من خلال تجميع موس ...
+AFTER  FR: El-tasneef el-amreeki beyghty kol anwa3 el-gataa el-nabati el-tabee3y w el-thaqafi elly mawgooda fe amreeka, bema fe da5l el-welayat w el-2eqalim. El-anwa3 di betetwasaf benayeb 3ala khaso2esha 3ala n6a7 wase3. Fel welayat el-48 el-seflia, el-anwa3 el-tabee3eya el-ma3rofa 3abr kol el-mostawaat el-ha ...
+AFTER  AR: التصنيف الأمريكي بيغطي كل أنواع الغطاء النباتي الطبيعي والثقافي اللي موجودة في أمريكا، بما في ذلك الولايات والأقاليم. الأنواع دي بتتوصف بناءً على خصائصها على نطاق واسع. في الولايات الـ48 السفلية، الأنواع الطبيعية المعروفة عبر كل المستويات الهرمية التمانية اتوصفوا، بشكل كبير من خلال تجميع موسع للأدب، ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 187  line 2]
+BEFORE FR: El-haddaf tawel el-2agel lel-tasneef el-kandi (CNVC) howa tatweer tasneef le kol el-gataa el-nabati el-tabee3y w sheb el-tabee3y fe kanda. Fel wa2t el-7ali, el-mostawaat el-3olweya men el-he2al el-haramy betowsef kol el-gataa el-nabati fe kanda, laken el-tarkeez fe el-mostawaat el-seflia kan 3al gat ...
+BEFORE AR: الهدف طويل الأجل للتصنيف الكندي (CNVC) هو تطوير تصنيف لكل الغطاء النباتي الطبيعي وشبه الطبيعي في كندا. في الوقت الحالي، المستويات العلوية من الهيكل الهرمي بتوصف كل الغطاء النباتي في كندا، لكن التركيز في المستويات السفلية كان على الغطاء النباتي الغابي. تصنيف الغابات الشمالية تقريبًا مكتمل، بناءً على  ...
+AFTER  FR: El-haddaf tawel el-2agel lel-tasneef el-kandi howa tatweer tasneef le kol el-gataa el-nabati el-tabee3y w sheb el-tabee3y fe kanda. Fel wa2t el-7ali, el-mostawaat el-3olweya men el-he2al el-haramy betowsef kol el-gataa el-nabati fe kanda, laken el-tarkeez fe el-mostawaat el-seflia kan 3al gataa el-n ...
+AFTER  AR: الهدف طويل الأجل للتصنيف الكندي هو تطوير تصنيف لكل الغطاء النباتي الطبيعي وشبه الطبيعي في كندا. في الوقت الحالي، المستويات العلوية من الهيكل الهرمي بتوصف كل الغطاء النباتي في كندا، لكن التركيز في المستويات السفلية كان على الغطاء النباتي الغابي. تصنيف الغابات الشمالية تقريبًا مكتمل، بناءً على بيانات  ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 192  line 1]
+BEFORE FR: SSL howa protocol beyest5dem le7'meya el ma3lomat el 7assa elly betmar 3abr el internet men el atraf ghyr el mesra7 leha. SSL beyet7a2a2 en el mawke3 elly bide3y enno bank XYZ howa fe3lan bank XYZ, w ba3deen byeshfer el ma3lomat elly betentakel ben el mosta5dem w bank XYZ. SSL beyest5dem lama te7'ta ...
+BEFORE AR: SSL هو بروتوكول بيستخدم لحماية البيانات الحساسة اللي بتمر عبر الإنترنت من الأطراف غير المصرح لها. SSL بيتحقق إن الموقع اللي بيدعي إنه بنك XYZ هو فعلاً بنك XYZ، وبعدين بيشفر المعلومات اللي بتتنقل بين المستخدم وبنك XYZ. SSL بيستخدم لما تشتري أحدث كتاب من أمازون، أو لما تكسب أحدث منتج على موقع eBay. SS ...
+AFTER  FR: howa protocol beyest5dem le7'meya el ma3lomat el 7assa elly betmar 3abr el internet men el atraf ghyr el mesra7 leha. beyet7a2a2 en el mawke3 elly bide3y enno bank howa fe3lan bank w ba3deen byeshfer el ma3lomat elly betentakel ben el mosta5dem w bank beyest5dem lama te7'tary a7'das ketab men Amazon ...
+AFTER  AR: هو بروتوكول بيستخدم لحماية البيانات الحساسة اللي بتمر عبر الإنترنت من الأطراف غير المصرح لها. بيتحقق إن الموقع اللي بيدعي إنه بنك هو فعلاً بنك وبعدين بيشفر المعلومات اللي بتتنقل بين المستخدم وبنك بيستخدم لما تشتري أحدث كتاب من أمازون، أو لما تكسب أحدث منتج على موقع بقى حجر أساس لحماية معظم البيانات  ...
+NOTE: 8 copied word(s) removed
+
+[train  doc 192  line 2]
+BEFORE FR: 3ala 2armet ahmeeyet SSL le amn el internet, fghareeb enna nel2a thoghrat mot3al2a be tanfeedh SSL fe monazamat keteer. Ana 3amelt mas7 lel keter men el thoghrat, w mzhl ennak tshof kemeyet el thoghrat el mot3al2a be-SSL. Takreeman lel keter men thoghrat tanfeedh SSL elly bel2aha kol yom, 7aset en d ...
+BEFORE AR: على الرغم من أهمية SSL لأمان الإنترنت، فغريب إننا نلاقي ثغرات متعلقة بتنفيذ SSL في منظمات كتير. أنا عملت مسح للكثير من الثغرات، ومذهل إنك تشوف كمية الثغرات المتعلقة ب-SSL. تكريماً للكثير من ثغرات تنفيذ SSL اللي بلاقيها كل يوم، حسيت إن دي فرصة كويسة نتكلم عن كام واحدة منهم.
+AFTER  FR: 3ala 2armet ahmeeyet le amn el internet, fghareeb enna nel2a thoghrat mot3al2a be tanfeedh fe monazamat keteer. Ana 3amelt mas7 lel keter men el thoghrat, w mzhl ennak tshof kemeyet el thoghrat el mot3al2a be-SSL. Takreeman lel keter men thoghrat tanfeedh elly bel2aha kol yom, 7aset en de far2a kway ...
+AFTER  AR: على الرغم من أهمية لأمان الإنترنت، فغريب إننا نلاقي ثغرات متعلقة بتنفيذ في منظمات كتير. أنا عملت مسح للكثير من الثغرات، ومذهل إنك تشوف كمية الثغرات المتعلقة ب-SSL. تكريماً للكثير من ثغرات تنفيذ اللي بلاقيها كل يوم، حسيت إن دي فرصة كويسة نتكلم عن كام واحدة منهم.
+NOTE: 3 copied word(s) removed
+
+[train  doc 192  line 3]
+BEFORE FR: Awel thoghra 7abeb atkalem 3anha howa est5dam SSLv2. SSLv2 fe3lo 3'oyob amneya kteera, bas ana harkez 3ala el 2a2dra 3ala takhfeed mostawa el tashfeer el mosta5dem le2ensha2 etsalat SSL. 3omoman el tafawod 3ala el tashfeer fe etsalat SSL beyet3mel keda: efred en server web byed3em mostawy el tashfee ...
+BEFORE AR: أول ثغرة حابب أتكلم عنها هي استخدام SSLv2. SSLv2 فيه عيوب أمنية كتيرة، بس أنا هركز على القدرة على تخفيض مستوى التشفير المستخدم لإنشاء اتصالات SSL. عموماً التفاوض على التشفير في اتصالات SSL بيتم كالتالي: افرض إن سيرفر ويب بيدعم مستويات التشفير المنخفضة والمتوسطة والعالية. المستخدم محتاج يتصل بالسيرفر ...
+AFTER  FR: Awel thoghra 7abeb atkalem 3anha howa est5dam fe3lo 3'oyob amneya kteera, bas ana harkez 3ala el 2a2dra 3ala takhfeed mostawa el tashfeer el mosta5dem le2ensha2 etsalat 3omoman el tafawod 3ala el tashfeer fe etsalat beyet3mel keda: efred en server web byed3em mostawy el tashfeer el monkhada w el mot ...
+AFTER  AR: أول ثغرة حابب أتكلم عنها هي استخدام فيه عيوب أمنية كتيرة، بس أنا هركز على القدرة على تخفيض مستوى التشفير المستخدم لإنشاء اتصالات عموماً التفاوض على التشفير في اتصالات بيتم كالتالي: افرض إن سيرفر ويب بيدعم مستويات التشفير المنخفضة والمتوسطة والعالية. المستخدم محتاج يتصل بالسيرفر عشان يعمل نوع معين من ...
 NOTE: 5 copied word(s) removed
 
-[val  doc 40  line 2]
-BEFORE FR: - Ghaleban betetesta5dem hagmat DDoS 3an taree2 tahmeel khadema internet men khلال estekhala3 3ard elnata2 eltare2 3ala taba2a elta6bee2 w eltasebb fe to2of el5edmat 3an el5edma men khلال eghra2 9awedat elbeyanat be7azm ma3 mokalmaat elta6bee2 (US-CERT, 2013). kaman momken yetnem 7agm men khلال eghr ...
-BEFORE AR: غالبًا ما يتم استخدام هجمات DDoS عن طريق تحميل خدمة إنترنت من خلال استخدام عرض النطاق الترددي على طبقة التطبيق والتسبب في توقف الخدمات عن الخدمة من خلال إغراق قاعدة البيانات بحزم مع مكالمات التطبيق (US-CERT، 2013). كما يمكن تنفيذ هجوم من خلال إغراق الموارد حيث يقوم المهاجم (المهاجمون) باستهلاك موارد ...
-AFTER  FR: - Ghaleban betetesta5dem hagmat 3an taree2 tahmeel khadema internet men khلال estekhala3 3ard elnata2 eltare2 3ala taba2a elta6bee2 w eltasebb fe to2of el5edmat 3an el5edma men khلال eghra2 9awedat elbeyanat be7azm ma3 mokalmaat elta6bee2 2013). kaman momken yetnem 7agm men khلال eghra2 elmawared, f ...
-AFTER  AR: غالبًا ما يتم استخدام هجمات عن طريق تحميل خدمة إنترنت من خلال استخدام عرض النطاق الترددي على طبقة التطبيق والتسبب في توقف الخدمات عن الخدمة من خلال إغراق قاعدة البيانات بحزم مع مكالمات التطبيق 2013). كما يمكن تنفيذ هجوم من خلال إغراق الموارد حيث يقوم المهاجم (المهاجمون) باستهلاك موارد شبكة أو كمبيوت ...
+[train  doc 192  line 4]
+BEFORE FR: Et7'ad en SSLv2 mot3ared le hajom tora3 7azmet el tashfeer (saf7a 6: http://www.schneier.com/paper-ssl.pdf). El hajom da beyet3mel keda: efred en server web byed3em mostawy el tashfeer el monkhada w el motawaset w el 3alya. El mosta5dem me7tag yetasal bel server da 3ashan ya3mel naw3 mo3ayan men el  ...
+BEFORE AR: اتضح إن SSLv2 معرض لهجوم تراجع حزمة التشفير (صفحة 6: http://www.schneier.com/paper-ssl.pdf). الهجوم ده بيتم كالتالي: افرض إن سيرفر ويب بيدعم مستويات التشفير المنخفضة والمتوسطة والعالية. المستخدم محتاج يتصل بالسيرفر ده عشان يعمل نوع معين من الإجراءات. المستخدم بيدعم الاتصالات باستخدام مستويات التشفير ...
+AFTER  FR: Et7'ad en mot3ared le hajom tora3 7azmet el tashfeer (saf7a 6: El hajom da beyet3mel keda: efred en server web byed3em mostawy el tashfeer el monkhada w el motawaset w el 3alya. El mosta5dem me7tag yetasal bel server da 3ashan ya3mel naw3 mo3ayan men el e7'ra2at. El mosta5dem byed3em el etsalat 2ast ...
+AFTER  AR: اتضح إن معرض لهجوم تراجع حزمة التشفير (صفحة 6: الهجوم ده بيتم كالتالي: افرض إن سيرفر ويب بيدعم مستويات التشفير المنخفضة والمتوسطة والعالية. المستخدم محتاج يتصل بالسيرفر ده عشان يعمل نوع معين من الإجراءات. المستخدم بيدعم الاتصالات باستخدام مستويات التشفير المنخفضة والمتوسطة والعالية. هاكر شرير بيقعد  ...
+NOTE: 3 copied word(s) removed
+
+[train  doc 192  line 5]
+BEFORE FR: Fe akter el 7alat, ta3teel SSLv2 sahel gedan. Fe el esdarat el gededa men Windows, momken ta3tel SSLv2 3an tare2 ta3deel el registry fe el nezam. Momken kaman ta3tel SSLv2 fe Apache 3an tare2 taghyerat baseta fe malf httpd.conf.
+BEFORE AR: في معظم الحالات، تعطيل SSLv2 سهل جداً. في الإصدارات الجديدة من ويندوز، ممكن تعطل SSLv2 عن طريق تعديل الريجستري في النظام. ممكن كمان تعطل SSLv2 في أباتشي عن طريق تغييرات بسيطة في ملف httpd.conf.
+AFTER  FR: Fe akter el 7alat, ta3teel sahel gedan. Fe el esdarat el gededa men Windows, momken ta3tel 3an tare2 ta3deel el registry fe el nezam. Momken kaman ta3tel fe Apache 3an tare2 taghyerat baseta fe malf
+AFTER  AR: في معظم الحالات، تعطيل سهل جداً. في الإصدارات الجديدة من ويندوز، ممكن تعطل عن طريق تعديل الريجستري في النظام. ممكن كمان تعطل في أباتشي عن طريق تغييرات بسيطة في ملف
+NOTE: 4 copied word(s) removed
+
+[train  doc 192  line 6]
+BEFORE FR: Ta3teel SSLv2 fe Windows: http://support.microsoft.com/kb/187498
+BEFORE AR: تعطيل SSLv2 في ويندوز: http://support.microsoft.com/kb/187498
+AFTER  FR: Ta3teel fe Windows:
+AFTER  AR: تعطيل في ويندوز:
+NOTE: 2 copied word(s) removed
+
+[train  doc 192  line 7]
+BEFORE FR: Ta3teel SSLv2 fe Apache: http://apachehacker.com/kabir/security/disabling-weak-ssl-v2-support-in-apache-server.html aw http://adamyoung.net/Disable-SSLv2-System-Wide
+BEFORE AR: تعطيل SSLv2 في أباتشي: http://apachehacker.com/kabir/security/disabling-weak-ssl-v2-support-in-apache-server.html أو http://adamyoung.net/Disable-SSLv2-System-Wide
+AFTER  FR: Ta3teel fe Apache: aw
+AFTER  AR: تعطيل في أباتشي: أو
+NOTE: 3 copied word(s) removed
+
+[train  doc 192  line 8]
+BEFORE FR: El thoghra el tanya elly 3ayez atkalem 3anha howa wogood e3dadat tashfeer 3'ala 3ala server, momken test5dem le2ensha2 etsalat SSL. Mesh gharib ennak tel2a e3dadat tashfeer 3'ala mafe2la 3ala server. Wa7da men khawazem el tashfeer el 3'ala de esmaha DES. DES howa akhter le me3yar tashfeer el beyanat ...
+BEFORE AR: الثغرة التانية اللي عايز أتكلم عنها هي وجود إعدادات تشفير ضعيفة على سيرفر، ممكن تستخدم لإنشاء اتصالات SSL. مش غريب إنك تلاقي إعدادات تشفير ضعيفة مفعلة على سيرفر. واحدة من خوارزميات التشفير الضعيفة دي اسمها DES. DES هي اختصار لمعيار تشفير البيانات وبتستخدم مفتاح 56-بت بس عشان تشفر البيانات. في أبريل  ...
+AFTER  FR: El thoghra el tanya elly 3ayez atkalem 3anha howa wogood e3dadat tashfeer 3'ala 3ala server, momken test5dem le2ensha2 etsalat Mesh gharib ennak tel2a e3dadat tashfeer 3'ala mafe2la 3ala server. Wa7da men khawazem el tashfeer el 3'ala de esmaha howa akhter le me3yar tashfeer el beyanat w betest5dem  ...
+AFTER  AR: الثغرة التانية اللي عايز أتكلم عنها هي وجود إعدادات تشفير ضعيفة على سيرفر، ممكن تستخدم لإنشاء اتصالات مش غريب إنك تلاقي إعدادات تشفير ضعيفة مفعلة على سيرفر. واحدة من خوارزميات التشفير الضعيفة دي اسمها هي اختصار لمعيار تشفير البيانات وبتستخدم مفتاح 56-بت بس عشان تشفر البيانات. في أبريل 2006، تم كسر ت ...
+NOTE: 7 copied word(s) removed
+
+[train  doc 192  line 9]
+BEFORE FR: Akter thoghrat tashfeer SSL el 3'ala momken tet7'al be sa3ola. Akter esdarat Windows momken ta3tel el tashfeer el 3'ala 3an tare2 taghyerat baseta fe el registry. Apache momken ye3tel el tashfeer el 3'ala 3an tare2 taghyerat baseta fe malf httpd.conf. 3ashan ne7my beyanat el mostahlek, mohem gedan n ...
+BEFORE AR: معظم ثغرات تشفير SSL الضعيفة ممكن تتصلح بسهولة. معظم إصدارات ويندوز ممكن تعطل التشفير الضعيف عن طريق تغييرات بسيطة في الريجستري. أباتشي ممكن يعطل التشفير الضعيف عن طريق تغييرات بسيطة في ملف httpd.conf. عشان نحمي بيانات المستهلك، مهم جداً نعطل الدعم للتشفير الضعيف.
+AFTER  FR: Akter thoghrat tashfeer el 3'ala momken tet7'al be sa3ola. Akter esdarat Windows momken ta3tel el tashfeer el 3'ala 3an tare2 taghyerat baseta fe el registry. Apache momken ye3tel el tashfeer el 3'ala 3an tare2 taghyerat baseta fe malf 3ashan ne7my beyanat el mostahlek, mohem gedan na3tel el da3m le ...
+AFTER  AR: معظم ثغرات تشفير الضعيفة ممكن تتصلح بسهولة. معظم إصدارات ويندوز ممكن تعطل التشفير الضعيف عن طريق تغييرات بسيطة في الريجستري. أباتشي ممكن يعطل التشفير الضعيف عن طريق تغييرات بسيطة في ملف عشان نحمي بيانات المستهلك، مهم جداً نعطل الدعم للتشفير الضعيف.
+NOTE: 2 copied word(s) removed
+
+[train  doc 192  line 10]
+BEFORE FR: Ta3teel 7azem el tashfeer fe Windows: http://support.microsoft.com/default.aspx?scid=kb;EN-US;245030
+BEFORE AR: تعطيل حزم التشفير في ويندوز: http://support.microsoft.com/default.aspx?scid=kb;EN-US;245030
+AFTER  FR: Ta3teel 7azem el tashfeer fe Windows:
+AFTER  AR: تعطيل حزم التشفير في ويندوز:
+NOTE: 1 copied word(s) removed
+
+[train  doc 192  line 11]
+BEFORE FR: Ta3teel 7azem el tashfeer el 3'ala fe Apache: http://qaix.com/java-programming/487-339-ssl-server-supports-weak-encryption-vulnerability-read.shtml
+BEFORE AR: تعطيل حزم التشفير الضعيفة في أباتشي: http://qaix.com/java-programming/487-339-ssl-server-supports-weak-encryption-vulnerability-read.shtml
+AFTER  FR: Ta3teel 7azem el tashfeer el 3'ala fe Apache:
+AFTER  AR: تعطيل حزم التشفير الضعيفة في أباتشي:
+NOTE: 1 copied word(s) removed
+
+[train  doc 192  line 12]
+BEFORE FR: Lel asaf, mesh momken atana2ol kol thoghrat SSL fe manshour wa7ed. El wa2t mesh hayekfy law etkalemt 3an shahadat el tawqe3 el zaty, w fashl el t7'a2 men el tawqe3, w tasademat tawqe3 X.509 MD5, w el shahadat el mosta5dama bshkel ghyr sa7, aw el shahadat el montahya. Be2shtsal, SSL howa protocol 7as ...
+BEFORE AR: للأسف، مش ممكن أتناول كل ثغرات SSL في منشور واحد. الوقت مش هيكفي لو اتكلمت عن شهادات التوقيع الذاتي، وفشل التحقق من التوقيع، وتصادمات توقيع X.509 MD5، والشهادات المستخدمة بشكل غير صحيح، أو الشهادات المنتهية. باختصار، SSL هو بروتوكول حاسم بيستخدم لضمان الأمان على الإنترنت، ولقيت إنه مكسور في العديد م ...
+AFTER  FR: Lel asaf, mesh momken atana2ol kol thoghrat fe manshour wa7ed. El wa2t mesh hayekfy law etkalemt 3an shahadat el tawqe3 el zaty, w fashl el t7'a2 men el tawqe3, w tasademat tawqe3 w el shahadat el mosta5dama bshkel ghyr sa7, aw el shahadat el montahya. Be2shtsal, howa protocol 7asem beyest5dem le da ...
+AFTER  AR: للأسف، مش ممكن أتناول كل ثغرات في منشور واحد. الوقت مش هيكفي لو اتكلمت عن شهادات التوقيع الذاتي، وفشل التحقق من التوقيع، وتصادمات توقيع والشهادات المستخدمة بشكل غير صحيح، أو الشهادات المنتهية. باختصار، هو بروتوكول حاسم بيستخدم لضمان الأمان على الإنترنت، ولقيت إنه مكسور في العديد من التطبيقات. دلوقتي ...
+NOTE: 4 copied word(s) removed
+
+[train  doc 195  line 3]
+BEFORE FR: fera2 el3olamaa: est3'do lelzawa7er eljawya elmot6rfa [wakala Asoshyted Press, 3abr SFGate]
+BEFORE AR: فريق العلماء: استعدوا للظواهر الجوية المتطرفة [وكالة أسوشيتد برس، عبر SFGate]
+AFTER  FR: fera2 el3olamaa: est3'do lelzawa7er eljawya elmot6rfa [wakala Asoshyted Press, 3abr
+AFTER  AR: فريق العلماء: استعدوا للظواهر الجوية المتطرفة [وكالة أسوشيتد برس، عبر
+NOTE: 1 copied word(s) removed
+
+[train  doc 210  line 0]
+BEFORE FR: MM 209-210; ID 1003-1008
+BEFORE AR: MM 209-210؛ ID 1003-1008
+AFTER  FR: 209-210; 1003-1008
+AFTER  AR: 209-210؛ 1003-1008
+NOTE: 2 copied word(s) removed
+
+[train  doc 210  line 18]
+BEFORE FR: العامل المسبب هو سالب الجرام (Francisella tularensis).
+BEFORE AR: العامل المسبب هو سالب الجرام (Francisella tularensis).
+AFTER  FR: العامل المسبب هو سالب الجرام
+AFTER  AR: العامل المسبب هو سالب الجرام
+NOTE: 2 copied word(s) removed
+
+[train  doc 210  line 19]
+BEFORE FR: 4. الطاعون. الاعراض مشابهة للطاعون الدبلي. العامل المسبب هو سالب الجرام. (Yersinia pestis).
+BEFORE AR: 4. الطاعون. الأعراض مشابهة للطاعون الدبلي. العامل المسبب هو سالب الجرام. (Yersinia pestis).
+AFTER  FR: 4. الطاعون. الاعراض مشابهة للطاعون الدبلي. العامل المسبب هو سالب الجرام.
+AFTER  AR: 4. الطاعون. الأعراض مشابهة للطاعون الدبلي. العامل المسبب هو سالب الجرام.
+NOTE: 2 copied word(s) removed
+
+[train  doc 211  line 0]
+BEFORE FR: ta7leel balaghy l 12 ragol ghadeb w elsayed 3amallyan elfilm kolloh, w keteer men elaw2at wagad elregal enohom shaddo 3ala jawaneb. 12 ragol ghadeb: ta7leel elfilm el3adeed men elmabade2 elmethera lelahteem elly etna2eshet fe 3elm elnafs el2egtem3y hy sokook 12 ragol ghadeb: ta7leel film elgawel. mo ...
+BEFORE AR: تحليل بلاغي لـ 12 رجلا غاضبا والسيد عمليًا الفيلم كله، وكثير من الأحيان وجد الرجال أنهم شددوا على جوانب. 12 رجلا غاضبا: تحليل الفيلم العديد من المبادئ المثيرة للاهتمام التي تمت مناقشتها في علم النفس الاجتماعي هي سلوك 12 رجلا غاضبا: تحليل فيلم الجدول. مؤخرًا شاهدت فيلم هنري فوندا الاثني عشر رجلا غاضب ...
+AFTER  FR: ta7leel balaghy l 12 ragol ghadeb w elsayed 3amallyan elfilm kolloh, w keteer men elaw2at wagad elregal enohom shaddo 3ala jawaneb. 12 ragol ghadeb: ta7leel elfilm el3adeed men elmabade2 elmethera lelahteem elly etna2eshet fe 3elm elnafs el2egtem3y hy sokook 12 ragol ghadeb: ta7leel film elgawel. mo ...
+AFTER  AR: تحليل بلاغي لـ 12 رجلا غاضبا والسيد عمليًا الفيلم كله، وكثير من الأحيان وجد الرجال أنهم شددوا على جوانب. 12 رجلا غاضبا: تحليل الفيلم العديد من المبادئ المثيرة للاهتمام التي تمت مناقشتها في علم النفس الاجتماعي هي سلوك 12 رجلا غاضبا: تحليل فيلم الجدول. مؤخرًا شاهدت فيلم هنري فوندا الاثني عشر رجلا غاضب ...
+NOTE: 4 copied word(s) removed
+
+[train  doc 211  line 4]
+BEFORE FR: 12 ragol ghadeb (1957) 3ala IMDb: mol5as el9a7a, mol5as, w aktar men keda. kan fe el3adeed men jawaneb 3elm elnafs elly momken enoh ykoon film 12 ragol ghadeb film elathna3ash ragol ghadeb 3am 1957 kan mozahalan w yesta7eq kol eljawayez. 12 ragol ghadeb mo9adema kol shakhs wade3 taht elmo7akama y3te ...
+BEFORE AR: 12 رجلا غاضبا (1957) على IMDb: ملخص القصة، ملخص، وأكثر من ذلك. كان هناك العديد من جوانب علم النفس التي يمكن أن تكون فيلم 12 رجلا غاضبا فيلم الاثني عشر رجلا غاضبا عام 1957 كان مذهلاً ويستحق كل الجوائز. 12 رجلا غاضبا مقدمة كل شخص وضع تحت المحاكمة يعتبر عادة مذنبا حتى تثبت براءته في الفيلم، 12 رجلا غاض ...
+AFTER  FR: 12 ragol ghadeb (1957) 3ala mol5as el9a7a, mol5as, w aktar men keda. kan fe el3adeed men jawaneb 3elm elnafs elly momken enoh ykoon film 12 ragol ghadeb film elathna3ash ragol ghadeb 3am 1957 kan mozahalan w yesta7eq kol eljawayez. 12 ragol ghadeb mo9adema kol shakhs wade3 taht elmo7akama y3tebar 3a ...
+AFTER  AR: 12 رجلا غاضبا (1957) على ملخص القصة، ملخص، وأكثر من ذلك. كان هناك العديد من جوانب علم النفس التي يمكن أن تكون فيلم 12 رجلا غاضبا فيلم الاثني عشر رجلا غاضبا عام 1957 كان مذهلاً ويستحق كل الجوائز. 12 رجلا غاضبا مقدمة كل شخص وضع تحت المحاكمة يعتبر عادة مذنبا حتى تثبت براءته في الفيلم، 12 رجلا غاضبا، كا ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 213  line 5]
+BEFORE FR: Bernshteyn, David, '2erth '2erth Looshner. Magalet Texas llkanon, elmogam3 92, elsaf7a 1, 2003; wara2a ba7'6eya fe elqanun wale2tesad fe gam3et George Mason raqm 03-15. mot7'ala 3ala SSRN: https://ssrn.com/abstract=394861 aw http://dx.doi.org/10.2139/ssrn.394861
+BEFORE AR: بيرنشتاين، ديفيد، إرث إرث لوشنر. مجلة تكساس للقانون، المجلد 92، الصفحة 1، 2003؛ ورقة بحثية في القانون والاقتصاد في جامعة جورج ميسون رقم 03-15. متاح على SSRN: https://ssrn.com/abstract=394861 أو http://dx.doi.org/10.2139/ssrn.394861
+AFTER  FR: Bernshteyn, David, '2erth '2erth Looshner. Magalet Texas llkanon, elmogam3 92, elsaf7a 1, 2003; wara2a ba7'6eya fe elqanun wale2tesad fe gam3et George Mason raqm 03-15. mot7'ala 3ala aw
+AFTER  AR: بيرنشتاين، ديفيد، إرث إرث لوشنر. مجلة تكساس للقانون، المجلد 92، الصفحة 1، 2003؛ ورقة بحثية في القانون والاقتصاد في جامعة جورج ميسون رقم 03-15. متاح على أو
+NOTE: 3 copied word(s) removed
+
+[train  doc 215  line 4]
+BEFORE FR: el-ly gay 3ala tool howa 2et'et men maw9e3 Talk.Origins. "fe el-wa23'3, fe by2a thabeta, en el-ente2a2 el-mostaqr bymayel le 7efez 3ala el-ka2en el-7ay mn 3'eer ay ta3'yeer. kteer men el-by2at elly mawgooda el-youm msh betef'al kteer 3an by2at el-mala2yeen men el-seneen elly fatet".
+BEFORE AR: ما يلي اقتباس من موقع Talk.Origins. "في الواقع، في بيئة ثابتة، فإن الانتقاء المستقر يميل إلى الحفاظ على الكائن الحي دون تغيير إلى حد كبير. العديد من البيئات الموجودة اليوم لا تختلف كثيرًا عن بيئات الملايين من السنين الماضية".
+AFTER  FR: el-ly gay 3ala tool howa 2et'et men maw9e3 "fe el-wa23'3, fe by2a thabeta, en el-ente2a2 el-mostaqr bymayel le 7efez 3ala el-ka2en el-7ay mn 3'eer ay ta3'yeer. kteer men el-by2at elly mawgooda el-youm msh betef'al kteer 3an by2at el-mala2yeen men el-seneen elly fatet".
+AFTER  AR: ما يلي اقتباس من موقع "في الواقع، في بيئة ثابتة، فإن الانتقاء المستقر يميل إلى الحفاظ على الكائن الحي دون تغيير إلى حد كبير. العديد من البيئات الموجودة اليوم لا تختلف كثيرًا عن بيئات الملايين من السنين الماضية".
+NOTE: 1 copied word(s) removed
+
+[train  doc 217  line 4]
+BEFORE FR: Meharat el 2eraaya llsaf kollo bettedoras fe sneen 3-6 3ashan t3alem meharat VIPERS (el mofredat, wel estenba6, wel taw2o3, wel shar7, wel est3ada, wel tala5os). Meharaat el mofredat bet5od w2t edafi fe el monhag. Kol fasl byb2a matlob meno yet3alem 25 kalema kol nos fasl 3ashan yet3'ayar meharato e ...
+BEFORE AR: مهارات القراية للصف كله بتتدرس في سنين 3-6 عشان تعلم مهارات VIPERS (المفردات، والاستنتاج، والتوقع، والشرح، والاستعادة، والتلخيص). مهارات المفردات بتاخد وقت إضافي في المنهج. كل فصل بيبقى مطلوب منه يتعلم 25 كلمة كل نص فصل عشان يطور مهاراته اللغوية. الكلمات دي مرتبطة بالنص بتاعهم وموضوعهم.
+AFTER  FR: Meharat el 2eraaya llsaf kollo bettedoras fe sneen 3-6 3ashan t3alem meharat (el mofredat, wel estenba6, wel taw2o3, wel shar7, wel est3ada, wel tala5os). Meharaat el mofredat bet5od w2t edafi fe el monhag. Kol fasl byb2a matlob meno yet3alem 25 kalema kol nos fasl 3ashan yet3'ayar meharato elloghaw ...
+AFTER  AR: مهارات القراية للصف كله بتتدرس في سنين 3-6 عشان تعلم مهارات (المفردات، والاستنتاج، والتوقع، والشرح، والاستعادة، والتلخيص). مهارات المفردات بتاخد وقت إضافي في المنهج. كل فصل بيبقى مطلوب منه يتعلم 25 كلمة كل نص فصل عشان يطور مهاراته اللغوية. الكلمات دي مرتبطة بالنص بتاعهم وموضوعهم.
+NOTE: 1 copied word(s) removed
+
+[train  doc 217  line 9]
+BEFORE FR: Matlob token 'sessionid' 3ashan te2dar ted5ol 3la el mawke3, w ehna kaman benest5dem token 'crfstoken' 3ashan nemna3 tazwer talab el mawake3.
+BEFORE AR: مطلوب توكن 'sessionid' عشان تقدر تدخل على الموقع، وإحنا كمان بنستخدم توكن 'crfstoken' عشان نمنع تزوير طلبات المواقع.
+AFTER  FR: Matlob token 3ashan te2dar ted5ol 3la el mawke3, w ehna kaman benest5dem token 3ashan nemna3 tazwer talab el mawake3.
+AFTER  AR: مطلوب توكن عشان تقدر تدخل على الموقع، وإحنا كمان بنستخدم توكن عشان نمنع تزوير طلبات المواقع.
+NOTE: 2 copied word(s) removed
+
+[train  doc 217  line 10]
+BEFORE FR: Ehna benest5dem cookies Matomo 3ashan n7asan adaa el mawke3 mn 2'eer el ta2alet ma3lomat zy anwa3 el metsaf7at w el agheza. El beyanat mn el cookies di betkoon maghoola.
+BEFORE AR: إحنا بنستخدم كوكيز Matomo عشان نحسن أداء الموقع من خلال التقاط معلومات زي أنواع المتصفحات والأجهزة. البيانات من الكوكيز دي بتكون مجهولة.
+AFTER  FR: Ehna benest5dem cookies 3ashan n7asan adaa el mawke3 mn 2'eer el ta2alet ma3lomat zy anwa3 el metsaf7at w el agheza. El beyanat mn el cookies di betkoon maghoola.
+AFTER  AR: إحنا بنستخدم كوكيز عشان نحسن أداء الموقع من خلال التقاط معلومات زي أنواع المتصفحات والأجهزة. البيانات من الكوكيز دي بتكون مجهولة.
+NOTE: 1 copied word(s) removed
+
+[train  doc 221  line 4]
+BEFORE FR: roomoz tasneef magalat 3elmeya (ASJC)
+BEFORE AR: رموز تصنيف مجلات علمية (ASJC)
+AFTER  FR: roomoz tasneef magalat 3elmeya
+AFTER  AR: رموز تصنيف مجلات علمية
+NOTE: 1 copied word(s) removed
+
+[train  doc 222  line 3]
+BEFORE FR: bda eltamared elfa3'ly - elthawra elbolshevya - fee 6 november, 3'ndama 'amr kyrensky be'8la9 el9'afa elbolshevya. w fass'r elbolshefya haza el2e7'ra3 3la 'anaho t7'arok modad llthawra, w da3'a 'an9arhom lldefa3 3n sofiit petrograd. w b7'oloos elmasa2'a, kan elbolshefya qad setawloo 3la almarafe2 w  ...
+BEFORE AR: بدأ التمرد الفعلي - الثورة البلشفية - في 6 نوفمبر، عندما أمر كيرينسكي بإغلاق الصحافة البلشفية. وفسّر البلاشفة هذا الإجراء على أنه تحرك مضاد للثورة، ودعوا أنصارهم للدفاع عن سوفيت بتروجراد. وبحلول المساء، كان البلاشفة قد سيطروا على المرافق ومعظم المباني الحكومية في بتروجراد، مما مكّن لينين من إعلان سق ...
+AFTER  FR: bda eltamared elfa3'ly - elthawra elbolshevya - fee 6 november, 3'ndama 'amr kyrensky be'8la9 el9'afa elbolshevya. w fass'r elbolshefya haza el2e7'ra3 3la 'anaho t7'arok modad llthawra, w da3'a 'an9arhom lldefa3 3n sofiit petrograd. w b7'oloos elmasa2'a, kan elbolshefya qad setawloo 3la almarafe2 w  ...
+AFTER  AR: بدأ التمرد الفعلي - الثورة البلشفية - في 6 نوفمبر، عندما أمر كيرينسكي بإغلاق الصحافة البلشفية. وفسّر البلاشفة هذا الإجراء على أنه تحرك مضاد للثورة، ودعوا أنصارهم للدفاع عن سوفيت بتروجراد. وبحلول المساء، كان البلاشفة قد سيطروا على المرافق ومعظم المباني الحكومية في بتروجراد، مما مكّن لينين من إعلان سق ...
+NOTE: 4 copied word(s) removed
+
+[train  doc 223  line 0]
+BEFORE FR: 23 May 2007, mmaizaat elash3a elsaneya elmulawana mmken mtkonsh wa7'e7a 3ala tool, laken elttaworat fe elmagal dah elly by2odoha ba7'ateen fe gam3et meed elswed btw3'd beemkaneyat gededa moshwika lltashkhees eltibi, jro3at ash3a a2al bekteer llmarda, deqa a3la bekteer, wel2adra 3ala aktshaf elawram  ...
+BEFORE AR: ٢٣ مايو ٢٠٠٧، مميزات الأشعة السينية الملونة ممكن متكنش واضحة على طول، لكن التطورات في المجال ده اللي بيقودها باحثين في جامعة ميد السويد بتوعد بإمكانيات جديدة مثيرة للتشخيص الطبي، جرعات أشعة أقل بكتير للمرضى، دقة أعلى بكتير، والقدرة على اكتشاف الأورام في مراحل مبكرة جداً. الأشعة السينية الرقمية الملو ...
+AFTER  FR: 23 May 2007, mmaizaat elash3a elsaneya elmulawana mmken mtkonsh wa7'e7a 3ala tool, laken elttaworat fe elmagal dah elly by2odoha ba7'ateen fe gam3et meed elswed btw3'd beemkaneyat gededa moshwika lltashkhees eltibi, jro3at ash3a a2al bekteer llmarda, deqa a3la bekteer, wel2adra 3ala aktshaf elawram  ...
+AFTER  AR: 23 مايو 2007، مميزات الأشعة السينية الملونة ممكن متكنش واضحة على طول، لكن التطورات في المجال ده اللي بيقودها باحثين في جامعة ميد السويد بتوعد بإمكانيات جديدة مثيرة للتشخيص الطبي، جرعات أشعة أقل بكتير للمرضى، دقة أعلى بكتير، والقدرة على اكتشاف الأورام في مراحل مبكرة جداً. الأشعة السينية الرقمية الملو ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 228  line 17]
+BEFORE FR: - estejaba ghoz3 el dama3 el sam3eya (ABR). e5tebar ABR beyestakhdem aqtab kareba7eya betetthabet 3ala rasak aw frotak aw swan 2aznak. selselat men el aswat el naqreyat betetba3t men khilal sam3at hatlebsaha, w el aqtab el kareba7eya bet2ees nashat mawjat mokhak estejaba lal aswat de. e5tebar ABR fa ...
+BEFORE AR: - استجابة جذع الدماغ السمعية (ABR). اختبار ABR بيستخدم أقطاب كهربائية بتتثبت على رأسك أو فروة رأسك أو صوان أذنك. سلسلة من الأصوات النقرية بتتُبعت من خلال سماعات هتلبسها، والأقطاب الكهربائية بتقيس نشاط موجات مخك استجابة للأصوات دي. اختبار ABR فعال بشكل خاص في قياس فقدان السمع اللي بيحصل في الجزء الدا ...
+AFTER  FR: - estejaba ghoz3 el dama3 el sam3eya e5tebar beyestakhdem aqtab kareba7eya betetthabet 3ala rasak aw frotak aw swan 2aznak. selselat men el aswat el naqreyat betetba3t men khilal sam3at hatlebsaha, w el aqtab el kareba7eya bet2ees nashat mawjat mokhak estejaba lal aswat de. e5tebar fa3al be shakl kh ...
+AFTER  AR: - استجابة جذع الدماغ السمعية اختبار بيستخدم أقطاب كهربائية بتتثبت على رأسك أو فروة رأسك أو صوان أذنك. سلسلة من الأصوات النقرية بتتُبعت من خلال سماعات هتلبسها، والأقطاب الكهربائية بتقيس نشاط موجات مخك استجابة للأصوات دي. اختبار فعال بشكل خاص في قياس فقدان السمع اللي بيحصل في الجزء الداخلي من الأذن.
+NOTE: 3 copied word(s) removed
+
+[train  doc 228  line 19]
+BEFORE FR: - el enba3at el sawtia (OAEs). fe e5tebar el enba3at el sawtia, beyet7at masbar jawaho mikerofown w sam3a gowa qanat wdanak w beyet7'at sawt. dah bey7'at el geza2 el dakhely men el 2azn w beysebab ehtiaz khala2a el sha3r el me7'areya fe el qawqa3a, elly betesta7'od be en7'at sawt khafyt. lama fokdan ...
+BEFORE AR: - الانبعاثات الصوتية (OAEs). في اختبار الانبعاثات الصوتية، بيتحط مسبار جواه ميكروفون وسماعة جوه قناة ودنك وبيتحدث صوت. ده بيحفز الجزء الداخلي من الأذن وبيسبب اهتزاز خلايا الشعر المجهرية في القوقعة، اللي بتستجيب بإنتاج صوت خافت. لما فقدان السمع يكون أكتر من 25-30 ديسيبل، مش هيتسمع أي صوت.
+AFTER  FR: - el enba3at el sawtia fe e5tebar el enba3at el sawtia, beyet7at masbar jawaho mikerofown w sam3a gowa qanat wdanak w beyet7'at sawt. dah bey7'at el geza2 el dakhely men el 2azn w beysebab ehtiaz khala2a el sha3r el me7'areya fe el qawqa3a, elly betesta7'od be en7'at sawt khafyt. lama fokdan el sam3 ...
+AFTER  AR: - الانبعاثات الصوتية في اختبار الانبعاثات الصوتية، بيتحط مسبار جواه ميكروفون وسماعة جوه قناة ودنك وبيتحدث صوت. ده بيحفز الجزء الداخلي من الأذن وبيسبب اهتزاز خلايا الشعر المجهرية في القوقعة، اللي بتستجيب بإنتاج صوت خافت. لما فقدان السمع يكون أكتر من 25-30 ديسيبل، مش هيتسمع أي صوت.
+NOTE: 1 copied word(s) removed
+
+[train  doc 229  line 10]
+BEFORE FR: "beet bak" hy aw barnamg 3elm nfs 2yjaby fe el3alm mabny 3la eladela llshbab. btmwyl mn el7koma elostralya, "beet bak" mt7a mganan 24/7 fe ostralya 3la elmawke3 biteback.org.au.
+BEFORE AR: "بيت باك" هي أول برنامج علم نفس إيجابي في العالم مبني على الأدلة للشباب. بتمويل من الحكومة الأسترالية، "بيت باك" متاحة مجانًا 24/7 في أستراليا على الموقع biteback.org.au.
+AFTER  FR: "beet bak" hy aw barnamg 3elm nfs 2yjaby fe el3alm mabny 3la eladela llshbab. btmwyl mn el7koma elostralya, "beet bak" mt7a mganan 24/7 fe ostralya 3la elmawke3
+AFTER  AR: "بيت باك" هي أول برنامج علم نفس إيجابي في العالم مبني على الأدلة للشباب. بتمويل من الحكومة الأسترالية، "بيت باك" متاحة مجانًا 24/7 في أستراليا على الموقع
+NOTE: 1 copied word(s) removed
+
+[train  doc 233  line 1]
+BEFORE FR: eh howa el yidish? 10 7orof men el abgardia: pasekh alef, ayin, komets alef, beys, daled, giml, hey, mem, tes, samekh.
+BEFORE AR: ايه هو اليديش؟ ١٠ حروف من الابجدية: pasekh alef, ayin, komets alef, beys, daled, giml, hey, mem, tes, samekh.
+AFTER  FR: eh howa el yidish? 10 7orof men el abgardia:
+AFTER  AR: ايه هو اليديش؟ 10 حروف من الابجدية:
+NOTE: 12 copied word(s) removed
+
+[train  doc 237  line 14]
+BEFORE FR: yrk'z maw9e3 ISN haza el osbo3 3la nza3 nagorno karabakh. w qad estmr el nza3 byn armenia w azrbeyjan 3la hadh el arady el most2lla b7km el amr lwaqe mn tfkak el et7ad el sowyety. w lm t7'6 jhod el twse6a elly btbzlha "mjmw3a mensk", heya mjmw3a mn el dowal el a3'za2 fe mnzma el amn w el ta3awn fe e ...
+BEFORE AR: يركز موقع ISN هذا الأسبوع على نزاع ناغورنو كاراباخ. وقد استمر النزاع بين أرمينيا وأذربيجان على هذه الأراضي المستقلة بحكم الأمر الواقع منذ تفكك الاتحاد السوفيتي. ولم تحقق جهود الوساطة التي تبذلها "مجموعة مينسك"، وهي مجموعة من الدول الأعضاء في منظمة الأمن والتعاون في أوروبا، أي نجاح كبير. بل يجادل الب ...
+AFTER  FR: yrk'z maw9e3 haza el osbo3 3la nza3 nagorno karabakh. w qad estmr el nza3 byn armenia w azrbeyjan 3la hadh el arady el most2lla b7km el amr lwaqe mn tfkak el et7ad el sowyety. w lm t7'6 jhod el twse6a elly btbzlha "mjmw3a mensk", heya mjmw3a mn el dowal el a3'za2 fe mnzma el amn w el ta3awn fe ewrop ...
+AFTER  AR: يركز موقع هذا الأسبوع على نزاع ناغورنو كاراباخ. وقد استمر النزاع بين أرمينيا وأذربيجان على هذه الأراضي المستقلة بحكم الأمر الواقع منذ تفكك الاتحاد السوفيتي. ولم تحقق جهود الوساطة التي تبذلها "مجموعة مينسك"، وهي مجموعة من الدول الأعضاء في منظمة الأمن والتعاون في أوروبا، أي نجاح كبير. بل يجادل البعض ب ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 240  line 0]
+BEFORE FR: El-fiber el-dwa2y howa no3 men el-alyaaf elly betwasel mawjat el-dwa2 wel-esharat el-dwa2ya el-mokhtalafa. Fe 3asr el-ma3lomat elly e7na 3ayshin feeh delwa2ty, fe kemya kbeera men el-ma3lomat wel-bayanaat elly me7taga tet3amal me3aha wetet3alaj fe el-anshita el-eqtesadya wel-bahth el-3elmy, wel-fibe ...
+BEFORE AR: الفيبر الضوئي هو نوع من الألياف اللي بتوصل موجات الضوء والإشارات الضوئية المختلفة. في عصر المعلومات اللي إحنا عايشين فيه دلوقتي، في كمية كبيرة من المعلومات والبيانات اللي محتاجة تتعامل معاها وتتعالج في الأنشطة الاقتصادية والبحث العلمي، والفيبر الضوئي هو أفضل أداة لنقل المعلومات. ده نوع من الألياف مص ...
+AFTER  FR: El-fiber el-dwa2y howa no3 men el-alyaaf elly betwasel mawjat el-dwa2 wel-esharat el-dwa2ya el-mokhtalafa. Fe 3asr el-ma3lomat elly e7na 3ayshin feeh delwa2ty, fe kemya kbeera men el-ma3lomat wel-bayanaat elly me7taga tet3amal me3aha wetet3alaj fe el-anshita el-eqtesadya wel-bahth el-3elmy, wel-fibe ...
+AFTER  AR: الفيبر الضوئي هو نوع من الألياف اللي بتوصل موجات الضوء والإشارات الضوئية المختلفة. في عصر المعلومات اللي إحنا عايشين فيه دلوقتي، في كمية كبيرة من المعلومات والبيانات اللي محتاجة تتعامل معاها وتتعالج في الأنشطة الاقتصادية والبحث العلمي، والفيبر الضوئي هو أفضل أداة لنقل المعلومات. ده نوع من الألياف مص ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 240  line 8]
+BEFORE FR: Fiber men no3 el-khotwa (SI): fe mnte2at el-leb wel-ghilaf, taweze3 ma3amel el-enksar beykoon motasawy, n1 w n2 3ala el-twaly, wel-taghyeer fe ma3amel el-enksar beykoon 3ala shakel khotwa 3and el-7ad el-faseel beyn el-leb wel-ghilaf. (n2<n1). 3ard el-nataa2 el-tarddy beykoon dayye2, w munasib lel-et ...
+BEFORE AR: فيبر من نوع الخطوة (SI): في مناطق اللب والغلاف، توزيع معامل الانكسار بيكون متساوي، n1 و n2 على التوالي، والتغير في معامل الانكسار بيكون على شكل خطوة عند الحد الفاصل بين اللب والغلاف. (n2<n1). عرض النطاق الترددي بيكون ضيق، ومناسب للاتصالات قصيرة المدى ذات السعة الصغيرة.
+AFTER  FR: Fiber men no3 el-khotwa fe mnte2at el-leb wel-ghilaf, taweze3 ma3amel el-enksar beykoon motasawy, w 3ala el-twaly, wel-taghyeer fe ma3amel el-enksar beykoon 3ala shakel khotwa 3and el-7ad el-faseel beyn el-leb wel-ghilaf. 3ard el-nataa2 el-tarddy beykoon dayye2, w munasib lel-etessalat 9'eyret el-ma ...
+AFTER  AR: فيبر من نوع الخطوة في مناطق اللب والغلاف، توزيع معامل الانكسار بيكون متساوي، و على التوالي، والتغير في معامل الانكسار بيكون على شكل خطوة عند الحد الفاصل بين اللب والغلاف. عرض النطاق الترددي بيكون ضيق، ومناسب للاتصالات قصيرة المدى ذات السعة الصغيرة.
+NOTE: 4 copied word(s) removed
+
+[train  doc 240  line 9]
+BEFORE FR: Fiber men no3 el-tadrad (GI): ma3amel el-enksar fe markez el-fiber beykoon el-akbar (n1), laken bey2al bel-tadrad ma3a zeyada el-etegah el-sha3a3y, le7ad el-7ad el-faseel beyn el-leb wel-ghilaf, w beyb2a 3ala ma3amel el-enksar n2. 3ard el-nataa2 el-tarddy beykoon wase3, w munasib lel-etessalat 3ala  ...
+BEFORE AR: فيبر من نوع التدرج (GI): معامل الانكسار في مركز الفيبر بيكون الأكبر (n1)، لكن بيقل بالتدريج مع زيادة الاتجاه الشعاعي، لحد الحد الفاصل بين اللب والغلاف، وبيبقى على معامل الانكسار n2. عرض النطاق الترددي بيكون واسع، ومناسب للاتصالات على مسافات متوسطة.
+AFTER  FR: Fiber men no3 el-tadrad ma3amel el-enksar fe markez el-fiber beykoon el-akbar laken bey2al bel-tadrad ma3a zeyada el-etegah el-sha3a3y, le7ad el-7ad el-faseel beyn el-leb wel-ghilaf, w beyb2a 3ala ma3amel el-enksar 3ard el-nataa2 el-tarddy beykoon wase3, w munasib lel-etessalat 3ala masafat motawase ...
+AFTER  AR: فيبر من نوع التدرج معامل الانكسار في مركز الفيبر بيكون الأكبر لكن بيقل بالتدريج مع زيادة الاتجاه الشعاعي، لحد الحد الفاصل بين اللب والغلاف، وبيبقى على معامل الانكسار عرض النطاق الترددي بيكون واسع، ومناسب للاتصالات على مسافات متوسطة.
+NOTE: 3 copied word(s) removed
+
+[train  doc 240  line 11]
+BEFORE FR: Fiber mot3added el-anma6 (MMF): dah fiber bey2der yentakel anma6 mot3addeda men el-dwa2. bs el-tasheet beyn el-anma6 beykoon kbeer, w dah bey7add men taredd ersal el-esharat el-raqamya, w beyb2a aswa2 ma3a zeyada el-masafa, feb2a aham fe magal el-etessalat 9'eyret el-mada.
+BEFORE AR: فيبر متعدد الأنماط (MMF): ده فيبر بيقدر ينقل أنماط متعددة من الضوء. بس التشتت بين الأنماط بيكون كبير، وده بيحد من تردد إرسال الإشارات الرقمية، وبيبقى أسوأ مع زيادة المسافة، فبيكون أهم في مجال الاتصالات قصيرة المدى.
+AFTER  FR: Fiber mot3added el-anma6 dah fiber bey2der yentakel anma6 mot3addeda men el-dwa2. bs el-tasheet beyn el-anma6 beykoon kbeer, w dah bey7add men taredd ersal el-esharat el-raqamya, w beyb2a aswa2 ma3a zeyada el-masafa, feb2a aham fe magal el-etessalat 9'eyret el-mada.
+AFTER  AR: فيبر متعدد الأنماط ده فيبر بيقدر ينقل أنماط متعددة من الضوء. بس التشتت بين الأنماط بيكون كبير، وده بيحد من تردد إرسال الإشارات الرقمية، وبيبقى أسوأ مع زيادة المسافة، فبيكون أهم في مجال الاتصالات قصيرة المدى.
+NOTE: 1 copied word(s) removed
+
+[train  doc 240  line 12]
+BEFORE FR: Fiber 7adey el-namat (SMF): dah fiber bey2der yentakel namat wa7ed bas men el-dwa2, f el-tasheet beyn el-anma6 beykoon soghayar gedan. 7alyan dah el-no3 el-akthar estekhdaman fe el-telefzeeon el-kably wel-etessalat el-dwa2ya.
+BEFORE AR: فيبر أحادي النمط (SMF): ده فيبر بيقدر ينقل نمط واحد بس من الضوء، فالتشتت بين الأنماط بيكون صغير جداً. حالياً ده النوع الأكثر استخداماً في التليفزيون الكابلي والاتصالات الضوئية.
+AFTER  FR: Fiber 7adey el-namat dah fiber bey2der yentakel namat wa7ed bas men el-dwa2, f el-tasheet beyn el-anma6 beykoon soghayar gedan. 7alyan dah el-no3 el-akthar estekhdaman fe el-telefzeeon el-kably wel-etessalat el-dwa2ya.
+AFTER  AR: فيبر أحادي النمط ده فيبر بيقدر ينقل نمط واحد بس من الضوء، فالتشتت بين الأنماط بيكون صغير جداً. حالياً ده النوع الأكثر استخداماً في التليفزيون الكابلي والاتصالات الضوئية.
+NOTE: 1 copied word(s) removed
+
+[train  doc 242  line 3]
+BEFORE FR: Monagashet elfasl: etnagashu felly bet3aref fel bdaya elketab 3an Sam w sharekto. A3molu jadwal KWL lesam, aktibu feh elly te3rafoh 3anho welly 3ayzeen te3rafoh 3anho. Gad eh 3aylet Sam mohema? Ezay 3aylto momken te2asar 3ala seloko kashkhas balegh?
+BEFORE AR: مناقشة الفصل: اتناقشوا في اللي بيتعرف في بداية الكتاب عن سام و شركته. اعملوا جدول KWL لسام، اكتبوا فيه اللي تعرفوه عنه واللي عايزين تعرفوه عنه. قد إيه عائلة سام مهمة؟ إزاي عيلته ممكن تأثر على سلوكه كشخص بالغ؟
+AFTER  FR: Monagashet elfasl: etnagashu felly bet3aref fel bdaya elketab 3an Sam w sharekto. A3molu jadwal lesam, aktibu feh elly te3rafoh 3anho welly 3ayzeen te3rafoh 3anho. Gad eh 3aylet Sam mohema? Ezay 3aylto momken te2asar 3ala seloko kashkhas balegh?
+AFTER  AR: مناقشة الفصل: اتناقشوا في اللي بيتعرف في بداية الكتاب عن سام و شركته. اعملوا جدول لسام، اكتبوا فيه اللي تعرفوه عنه واللي عايزين تعرفوه عنه. قد إيه عائلة سام مهمة؟ إزاي عيلته ممكن تأثر على سلوكه كشخص بالغ؟
+NOTE: 1 copied word(s) removed
+
+[train  doc 244  line 17]
+BEFORE FR: eldwr elgded lelcozack fta7 "3lba dydan", zy ma ketb valery dzoetsyf, m7allel fe mosasa jemstawn. dah l2n ba3d elcozack bed2o ytalbo be2kthr mn elslta w elard mn mosco "3shan y2dmo 3mleya e3ada wladet elcozack", zy ma ketb dzoetsyf fe magalet m7alll mo2sesat mo3'h el2sya elwsta w elqawqaz (CACI).
+BEFORE AR: الدور الجديد للقوزاق فتح "علبة ديدان"، زي ما كتب فاليري دزوتسيف، محلل في مؤسسة جيمستاون. ده لأن بعض القوزاق بدأوا يطالبوا بمزيد من السلطة والأراضي من موسكو "عشان يدعموا عملية إعادة ولادة القوزاق"، زي ما كتب دزوتسيف في مجلة محلل معهد آسيا الوسطى والقوقاز (CACI).
+AFTER  FR: eldwr elgded lelcozack fta7 "3lba dydan", zy ma ketb valery dzoetsyf, m7allel fe mosasa jemstawn. dah l2n ba3d elcozack bed2o ytalbo be2kthr mn elslta w elard mn mosco "3shan y2dmo 3mleya e3ada wladet elcozack", zy ma ketb dzoetsyf fe magalet m7alll mo2sesat mo3'h el2sya elwsta w elqawqaz
+AFTER  AR: الدور الجديد للقوزاق فتح "علبة ديدان"، زي ما كتب فاليري دزوتسيف، محلل في مؤسسة جيمستاون. ده لأن بعض القوزاق بدأوا يطالبوا بمزيد من السلطة والأراضي من موسكو "عشان يدعموا عملية إعادة ولادة القوزاق"، زي ما كتب دزوتسيف في مجلة محلل معهد آسيا الوسطى والقوقاز
+NOTE: 1 copied word(s) removed
+
+[train  doc 255  line 0]
+BEFORE FR: |el-starlenj el-madani Aplonis metallica
+BEFORE AR: |الستارلينج المعدني Aplonis metallica
+AFTER  FR: |el-starlenj el-madani
+AFTER  AR: |الستارلينج المعدني
+NOTE: 2 copied word(s) removed
+
+[train  doc 256  line 1]
+BEFORE FR: etsamm el ba7'th dah 3ashan n2eem iza kan nizam el tagleef el mostakhdama 7'aleefa fe sena3'a el la7'om betsebb ay taghyirat fel el 2'adra 3ala ta3teel el eshrekya el qolonya O157:H7 ba3d ta3'reed el la7'm el mafroom lel esh3'a3, we eh ta'theer el mawadeeh dee 3ala gawda el montag. 7'aleefa ma3roof  ...
+BEFORE AR: اتصمم البحث ده عشان نقيم اذا كان نظم التغليف المستخدمة حالياً في صناعة اللحوم بتسبب أي تغييرات في القدرة على تعطيل الإشريكية القولونية O157:H7 بعد تعريض اللحم المفروم للإشعاع، وايه تأثير المواد دي على جودة المنتج. حالياً معروف ان تفاعل التغليف مع الأكسجين ممكن يسبب تكوين جذور حرة ورايش/نكهات في اللح ...
+AFTER  FR: etsamm el ba7'th dah 3ashan n2eem iza kan nizam el tagleef el mostakhdama 7'aleefa fe sena3'a el la7'om betsebb ay taghyirat fel el 2'adra 3ala ta3teel el eshrekya el qolonya ba3d ta3'reed el la7'm el mafroom lel esh3'a3, we eh ta'theer el mawadeeh dee 3ala gawda el montag. 7'aleefa ma3roof en tafe3 ...
+AFTER  AR: اتصمم البحث ده عشان نقيم اذا كان نظم التغليف المستخدمة حالياً في صناعة اللحوم بتسبب أي تغييرات في القدرة على تعطيل الإشريكية القولونية بعد تعريض اللحم المفروم للإشعاع، وايه تأثير المواد دي على جودة المنتج. حالياً معروف ان تفاعل التغليف مع الأكسجين ممكن يسبب تكوين جذور حرة ورايش/نكهات في اللحم المفرو ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 256  line 2]
+BEFORE FR: tem t7'adeen el la7'm el mafroom bel eshrekya el qolonya O157:H7, we teshkeelo 3ala heya2a a2ras we tem tagleefoh fe wa7ed men talata nizam tagleef motawfera tjarreban 1) nylon/poly ethylene 2) tagleef saran aw 3) saran/polyester/poly ethylene. el akees dee betemthel nefazeya motaghayera lal ra6oba  ...
+BEFORE AR: تم تحضين اللحم المفروم بالإشريكية القولونية O157:H7، وتشكيله على هيئة أقراص وتم تغليفه في واحد من تلاتة نظم تغليف متوفرة تجارياً 1) نايلون/بولي إيثيلين 2) تغليف ساران أو 3) ساران/بوليستر/بولي إيثيلين. الأكياس دي بتمثل نفاذية متغيرة للرطوبة والأكسجين. تم ختم الأكياس في الهواء أو تحت التفريغ. بعد كدة  ...
+AFTER  FR: tem t7'adeen el la7'm el mafroom bel eshrekya el qolonya we teshkeelo 3ala heya2a a2ras we tem tagleefoh fe wa7ed men talata nizam tagleef motawfera tjarreban 1) nylon/poly ethylene 2) tagleef saran aw 3) saran/polyester/poly ethylene. el akees dee betemthel nefazeya motaghayera lal ra6oba we el oxe ...
+AFTER  AR: تم تحضين اللحم المفروم بالإشريكية القولونية وتشكيله على هيئة أقراص وتم تغليفه في واحد من تلاتة نظم تغليف متوفرة تجارياً 1) نايلون/بولي إيثيلين 2) تغليف ساران أو 3) ساران/بوليستر/بولي إيثيلين. الأكياس دي بتمثل نفاذية متغيرة للرطوبة والأكسجين. تم ختم الأكياس في الهواء أو تحت التفريغ. بعد كدة تم تعريض  ...
+NOTE: 2 copied word(s) removed
+
+[train  doc 256  line 3]
+BEFORE FR: mafesh ta'theer le mawade el tagleef aw el glaf el jawwy 3ala 2e2am D10, we heya 2e2am betemthel kamya gor3a el esh3'a3 el matloba le ta3teel mostawaat mo7adada men el eshrekya el qolonya O157:H7, bighad el 2enshad 3an no3 masdar el esh3'a3 el mostakhdam. el a2ras el magmada e7tajet le mostawaat a3l ...
+BEFORE AR: مفيش تأثير لمواد التغليف أو الغلاف الجوي على قيم D10، وهي قيم بتمثل كمية جرعة الإشعاع المطلوبة لتعطيل مستويات معينة من الإشريكية القولونية O157:H7، بغض النظر عن نوع مصدر الإشعاع المستخدم. الأقراص المجمدة احتاجت لمستويات أعلى من الإشعاع (D10) لتعطيل الإشريكية القولونية O157:H7 عن الأقراص الطازجة.
+AFTER  FR: mafesh ta'theer le mawade el tagleef aw el glaf el jawwy 3ala 2e2am we heya 2e2am betemthel kamya gor3a el esh3'a3 el matloba le ta3teel mostawaat mo7adada men el eshrekya el qolonya bighad el 2enshad 3an no3 masdar el esh3'a3 el mostakhdam. el a2ras el magmada e7tajet le mostawaat a3la men el esh3' ...
+AFTER  AR: مفيش تأثير لمواد التغليف أو الغلاف الجوي على قيم وهي قيم بتمثل كمية جرعة الإشعاع المطلوبة لتعطيل مستويات معينة من الإشريكية القولونية بغض النظر عن نوع مصدر الإشعاع المستخدم. الأقراص المجمدة احتاجت لمستويات أعلى من الإشعاع لتعطيل الإشريكية القولونية عن الأقراص الطازجة.
+NOTE: 4 copied word(s) removed
+
+[train  doc 256  line 4]
+BEFORE FR: etla7'az kaman fe el derasa dee, en wodo el oxegen 3'eb dor ra2eesi fe ta3teel el eshrekya el qolonya O157:H7 we dah kan sa7ee7 be shakl khas fe mostawaat el gor3a el monkhafada. tem el 2esal 3ala ta'theer wa7ed mohim fe el taqyeemat el 7'asasy bein a2ras el la7'm el mafroom el tazege we el mot3'arr ...
+BEFORE AR: اتلاحظ كمان في الدراسة دي، ان وجود الأكسجين لعب دور رئيسي في تعطيل الإشريكية القولونية O157:H7 وده كان صحيح بشكل خاص في مستويات الجرعات المنخفضة. تم العثور على تأثير واحد مهم في التقييمات الحسية بين أقراص اللحم المفروم الطازجة والمعرضة للإشعاع، وكان ده نكهة لحم/مرق مطبوخ أقوى في الأقراص الطازجة.
+AFTER  FR: etla7'az kaman fe el derasa dee, en wodo el oxegen 3'eb dor ra2eesi fe ta3teel el eshrekya el qolonya we dah kan sa7ee7 be shakl khas fe mostawaat el gor3a el monkhafada. tem el 2esal 3ala ta'theer wa7ed mohim fe el taqyeemat el 7'asasy bein a2ras el la7'm el mafroom el tazege we el mot3'arreda lel  ...
+AFTER  AR: اتلاحظ كمان في الدراسة دي، ان وجود الأكسجين لعب دور رئيسي في تعطيل الإشريكية القولونية وده كان صحيح بشكل خاص في مستويات الجرعات المنخفضة. تم العثور على تأثير واحد مهم في التقييمات الحسية بين أقراص اللحم المفروم الطازجة والمعرضة للإشعاع، وكان ده نكهة لحم/مرق مطبوخ أقوى في الأقراص الطازجة.
+NOTE: 1 copied word(s) removed
+
+[train  doc 259  line 2]
+BEFORE FR: elmotawaqa3 men eltlaab enhom yekoon m3ahom nazarat aman ma3tmeda mn CSA w koshkol rasem lldawra di. eltlaab mas2oleen 3n shera2 el mawad lmashro3 shaghafhom lw ehteajoo.
+BEFORE AR: المتوقع من الطلبة انهم يكون معاهم نظارات أمان معتمدة من CSA وكشكول رسم للدورة دي. الطلبة مسؤولين عن شراء المواد لمشروع شغفهم لو احتاجوا.
+AFTER  FR: elmotawaqa3 men eltlaab enhom yekoon m3ahom nazarat aman ma3tmeda mn w koshkol rasem lldawra di. eltlaab mas2oleen 3n shera2 el mawad lmashro3 shaghafhom lw ehteajoo.
+AFTER  AR: المتوقع من الطلبة انهم يكون معاهم نظارات أمان معتمدة من وكشكول رسم للدورة دي. الطلبة مسؤولين عن شراء المواد لمشروع شغفهم لو احتاجوا.
+NOTE: 1 copied word(s) removed
+
+[train  doc 262  line 3]
+BEFORE FR: - Sohoola el wesool - el masader w el wagabat motah'a fe ay wa2t w ay makan w men ay gezaz. El talaba elly 3'aybeen mesh hayde3'oo ketir, la2n el mawad motah'a online. Law 3ayza a3'amel mona2asha digital (zy 3ala mawke3 TodaysMeet), el talaba momken tesharek 7ata men el beet!
+BEFORE AR: - سهولة الوصول - المصادر والواجبات متاحة في أي وقت وأي مكان ومن أي جهاز. الطلبة اللي غايبين مش هيضيعوا كتير، لأن المواد متاحة أونلاين. لو عايزة أعمل مناقشة ديجيتال (زي على موقع TodaysMeet)، الطلبة ممكن تشارك حتى من البيت!
+AFTER  FR: - Sohoola el wesool - el masader w el wagabat motah'a fe ay wa2t w ay makan w men ay gezaz. El talaba elly 3'aybeen mesh hayde3'oo ketir, la2n el mawad motah'a online. Law 3ayza a3'amel mona2asha digital (zy 3ala mawke3 el talaba momken tesharek 7ata men el beet!
+AFTER  AR: - سهولة الوصول - المصادر والواجبات متاحة في أي وقت وأي مكان ومن أي جهاز. الطلبة اللي غايبين مش هيضيعوا كتير، لأن المواد متاحة أونلاين. لو عايزة أعمل مناقشة ديجيتال (زي على موقع الطلبة ممكن تشارك حتى من البيت!
+NOTE: 1 copied word(s) removed
+
+[train  doc 262  line 10]
+BEFORE FR: - Shafafeya w mowath'a - el kel - el modares w el talaba w awleyaa el 2omor - 3ala 3elm be kel 7aga! Awleyaa el 2omor momken yshof'oo deragat el talaba online (3abr bawaba PowerSchool le awleyaa el 2omor), w kaman el wagabat nafs'ha (3abr tesleem el taleb 3ala Google Classroom). Kel elly me7tageenoh ...
+BEFORE AR: - شفافية وموثقة - الكل - المدرس والطلبة وأولياء الأمور - على علم بكل حاجة! أولياء الأمور ممكن يشوفوا درجات الطلبة أونلاين (عبر بوابة PowerSchool لأولياء الأمور)، وكمان الواجبات نفسها (عبر تسجيل دخول الطالب على جوجل كلاس روم). كل اللي محتاجينه عشان يكملوا الواجب موجود (مستندات، فيديوهات، تعليقات المد ...
+AFTER  FR: - Shafafeya w mowath'a - el kel - el modares w el talaba w awleyaa el 2omor - 3ala 3elm be kel 7aga! Awleyaa el 2omor momken yshof'oo deragat el talaba online (3abr bawaba le awleyaa el 2omor), w kaman el wagabat nafs'ha (3abr tesleem el taleb 3ala Google Classroom). Kel elly me7tageenoh 3ashan yekm ...
+AFTER  AR: - شفافية وموثقة - الكل - المدرس والطلبة وأولياء الأمور - على علم بكل حاجة! أولياء الأمور ممكن يشوفوا درجات الطلبة أونلاين (عبر بوابة لأولياء الأمور)، وكمان الواجبات نفسها (عبر تسجيل دخول الطالب على جوجل كلاس روم). كل اللي محتاجينه عشان يكملوا الواجب موجود (مستندات، فيديوهات، تعليقات المدرس، أدوات ال ...
+NOTE: 1 copied word(s) removed
+
+[train  doc 266  line 10]
+BEFORE FR: CSC2007 bram'6et el'3'6ab
+BEFORE AR: CSC2007 برمجة الألعاب
+AFTER  FR: bram'6et el'3'6ab
+AFTER  AR: برمجة الألعاب
+NOTE: 1 copied word(s) removed
+
+[train  doc 267  line 2]
+BEFORE FR: grnan, zgaga plasteek kbeera, m3'rafa aw m3l2a kbeera, trba zara3 (e7na est5dmna trba Miracle-Gro Organic Choice Potting Mix, mawgooda 3la mawke3 lowes.com), zgaga razaz malyana maya, bzour, 7asah, laz2, sada2a aw 2afel llzgaga
+BEFORE AR: جرنان، زجاجة بلاستيك كبيرة، مغرفة أو معلقة كبيرة، تربة زرع (احنا استخدمنا تربة Miracle-Gro Organic Choice Potting Mix، موجودة على موقع lowes.com)، زجاجة رذاذ مليانة مية، بذور، حصى، لزق، سدادة أو قفل للزجاجة
+AFTER  FR: grnan, zgaga plasteek kbeera, m3'rafa aw m3l2a kbeera, trba zara3 (e7na est5dmna trba mawgooda 3la mawke3 zgaga razaz malyana maya, bzour, 7asah, laz2, sada2a aw 2afel llzgaga
+AFTER  AR: جرنان، زجاجة بلاستيك كبيرة، مغرفة أو معلقة كبيرة، تربة زرع (احنا استخدمنا تربة موجودة على موقع زجاجة رذاذ مليانة مية، بذور، حصى، لزق، سدادة أو قفل للزجاجة
 NOTE: 6 copied word(s) removed
 
-[val  doc 40  line 3]
-BEFORE FR: - Da3 fi 3eybak en hagm DoS aw DDoS ghaleban loh kteer mn elda7aya fe kel elanzema elmkhtara2a ghyr elmadraka w elshabka elmostahdafa elly bet3ani mn tdhhor shadeed fel5edmat. momken tla7ez en khadem elshabka bey7'tagey el7ad eladna men 3ard elnata2 eltare2 lelshabka lel3amal, elly ghaleban betet3at ...
-BEFORE AR: ضع في اعتبارك أن هجوم DoS أو DDoS غالبًا ما يكون له العديد من الضحايا في كل من الأنظمة المخترقة غير المدركة والشبكة المستهدفة التي تعاني من تدهور شديد في الخدمات. من المهم ملاحظة أن خادم الشبكة يتطلب الحد الأدنى من عرض النطاق الترددي للشبكة للعمل، والذي غالبًا ما يتم تعطيله وحرمانه أثناء نشاط DoS أو ...
-AFTER  FR: - Da3 fi 3eybak en hagm aw ghaleban loh kteer mn elda7aya fe kel elanzema elmkhtara2a ghyr elmadraka w elshabka elmostahdafa elly bet3ani mn tdhhor shadeed fel5edmat. momken tla7ez en khadem elshabka bey7'tagey el7ad eladna men 3ard elnata2 eltare2 lelshabka lel3amal, elly ghaleban betet3atel w bete ...
-AFTER  AR: ضع في اعتبارك أن هجوم أو غالبًا ما يكون له العديد من الضحايا في كل من الأنظمة المخترقة غير المدركة والشبكة المستهدفة التي تعاني من تدهور شديد في الخدمات. من المهم ملاحظة أن خادم الشبكة يتطلب الحد الأدنى من عرض النطاق الترددي للشبكة للعمل، والذي غالبًا ما يتم تعطيله وحرمانه أثناء نشاط أو 2013).
-NOTE: 5 copied word(s) removed
-
-[val  doc 40  line 4]
-BEFORE FR: - Eltaare5 byewas2 awel hagm 3ala gherar el7erman men el5edma elly nemooh waled 3omro 15 sana beyet3araf be esm "Mafia Boy". fe 7'am 2000, nem elshab elkanadee selet hagmat el7erman men el5edma tjeh Amazon.com w eBay.com. hagmato tsebbt fe nesba kbeera ...
-BEFORE AR: توثق التاريخ أول هجوم على غرار الحرمان من الخدمة الذي نفذه صبي يبلغ من العمر 15 عامًا يُعرف باسم "مافيا بوي". في 7 فبراير 2000، نفذ الشاب الكندي سلسلة من هجمات الحرمان من الخدمة تجاه Amazon.com وeBay.com. تسببت هجماته في نسبة كبيرة ...
-AFTER  FR: - Eltaare5 byewas2 awel hagm 3ala gherar el7erman men el5edma elly nemooh waled 3omro 15 sana beyet3araf be esm "Mafia Boy". fe 7'am 2000, nem elshab elkanadee selet hagmat el7erman men el5edma tjeh w eBay.com. hagmato tsebbt fe nesba kbeera ...
-AFTER  AR: توثق التاريخ أول هجوم على غرار الحرمان من الخدمة الذي نفذه صبي يبلغ من العمر 15 عامًا يُعرف باسم "مافيا بوي". في 7 فبراير 2000، نفذ الشاب الكندي سلسلة من هجمات الحرمان من الخدمة تجاه وeBay.com. تسببت هجماته في نسبة كبيرة ...
+[train  doc 267  line 6]
+BEFORE FR: no2shor fe 3dd shahr yolyoo 2009 mn magalet Parents.
+BEFORE AR: نُشر في عدد شهر يوليو 2009 من مجلة Parents.
+AFTER  FR: no2shor fe 3dd shahr yolyoo 2009 mn magalet
+AFTER  AR: نُشر في عدد شهر يوليو 2009 من مجلة
 NOTE: 1 copied word(s) removed
 
-[val  doc 40  line 6]
-BEFORE FR: ... MUC (2013) wahdat derasat el7ala elttaf3elya 4. elrased w eltad7ee2 w elkeshaf 3an el2ekhtra2 w men3 el2ekhtra2 w test el2ekhtra2 CSEC 640.
-BEFORE AR: ... MUC (2013) وحدة دراسة الحالة التفاعلية 4. الرصد والتدقيق والكشف عن الاختراق ومنع الاختراق واختبار الاختراق CSEC 640.
-AFTER  FR: ... (2013) wahdat derasat el7ala elttaf3elya 4. elrased w eltad7ee2 w elkeshaf 3an el2ekhtra2 w men3 el2ekhtra2 w test el2ekhtra2 640.
-AFTER  AR: ... (2013) وحدة دراسة الحالة التفاعلية 4. الرصد والتدقيق والكشف عن الاختراق ومنع الاختراق واختبار الاختراق 640.
+[train  doc 269  line 3]
+BEFORE FR: kan fee 5elafat 3al elmostawteenat we 2alg Eesrael men meel mahsoos moayad lels3odya fee syasa elwelaayat elmet7eda, elly kan wa5'6 menno gayza men elasle7a elly etwaredet les3odya (bema fee dah ta7senat F-15 we6a2at nezam el2andhar welta7'6em elmobtel gawyan [AWACS]).
+BEFORE AR: كان في خلافات على المستوطنات وقلق إسرائيل من ميل محسوس مؤيد للسعودية في سياسة الولايات المتحدة، اللي كان واضح جزئيًا من الأسلحة اللي تم توريدها للسعودية (بما في ذلك تحسينات F-15 وطائرات نظام الإنذار والتحكم المحمول جواً [أواكس]).
+AFTER  FR: kan fee 5elafat 3al elmostawteenat we 2alg Eesrael men meel mahsoos moayad lels3odya fee syasa elwelaayat elmet7eda, elly kan wa5'6 menno gayza men elasle7a elly etwaredet les3odya (bema fee dah ta7senat we6a2at nezam el2andhar welta7'6em elmobtel gawyan [AWACS]).
+AFTER  AR: كان في خلافات على المستوطنات وقلق إسرائيل من ميل محسوس مؤيد للسعودية في سياسة الولايات المتحدة، اللي كان واضح جزئيًا من الأسلحة اللي تم توريدها للسعودية (بما في ذلك تحسينات وطائرات نظام الإنذار والتحكم المحمول جواً [أواكس]).
+NOTE: 1 copied word(s) removed
+
+[train  doc 275  line 9]
+BEFORE FR: Elsayaden elly la2aw th3'aben bor2eya kanw matlabeen 7'sb 2aw2'at eltahady enhom y7'addo makanohom be 2ejhaz GPS w yesawro elth3'aben. (A6'ol th3'aban kan 14 feet w 3 2nsh, w kseb sa7'yoh ja2'za 1000 dollar). Elth3'aben elly etmaskt sa3'det mazoty w 3olama2 el7'aya elbar2eya eltanyen enohom ya3'rafw ...
+BEFORE AR: الصيادين اللي لقوا ثعابين بورمية كانوا مطالبين حسب قواعد التحدي إنهم يحددوا مكانهم بجهاز GPS ويصوروا الثعابين. (أطول ثعبان كان 14 قدم و3 إنش، وكسب صياده جائزة 1000 دولار). الثعابين اللي اتمسكت ساعدت مازوتي وعلماء الحياة البرية التانيين إنهم يعرفوا أكتر عن بيئة الثعابين البورمية وحركتها جوه المستنقعا ...
+AFTER  FR: Elsayaden elly la2aw th3'aben bor2eya kanw matlabeen 7'sb 2aw2'at eltahady enhom y7'addo makanohom be 2ejhaz w yesawro elth3'aben. (A6'ol th3'aban kan 14 feet w 3 2nsh, w kseb sa7'yoh ja2'za 1000 dollar). Elth3'aben elly etmaskt sa3'det mazoty w 3olama2 el7'aya elbar2eya eltanyen enohom ya3'rafw akt ...
+AFTER  AR: الصيادين اللي لقوا ثعابين بورمية كانوا مطالبين حسب قواعد التحدي إنهم يحددوا مكانهم بجهاز ويصوروا الثعابين. (أطول ثعبان كان 14 قدم و3 إنش، وكسب صياده جائزة 1000 دولار). الثعابين اللي اتمسكت ساعدت مازوتي وعلماء الحياة البرية التانيين إنهم يعرفوا أكتر عن بيئة الثعابين البورمية وحركتها جوه المستنقعات.
+NOTE: 1 copied word(s) removed
+
+[train  doc 278  line 3]
+BEFORE FR: byanat 3an khasa2es elnabateyat elbritanyya wel2eerlandeya. (malf mo6ghat 1455 kilobait) etmagmet we entashart hadhih elbyanat fe 2004, wet7adathat akher mara fe november 2008. elt7meel beyshmel malf excel lelkhasa2es, we malf PDF beywa7'7 elkhalfeya weltesmyat. la7'etha: 2ens7a PDF heya elketab zy  ...
+BEFORE AR: بيانات عن خصائص النباتات البريطانية والأيرلندية. (ملف مضغوط 1455 كيلوبايت) تم تجميع ونشر هذه البيانات في 2004، وتم تحديثها آخر مرة في نوفمبر 2008. التحميل بيشمل ملف إكسيل للخصائص، وملف PDF بيوضح الخلفية والتسميات. ملاحظة: إن نسخة PDF هي الكتيب زي ما اتنشر، بينما ملف إكسيل بيشمل التصحيحات اللاحقة. ال ...
+AFTER  FR: byanat 3an khasa2es elnabateyat elbritanyya wel2eerlandeya. (malf mo6ghat 1455 kilobait) etmagmet we entashart hadhih elbyanat fe 2004, wet7adathat akher mara fe november 2008. elt7meel beyshmel malf excel lelkhasa2es, we malf beywa7'7 elkhalfeya weltesmyat. la7'etha: 2ens7a heya elketab zy matnshar ...
+AFTER  AR: بيانات عن خصائص النباتات البريطانية والأيرلندية. (ملف مضغوط 1455 كيلوبايت) تم تجميع ونشر هذه البيانات في 2004، وتم تحديثها آخر مرة في نوفمبر 2008. التحميل بيشمل ملف إكسيل للخصائص، وملف بيوضح الخلفية والتسميات. ملاحظة: إن نسخة هي الكتيب زي ما اتنشر، بينما ملف إكسيل بيشمل التصحيحات اللاحقة. النسخة الم ...
 NOTE: 2 copied word(s) removed
 
-[val  doc 40  line 7]
-BEFORE FR: US-CERT (2013) nase7ya amneya (ST04-015) fahm hagmat el7erman men el5edma. etrja3 men http://www.us-cert.gov/ncas/tips/ST04-015
-BEFORE AR: US-CERT (2013) نصيحة أمنية (ST04-015) فهم هجمات الحرمان من الخدمة. تم الاسترجاع من http://www.us-cert.gov/ncas/tips/ST04-015
-AFTER  FR: (2013) nase7ya amneya fahm hagmat el7erman men el5edma. etrja3 men
-AFTER  AR: (2013) نصيحة أمنية فهم هجمات الحرمان من الخدمة. تم الاسترجاع من
-NOTE: 3 copied word(s) removed
-
-[val  doc 40  line 8]
-BEFORE FR: Zade A, Patil S & Salunke D (2011) taqneya gededa lelakeshaf w elmn3 hagmat el7erman men el5edma elmwaz3a. eltaqdem fe 3oloum w taqneya elkompyooter. ISSN 0973-6107 elgoulm 4 el3adad 2 (2011) s. 221-225. etrja3 men http://www.ripublication.com/acst.htm
-BEFORE AR: Zade A، Patil S & Salunke D (2011) تقنية جديدة لاكتشاف ومنع هجمات الحرمان من الخدمة الموزعة. التقدم في علوم وتكنولوجيا الكمبيوتر. ISSN 0973-6107 المجلد 4 العدد 2 (2011) ص 221-225. تم الاسترجاع من http://www.ripublication.com/acst.htm
-AFTER  FR: & (2011) taqneya gededa lelakeshaf w elmn3 hagmat el7erman men el5edma elmwaz3a. eltaqdem fe 3oloum w taqneya elkompyooter. 0973-6107 elgoulm 4 el3adad 2 (2011) s. 221-225. etrja3 men
-AFTER  AR: & (2011) تقنية جديدة لاكتشاف ومنع هجمات الحرمان من الخدمة الموزعة. التقدم في علوم وتكنولوجيا الكمبيوتر. 0973-6107 المجلد 4 العدد 2 (2011) ص 221-225. تم الاسترجاع من
-NOTE: 8 copied word(s) removed
-
-[val  doc 40  line 9]
-BEFORE FR: Wang X, Chellappan S, Boyer P & Xuan D (2006) 3an f3alya anzeema eltawjeeh el2ameen taht hagmat el7erman men el5edma elmwaz3a elzakeeya. me3amlaat IEEE 3ala elanzema elmotawazeya w elmwaz3a, elgoulm 17, el3adad 7, yoolyo 2006. etrja3 men http://www.computer.org.ezproxy.umuc.edu/csdl/trans/td/2006/07 ...
-BEFORE AR: Wang X، Chellappan S، Boyer P & Xuan D (2006) حول فعالية أنظمة التوجيه الآمنة تحت هجمات الحرمان من الخدمة الموزعة الذكية. معاملات IEEE على الأنظمة المتوازية والموزعة، المجلد 17، العدد 7، يوليو 2006. تم الاسترجاع من http://www.computer.org.ezproxy.umuc.edu/csdl/trans/td/2006/07/l0619.pdf
-AFTER  FR: & (2006) 3an f3alya anzeema eltawjeeh el2ameen taht hagmat el7erman men el5edma elmwaz3a elzakeeya. me3amlaat 3ala elanzema elmotawazeya w elmwaz3a, elgoulm 17, el3adad 7, yoolyo 2006. etrja3 men
-AFTER  AR: & (2006) حول فعالية أنظمة التوجيه الآمنة تحت هجمات الحرمان من الخدمة الموزعة الذكية. معاملات على الأنظمة المتوازية والموزعة، المجلد 17، العدد 7، يوليو 2006. تم الاسترجاع من
-NOTE: 10 copied word(s) removed
-
-[val  doc 52  line 0]
-BEFORE FR: Ya nhar abyad! Ana Wafa, set beet Masreya mn el-sa3eed, w 3andy ehtemamat kteer btshghl baly. Ana mt3aba kways awe akhbar el-be2a w el-mnakh, w khososan en Masr htstadyf mo2tamar el-mnakh el-3alami COP27 el-sana el-gayya.
-BEFORE AR: يا نهار أبيض! أنا وافا، ست بيت مصرية من الصعيد، وعندي اهتمامات كتير بتشغل بالي. أنا متابعة كويس قوي أخبار البيئة والمناخ، وخصوصاً إن مصر هتستضيف مؤتمر المناخ العالمي COP27 السنة الجاية.
-AFTER  FR: Ya nhar abyad! Ana Wafa, set beet Masreya mn el-sa3eed, w 3andy ehtemamat kteer btshghl baly. Ana mt3aba kways awe akhbar el-be2a w el-mnakh, w khososan en Masr htstadyf mo2tamar el-mnakh el-3alami el-sana el-gayya.
-AFTER  AR: يا نهار أبيض! أنا وافا، ست بيت مصرية من الصعيد، وعندي اهتمامات كتير بتشغل بالي. أنا متابعة كويس قوي أخبار البيئة والمناخ، وخصوصاً إن مصر هتستضيف مؤتمر المناخ العالمي السنة الجاية.
+[train  doc 294  line 4]
+BEFORE FR: ns5a XML mn da el nas mt7a llta7mel, m3 el kyd el edafy enak 3'rad 3la persews ay t3dylat bt3melha. persews by2dem esnad lkol el taghyyrat el m2bula, w y5zan el edafat el gdyda fe nzam esdar.
+BEFORE AR: نسخة XML من هذا النص متاحة للتحميل، مع القيد الإضافي بأنك تعرض على بيرسيوس أي تعديلات تقوم بها. بيرسيوس يقدم إسنادًا لجميع التغييرات المقبولة، ويخزن الإضافات الجديدة في نظام إصدار.
+AFTER  FR: ns5a mn da el nas mt7a llta7mel, m3 el kyd el edafy enak 3'rad 3la persews ay t3dylat bt3melha. persews by2dem esnad lkol el taghyyrat el m2bula, w y5zan el edafat el gdyda fe nzam esdar.
+AFTER  AR: نسخة من هذا النص متاحة للتحميل، مع القيد الإضافي بأنك تعرض على بيرسيوس أي تعديلات تقوم بها. بيرسيوس يقدم إسنادًا لجميع التغييرات المقبولة، ويخزن الإضافات الجديدة في نظام إصدار.
 NOTE: 1 copied word(s) removed
 
-[val  doc 52  line 6]
-BEFORE FR: W bsr7a, ana fakhor awe be Masr w ehtemamha bel-be2a w el-mnakh, w rabna ywf2hom fe mo2tamar COP27 w ytla3o be-qrarat tsa3d afreeka w el-3alam kolo. Ana kman h7awl atab3 akhbar el-mo2tamar w ashouf eh elly hy7sal, w rabna ysehl w tb2a Masr mn el-dwal el-rayeda fe 7maya el-be2a.
-BEFORE AR: وبصراحة، أنا فخورة قوي بمصر واهتمامها بالبيئة والمناخ، وربنا يوفقهم في مؤتمر COP27 ويطلعوا بقرارات تساعد أفريقيا والعالم كله. أنا كمان هحاول أتابع أخبار المؤتمر وأشوف إيه اللي هيحصل، وربنا يسهل وتبقى مصر من الدول الرائدة في حماية البيئة.
-AFTER  FR: W bsr7a, ana fakhor awe be Masr w ehtemamha bel-be2a w el-mnakh, w rabna ywf2hom fe mo2tamar w ytla3o be-qrarat tsa3d afreeka w el-3alam kolo. Ana kman h7awl atab3 akhbar el-mo2tamar w ashouf eh elly hy7sal, w rabna ysehl w tb2a Masr mn el-dwal el-rayeda fe 7maya el-be2a.
-AFTER  AR: وبصراحة، أنا فخورة قوي بمصر واهتمامها بالبيئة والمناخ، وربنا يوفقهم في مؤتمر ويطلعوا بقرارات تساعد أفريقيا والعالم كله. أنا كمان هحاول أتابع أخبار المؤتمر وأشوف إيه اللي هيحصل، وربنا يسهل وتبقى مصر من الدول الرائدة في حماية البيئة.
+[train  doc 295  line 3]
+BEFORE FR: - tab w el bunook eltanya zy HSBC wel 3skndreya w el masraf el 3araby el dawly?
+BEFORE AR: - طب والبنوك التانية زي HSBC والإسكندرية والمصرف العربي الدولي؟
+AFTER  FR: - tab w el bunook eltanya zy wel 3skndreya w el masraf el 3araby el dawly?
+AFTER  AR: - طب والبنوك التانية زي والإسكندرية والمصرف العربي الدولي؟
 NOTE: 1 copied word(s) removed
 
-[val  doc 111  line 0]
-BEFORE FR: كتبت: باميلا بيترز | 11 مايو 2023 | مدونة اخبار EEAC
-BEFORE AR: كتبت: باميلا بيترز | 11 مايو 2023 | مدونة أخبار EEAC
-AFTER  FR: كتبت: باميلا بيترز | 11 مايو 2023 | مدونة اخبار
-AFTER  AR: كتبت: باميلا بيترز | 11 مايو 2023 | مدونة أخبار
+[train  doc 295  line 7]
+BEFORE FR: - tab w el bank el ahly el mot7ed w el tjarry el dawly CIB?
+BEFORE AR: - طب والبنك الأهلي المتحد والتجاري الدولي CIB؟
+AFTER  FR: - tab w el bank el ahly el mot7ed w el tjarry el dawly
+AFTER  AR: - طب والبنك الأهلي المتحد والتجاري الدولي
 NOTE: 1 copied word(s) removed
 
-[val  doc 111  line 1]
-BEFORE FR: بصفتي معلمة معتمدة من ناشيونال جيوجرافيك، وعضو في EEAC، واقتصادية بيئية، واستراتيجية استدامة، بقدملكم القصة ورا روايتي المصورة "بطل البيئة" ومقدمة لمعرضي الفوتوغرافي "50 درجة من الأزرق" (لينك 1، لينك 2)، اللي بيحتفل بعظمة جرينلاند.
-BEFORE AR: بصفتي معلمة معتمدة من ناشيونال جيوغرافيك، وعضو في EEAC، واقتصادية بيئية، واستراتيجية استدامة، أقدم لكم القصة وراء روايتي المصورة "بطل البيئة" ومقدمة لمعرضي الفوتوغرافي "50 درجة من الأزرق" (الرابط 1، الرابط 2)، الذي يحتفل بعظمة جرينلاند.
-AFTER  FR: بصفتي معلمة معتمدة من ناشيونال جيوجرافيك، وعضو في واقتصادية بيئية، واستراتيجية استدامة، بقدملكم القصة ورا روايتي المصورة "بطل البيئة" ومقدمة لمعرضي الفوتوغرافي "50 درجة من الأزرق" (لينك 1، لينك 2)، اللي بيحتفل بعظمة جرينلاند.
-AFTER  AR: بصفتي معلمة معتمدة من ناشيونال جيوغرافيك، وعضو في واقتصادية بيئية، واستراتيجية استدامة، أقدم لكم القصة وراء روايتي المصورة "بطل البيئة" ومقدمة لمعرضي الفوتوغرافي "50 درجة من الأزرق" (الرابط 1، الرابط 2)، الذي يحتفل بعظمة جرينلاند.
+[train  doc 300  line 15]
+BEFORE FR: Aman BIOS: el7odoood elgededa le7'maya el2ajhaza eltorfeia
+BEFORE AR: أمان BIOS: الحدود الجديدة لحماية الأجهزة الطرفية
+AFTER  FR: Aman el7odoood elgededa le7'maya el2ajhaza eltorfeia
+AFTER  AR: أمان الحدود الجديدة لحماية الأجهزة الطرفية
 NOTE: 1 copied word(s) removed
 
-[val  doc 139  line 5]
-BEFORE FR: El-sowar: NASA; Sora: NASA/Swift/Stefan Immler (GSFC) w-Erin Grand (UMCP)
-BEFORE AR: الصور: ناسا؛ صورة: ناسا/سويفت/ستيفان إملر (GSFC) وإيرين جراند (UMCP)
-AFTER  FR: El-sowar: NASA; Sora: NASA/Swift/Stefan Immler w-Erin Grand
-AFTER  AR: الصور: ناسا؛ صورة: ناسا/سويفت/ستيفان إملر وإيرين جراند
+[train  doc 300  line 21]
+BEFORE FR: Elta2theer el2ektsady elkoly le barnamj Adobe Sign
+BEFORE AR: التأثير الاقتصادي الكلي لبرنامج Adobe Sign
+AFTER  FR: Elta2theer el2ektsady elkoly le barnamj
+AFTER  AR: التأثير الاقتصادي الكلي لبرنامج
 NOTE: 2 copied word(s) removed
 
-[val  doc 139  line 7]
-BEFORE FR: El-shay2 el-gameel en el-9eset elly ketbatha heya fe el-7aqee2a ghez' men 7'dath 7a2eeqy: enfejar el-supernova SN2007gr, mawt nogm da5em. 2007gr kan supernova men el-naw3 Ic, ya3ny nogm akbar ketla men el-shams, laken fa2ed aktar teb2atoh el-5aregeya me3a el-wa2t be-sabab re7' nogmeyya qaweya. W-ell ...
-BEFORE AR: الشيء الجميل إن القصة اللي كتبتها هي في الحقيقة جزء من حدث حقيقي: انفجار السوبرنوفا SN2007gr، موت نجم ضخم. 2007gr كان سوبرنوفا من النوع Ic، يعني نجم أكبر كتلة من الشمس، لكن فقد معظم طبقاته الخارجية مع الوقت بسبب رياح نجمية قوية. واللي فضل هو النواة، ولما بتخلص الوقود بتنكمش وتنفجر.
-AFTER  FR: El-shay2 el-gameel en el-9eset elly ketbatha heya fe el-7aqee2a ghez' men 7'dath 7a2eeqy: enfejar el-supernova mawt nogm da5em. kan supernova men el-naw3 ya3ny nogm akbar ketla men el-shams, laken fa2ed aktar teb2atoh el-5aregeya me3a el-wa2t be-sabab re7' nogmeyya qaweya. W-elly fadal howa el-nawa, ...
-AFTER  AR: الشيء الجميل إن القصة اللي كتبتها هي في الحقيقة جزء من حدث حقيقي: انفجار السوبرنوفا موت نجم ضخم. كان سوبرنوفا من النوع يعني نجم أكبر كتلة من الشمس، لكن فقد معظم طبقاته الخارجية مع الوقت بسبب رياح نجمية قوية. واللي فضل هو النواة، ولما بتخلص الوقود بتنكمش وتنفجر.
-NOTE: 3 copied word(s) removed
-
-[val  doc 139  line 8]
-BEFORE FR: 2007gr shohid w-el-gaz be-y6eer meno be-sora2a taqreeban nos sora2a el-daw2, asra3 be-kteer men el-ma3tad le-nogm beenfegr. Ya3ny en el-gaz kan markez fe sha3'een, yemken etshaklo be-el-shakl dah be-sabab el-mada elly belaf 7'awaly el-thogb el-aswed elly etkoon fe 2albo fe agza2 men el-thanya ba3d e ...
-BEFORE AR: 2007gr شُوهد والغاز بيطير منه بسرعة تقريباً نصف سرعة الضوء، أسرع بكتير من المعتاد لنجم بينفجر. يعني إن الغاز كان مركز في شعاعين، يمكن اتشكلوا بالشكل ده بسبب المادة اللي بتلف حوالي الثقب الأسود اللي اتكون في قلبه في أجزاء من الثانية بعد الانكماش. ماكانش قوي كفاية إنه يكون انفجار جاما عنيف جداً، لكن ك ...
-AFTER  FR: shohid w-el-gaz be-y6eer meno be-sora2a taqreeban nos sora2a el-daw2, asra3 be-kteer men el-ma3tad le-nogm beenfegr. Ya3ny en el-gaz kan markez fe sha3'een, yemken etshaklo be-el-shakl dah be-sabab el-mada elly belaf 7'awaly el-thogb el-aswed elly etkoon fe 2albo fe agza2 men el-thanya ba3d el-nkams ...
-AFTER  AR: شُوهد والغاز بيطير منه بسرعة تقريباً نصف سرعة الضوء، أسرع بكتير من المعتاد لنجم بينفجر. يعني إن الغاز كان مركز في شعاعين، يمكن اتشكلوا بالشكل ده بسبب المادة اللي بتلف حوالي الثقب الأسود اللي اتكون في قلبه في أجزاء من الثانية بعد الانكماش. ماكانش قوي كفاية إنه يكون انفجار جاما عنيف جداً، لكن كان نوع  ...
-NOTE: 2 copied word(s) removed
-
-[val  doc 139  line 10]
-BEFORE FR: El-sora: SN: NASA/CXC/M.Weiss; TARDIS: BBC; El-takween: Megan Argo
-BEFORE AR: الصورة: SN: ناسا/CXC/M.Weiss؛ تارديس: بي بي سي؛ التكوين: ميجان أرجو
-AFTER  FR: El-sora: NASA/CXC/M.Weiss; TARDIS: BBC; El-takween: Megan Argo
-AFTER  AR: الصورة: ناسا/CXC/M.Weiss؛ تارديس: بي بي سي؛ التكوين: ميجان أرجو
+[train  doc 300  line 22]
+BEFORE FR: Tawfeer eltakaleef w'efawayed el23mal elly yewafro barnamj Adobe Sign
+BEFORE AR: توفير التكاليف وفوائد الأعمال التي يوفرها برنامج Adobe Signتحميل الآن
+AFTER  FR: Tawfeer eltakaleef w'efawayed el23mal elly yewafro barnamj Sign
+AFTER  AR: توفير التكاليف وفوائد الأعمال التي يوفرها برنامج Signتحميل الآن
 NOTE: 1 copied word(s) removed
 
-[val  doc 170  line 0]
-BEFORE FR: 12/9/17 el kemeia hya el 3elm elly bydrs el mada, terkebha, tartib el 3anasr elly betkonha, w el t7awalate elly bet7slha. eizomeria C8H FR. Felepy Rodrygez. Tam el t7deeth fe 14 Nofember el nas: eizomerat. C8H htshofo delw2ty. el sygha. -eizomeria hekleya- mithal: el eizomeria el hekleya mohima fe d ...
-BEFORE AR: 12/9/17 الكيميا هي العلم اللي بيدرس المادة، تركيبها، ترتيب العناصر اللي بتكونها، والتحولات اللي بتحصلها. إيزوميريا C8H FR. فيليبي رودريجيز. تم التحديث في 14 نوفمبر النص: إيزوميرات. C8H هتشوفوا دلوقتي. الصيغة. -إيزوميريا هيكلية- مثال: الإيزوميريا الهيكلية مهمة في دراسة الكيميا العضوية لأنها بتسمح بمع ...
-AFTER  FR: 12/9/17 el kemeia hya el 3elm elly bydrs el mada, terkebha, tartib el 3anasr elly betkonha, w el t7awalate elly bet7slha. eizomeria Felepy Rodrygez. Tam el t7deeth fe 14 Nofember el nas: eizomerat. htshofo delw2ty. el sygha. -eizomeria hekleya- mithal: el eizomeria el hekleya mohima fe derasa el kem ...
-AFTER  AR: 12/9/17 الكيميا هي العلم اللي بيدرس المادة، تركيبها، ترتيب العناصر اللي بتكونها، والتحولات اللي بتحصلها. إيزوميريا فيليبي رودريجيز. تم التحديث في 14 نوفمبر النص: إيزوميرات. هتشوفوا دلوقتي. الصيغة. -إيزوميريا هيكلية- مثال: الإيزوميريا الهيكلية مهمة في دراسة الكيميا العضوية لأنها بتسمح بمعرفة.
-NOTE: 3 copied word(s) removed
-
-[val  doc 286  line 3]
-BEFORE FR: E5tebar el 7asasya beyet3'amel 3an tare2 el gald aw el dam. Fe el e5tebar el kemmy el m3'ayyer (MQT), beyest5dem mazeej men wakazat el gald we ebar dakhel el gald elly bet7'tawy 3ala no2at men masabbab el 7asasya el meshteba feeh. Beyest5dem gezaz mot3added el ro2oos le wakz el gald, we dah bey5ally ...
-BEFORE AR: اختبار الحساسية بيتعمل عن طريق الجلد أو الدم. في الاختبار الكمي المعدل (MQT)، بيستخدم مزيج من وخزات الجلد وإبر داخل الجلد اللي بتحتوي على نقط من مسبب الحساسية المشتبه فيه. بيستخدم جهاز متعدد الرؤوس لوخز الجلد، وده بيخلي مسبب الحساسية يخترق الجلد ويسبب انتفاخ أو تورم. لو حصل احمرار أو تورم، بتعتبر ال ...
-AFTER  FR: E5tebar el 7asasya beyet3'amel 3an tare2 el gald aw el dam. Fe el e5tebar el kemmy el m3'ayyer beyest5dem mazeej men wakazat el gald we ebar dakhel el gald elly bet7'tawy 3ala no2at men masabbab el 7asasya el meshteba feeh. Beyest5dem gezaz mot3added el ro2oos le wakz el gald, we dah bey5ally masabb ...
-AFTER  AR: اختبار الحساسية بيتعمل عن طريق الجلد أو الدم. في الاختبار الكمي المعدل بيستخدم مزيج من وخزات الجلد وإبر داخل الجلد اللي بتحتوي على نقط من مسبب الحساسية المشتبه فيه. بيستخدم جهاز متعدد الرؤوس لوخز الجلد، وده بيخلي مسبب الحساسية يخترق الجلد ويسبب انتفاخ أو تورم. لو حصل احمرار أو تورم، بتعتبر النتيجة إ ...
-NOTE: 2 copied word(s) removed
-
-[val  doc 296  line 0]
-BEFORE FR: سلسلة DVD مدرس الجغرافيا بتستهدف مواضيع جغرافية معينة، وبتدي الطلاب معلومات بصرية سهلة الفهم عن العالم اللي حواليهم. الفيديوهات دي مناسبة للاستخدام في الفصول الدراسية وللتعليم الفردي. الـ DVD ده بيستكشف تأثيرات تلوث الهواء والميه، واستنزاف الغابات المطيرة والموارد غير المتجددة، والأنواع المهددة بالا ...
-BEFORE AR: سلسلة DVD مدرس الجغرافيا بتهدف لمواضيع جغرافية معينة، وبتقدم للطلبة معلومات بصرية سهلة الفهم عن العالم اللي حوالينا. صيغة الفيديوهات مناسبة للاستخدام في الفصول الدراسية وللتعليم الفردي. الـ DVD ده بيستكشف تأثير تلوث الهواء والمياه؛ واستنزاف الغابات المطيرة والموارد غير المتجددة؛ والأنواع المهددة بال ...
-AFTER  FR: سلسلة مدرس الجغرافيا بتستهدف مواضيع جغرافية معينة، وبتدي الطلاب معلومات بصرية سهلة الفهم عن العالم اللي حواليهم. الفيديوهات دي مناسبة للاستخدام في الفصول الدراسية وللتعليم الفردي. الـ ده بيستكشف تأثيرات تلوث الهواء والميه، واستنزاف الغابات المطيرة والموارد غير المتجددة، والأنواع المهددة بالانقراض، و ...
-AFTER  AR: سلسلة مدرس الجغرافيا بتهدف لمواضيع جغرافية معينة، وبتقدم للطلبة معلومات بصرية سهلة الفهم عن العالم اللي حوالينا. صيغة الفيديوهات مناسبة للاستخدام في الفصول الدراسية وللتعليم الفردي. الـ ده بيستكشف تأثير تلوث الهواء والمياه؛ واستنزاف الغابات المطيرة والموارد غير المتجددة؛ والأنواع المهددة بالانقراض،  ...
-NOTE: 3 copied word(s) removed
-
-[val  doc 296  line 1]
-BEFORE FR: الـ DVD شغال في برمودا وكندا والولايات المتحدة وأراضيها. اتأكد إن جهازك بيشغل الـ DVDs المشفرة للمنطقة دي. اعرف أكتر عن الـ DVDs والفيديوهات دي.
-BEFORE AR: الـ DVD شغال في برمودا وكندا والولايات المتحدة وأراضيها. اتأكد إن جهازك يقدر يشغل الـ DVDs المشفرة للمنطقة دي. اعرف أكتر عن الـ DVDs والفيديوهات
-AFTER  FR: الـ شغال في برمودا وكندا والولايات المتحدة وأراضيها. اتأكد إن جهازك بيشغل الـ المشفرة للمنطقة دي. اعرف أكتر عن الـ والفيديوهات دي.
-AFTER  AR: الـ شغال في برمودا وكندا والولايات المتحدة وأراضيها. اتأكد إن جهازك يقدر يشغل الـ المشفرة للمنطقة دي. اعرف أكتر عن الـ والفيديوهات
-NOTE: 3 copied word(s) removed
-
-[val  doc 305  line 3]
-BEFORE FR: 2- IRR howa 2ekhtesar moddel el 3a2ed el da5ely.
-BEFORE AR: ٢- IRR هو اختصار معدل العائد الداخلي.
-AFTER  FR: 2- howa 2ekhtesar moddel el 3a2ed el da5ely.
-AFTER  AR: 2- هو اختصار معدل العائد الداخلي.
+[train  doc 308  line 2]
+BEFORE FR: est5dem khdemet VPN
+BEFORE AR: استخدم خدمة VPN
+AFTER  FR: est5dem khdemet
+AFTER  AR: استخدم خدمة
 NOTE: 1 copied word(s) removed
 
-[val  doc 374  line 5]
-BEFORE FR: kol 7aga betebda be 3amal taseem efterady l el gamas elly 3ayez t5ale2oh. el taseem el efterady da beyet3amel fe melf taseem be mosahama el computer (CAD) estekhmal barnamg namthaga thalathy el ab3ad (le ensha2 gamas gededa tamam) aw estekhmal mas7 thalathy el ab3ad (le naskh gamas mawgood bel fe3l) ...
-BEFORE AR: كل حاجة بتبدأ بعمل تصميم افتراضي للجسم اللي عايز تخلقه. التصميم الافتراضي ده بيتعمل في ملف تصميم بمساعدة الكمبيوتر (CAD) باستخدام برنامج نمذجة ثلاثي الأبعاد (لإنشاء جسم جديد تماماً) أو باستخدام ماسح ثلاثي الأبعاد (لنسخ جسم موجود بالفعل). الماسح ده بيعمل نسخة رقمية ثلاثية الأبعاد من الجسم وبيحطه في ب ...
-AFTER  FR: kol 7aga betebda be 3amal taseem efterady l el gamas elly 3ayez t5ale2oh. el taseem el efterady da beyet3amel fe melf taseem be mosahama el computer estekhmal barnamg namthaga thalathy el ab3ad (le ensha2 gamas gededa tamam) aw estekhmal mas7 thalathy el ab3ad (le naskh gamas mawgood bel fe3l). el m ...
-AFTER  AR: كل حاجة بتبدأ بعمل تصميم افتراضي للجسم اللي عايز تخلقه. التصميم الافتراضي ده بيتعمل في ملف تصميم بمساعدة الكمبيوتر باستخدام برنامج نمذجة ثلاثي الأبعاد (لإنشاء جسم جديد تماماً) أو باستخدام ماسح ثلاثي الأبعاد (لنسخ جسم موجود بالفعل). الماسح ده بيعمل نسخة رقمية ثلاثية الأبعاد من الجسم وبيحطه في برنامج  ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 374  line 7]
-BEFORE FR: ayeh howa el namthaga bel eyda3 el manshar (FDM)?
-BEFORE AR: ايه هو النمذجة بالإيداع المنصهر (FDM)؟
-AFTER  FR: ayeh howa el namthaga bel eyda3 el manshar
-AFTER  AR: ايه هو النمذجة بالإيداع المنصهر
-NOTE: 1 copied word(s) removed
-
-[val  doc 374  line 8]
-BEFORE FR: teknologia FDM betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2  momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam b ...
-BEFORE AR: تكنولوجيا FDM بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر (C ...
-AFTER  FR: teknologia betetshaghall estekhmal khayt plastiky aw selek madany beyefak men boka w beyzood el mada le foha bet2 momken te5alleha el tadaf2 w tewa2fo. el foha betetsakhann le zobalan el mada w momken tet7arak fe el ete7ah el af2y w el ra2sy be mekaneyet beyet7'allam feha ra2mya, betet7'allam bedaww ...
-AFTER  AR: تكنولوجيا بتشتغل باستخدام خيط بلاستيكي أو سلك معدني بيفك من بكرة وبيزود المادة إلى فوهة بثق يمكنها تشغيل التدفق وإيقافه. الفوهة بتتسخن لذوبان المادة ويمكن تحريكها في الاتجاهين الأفقي والرأسي بواسطة آلية يتم التحكم فيها رقمياً، يتم التحكم فيها مباشرة بواسطة حزمة برامج التصنيع بمساعدة الكمبيوتر يتم إن ...
-NOTE: 2 copied word(s) removed
-
-[val  doc 374  line 9]
-BEFORE FR: et5are3et FDM be Scott Crump fe awakher el thamanyat. ba3d ma5dod bara2a et5are3 lel teknologia di, bed2a sherkat Stratasys fe 1988. el barnamg elly beyegi ma3a el teknologia di beyewled awlay heya2el da3m law lazem. el makena betesraf madatayn, wa7da lel namothaj w wa7da le heya2el da3m momken el t ...
-BEFORE AR: تم اختراع FDM بواسطة سكوت كرامب في أواخر الثمانينيات. بعد الحصول على براءة اختراع لهذه التكنولوجيا، بدأ شركة ستراتاسيس في 1988. البرنامج اللي بيجي مع التكنولوجيا دي بيولد تلقائياً هياكل دعم إذا لزم الأمر. الماكينة بتصرف مادتين، واحدة للنموذج وواحدة لهيكل دعم يمكن التخلص منه.
-AFTER  FR: et5are3et be Scott Crump fe awakher el thamanyat. ba3d ma5dod bara2a et5are3 lel teknologia di, bed2a sherkat Stratasys fe 1988. el barnamg elly beyegi ma3a el teknologia di beyewled awlay heya2el da3m law lazem. el makena betesraf madatayn, wa7da lel namothaj w wa7da le heya2el da3m momken el t5all ...
-AFTER  AR: تم اختراع بواسطة سكوت كرامب في أواخر الثمانينيات. بعد الحصول على براءة اختراع لهذه التكنولوجيا، بدأ شركة ستراتاسيس في 1988. البرنامج اللي بيجي مع التكنولوجيا دي بيولد تلقائياً هياكل دعم إذا لزم الأمر. الماكينة بتصرف مادتين، واحدة للنموذج وواحدة لهيكل دعم يمكن التخلص منه.
-NOTE: 1 copied word(s) removed
-
-[val  doc 374  line 10]
-BEFORE FR: mostala7 el namthaga bel eyda3 el manshar w ekhtesaroh FDM hya 3alama tegarbya le sherkat Stratasys. el mostala7 el moka2ef belzabt, el namthaga be tasne3 el khyoot el manshara (FFF), et5alas be a3da2 mochro3 RepRap le e3ta2 3ibara ghyr maqyda 2a2anunyan fe estekhmalha.
-BEFORE AR: مصطلح النمذجة بالإيداع المنصهر واختصاره FDM هي علامة تجارية لشركة ستراتاسيس. المصطلح المكافئ تماماً، النمذجة بتصنيع الخيوط المنصهرة (FFF)، تم صياغته بواسطة أعضاء مشروع ريب راب لإعطاء عبارة غير مقيدة قانونياً في استخدامها.
-AFTER  FR: mostala7 el namthaga bel eyda3 el manshar w ekhtesaroh hya 3alama tegarbya le sherkat Stratasys. el mostala7 el moka2ef belzabt, el namthaga be tasne3 el khyoot el manshara et5alas be a3da2 mochro3 RepRap le e3ta2 3ibara ghyr maqyda 2a2anunyan fe estekhmalha.
-AFTER  AR: مصطلح النمذجة بالإيداع المنصهر واختصاره هي علامة تجارية لشركة ستراتاسيس. المصطلح المكافئ تماماً، النمذجة بتصنيع الخيوط المنصهرة تم صياغته بواسطة أعضاء مشروع ريب راب لإعطاء عبارة غير مقيدة قانونياً في استخدامها.
-NOTE: 2 copied word(s) removed
-
-[val  doc 385  line 0]
-BEFORE FR: daaleel MLA liltasneef: fe nas elbahth w 2a2emat elmaraje3
-BEFORE AR: دليل MLA للاقتباس: في نص البحث وقائمة المراجع
-AFTER  FR: daaleel liltasneef: fe nas elbahth w 2a2emat elmaraje3
-AFTER  AR: دليل للاقتباس: في نص البحث وقائمة المراجع
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 1]
-BEFORE FR: - daaleel gabriello elsayee3 le tareeqa MLA liltasneef
-BEFORE AR: - دليل كابريلو السريع لطريقة MLA للاقتباس
-AFTER  FR: - daaleel gabriello elsayee3 le tareeqa liltasneef
-AFTER  AR: - دليل كابريلو السريع لطريقة للاقتباس
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 2]
-BEFORE FR: - daaleel deena hacker llbahth w eltawtheeq bywade7 aktar 3an tareeqa MLA liltasneef
-BEFORE AR: - دليل ديانا هاكر للبحث والتوثيق بيوضح أكتر عن طريقة MLA للاقتباس
-AFTER  FR: - daaleel deena hacker llbahth w eltawtheeq bywade7 aktar 3an tareeqa liltasneef
-AFTER  AR: - دليل ديانا هاكر للبحث والتوثيق بيوضح أكتر عن طريقة للاقتباس
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 3]
-BEFORE FR: elabhath elly betest5dem tareeqa MLA liltasneef lazzem te2shem 1) 2a2emat maraje3 w 2) tasneefat fe nas elbahth.
-BEFORE AR: الأبحاث اللي بتستخدم طريقة MLA للاقتباس لازم تشمل ١) قائمة مراجع و ٢) اقتباسات في نص البحث.
-AFTER  FR: elabhath elly betest5dem tareeqa liltasneef lazzem te2shem 1) 2a2emat maraje3 w 2) tasneefat fe nas elbahth.
-AFTER  AR: الأبحاث اللي بتستخدم طريقة للاقتباس لازم تشمل 1) قائمة مراجع و 2) اقتباسات في نص البحث.
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 4]
-BEFORE FR: lma te2tesh aw te3eed sayeegh aw teshar le afkar kateb tany, lazzem test5dem tasneefat fe nas elbahth elly bet7tawy 3ala esm elkateb w ragm elsaf7a. eltasneefat de bte5ally el2are2 ye3raf ennak bet2tesh aw bet3eed sayeegh afkar kateb tany. elkotab elly bet2tesh menhom fe nas bahthak hatlaw2ehom brdo ...
-BEFORE AR: لما تقتبس أو تعيد صياغة أو تشير لأفكار كاتب تاني، لازم تستخدم اقتباسات في نص البحث اللي بتحتوي على اسم الكاتب ورقم الصفحة. الاقتباسات دي بتخلي القارئ يعرف إنك بتقتبس أو بتعيد صياغة أفكار كاتب تاني. الكُتاب اللي بتقتبس منهم في نص بحثك هتلاقيهم برضو في قائمة المراجع في الآخر. دي طريقتين لعمل اقتباسات  ...
-AFTER  FR: lma te2tesh aw te3eed sayeegh aw teshar le afkar kateb tany, lazzem test5dem tasneefat fe nas elbahth elly bet7tawy 3ala esm elkateb w ragm elsaf7a. eltasneefat de bte5ally el2are2 ye3raf ennak bet2tesh aw bet3eed sayeegh afkar kateb tany. elkotab elly bet2tesh menhom fe nas bahthak hatlaw2ehom brdo ...
-AFTER  AR: لما تقتبس أو تعيد صياغة أو تشير لأفكار كاتب تاني، لازم تستخدم اقتباسات في نص البحث اللي بتحتوي على اسم الكاتب ورقم الصفحة. الاقتباسات دي بتخلي القارئ يعرف إنك بتقتبس أو بتعيد صياغة أفكار كاتب تاني. الكُتاب اللي بتقتبس منهم في نص بحثك هتلاقيهم برضو في قائمة المراجع في الآخر. دي طريقتين لعمل اقتباسات  ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 10]
-BEFORE FR: 3shan ma3lomat tafseelya aktar 3an 3aml eltasneefat fe nas elbahth le masader mokhtalefa, shoof daaleel Hacker llbahth w eltawtheeq aw daaleel LIBR 10.
-BEFORE AR: عشان معلومات تفصيلية أكتر عن عمل الاقتباسات في نص البحث لمصادر مختلفة، شوف دليل هاكر للبحث والتوثيق أو دليل LIBR 10.
-AFTER  FR: 3shan ma3lomat tafseelya aktar 3an 3aml eltasneefat fe nas elbahth le masader mokhtalefa, shoof daaleel Hacker llbahth w eltawtheeq aw daaleel 10.
-AFTER  AR: عشان معلومات تفصيلية أكتر عن عمل الاقتباسات في نص البحث لمصادر مختلفة، شوف دليل هاكر للبحث والتوثيق أو دليل 10.
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 13]
-BEFORE FR: mesal le wara2a bahthyya btar2a MLA
-BEFORE AR: مثال لورقة بحثية بطريقة MLA
-AFTER  FR: mesal le wara2a bahthyya btar2a
-AFTER  AR: مثال لورقة بحثية بطريقة
-NOTE: 1 copied word(s) removed
-
-[val  doc 385  line 17]
-BEFORE FR: - men tab Home, edfa3 3ala elsahem elly ta7t 3ala elyemeen fe 2a2emat Paragraph, aw edfa3 click yemeen belmouse w ekhtar Paragraph
-BEFORE AR: - من تبويب Home، اضغط على السهم اللي تحت على اليمين في قائمة Paragraph، أو اضغط كليك يمين بالماوس واختار Paragraph
-AFTER  FR: - men tab edfa3 3ala elsahem elly ta7t 3ala elyemeen fe 2a2emat aw edfa3 click yemeen belmouse w ekhtar
-AFTER  AR: - من تبويب اضغط على السهم اللي تحت على اليمين في قائمة أو اضغط كليك يمين بالماوس واختار
-NOTE: 3 copied word(s) removed
-
-[val  doc 385  line 18]
-BEFORE FR: - ekhtar tab Indents and Spacing
-BEFORE AR: - اختار تبويب Indents and Spacing
-AFTER  FR: - ekhtar tab
-AFTER  AR: - اختار تبويب
-NOTE: 3 copied word(s) removed
-
-[val  doc 385  line 19]
-BEFORE FR: - ta7t Special: 3'ayar el2a2emat elmonsadela le Hanging
-BEFORE AR: - تحت Special: غير القائمة المنسدلة لـ Hanging
-AFTER  FR: - ta7t 3'ayar el2a2emat elmonsadela le
-AFTER  AR: - تحت غير القائمة المنسدلة لـ
-NOTE: 2 copied word(s) removed
-
-[val  doc 385  line 20]
-BEFORE FR: - ta7t Line Spacing: 3'ayar el2a2emat elmonsadela le Double
-BEFORE AR: - تحت Line Spacing: غير القائمة المنسدلة لـ Double
-AFTER  FR: - ta7t 3'ayar el2a2emat elmonsadela le
-AFTER  AR: - تحت غير القائمة المنسدلة لـ
-NOTE: 3 copied word(s) removed
-
-[val  doc 385  line 21]
-BEFORE FR: - edfa3 OK
-BEFORE AR: - اضغط OK
-AFTER  FR: - edfa3
-AFTER  AR: - اضغط
-NOTE: 1 copied word(s) removed
-
-[val  doc 423  line 2]
-BEFORE FR: El khawas2 el mekania le salab AISI 321 H stainless betkoon asasan besabeb mottati3toh el 3alya. Moqawamtoh lel shad akter men 190 Newton/mm2 w moqawamtoh lel shad 500-700 Newton/mm2. El mottilia akter men 40% w ma3amel el morouna beywsel le 200 GPa. El salab bey7tfef be salabtoh a2al men 215 HB. Sa ...
-BEFORE AR: الخواص الميكانيكية لصلب ايسي 321 اتش ستانلس بتكون اساسا بسبب مطاطيته العالية. مقاومته للشد اكتر من 190 نيوتن/مم2 ومقاومته للشد 500-700 نيوتن/مم2. المطيلية اكتر من 40% ومعامل المرونة بيوصل ل200 جيجا باسكال. الصلب بيحتفظ بصلابته اقل من 215 HB. صلب كروم-نيكل ستانلس مقاوم لكذا حمض عضوي وبيبقى ليه قوة تح ...
-AFTER  FR: El khawas2 el mekania le salab AISI 321 H stainless betkoon asasan besabeb mottati3toh el 3alya. Moqawamtoh lel shad akter men 190 Newton/mm2 w moqawamtoh lel shad 500-700 Newton/mm2. El mottilia akter men 40% w ma3amel el morouna beywsel le 200 GPa. El salab bey7tfef be salabtoh a2al men 215 Salab  ...
-AFTER  AR: الخواص الميكانيكية لصلب ايسي 321 اتش ستانلس بتكون اساسا بسبب مطاطيته العالية. مقاومته للشد اكتر من 190 نيوتن/مم2 ومقاومته للشد 500-700 نيوتن/مم2. المطيلية اكتر من 40% ومعامل المرونة بيوصل ل200 جيجا باسكال. الصلب بيحتفظ بصلابته اقل من 215 صلب كروم-نيكل ستانلس مقاوم لكذا حمض عضوي وبيبقى ليه قوة تحمل ع ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 423  line 4]
-BEFORE FR: Ezzay w emta nseta3’mel salab X6CrNiTi18-10?
-BEFORE AR: ازاي وامتى نستخدم صلب X6CrNiTi18-10؟
-AFTER  FR: Ezzay w emta nseta3’mel salab
-AFTER  AR: ازاي وامتى نستخدم صلب
-NOTE: 1 copied word(s) removed
-
-[val  doc 423  line 5]
-BEFORE FR: Darga salab X6CrNiTi18-10 betseta3’mel fe el sen3at el kimya, el ghazaia, el tebreez, el nitrojenia, el tayaran, el w2od, w sen3a el war2. Menoh betet3mel awia el dard, tarkibat sa2ila, mawasir, waslat, agza2 fer3ia le mokhtalef el agheza w el makinat el lazma le entag el akl w kaman sawame3 w khaza ...
-BEFORE AR: درجة صلب X6CrNiTi18-10 بتستخدم في الصناعات الكيماوية، الغذائية، التبريد، النيتروجينية، الطيران، الوقود، وصناعة الورق. منه بتتعمل اوعية الضغط، تركيبات سائلة، مواسير، وصلات، اجزاء فرعية لمختلف الاجهزة والماكينات اللازمة لانتاج الاكل وكمان صوامع وخزانات للكيماويات. صلب ايسي 321 اتش ستانلس بيستخدم في تص ...
-AFTER  FR: Darga salab betseta3’mel fe el sen3at el kimya, el ghazaia, el tebreez, el nitrojenia, el tayaran, el w2od, w sen3a el war2. Menoh betet3mel awia el dard, tarkibat sa2ila, mawasir, waslat, agza2 fer3ia le mokhtalef el agheza w el makinat el lazma le entag el akl w kaman sawame3 w khazaneat lel kimya ...
-AFTER  AR: درجة صلب بتستخدم في الصناعات الكيماوية، الغذائية، التبريد، النيتروجينية، الطيران، الوقود، وصناعة الورق. منه بتتعمل اوعية الضغط، تركيبات سائلة، مواسير، وصلات، اجزاء فرعية لمختلف الاجهزة والماكينات اللازمة لانتاج الاكل وكمان صوامع وخزانات للكيماويات. صلب ايسي 321 اتش ستانلس بيستخدم في تصنيع مشعات، مبا ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 423  line 7]
-BEFORE FR: Salab stainless remz 1.4541 beyet3ared le 3amaliat teknologia ketira abl ma yeb2a gahz lel bey3. Fel awel, been7a be ta3reedoh le 3amalia el taldin +AT bedarajat 7araara men 1020 le 1120 daraga mo2wia ma3 el tebreez fe maya aw hawa.
-BEFORE AR: صلب ستانلس رمز 1.4541 بيتعرض لعمليات تكنولوجية كتيرة قبل ما يبقى جاهز للبيع. في الاول، بينصح بتعريضه لعملية التلدين +AT بدرجات حرارة من 1020 ل1120 درجة مئوية مع التبريد في مية او هوا.
-AFTER  FR: Salab stainless remz 1.4541 beyet3ared le 3amaliat teknologia ketira abl ma yeb2a gahz lel bey3. Fel awel, been7a be ta3reedoh le 3amalia el taldin bedarajat 7araara men 1020 le 1120 daraga mo2wia ma3 el tebreez fe maya aw hawa.
-AFTER  AR: صلب ستانلس رمز 1.4541 بيتعرض لعمليات تكنولوجية كتيرة قبل ما يبقى جاهز للبيع. في الاول، بينصح بتعريضه لعملية التلدين بدرجات حرارة من 1020 ل1120 درجة مئوية مع التبريد في مية او هوا.
-NOTE: 1 copied word(s) removed
-
-[val  doc 444  line 0]
-BEFORE FR: fe mo7adesa akheera 3al2a2ema most5demeen Open MPI, aktashefna moshkela soghayara fe elcode beta3na. elmoshkela kant met3al2a be2etare2a 3ard Open MPI le2a2ema el2e3dadat men 2abl adeya 2estefsal el2e3dadat beta3etna ("ompi_info").
-BEFORE AR: في محادثة أخيرة على قائمة مستخدمي Open MPI، اكتشفنا مشكلة صغيرة في الكود بتاعنا. المشكلة كانت متعلقة بطريقة عرض Open MPI لقيمة الإعدادات من خلال أداة استعلام الإعدادات بتاعتنا ("ompi_info").
-AFTER  FR: fe mo7adesa akheera 3al2a2ema most5demeen aktashefna moshkela soghayara fe elcode beta3na. elmoshkela kant met3al2a be2etare2a 3ard le2a2ema el2e3dadat men 2abl adeya 2estefsal el2e3dadat beta3etna
-AFTER  AR: في محادثة أخيرة على قائمة مستخدمي اكتشفنا مشكلة صغيرة في الكود بتاعنا. المشكلة كانت متعلقة بطريقة عرض لقيمة الإعدادات من خلال أداة استعلام الإعدادات بتاعتنا
-NOTE: 5 copied word(s) removed
-
-[val  doc 444  line 3]
-BEFORE FR: tatbe2at MPI - zy ay shabka - 3abara 3an 2ata2 kbeera w m3akada men elsoftware. e7na ben7awel badry net6awwar software mthaly, bas 7ata law mesh 3ayzeen n3ترف, bet7asal moshkel. elmoshkela elly etkasheft fe elmo7adesa di ma3a elmost5dem kant soghayara, bas 3amelt shwaya labs.
-BEFORE AR: تطبيقات MPI - زي أي شبكة - عبارة عن قطع كبيرة ومعقدة من السوفتوير. إحنا بنحاول بجد نطور سوفتوير مثالي، بس حتى لو مش عايزين نعترف، بتحصل مشاكل. المشكلة اللي اتكشفت في المحادثة دي مع المستخدم كانت صغيرة، بس عملت شوية لبس.
-AFTER  FR: tatbe2at - zy ay shabka - 3abara 3an 2ata2 kbeera w m3akada men elsoftware. e7na ben7awel badry net6awwar software mthaly, bas 7ata law mesh 3ayzeen n3ترف, bet7asal moshkel. elmoshkela elly etkasheft fe elmo7adesa di ma3a elmost5dem kant soghayara, bas 3amelt shwaya labs.
-AFTER  AR: تطبيقات - زي أي شبكة - عبارة عن قطع كبيرة ومعقدة من السوفتوير. إحنا بنحاول بجد نطور سوفتوير مثالي، بس حتى لو مش عايزين نعترف، بتحصل مشاكل. المشكلة اللي اتكشفت في المحادثة دي مع المستخدم كانت صغيرة، بس عملت شوية لبس.
-NOTE: 1 copied word(s) removed
-
-[val  doc 446  line 17]
-BEFORE FR: 2lala elnoom momken ta'ther 3la wazayef kteer llmo5, zy tary2a m3alaga elmalomat w tary2a tfkerek w et5az elqarat w tary2a t3lm elmham elbsyta. 2lala elnoom kmn momken ta'ther 3la zakrtk. Khlal mr7la noom 7araka el3en elsyra3a (REM), elmo5 by2om btarteb w tanzem zakraytak, flw enta msh btkhod kfaia  ...
-BEFORE AR: قلة النوم ممكن تأثر على وظائف كتير للمخ، زي طريقة معالجة المعلومات وطريقة تفكيرك واتخاذ القرارات وطريقة تعلمك للمهام البسيطة. قلة النوم كمان ممكن تأثر على ذاكرتك. خلال مرحلة نوم حركة العين السريعة (REM)، المخ بيقوم بترتيب وتنظيم ذكرياتك، فلو أنت مش بتاخد كفاية من نوم الـREM، ده ممكن يأثر على قدرتك ع ...
-AFTER  FR: 2lala elnoom momken ta'ther 3la wazayef kteer llmo5, zy tary2a m3alaga elmalomat w tary2a tfkerek w et5az elqarat w tary2a t3lm elmham elbsyta. 2lala elnoom kmn momken ta'ther 3la zakrtk. Khlal mr7la noom 7araka el3en elsyra3a elmo5 by2om btarteb w tanzem zakraytak, flw enta msh btkhod kfaia mn noom ...
-AFTER  AR: قلة النوم ممكن تأثر على وظائف كتير للمخ، زي طريقة معالجة المعلومات وطريقة تفكيرك واتخاذ القرارات وطريقة تعلمك للمهام البسيطة. قلة النوم كمان ممكن تأثر على ذاكرتك. خلال مرحلة نوم حركة العين السريعة المخ بيقوم بترتيب وتنظيم ذكرياتك، فلو أنت مش بتاخد كفاية من نوم الـREM، ده ممكن يأثر على قدرتك على التذ ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 459  line 0]
-BEFORE FR: fe 5abar mafage2, 3alem fezeaa el-gasemat meshghool elnaharda bsbb 3athorhom 3la 7aga 3'areeba; (e7na haadeen awe 3ashan nb2a "mot7ameseen"). el7aga de et3'athar 3leha fe ma3mel fermilab bwselta t3awn CDF: "derasa 27'adath mot3addeda el-mayonates elly entaget men tsadamate el-proton-madad el-proton  ...
-BEFORE AR: في خبر مفاجئ، عالم فيزياء الجسيمات مشغول النهاردة بسبب عثورهم على حاجة غريبة؛ (احنا هاديين أوي علشان نبقى "متحمسين"). الحاجة دي اتعثر عليها في معمل فيرميلاب بواسطة تعاون سي دي إف: "دراسة أحداث متعددة الميونات اللي اتنتجت من تصادمات البروتون-مضاد البروتون عند طاقة جذر الوسط التربيعي 1.96 تيرا إلكترون ...
-AFTER  FR: fe 5abar mafage2, 3alem fezeaa el-gasemat meshghool elnaharda bsbb 3athorhom 3la 7aga 3'areeba; (e7na haadeen awe 3ashan nb2a "mot7ameseen"). el7aga de et3'athar 3leha fe ma3mel fermilab bwselta t3awn CDF: "derasa 27'adath mot3addeda el-mayonates elly entaget men tsadamate el-proton-madad el-proton  ...
-AFTER  AR: في خبر مفاجئ، عالم فيزياء الجسيمات مشغول النهاردة بسبب عثورهم على حاجة غريبة؛ (احنا هاديين أوي علشان نبقى "متحمسين"). الحاجة دي اتعثر عليها في معمل فيرميلاب بواسطة تعاون سي دي إف: "دراسة أحداث متعددة الميونات اللي اتنتجت من تصادمات البروتون-مضاد البروتون عند طاقة جذر الوسط التربيعي 1.96 تيرا إلكترون ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 481  line 0]
-BEFORE FR: Re: elfarg been eldot brodaket w elanner brodaket?
-BEFORE AR: Re: الفرق بين الدوت بروداكت و الانر بروداكت؟
-AFTER  FR: elfarg been eldot brodaket w elanner brodaket?
-AFTER  AR: الفرق بين الدوت بروداكت و الانر بروداكت؟
-NOTE: 1 copied word(s) removed
-
-[val  doc 481  line 26]
-BEFORE FR: HTMLSave & psrender
-BEFORE AR: HTMLSave & psrender
-AFTER  FR: &
-AFTER  AR: &
-NOTE: 2 copied word(s) removed
-
-[val  doc 481  line 28]
-BEFORE FR: RE: Re: Easy question: Infinite Series, Infinite Sequences
-BEFORE AR: RE: Re: Easy question: Infinite Series, Infinite Sequences
-AFTER  FR: 
-AFTER  AR: 
-NOTE: 8 copied word(s) removed
-
-[val  doc 504  line 1]
-BEFORE FR: fe alderasa, alba7ethen daraso tafa3olat shabakat almo5 ben mante2teen mohemmen fe almo5: alkeshra al7ezamya alamameya aldharya (dACC) - almas2ola 3an alt7'am - w almn2ta al7arakat altkmelya (SMA) - almas2ola 3an al7arakat al7arakatya - khlal salook baset llt7'am alkharaky, zy alnaqr be'esba3 alsbab ...
-BEFORE AR: في الدراسة، الباحثين درسوا تفاعلات شبكات المخ بين منطقتين مهمين في المخ: القشرة الحزامية الأمامية الظهرية (dACC) - المسؤولة عن التحكم - و المنطقة الحركية التكميلية (SMA) - المسؤولة عن الحركات الحركية - خلال سلوك بسيط للتحكم الحركي، زي النقر بإصبع السبابة على إشارة بصرية.
-AFTER  FR: fe alderasa, alba7ethen daraso tafa3olat shabakat almo5 ben mante2teen mohemmen fe almo5: alkeshra al7ezamya alamameya aldharya - almas2ola 3an alt7'am - w almn2ta al7arakat altkmelya - almas2ola 3an al7arakat al7arakatya - khlal salook baset llt7'am alkharaky, zy alnaqr be'esba3 alsbaba 3la eshara  ...
-AFTER  AR: في الدراسة، الباحثين درسوا تفاعلات شبكات المخ بين منطقتين مهمين في المخ: القشرة الحزامية الأمامية الظهرية - المسؤولة عن التحكم - و المنطقة الحركية التكميلية - المسؤولة عن الحركات الحركية - خلال سلوك بسيط للتحكم الحركي، زي النقر بإصبع السبابة على إشارة بصرية.
-NOTE: 2 copied word(s) removed
-
-[val  doc 504  line 2]
-BEFORE FR: alntayeg, ally etnasart fe magla PLoS One, 2a3'arat en tafa3olat alshabakat men almn2ta al7arakat altkmelya (SMA) llkeshra al7ezamya alamameya aldharya (dACC) zadat, khlal fترات alr7a la kanat ben meham alsalook alkharaky.
-BEFORE AR: النتايج، اللي اتنشرت في مجلة PLoS One، أظهرت إن تفاعلات الشبكات من المنطقة الحركية التكميلية (SMA) للقشرة الحزامية الأمامية الظهرية (dACC) زادت، خلال فترات الراحة اللي كانت بين مهام السلوك الحركي.
-AFTER  FR: alntayeg, ally etnasart fe magla 2a3'arat en tafa3olat alshabakat men almn2ta al7arakat altkmelya llkeshra al7ezamya alamameya aldharya zadat, khlal fترات alr7a la kanat ben meham alsalook alkharaky.
-AFTER  AR: النتايج، اللي اتنشرت في مجلة أظهرت إن تفاعلات الشبكات من المنطقة الحركية التكميلية للقشرة الحزامية الأمامية الظهرية زادت، خلال فترات الراحة اللي كانت بين مهام السلوك الحركي.
-NOTE: 4 copied word(s) removed
-
-[val  doc 504  line 3]
-BEFORE FR: "alntayeg de bet2tr7 en altafa3olat al2tga7ya men almn2ta al7arakat altkmelya (SMA) llkeshra al7ezamya alamameya aldharya (dACC) khlal fترا alr7a momken fe3lan tzoood altafa3olat almt3'la bialmeham fe al2tga7 al3ksy", gal Faybh3 Dywadkar, profyswr fe gam3a wayn state fe michygan, amryka.
-BEFORE AR: "النتايج دي بتقترح إن التفاعلات الاتجاهية من المنطقة الحركية التكميلية (SMA) للقشرة الحزامية الأمامية الظهرية (dACC) خلال فترة الراحة ممكن فعلاً تزود التفاعلات المتعلقة بالمهام في الاتجاه العكسي"، قال فايبهاف ديوادكار، بروفيسور في جامعة واين ستيت في ميتشيجان، أمريكا.
-AFTER  FR: "alntayeg de bet2tr7 en altafa3olat al2tga7ya men almn2ta al7arakat altkmelya llkeshra al7ezamya alamameya aldharya khlal fترا alr7a momken fe3lan tzoood altafa3olat almt3'la bialmeham fe al2tga7 al3ksy", gal Faybh3 Dywadkar, profyswr fe gam3a wayn state fe michygan, amryka.
-AFTER  AR: "النتايج دي بتقترح إن التفاعلات الاتجاهية من المنطقة الحركية التكميلية للقشرة الحزامية الأمامية الظهرية خلال فترة الراحة ممكن فعلاً تزود التفاعلات المتعلقة بالمهام في الاتجاه العكسي"، قال فايبهاف ديوادكار، بروفيسور في جامعة واين ستيت في ميتشيجان، أمريكا.
-NOTE: 2 copied word(s) removed
-
-[val  doc 504  line 4]
-BEFORE FR: fe alderasa, alfary2 est5dam m7ma tjrbya baseta, kl mshakrk by2om bsaloook t7'am kharaky baset - alnaqr be'esba3 alsbaba 3la eshara basarya - w ally bytbadel ben alsalook w alr7a. nshat almo5 etsgl est5dam alt5seem belrnen almag'nateesy alwazeefy (fMRI).
-BEFORE AR: في الدراسة، الفريق استخدم مهمة تجريبية بسيطة، كل مشارك بيقوم بسلوك تحكم حركي بسيط - النقر بإصبع السبابة على إشارة بصرية - و اللي بيتبادل بين السلوك و الراحة. نشاط المخ اتسجل باستخدام التصوير بالرنين المغناطيسي الوظيفي (fMRI).
-AFTER  FR: fe alderasa, alfary2 est5dam m7ma tjrbya baseta, kl mshakrk by2om bsaloook t7'am kharaky baset - alnaqr be'esba3 alsbaba 3la eshara basarya - w ally bytbadel ben alsalook w alr7a. nshat almo5 etsgl est5dam alt5seem belrnen almag'nateesy alwazeefy
-AFTER  AR: في الدراسة، الفريق استخدم مهمة تجريبية بسيطة، كل مشارك بيقوم بسلوك تحكم حركي بسيط - النقر بإصبع السبابة على إشارة بصرية - و اللي بيتبادل بين السلوك و الراحة. نشاط المخ اتسجل باستخدام التصوير بالرنين المغناطيسي الوظيفي
-NOTE: 1 copied word(s) removed
-
-[val  doc 556  line 0]
-BEFORE FR: صورة المَصدر: SpaceX
-BEFORE AR: مصدر الصورة المميزة: SpaceX
-AFTER  FR: صورة المَصدر:
-AFTER  AR: مصدر الصورة المميزة:
-NOTE: 1 copied word(s) removed
-
-[val  doc 556  line 1]
-BEFORE FR: الهدف النهائي لشركة SpaceX هيا بناء مدينة مستدامة على كوكب المريخ بحلول عام 2050. الشركة في المرحلة الأولية من تطوير مركبة فضائية صاروخية متعددة الأغراض وقابلة لإعادة الاستخدام لإكمال المهمة، وهي Starship ومعزز الصاروخ Super Heavy بتاعها. أول نماذج الطيران للحرفية دي قيد التطوير في منشآتها في جنوب ت ...
-BEFORE AR: الهدف النهائي لشركة SpaceX هو بناء مدينة مستدامة على كوكب المريخ بحلول عام 2050. الشركة في المرحلة الأولية من تطوير مركبة فضائية صاروخية متعددة الأغراض وقابلة لإعادة الاستخدام لإكمال المهمة، وهي Starship ومعزز الصاروخ Super Heavy الخاص بها. أول نماذج الطيران للحرفية قيد التطوير في منشآتها في جنوب تك ...
-AFTER  FR: الهدف النهائي لشركة هيا بناء مدينة مستدامة على كوكب المريخ بحلول عام 2050. الشركة في المرحلة الأولية من تطوير مركبة فضائية صاروخية متعددة الأغراض وقابلة لإعادة الاستخدام لإكمال المهمة، وهي ومعزز الصاروخ بتاعها. أول نماذج الطيران للحرفية دي قيد التطوير في منشآتها في جنوب تكساس في شاطئ بوكا تشيكا، برا ...
-AFTER  AR: الهدف النهائي لشركة هو بناء مدينة مستدامة على كوكب المريخ بحلول عام 2050. الشركة في المرحلة الأولية من تطوير مركبة فضائية صاروخية متعددة الأغراض وقابلة لإعادة الاستخدام لإكمال المهمة، وهي ومعزز الصاروخ الخاص بها. أول نماذج الطيران للحرفية قيد التطوير في منشآتها في جنوب تكساس في شاطئ بوكا تشيكا، براو ...
-NOTE: 13 copied word(s) removed
-
-[val  doc 556  line 2]
-BEFORE FR: صورة خزان Starship SN1 بتستعد لتركيب محرك Raptor وإطلاق النار الثابت pic.twitter.com/jx0ijLrxWx— Elon Musk (@elonmusk) 25 فبراير 2020
-BEFORE AR: صورة خزان Starship SN1 تستعد لتركيب محرك Raptor وإطلاق النار الثابت pic.twitter.com/jx0ijLrxWx— Elon Musk (@elonmusk) 25 فبراير 2020
-AFTER  FR: صورة خزان بتستعد لتركيب محرك وإطلاق النار الثابت 25 فبراير 2020
-AFTER  AR: صورة خزان تستعد لتركيب محرك وإطلاق النار الثابت 25 فبراير 2020
+[train  doc 308  line 3]
+BEFORE FR: VPN di e5tesar le Virtual Private Network aw el shabka el eftera2eya el khasa. law mesh 3ayez test5dem mane3 lel e3lanat bas 3ayez 5osooseytek mo7'meya, khdemet VPN badil momtez. fe anwa3 mokhtalefa men VPN, w kolha bet5od el beyanat elly kharja men 3andak w temarrerha men 7'lal no2af meshfer aw mag ...
+BEFORE AR: VPN دي اختصار لـ Virtual Private Network أو الشبكة الافتراضية الخاصة. لو مش عايز تستخدم مانع للإعلانات بس عايز خصوصيتك محمية، خدمة VPN بديل ممتاز. فيه أنواع مختلفة من VPN، وكلها بتاخد البيانات اللي خارجة من عندك وتمررها من خلال نفق مشفر أو مجموعة سيرفرات وكيل عشان تخفي حركة مرور البيانات بينك وبين ا ...
+AFTER  FR: di e5tesar le aw el shabka el eftera2eya el khasa. law mesh 3ayez test5dem mane3 lel e3lanat bas 3ayez 5osooseytek mo7'meya, khdemet badil momtez. fe anwa3 mokhtalefa men w kolha bet5od el beyanat elly kharja men 3andak w temarrerha men 7'lal no2af meshfer aw magmo3a servers wakeel 3ashan t5fy 7arak ...
+AFTER  AR: دي اختصار لـ أو الشبكة الافتراضية الخاصة. لو مش عايز تستخدم مانع للإعلانات بس عايز خصوصيتك محمية، خدمة بديل ممتاز. فيه أنواع مختلفة من وكلها بتاخد البيانات اللي خارجة من عندك وتمررها من خلال نفق مشفر أو مجموعة سيرفرات وكيل عشان تخفي حركة مرور البيانات بينك وبين الإنترنت، وده بيخلي الأمر يبان كأن هي  ...
 NOTE: 7 copied word(s) removed
 
-[val  doc 556  line 3]
-BEFORE FR: النسخة النهائية من Starship هتقدر تحمل 100 راكب بالإضافة لأكتر من 100 طن من البضائع اللي بتشتغل بمحركات Raptor الستة بقدرة دفع توصل ل1200 طن، وده هيسمح بالرحلات طويلة المدة للقمر والمريخ. هيتستخدم معزز الصاروخ Super Heavy بس لحمل Starship برا الغلاف الجوي للأرض للمدار، وبعدين هيرجع من الفضاء ويهبط ع ...
-BEFORE AR: ستكون النسخة النهائية من Starship قادرة على حمل 100 راكب بالإضافة إلى أكثر من 100 طن من البضائع التي تعمل بمحركات Raptor الستة بقدرة دفع تصل إلى 1200 طن، مما سيمكن من الرحلات طويلة المدة إلى القمر والمريخ. سيتم استخدام معزز الصاروخ Super Heavy فقط لحمل Starship خارج الغلاف الجوي للأرض إلى المدار، ثم ...
-AFTER  FR: النسخة النهائية من هتقدر تحمل 100 راكب بالإضافة لأكتر من 100 طن من البضائع اللي بتشتغل بمحركات الستة بقدرة دفع توصل ل1200 طن، وده هيسمح بالرحلات طويلة المدة للقمر والمريخ. هيتستخدم معزز الصاروخ بس لحمل برا الغلاف الجوي للأرض للمدار، وبعدين هيرجع من الفضاء ويهبط على ميناء فضائي في البحر عشان إعادة اس ...
-AFTER  AR: ستكون النسخة النهائية من قادرة على حمل 100 راكب بالإضافة إلى أكثر من 100 طن من البضائع التي تعمل بمحركات الستة بقدرة دفع تصل إلى 1200 طن، مما سيمكن من الرحلات طويلة المدة إلى القمر والمريخ. سيتم استخدام معزز الصاروخ فقط لحمل خارج الغلاف الجوي للأرض إلى المدار، ثم سيعود من الفضاء ليهبط على ميناء فضائ ...
-NOTE: 5 copied word(s) removed
-
-[val  doc 556  line 4]
-BEFORE FR: Starship و Super Heavy مدعومين بمحركات Raptors، وهو نوع جديد من محركات الصواريخ اللي طورتها وصنعتها SpaceX. قطر كل محرك Raptor 1.3 متر، بارتفاع 3.1 متر. عكس صواريخ الشركة التانية اللي بتشتغل بالوقود كيروسين/أكسجين سائل، محركات Raptors هي محركات احتراق مرحلي بتدفق كامل بتشتغل بمجموعة من الميثان المبر ...
-BEFORE AR: Starship و Super Heavy مدعومان بمحركات Raptors، وهو نوع جديد من محركات الصواريخ التي طورتها وصنعتها SpaceX. يبلغ قطر كل محرك Raptor 1.3 متر، بارتفاع 3.1 متر. على عكس صواريخ الشركة الأخرى التي تعمل بالوقود كيروسين/أكسجين سائل، فإن محركات Raptors هي محركات احتراق مرحلي بتدفق كامل تعمل بمجموعة من الميث ...
-AFTER  FR: و مدعومين بمحركات وهو نوع جديد من محركات الصواريخ اللي طورتها وصنعتها قطر كل محرك 1.3 متر، بارتفاع 3.1 متر. عكس صواريخ الشركة التانية اللي بتشتغل بالوقود كيروسين/أكسجين سائل، محركات هي محركات احتراق مرحلي بتدفق كامل بتشتغل بمجموعة من الميثان المبرّد والهيدروجين السائل -وده ابتكار حقيقي في صناعة الفض ...
-AFTER  AR: و مدعومان بمحركات وهو نوع جديد من محركات الصواريخ التي طورتها وصنعتها يبلغ قطر كل محرك 1.3 متر، بارتفاع 3.1 متر. على عكس صواريخ الشركة الأخرى التي تعمل بالوقود كيروسين/أكسجين سائل، فإن محركات هي محركات احتراق مرحلي بتدفق كامل تعمل بمجموعة من الميثان المبرّد والهيدروجين السائل -وهو ابتكار حقيقي في صن ...
-NOTE: 7 copied word(s) removed
-
-[val  doc 556  line 5]
-BEFORE FR: "تم تصميم محركات الصواريخ التانية للاستخدام لمرة واحدة أو لإعادة الاستخدام بشكل ضئيل. تم تصميم محرك Raptor للاستخدام الثقيل والفوري، زي محرك الطيارة النفاثة، مع إجراء عمليات الفحص بس بعد العديد من الرحلات، بافتراض إن أجهزة القياس بتشير إنه شغال كويس."
-BEFORE AR: "تم تصميم محركات الصواريخ الأخرى للاستخدام لمرة واحدة أو لإعادة الاستخدام بشكل ضئيل. تم تصميم محرك Raptor للاستخدام الثقيل والفوري، مثل محرك الطائرة النفاثة، مع إجراء عمليات الفحص فقط بعد العديد من الرحلات، بافتراض أن أجهزة القياس تشير إلى أنه يعمل بشكل جيد."
-AFTER  FR: "تم تصميم محركات الصواريخ التانية للاستخدام لمرة واحدة أو لإعادة الاستخدام بشكل ضئيل. تم تصميم محرك للاستخدام الثقيل والفوري، زي محرك الطيارة النفاثة، مع إجراء عمليات الفحص بس بعد العديد من الرحلات، بافتراض إن أجهزة القياس بتشير إنه شغال كويس."
-AFTER  AR: "تم تصميم محركات الصواريخ الأخرى للاستخدام لمرة واحدة أو لإعادة الاستخدام بشكل ضئيل. تم تصميم محرك للاستخدام الثقيل والفوري، مثل محرك الطائرة النفاثة، مع إجراء عمليات الفحص فقط بعد العديد من الرحلات، بافتراض أن أجهزة القياس تشير إلى أنه يعمل بشكل جيد."
-NOTE: 1 copied word(s) removed
-
-[val  doc 556  line 6]
-BEFORE FR: معزز الصاروخ Super Heavy بيشتغل بمحركات Raptor الـ 37 بقدرة دفع حوالي 72 ميغانيوتن (MN)، وده هيخلي Starship من SpaceX أقوى صاروخ في العالم مقارنة بقدرة دفع صاروخ Saturn V اللي كانت 35 MN، واللي حملت البشر للقمر خلال مهمة أبولو التابعة لناسا. Starship هتشتغل بمحركات Raptor الستة، بما فيهم 3 محركات Ra ...
-BEFORE AR: يعمل معزز الصاروخ Super Heavy بمحركات Raptor الـ 37 بقدرة دفع تبلغ حوالي 72 ميغانيوتن (MN)، مما سيجعل Starship من SpaceX أقوى صاروخ في العالم مقارنة بقدرة دفع صاروخ Saturn V البالغة 35 MN، والذي حمل البشر إلى القمر خلال مهمة أبولو التابعة لناسا. ستعمل Starship بمحركات Raptor الستة، بما في ذلك 3 محرك ...
-AFTER  FR: معزز الصاروخ بيشتغل بمحركات الـ 37 بقدرة دفع حوالي 72 ميغانيوتن وده هيخلي من أقوى صاروخ في العالم مقارنة بقدرة دفع صاروخ اللي كانت 35 واللي حملت البشر للقمر خلال مهمة أبولو التابعة لناسا. هتشتغل بمحركات الستة، بما فيهم 3 محركات على مستوى سطح البحر مصممة للطيران الجوي، و3 محركات مُحسّنة للفراغ للدفع  ...
-AFTER  AR: يعمل معزز الصاروخ بمحركات الـ 37 بقدرة دفع تبلغ حوالي 72 ميغانيوتن مما سيجعل من أقوى صاروخ في العالم مقارنة بقدرة دفع صاروخ البالغة 35 والذي حمل البشر إلى القمر خلال مهمة أبولو التابعة لناسا. ستعمل بمحركات الستة، بما في ذلك 3 محركات على مستوى سطح البحر مصممة للطيران الجوي، و3 محركات مُحسّنة للفراغ ل ...
-NOTE: 14 copied word(s) removed
-
-[val  doc 556  line 7]
-BEFORE FR: Starship هتبقى أقوى صاروخ في تاريخ العالم! وده هيمكّن البشر من القيام برحلات للقمر والمريخ وأكتر!
-BEFORE AR: ستصبح Starship أقوى صاروخ في تاريخ العالم! مما يمكّن البشر من القيام برحلات إلى القمر والمريخ وما بعدهما!
-AFTER  FR: هتبقى أقوى صاروخ في تاريخ العالم! وده هيمكّن البشر من القيام برحلات للقمر والمريخ وأكتر!
-AFTER  AR: ستصبح أقوى صاروخ في تاريخ العالم! مما يمكّن البشر من القيام برحلات إلى القمر والمريخ وما بعدهما!
-NOTE: 1 copied word(s) removed
-
-[val  doc 556  line 8]
-BEFORE FR: 3 on SN2— Elon Musk (@elonmusk) 25 فبراير 2020
-BEFORE AR: 3 على SN2— Elon Musk (@elonmusk) 25 فبراير 2020
-AFTER  FR: 3 on 25 فبراير 2020
-AFTER  AR: 3 على 25 فبراير 2020
-NOTE: 4 copied word(s) removed
-
-[val  doc 556  line 9]
-BEFORE FR: Starship SN1 هتعمل أول رحلة اختبارية بمحرك Raptor واحد. قال ماسك إنه هيتختبر 3 محركات Raptor على SN2 -النموذج الجاي لـ Starship في خط الإنتاج. فبالتالي، النماذج المستقبلية هتزود في النهاية عدد محركات Raptors المستخدمة في الطيران. السنة اللي فاتت، SpaceX عملت رحلة اختبارية على ارتفاع 150 متر بنموذج م ...
-BEFORE AR: ستقوم Starship SN1 بأول رحلة اختبارية لها بمحرك Raptor واحد. قال ماسك إنه سيتم اختبار 3 محركات Raptor على SN2 -النموذج التالي لـ Starship في خط الإنتاج. لذلك، ستزيد النماذج المستقبلية في النهاية عدد محركات Raptors المستخدمة في الطيران. في العام الماضي، قامت SpaceX برحلة اختبارية على ارتفاع 150 متر ب ...
-AFTER  FR: هتعمل أول رحلة اختبارية بمحرك واحد. قال ماسك إنه هيتختبر 3 محركات على -النموذج الجاي لـ في خط الإنتاج. فبالتالي، النماذج المستقبلية هتزود في النهاية عدد محركات المستخدمة في الطيران. السنة اللي فاتت، عملت رحلة اختبارية على ارتفاع 150 متر بنموذج مصغر باستخدام محرك واحد، والمركبة هبطت بنجاح على منصة إط ...
-AFTER  AR: ستقوم بأول رحلة اختبارية لها بمحرك واحد. قال ماسك إنه سيتم اختبار 3 محركات على -النموذج التالي لـ في خط الإنتاج. لذلك، ستزيد النماذج المستقبلية في النهاية عدد محركات المستخدمة في الطيران. في العام الماضي، قامت برحلة اختبارية على ارتفاع 150 متر بنموذج مصغر باستخدام محرك واحد، وهبطت المركبة بنجاح على  ...
-NOTE: 9 copied word(s) removed
-
-[val  doc 556  line 10]
-BEFORE FR: SpaceX أعلنت الصبح إنها اختبرت 18 محرك Raptor في منشأة التصنيع بتاعتها اللي موجودة في ماكجريجور، تكساس. المهندسين بيستخدمو منصة اختبار بيثبتو عليها محرك Raptor على الأرض بينما المحرك بيشتغل لفترة وجيزة لبضع ثواني عشان يتقيمو إذا كان شغال بمستويات مثالية، والشركة صرحت:
-BEFORE AR: أعلنت SpaceX هذا الصباح أنها اختبرت 18 محرك Raptor في منشأة التصنيع الخاصة بها الواقعة في ماكجريجور، تكساس. يستخدم المهندسون منصة اختبار تثبت محرك Raptor على الأرض بينما يتم تشغيل المحرك لفترة وجيزة لبضع ثواني لتقييم ما إذا كان يعمل بمستويات مثالية، حيث صرحت الشركة:
-AFTER  FR: أعلنت الصبح إنها اختبرت 18 محرك في منشأة التصنيع بتاعتها اللي موجودة في ماكجريجور، تكساس. المهندسين بيستخدمو منصة اختبار بيثبتو عليها محرك على الأرض بينما المحرك بيشتغل لفترة وجيزة لبضع ثواني عشان يتقيمو إذا كان شغال بمستويات مثالية، والشركة صرحت:
-AFTER  AR: أعلنت هذا الصباح أنها اختبرت 18 محرك في منشأة التصنيع الخاصة بها الواقعة في ماكجريجور، تكساس. يستخدم المهندسون منصة اختبار تثبت محرك على الأرض بينما يتم تشغيل المحرك لفترة وجيزة لبضع ثواني لتقييم ما إذا كان يعمل بمستويات مثالية، حيث صرحت الشركة:
-NOTE: 3 copied word(s) removed
-
-[val  doc 556  line 11]
-BEFORE FR: "تم تنشيط منصة اختبار Raptor التالتة في منشأة تطوير الصواريخ التابعة لـ SpaceX في ماكجريجور، تكساس. خلال السنة اللي فاتت، فريق Raptor عمل أكتر من 3200 ثانية من الاختبار عبر 18 محرك، بما فيهم عمليات إطلاق متعددة بكامل الطاقة."
-BEFORE AR: "تم تنشيط منصة اختبار Raptor الثالثة في منشأة تطوير الصواريخ التابعة لـ SpaceX في ماكجريجور، تكساس. خلال العام الماضي، قام فريق Raptor بتراكم أكثر من 3200 ثانية من الاختبار عبر 18 محركًا، بما في ذلك عمليات إطلاق متعددة بكامل الطاقة."
-AFTER  FR: "تم تنشيط منصة اختبار التالتة في منشأة تطوير الصواريخ التابعة لـ في ماكجريجور، تكساس. خلال السنة اللي فاتت، فريق عمل أكتر من 3200 ثانية من الاختبار عبر 18 محرك، بما فيهم عمليات إطلاق متعددة بكامل الطاقة."
-AFTER  AR: "تم تنشيط منصة اختبار الثالثة في منشأة تطوير الصواريخ التابعة لـ في ماكجريجور، تكساس. خلال العام الماضي، قام فريق بتراكم أكثر من 3200 ثانية من الاختبار عبر 18 محركًا، بما في ذلك عمليات إطلاق متعددة بكامل الطاقة."
-NOTE: 3 copied word(s) removed
-
-[val  doc 556  line 12]
-BEFORE FR: اختبار محرك Raptor في التكوين العمودي (على الحامل الثلاثي الضخم) لازم يسمحلنا بتبسيط بعض جوانب تصميم المحرك— Elon Musk (@elonmusk) 27 فبراير 2020
-BEFORE AR: اختبار محرك Raptor في التكوين العمودي (على الحامل الثلاثي الضخم) يجب أن يسمح لنا بتبسيط بعض جوانب تصميم المحرك— Elon Musk (@elonmusk) 27 فبراير 2020
-AFTER  FR: اختبار محرك في التكوين العمودي (على الحامل الثلاثي الضخم) لازم يسمحلنا بتبسيط بعض جوانب تصميم المحرك— 27 فبراير 2020
-AFTER  AR: اختبار محرك في التكوين العمودي (على الحامل الثلاثي الضخم) يجب أن يسمح لنا بتبسيط بعض جوانب تصميم المحرك— 27 فبراير 2020
-NOTE: 4 copied word(s) removed
-
-[val  doc 556  line 13]
-BEFORE FR: قال ماسك إن "اختبار محرك Raptor في التكوين العمودي (على الحامل الثلاثي الضخم) لازم يسمحلنا بتبسيط بعض جوانب تصميم المحرك." ممكن يتم شحن بعض المحركات في ماكجريجور لبوكا تشيكا كل ما يتم بناء أكتر من مركبات Starship. محرك Raptor خاص، حيث صممه مهندسين SpaceX مع وضع المريخ في الاعتبار، عشان يمكّن رواد ال ...
-BEFORE AR: قال ماسك إن "اختبار محرك Raptor في التكوين العمودي (على الحامل الثلاثي الضخم) يجب أن يسمح لنا بتبسيط بعض جوانب تصميم المحرك." قد يتم شحن بعض المحركات في ماكجريجور إلى بوكا تشيكا كلما تم بناء المزيد من مركبات Starship. محرك Raptor خاص، حيث صممه مهندسو SpaceX مع وضع المريخ في الاعتبار، لتمكين رواد الف ...
-AFTER  FR: قال ماسك إن "اختبار محرك في التكوين العمودي (على الحامل الثلاثي الضخم) لازم يسمحلنا بتبسيط بعض جوانب تصميم المحرك." ممكن يتم شحن بعض المحركات في ماكجريجور لبوكا تشيكا كل ما يتم بناء أكتر من مركبات محرك خاص، حيث صممه مهندسين مع وضع المريخ في الاعتبار، عشان يمكّن رواد الفضاء من بناء محطات إعادة التزود ...
-AFTER  AR: قال ماسك إن "اختبار محرك في التكوين العمودي (على الحامل الثلاثي الضخم) يجب أن يسمح لنا بتبسيط بعض جوانب تصميم المحرك." قد يتم شحن بعض المحركات في ماكجريجور إلى بوكا تشيكا كلما تم بناء المزيد من مركبات محرك خاص، حيث صممه مهندسو مع وضع المريخ في الاعتبار، لتمكين رواد الفضاء من بناء محطات إعادة التزود  ...
-NOTE: 5 copied word(s) removed
-
-[val  doc 556  line 15]
-BEFORE FR: انضمت إيفلين جيه أريفالو لTesmanian في 2019 عشان تغطي الأخبار كصحفية فضاء ومراسلة قاعدة SpaceX Starbase Texas. إيفلين متخصصة في الصواريخ واستكشاف الفضاء. المواضيع الرئيسية اللي بتغطيها هي SpaceX وNASA.
-BEFORE AR: انضمت إيفلين جيه أريفالو إلى Tesmanian في عام 2019 لتغطية الأخبار كصحفية فضاء ومراسلة قاعدة SpaceX Starbase Texas. إيفلين متخصصة في الصواريخ واستكشاف الفضاء. المواضيع الرئيسية التي تغطيها هي SpaceX وNASA.
-AFTER  FR: انضمت إيفلين جيه أريفالو لTesmanian في 2019 عشان تغطي الأخبار كصحفية فضاء ومراسلة قاعدة إيفلين متخصصة في الصواريخ واستكشاف الفضاء. المواضيع الرئيسية اللي بتغطيها هي
-AFTER  AR: انضمت إيفلين جيه أريفالو إلى Tesmanian في عام 2019 لتغطية الأخبار كصحفية فضاء ومراسلة قاعدة إيفلين متخصصة في الصواريخ واستكشاف الفضاء. المواضيع الرئيسية التي تغطيها هي
-NOTE: 5 copied word(s) removed
-
-[val  doc 572  line 2]
-BEFORE FR: wizarit el da5liya bgad bt3ml maghood kbeer 3ashan tsa3dna w tesahl 3alena. delwa2ty t2dar ted5ol 3ala maw9e3hom 3al internet (https://moi.gov.eg) aw tanzal tatebi2hom 3al mobile, w kol el khidmat elly m7tagha htla2eeha hnak.
-BEFORE AR: وزارة الداخلية بجد بتعمل مجهود كبير عشان تساعدنا وتسهل علينا. دلوقتي تقدر تدخل على موقعهم على الإنترنت (https://moi.gov.eg) أو تنزل تطبيقهم على الموبايل، وكل الخدمات اللي محتاجها هتلاقيها هناك.
-AFTER  FR: wizarit el da5liya bgad bt3ml maghood kbeer 3ashan tsa3dna w tesahl 3alena. delwa2ty t2dar ted5ol 3ala maw9e3hom 3al internet aw tanzal tatebi2hom 3al mobile, w kol el khidmat elly m7tagha htla2eeha hnak.
-AFTER  AR: وزارة الداخلية بجد بتعمل مجهود كبير عشان تساعدنا وتسهل علينا. دلوقتي تقدر تدخل على موقعهم على الإنترنت أو تنزل تطبيقهم على الموبايل، وكل الخدمات اللي محتاجها هتلاقيها هناك.
-NOTE: 1 copied word(s) removed
-
-[val  doc 572  line 4]
-BEFORE FR: law 3ayzeen t3rafo aktar 3an el khidmat di, ed5lo 3ala maw9e3 el wizarit (https://moi.gov.eg) w htla2o kol el tafaseel elly m7tageenha. rabena y7fazna game3an w yb3ad 3anna shar el marad.
-BEFORE AR: لو عايزين تعرفوا أكتر عن الخدمات دي، ادخلوا على موقع الوزارة (https://moi.gov.eg) وهتلاقوا كل التفاصيل اللي محتاجينها. ربنا يحفظنا جميعاً ويبعد عننا شر المرض.
-AFTER  FR: law 3ayzeen t3rafo aktar 3an el khidmat di, ed5lo 3ala maw9e3 el wizarit w htla2o kol el tafaseel elly m7tageenha. rabena y7fazna game3an w yb3ad 3anna shar el marad.
-AFTER  AR: لو عايزين تعرفوا أكتر عن الخدمات دي، ادخلوا على موقع الوزارة وهتلاقوا كل التفاصيل اللي محتاجينها. ربنا يحفظنا جميعاً ويبعد عننا شر المرض.
-NOTE: 1 copied word(s) removed
-
-[val  doc 624  line 1]
-BEFORE FR: Stefan Lamir men gam3et Dresden lel tekno logia w Dirk Helbing men ETH Zurich gabo fekra 3ashan ya3melo esharat moroor azka. Delwa2ty, anzema el esharat elly 3andena, 3ala el a2al hena fel welaayat el mot7eda, betest5dem 7agat mokhtalefa, zy el cameras, aw 7assasat fe el share3, le7ad ma3refet el wa ...
-BEFORE AR: ستيفان لامير من جامعة درسدن للتكنولوجيا وديرك هيلبينج من ETH زيورخ جابوا فكرة عشان يعملوا إشارات مرور أذكى. دلوقتي، أنظمة الإشارات اللي عندنا، على الأقل هنا في الولايات المتحدة، بتستخدم حاجات مختلفة، زي الكاميرات، أو حساسات في الشارع، لحد معرفة الوزن في الشارع. بس، إشارات المرور الذكية دي هتستخدم حس ...
-AFTER  FR: Stefan Lamir men gam3et Dresden lel tekno logia w Dirk Helbing men Zurich gabo fekra 3ashan ya3melo esharat moroor azka. Delwa2ty, anzema el esharat elly 3andena, 3ala el a2al hena fel welaayat el mot7eda, betest5dem 7agat mokhtalefa, zy el cameras, aw 7assasat fe el share3, le7ad ma3refet el wazn f ...
-AFTER  AR: ستيفان لامير من جامعة درسدن للتكنولوجيا وديرك هيلبينج من زيورخ جابوا فكرة عشان يعملوا إشارات مرور أذكى. دلوقتي، أنظمة الإشارات اللي عندنا، على الأقل هنا في الولايات المتحدة، بتستخدم حاجات مختلفة، زي الكاميرات، أو حساسات في الشارع، لحد معرفة الوزن في الشارع. بس، إشارات المرور الذكية دي هتستخدم حساسات ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 643  line 0]
-BEFORE FR: bs ezay7 elta3deel llmnhny elbyzay bmsafa w/2 fy kol etgah. zy ma nas tanya 2olt, de taqreeb. elwad3 hyb2a mazboot fy 3 no2at, w etgahat tangent elnehayh htb2a mazbootah. garrab elenheraf 3n el2izaha el7a2e2ya. lw elenheraf kbeer, 2asem elmnhny elbyzay elasly lno2tayn, w 2atbe2 taqneya el2izaha ell  ...
-BEFORE AR: بس إزاح التعديل للمنحنى البيظى بمسافة w/2 فى كل اتجاه. زى ما ناس تانية قالت، دى تقريب. الوضع هيبقى مظبوط فى 3 نقط، واتجاهات تانجين النهاية هتبقى مظبوطة. جرب الانحراف عن الإزاحة الحقيقية. لو الانحراف كبير، قسم المنحنى البيظى الأصلى لنقطتين، وطبق تقنية الإزاحة اللى اقترحتها على النقطتين دول. استمر فى  ...
-AFTER  FR: bs ezay7 elta3deel llmnhny elbyzay bmsafa fy kol etgah. zy ma nas tanya 2olt, de taqreeb. elwad3 hyb2a mazboot fy 3 no2at, w etgahat tangent elnehayh htb2a mazbootah. garrab elenheraf 3n el2izaha el7a2e2ya. lw elenheraf kbeer, 2asem elmnhny elbyzay elasly lno2tayn, w 2atbe2 taqneya el2izaha ell 2a2t ...
-AFTER  AR: بس إزاح التعديل للمنحنى البيظى بمسافة فى كل اتجاه. زى ما ناس تانية قالت، دى تقريب. الوضع هيبقى مظبوط فى 3 نقط، واتجاهات تانجين النهاية هتبقى مظبوطة. جرب الانحراف عن الإزاحة الحقيقية. لو الانحراف كبير، قسم المنحنى البيظى الأصلى لنقطتين، وطبق تقنية الإزاحة اللى اقترحتها على النقطتين دول. استمر فى التق ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 643  line 2]
-BEFORE FR: yb2a, dl2ety, elmshkla albaga heya ezay te2ys elmsafa mn no2ta Q lmnhny byzy C(t). elmfata7 howa enk tl2y "el2a2dam" llta3meely mn Q llmnhny C. elta3meely dah hyb2a 3mody 3la mtjah eltangent, ffy no2ta "el2a2dam", 3andna:
-BEFORE AR: يبقى، دلوقتى، المشكلة الباقية هى إزاى تقيس المسافة من نقطة Q لمنحنى بيظى C(t). المفتاح هو إنك تلاقى "القدم" للطبيعى من Q للمنحنى C. الطبيعى ده هيبقى عمودى على متجه التانجين، ففى نقطة "القدم"، عندنا:
-AFTER  FR: yb2a, dl2ety, elmshkla albaga heya ezay te2ys elmsafa mn no2ta lmnhny byzy elmfata7 howa enk tl2y "el2a2dam" llta3meely mn llmnhny elta3meely dah hyb2a 3mody 3la mtjah eltangent, ffy no2ta "el2a2dam", 3andna:
-AFTER  AR: يبقى، دلوقتى، المشكلة الباقية هى إزاى تقيس المسافة من نقطة لمنحنى بيظى المفتاح هو إنك تلاقى "القدم" للطبيعى من للمنحنى الطبيعى ده هيبقى عمودى على متجه التانجين، ففى نقطة "القدم"، عندنا:
-NOTE: 4 copied word(s) removed
-
-[val  doc 643  line 3]
-BEFORE FR: (Q - C(t)) . C'(t) = 0
-BEFORE AR: (Q - C(t)) . C'(t) = 0
-AFTER  FR: - . = 0
-AFTER  AR: - . = 0
-NOTE: 3 copied word(s) removed
-
-[val  doc 643  line 4]
-BEFORE FR: 2ast5dem eltry2a elr2meeya elmfadala leek 3shan tl2y elgadr l t
-BEFORE AR: استخدم الطريقة الرقمية المفضلة ليك عشان تلاقى الجذر لـ t
-AFTER  FR: 2ast5dem eltry2a elr2meeya elmfadala leek 3shan tl2y elgadr l
-AFTER  AR: استخدم الطريقة الرقمية المفضلة ليك عشان تلاقى الجذر لـ
-NOTE: 1 copied word(s) removed
-
-[val  doc 678  line 0]
-BEFORE FR: 3ashan elwasla te2awem elda5'6 elhydrostateeky elda5'ly aw el5argy w ted5ol elgathoor, lazma ykoon fe da5'6 talames adna (P1) ben elwasla w elmwaser. W le5than omr tasmem mardey, lazma yest5dem elda5'6 eladna dah lemoda 50 sana. Welda5'6 (P1) dah by3tmed 3al da5'6 ele byetm tatbe2oh 3al elkam el2ota ...
-BEFORE AR: عشان الوصلة تقاوم الضغط الهيدروستاتيكي الداخلي أو الخارجي وتدخل الجذور، لازم يكون في ضغط تلامس أدنى (P1) بين الوصلة والمواسير. ولضمان عمر تصميم مرضى، لازم يُستخدم الضغط الأدنى ده لمدة 50 سنة. والضغط (P1) ده بيعتمد على الضغط اللي بيتم تطبيقه على الكُم المطاطي من خلال مشابك الشد (P2) وخصائص استرخاء ال ...
-AFTER  FR: 3ashan elwasla te2awem elda5'6 elhydrostateeky elda5'ly aw el5argy w ted5ol elgathoor, lazma ykoon fe da5'6 talames adna ben elwasla w elmwaser. W le5than omr tasmem mardey, lazma yest5dem elda5'6 eladna dah lemoda 50 sana. Welda5'6 dah by3tmed 3al da5'6 ele byetm tatbe2oh 3al elkam el2otateky men 7 ...
-AFTER  AR: عشان الوصلة تقاوم الضغط الهيدروستاتيكي الداخلي أو الخارجي وتدخل الجذور، لازم يكون في ضغط تلامس أدنى بين الوصلة والمواسير. ولضمان عمر تصميم مرضى، لازم يُستخدم الضغط الأدنى ده لمدة 50 سنة. والضغط ده بيعتمد على الضغط اللي بيتم تطبيقه على الكُم المطاطي من خلال مشابك الشد وخصائص استرخاء الإجهاد للمطاط.
-NOTE: 3 copied word(s) removed
-
-[val  doc 678  line 1]
-BEFORE FR: Elda5'6 ele byetm tatbe2oh men 7'lal elmeshabak by3tmed 3al elshad (T) fe shareet elmeshabak ma3 3ard elmeshabak w qotar elmwaser. Welshad dah betawlado men el3azm (N) ele byetm tatbe2oh b2est5dam 2aleeyet elshad. Wel3azm elmatalob dah by3tmed 3al tool elshareet ben 2aleeyat elshad, wel7'tyak ben el ...
-BEFORE AR: الضغط اللي بيتم تطبيقه من خلال المشبك بيعتمد على الشد (T) في شريط المشبك مع عرض المشبك وقطر المواسير. والشد ده بيتولد من العزم (N) اللي بيتم تطبيقه باستخدام آلية الشد. والعزم المطلوب ده بيعتمد على طول الشريط بين آليات الشد، والاحتكاك بين الشريط والمطاط، وكمان كفاءة آلية الشد.
-AFTER  FR: Elda5'6 ele byetm tatbe2oh men 7'lal elmeshabak by3tmed 3al elshad fe shareet elmeshabak ma3 3ard elmeshabak w qotar elmwaser. Welshad dah betawlado men el3azm ele byetm tatbe2oh b2est5dam 2aleeyet elshad. Wel3azm elmatalob dah by3tmed 3al tool elshareet ben 2aleeyat elshad, wel7'tyak ben elshareet  ...
-AFTER  AR: الضغط اللي بيتم تطبيقه من خلال المشبك بيعتمد على الشد في شريط المشبك مع عرض المشبك وقطر المواسير. والشد ده بيتولد من العزم اللي بيتم تطبيقه باستخدام آلية الشد. والعزم المطلوب ده بيعتمد على طول الشريط بين آليات الشد، والاحتكاك بين الشريط والمطاط، وكمان كفاءة آلية الشد.
+[train  doc 308  line 4]
+BEFORE FR: el beyanat el meshfera elly kharja men VPN mesh momken tet2ary men taraf talet bey7awel yesro2 me3lomatek. w kman ketir men mozwedy khdemet VPN bey2admolak 7emaya edafeya ded el barmegyat el 5abeetha aw barmegyat el tagesos fe el barmag elly bey2admoholak.
+BEFORE AR: البيانات المشفرة اللي خارجة من VPN مش ممكن تتقري من طرف تالت بيحاول يسرق معلوماتك. وكمان كتير من مزودي خدمة VPN بيقدمولك حماية إضافية ضد البرمجيات الخبيثة أو برامج التجسس في البرامج اللي بيقدمهالك.
+AFTER  FR: el beyanat el meshfera elly kharja men mesh momken tet2ary men taraf talet bey7awel yesro2 me3lomatek. w kman ketir men mozwedy khdemet bey2admolak 7emaya edafeya ded el barmegyat el 5abeetha aw barmegyat el tagesos fe el barmag elly bey2admoholak.
+AFTER  AR: البيانات المشفرة اللي خارجة من مش ممكن تتقري من طرف تالت بيحاول يسرق معلوماتك. وكمان كتير من مزودي خدمة بيقدمولك حماية إضافية ضد البرمجيات الخبيثة أو برامج التجسس في البرامج اللي بيقدمهالك.
 NOTE: 2 copied word(s) removed
 
-[val  doc 689  line 8]
-BEFORE FR: - El nezam el aktar estekhdama howa nezam el etehad el dawly le teb el asnan (FDI) we da howa el nezam el mostakhdem fe Quebec, fe Canada we fe aktar el boldan el awropeya.
-BEFORE AR: - النظام الأكثر استخدامًا هو نظام الاتحاد الدولي لطب الأسنان (FDI) وهذا هو النظام المستخدم في كيبيك، في كندا وفي معظم البلدان الأوروبية.
-AFTER  FR: - El nezam el aktar estekhdama howa nezam el etehad el dawly le teb el asnan we da howa el nezam el mostakhdem fe Quebec, fe Canada we fe aktar el boldan el awropeya.
-AFTER  AR: - النظام الأكثر استخدامًا هو نظام الاتحاد الدولي لطب الأسنان وهذا هو النظام المستخدم في كيبيك، في كندا وفي معظم البلدان الأوروبية.
-NOTE: 1 copied word(s) removed
-
-[val  doc 724  line 1]
-BEFORE FR: Dollarat Linden (L$) betetset5dem fe shra w bey3 w ta2geer w tadawel el arady w el sl3 w el 5demat. el sl3 de bettadamman 3arabeyat w mla2bes w mgawharat w mbaney. el 5demat bettadamman tarfeyh w camping w 2oghor 3malet. Dollarat Linden bettghyer 2e2metaha m2abel el dollar el amreky. Dollarat Linden ...
-BEFORE AR: دولارات ليندن (L$) بتستخدم في شرا وبيع وتأجير وتداول الأراضي والسلع والخدمات. السلع دي بتتضمن عربيات وملابس ومجوهرات ومباني. الخدمات بتتضمن ترفيه وكامبينج وأجور عمالة. دولارات ليندن بتتغير قيمتها مقابل الدولار الأمريكي. دولارات ليندن ممكن تتشرا باستخدام الدولار الأمريكي وعملات تانية معينة على خدمة ا ...
-AFTER  FR: Dollarat Linden betetset5dem fe shra w bey3 w ta2geer w tadawel el arady w el sl3 w el 5demat. el sl3 de bettadamman 3arabeyat w mla2bes w mgawharat w mbaney. el 5demat bettadamman tarfeyh w camping w 2oghor 3malet. Dollarat Linden bettghyer 2e2metaha m2abel el dollar el amreky. Dollarat Linden momk ...
-AFTER  AR: دولارات ليندن بتستخدم في شرا وبيع وتأجير وتداول الأراضي والسلع والخدمات. السلع دي بتتضمن عربيات وملابس ومجوهرات ومباني. الخدمات بتتضمن ترفيه وكامبينج وأجور عمالة. دولارات ليندن بتتغير قيمتها مقابل الدولار الأمريكي. دولارات ليندن ممكن تتشرا باستخدام الدولار الأمريكي وعملات تانية معينة على خدمة التباد ...
-NOTE: 1 copied word(s) removed
-
-[val  doc 724  line 4]
-BEFORE FR: Dollar Linden - (L$) 3omla le3ba fe Second Life (fe el 3alam el 2ftera2y Second Life el mst5demyn nafs'hom by7adddo sha5l el avatar beta3'hom w by3mlo mo7twa 7awaleyhom). Dollar Linden bettghyer be 3mlat 7a2e2ya w el 3ks be 2es3ar 7'waly L$1000 m2abel $4. ... ... Wikipedia
-BEFORE AR: دولار ليندن - (L$) عملة لعبة في سيكند لايف (في العالم الافتراضي سيكند لايف المستخدمين نفسهم بيحددوا شكل الأفاتار بتاعهم وبيعملوا محتوى حواليهم). دولار ليندن بيتغير بعملات حقيقية والعكس بأسعار حوالي L$1000 مقابل $4. ... ... ويكيبيديا
-AFTER  FR: Dollar Linden - 3omla le3ba fe Second Life (fe el 3alam el 2ftera2y Second Life el mst5demyn nafs'hom by7adddo sha5l el avatar beta3'hom w by3mlo mo7twa 7awaleyhom). Dollar Linden bettghyer be 3mlat 7a2e2ya w el 3ks be 2es3ar 7'waly m2abel $4. ... ... Wikipedia
-AFTER  AR: دولار ليندن - عملة لعبة في سيكند لايف (في العالم الافتراضي سيكند لايف المستخدمين نفسهم بيحددوا شكل الأفاتار بتاعهم وبيعملوا محتوى حواليهم). دولار ليندن بيتغير بعملات حقيقية والعكس بأسعار حوالي مقابل $4. ... ... ويكيبيديا
+[train  doc 308  line 8]
+BEFORE FR: est5dem el mawak3 elly betest5dem borotokol HTTPS aw etsalat SSL
+BEFORE AR: استخدم المواقع اللي بتستخدم بروتوكول HTTPS أو اتصالات SSL
+AFTER  FR: est5dem el mawak3 elly betest5dem borotokol aw etsalat
+AFTER  AR: استخدم المواقع اللي بتستخدم بروتوكول أو اتصالات
 NOTE: 2 copied word(s) removed
 
-[val  doc 724  line 11]
-BEFORE FR: lgha Linden llbrmga - Second Life llmawade3 el mtshabeh, shoof SL. Second Life ... Wikipedia el faransawy
-BEFORE AR: لغة ليندن للبرمجة - سيكند لايف للمواضيع المتشابهة، شوف SL. سيكند لايف ... ويكيبيديا الفرنسية
-AFTER  FR: lgha Linden llbrmga - Second Life llmawade3 el mtshabeh, shoof Second Life ... Wikipedia el faransawy
-AFTER  AR: لغة ليندن للبرمجة - سيكند لايف للمواضيع المتشابهة، شوف سيكند لايف ... ويكيبيديا الفرنسية
-NOTE: 1 copied word(s) removed
-
-[val  doc 724  line 12]
-BEFORE FR: Dollar Amreky - USD bywjeh hena. last5damat tanya, shoof USD (tawde7). Dollar Amreky ... Wikipedia
-BEFORE AR: دولار أمريكي - USD بيوجه هنا. لاستخدامات تانية، شوف USD (توضيح). دولار أمريكي ... ويكيبيديا
-AFTER  FR: Dollar Amreky - bywjeh hena. last5damat tanya, shoof (tawde7). Dollar Amreky ... Wikipedia
-AFTER  AR: دولار أمريكي - بيوجه هنا. لاستخدامات تانية، شوف (توضيح). دولار أمريكي ... ويكيبيديا
+[train  doc 308  line 9]
+BEFORE FR: est5dam el mawak3 elly betest5dem borotokol HTTPS (borotokol nosl el nass el tash3eby el amn), w elly byed3em etsalat SSL (taba2a el mawkeb el amna), beywfer aman edafy lama test5dem shabka Wi-Fi 3amma.
+BEFORE AR: استخدام المواقع اللي بتستخدم بروتوكول HTTPS (بروتوكول نقل النص التشعبي الآمن)، واللي بيدعم اتصالات SSL (طبقة المقابس الآمنة)، بيوفر أمان إضافي لما تستخدم شبكة واي-فاي عامة.
+AFTER  FR: est5dam el mawak3 elly betest5dem borotokol (borotokol nosl el nass el tash3eby el amn), w elly byed3em etsalat (taba2a el mawkeb el amna), beywfer aman edafy lama test5dem shabka Wi-Fi 3amma.
+AFTER  AR: استخدام المواقع اللي بتستخدم بروتوكول (بروتوكول نقل النص التشعبي الآمن)، واللي بيدعم اتصالات (طبقة المقابس الآمنة)، بيوفر أمان إضافي لما تستخدم شبكة واي-فاي عامة.
 NOTE: 2 copied word(s) removed
 
-[val  doc 724  line 13]
-BEFORE FR: Dollar Shar2 el karyby - 3omla 2002 dollar wahd ramz el 3omla XCD el mst5demyn ... Wikipedia
-BEFORE AR: دولار شرق الكاريبي - عملة 2002 دولار واحد رمز العملة XCD المستخدمين ... ويكيبيديا
-AFTER  FR: Dollar Shar2 el karyby - 3omla 2002 dollar wahd ramz el 3omla el mst5demyn ... Wikipedia
-AFTER  AR: دولار شرق الكاريبي - عملة 2002 دولار واحد رمز العملة المستخدمين ... ويكيبيديا
+[train  doc 308  line 10]
+BEFORE FR: hatla7ez zohoor aykonet 2afal akhdar fe share6 3anwan URL lel motasaf7 elly betest5demoh, w da byedal 3ala en el tafa3olat been el mawke3 w el motasaf7 beta3ak meshfera w mo2mena 3ala shabka ghyr mo2mena zay Wi-Fi el 3amma.
+BEFORE AR: هتلاحظ ظهور أيقونة قفل أخضر في شريط عنوان URL للمتصفح اللي بتستخدمه، وده بيدل على إن التفاعلات بين الموقع والمتصفح بتاعك مشفرة ومؤمنة على شبكة غير مؤمنة زي واي-فاي العامة.
+AFTER  FR: hatla7ez zohoor aykonet 2afal akhdar fe share6 3anwan lel motasaf7 elly betest5demoh, w da byedal 3ala en el tafa3olat been el mawke3 w el motasaf7 beta3ak meshfera w mo2mena 3ala shabka ghyr mo2mena zay Wi-Fi el 3amma.
+AFTER  AR: هتلاحظ ظهور أيقونة قفل أخضر في شريط عنوان للمتصفح اللي بتستخدمه، وده بيدل على إن التفاعلات بين الموقع والمتصفح بتاعك مشفرة ومؤمنة على شبكة غير مؤمنة زي واي-فاي العامة.
 NOTE: 1 copied word(s) removed
 
-[val  doc 733  line 4]
-BEFORE FR: b2elaf le da, 2eltat el wazeera be3'dad mn elmos2oleen el7okomeen wmo2asesat eltanaia elbritania, zay el lord tarek a7mad, el mofadal el5as lel ra2ees el wozara2 el britany, wmo2asesat el tanaia elbritania CDC, wwaka2at 2etman el sada2at el britania UKEF. el le2a2at da bet3'eth elt3awn elthna2y ben  ...
-BEFORE AR: بالإضافة إلى ذلك، التقت الوزيرة بعدد من المسؤولين الحكوميين ومؤسسات التنمية البريطانية، مثل اللورد طارق أحمد، الممثل الخاص لرئيس الوزراء البريطاني، ومؤسسة التنمية البريطانية CDC، ووكالة ائتمان الصادرات البريطانية UKEF. هذه اللقاءات تعزز التعاون الثنائي بين مصر والمملكة المتحدة في مختلف المجالات.
-AFTER  FR: b2elaf le da, 2eltat el wazeera be3'dad mn elmos2oleen el7okomeen wmo2asesat eltanaia elbritania, zay el lord tarek a7mad, el mofadal el5as lel ra2ees el wozara2 el britany, wmo2asesat el tanaia elbritania wwaka2at 2etman el sada2at el britania el le2a2at da bet3'eth elt3awn elthna2y ben masr wel ma ...
-AFTER  AR: بالإضافة إلى ذلك، التقت الوزيرة بعدد من المسؤولين الحكوميين ومؤسسات التنمية البريطانية، مثل اللورد طارق أحمد، الممثل الخاص لرئيس الوزراء البريطاني، ومؤسسة التنمية البريطانية ووكالة ائتمان الصادرات البريطانية هذه اللقاءات تعزز التعاون الثنائي بين مصر والمملكة المتحدة في مختلف المجالات.
-NOTE: 2 copied word(s) removed
-
-[val  doc 733  line 7]
-BEFORE FR: akheeran, egtema3et el doctorah rania el meshat ma3 wafd elbank el awroby le e3ada el e3mar wel tanmia fe 2eetar rayasa masr le qemat elmonakh COP27. el egtema3at da bet3kes est3dadat masr le osthda el7adath el3alami el mohem da, welly haykoon forsa le 3ard go7ood masr fe magal eltanaia elmostadama  ...
-BEFORE AR: أخيرًا، اجتمعت الدكتورة رانيا المشاط مع وفد البنك الأوروبي لإعادة الإعمار والتنمية في إطار رئاسة مصر لقمة المناخ COP27. هذه الاجتماعات تعكس استعدادات مصر لاستضافة هذا الحدث العالمي الهام، والذي سيكون فرصة لعرض جهود مصر في مجال التنمية المستدامة والتحول الأخضر.
-AFTER  FR: akheeran, egtema3et el doctorah rania el meshat ma3 wafd elbank el awroby le e3ada el e3mar wel tanmia fe 2eetar rayasa masr le qemat elmonakh el egtema3at da bet3kes est3dadat masr le osthda el7adath el3alami el mohem da, welly haykoon forsa le 3ard go7ood masr fe magal eltanaia elmostadama wel t7a ...
-AFTER  AR: أخيرًا، اجتمعت الدكتورة رانيا المشاط مع وفد البنك الأوروبي لإعادة الإعمار والتنمية في إطار رئاسة مصر لقمة المناخ هذه الاجتماعات تعكس استعدادات مصر لاستضافة هذا الحدث العالمي الهام، والذي سيكون فرصة لعرض جهود مصر في مجال التنمية المستدامة والتحول الأخضر.
+[train  doc 310  line 1]
+BEFORE FR: ana dakhlit 3ala maw9e3 el shareka w shoft tafaseel el mawbail dah, tla3 7aga f5ema bgd! takhayyal ya sa3d, el mawbail dah byed3em shabka el geel el khames 5G, w dah ma3nah sora t7meel reheeba! w kman shaklu any2 gedan, alwanh 7elwa, abyad w bort2any w aswed, w ab3adu mnasba gedan lel emsak bey.
+BEFORE AR: أنا دخلت على موقع الشركة وشوفت تفاصيل الموبايل ده، طلع حاجة فخيمة بجد! تخيل يا سعد، الموبايل ده بيدعم شبكة الجيل الخامس 5G، وده معناه سرعة تحميل رهيبة! وكمان شكله أنيق جدًا، ألوانه حلوة، أبيض وبرتقالي وأسود، وأبعاده مناسبة جدًا للإمساك بيه.
+AFTER  FR: ana dakhlit 3ala maw9e3 el shareka w shoft tafaseel el mawbail dah, tla3 7aga f5ema bgd! takhayyal ya sa3d, el mawbail dah byed3em shabka el geel el khames w dah ma3nah sora t7meel reheeba! w kman shaklu any2 gedan, alwanh 7elwa, abyad w bort2any w aswed, w ab3adu mnasba gedan lel emsak bey.
+AFTER  AR: أنا دخلت على موقع الشركة وشوفت تفاصيل الموبايل ده، طلع حاجة فخيمة بجد! تخيل يا سعد، الموبايل ده بيدعم شبكة الجيل الخامس وده معناه سرعة تحميل رهيبة! وكمان شكله أنيق جدًا، ألوانه حلوة، أبيض وبرتقالي وأسود، وأبعاده مناسبة جدًا للإمساك بيه.
 NOTE: 1 copied word(s) removed
 
-[val  doc 743  line 1]
-BEFORE FR: a3da2 nady el awlad wel banat fe markaz Harper lel shabab fe San Diegoito 7aDoro awel worshop le ta3lem keyfeya ben2a' w baramega robots 5asatem. selselat worshop di goz2 men barnamaj ta3leem el 3oloum w el technology w el handasa w el fan w el riyada (STEAM) fe el nady, welly by3'rad el a3da2 le na ...
-BEFORE AR: أعضاء نادي الأولاد والبنات في مركز هاربر للشباب في سان ديجويتو حضروا أول ورشة عمل لتعلم كيفية بناء وبرمجة روبوتاتهم الخاصة. سلسلة ورش العمل دي جزء من برنامج تعليم العلوم والتكنولوجيا والهندسة والفن والرياضيات (STEAM) في النادي، واللي بيعرض الأعضاء لأنشطة عملية لتحفيز الاهتمام المبكر في مجالات زي الع ...
-AFTER  FR: a3da2 nady el awlad wel banat fe markaz Harper lel shabab fe San Diegoito 7aDoro awel worshop le ta3lem keyfeya ben2a' w baramega robots 5asatem. selselat worshop di goz2 men barnamaj ta3leem el 3oloum w el technology w el handasa w el fan w el riyada fe el nady, welly by3'rad el a3da2 le nashat 3am ...
-AFTER  AR: أعضاء نادي الأولاد والبنات في مركز هاربر للشباب في سان ديجويتو حضروا أول ورشة عمل لتعلم كيفية بناء وبرمجة روبوتاتهم الخاصة. سلسلة ورش العمل دي جزء من برنامج تعليم العلوم والتكنولوجيا والهندسة والفن والرياضيات في النادي، واللي بيعرض الأعضاء لأنشطة عملية لتحفيز الاهتمام المبكر في مجالات زي العلوم واله ...
-NOTE: 5 copied word(s) removed
-
-[val  doc 743  line 2]
-BEFORE FR: worshop di by2odha magmo3a STEM2Leaf Robotics, w heya magmo3a morah2een mo7aleia asasaha el akhwan Garik w Nathan Chan w sa7ebhom Brady Nichol. fe 2017, el talata tawaSso3o ma3 modera nady el awlad wel banat fe San Diegoito, Gloria Castellanos, b fekra bed2 barnamaj ta3leem el robots lel atfal, well ...
-BEFORE AR: ورش العمل دي بيقودها مجموعة STEM2Leaf Robotics، وهي مجموعة مراهقين محلية أسسها الأخوان جاريك ونيثان تشان وصديقهم برادي نيكول. في 2017، التلاتة تواصلوا مع مديرة نادي الأولاد والبنات في سان ديجويتو، جلوريا كاستيلانوس، بفكرة بدء برنامج تعليم الروبوتات للأطفال، واللي هيتدير بالكامل على أساس تطوعي. كاستي ...
-AFTER  FR: worshop di by2odha magmo3a w heya magmo3a morah2een mo7aleia asasaha el akhwan Garik w Nathan Chan w sa7ebhom Brady Nichol. fe 2017, el talata tawaSso3o ma3 modera nady el awlad wel banat fe San Diegoito, Gloria Castellanos, b fekra bed2 barnamaj ta3leem el robots lel atfal, welly haytedar bel kamel ...
-AFTER  AR: ورش العمل دي بيقودها مجموعة وهي مجموعة مراهقين محلية أسسها الأخوان جاريك ونيثان تشان وصديقهم برادي نيكول. في 2017، التلاتة تواصلوا مع مديرة نادي الأولاد والبنات في سان ديجويتو، جلوريا كاستيلانوس، بفكرة بدء برنامج تعليم الروبوتات للأطفال، واللي هيتدير بالكامل على أساس تطوعي. كاستيلانوس شجعت الفكرة، و ...
-NOTE: 2 copied word(s) removed
-
-[val  doc 743  line 8]
-BEFORE FR: Candice Girlash, modera khadmet el nady fe nady el awlad wel banat fe San Diegoito, 3ayza was3 ma bada2etoh magmo3a STEM2LEAF lel moneza:
-BEFORE AR: كانديس جيرلاش، مديرة خدمات النادي في نادي الأولاد والبنات في سان ديجويتو، عايزة توسع ما بدأته مجموعة STEM2LEAF للمنظمة:
-AFTER  FR: Candice Girlash, modera khadmet el nady fe nady el awlad wel banat fe San Diegoito, 3ayza was3 ma bada2etoh magmo3a lel moneza:
-AFTER  AR: كانديس جيرلاش، مديرة خدمات النادي في نادي الأولاد والبنات في سان ديجويتو، عايزة توسع ما بدأته مجموعة للمنظمة:
+[train  doc 315  line 1]
+BEFORE FR: Fi Extreme Tech (http://www.extremetech.com/computing/94428-will-100-megabit-internet-connections-destroy-the-web-as-we-know-it), Sebastian Anthony sa2al elso2al dah mo2akran: "Eih ra2ykom fi elly hay7asal lama kol beit yeb2a motasil belinternet 3an tareeq Ethernet aw fiber b sor3a 100 aw 1000 megab ...
+BEFORE AR: في إكستريم تك (http://www.extremetech.com/computing/94428-will-100-megabit-internet-connections-destroy-the-web-as-we-know-it)، سيباستيان أنتوني سأل السؤال ده مؤخرًا: "إيه رأيكم في اللي هيحصل لما كل بيت يبقى متصل بالإنترنت عن طريق إيثرنت أو فايبر بسرعة 100 أو 1000 ميجابت في الثانية؟"
+AFTER  FR: Fi Extreme Tech Sebastian Anthony sa2al elso2al dah mo2akran: "Eih ra2ykom fi elly hay7asal lama kol beit yeb2a motasil belinternet 3an tareeq Ethernet aw fiber b sor3a 100 aw 1000 megabit filthanya?"
+AFTER  AR: في إكستريم تك سيباستيان أنتوني سأل السؤال ده مؤخرًا: "إيه رأيكم في اللي هيحصل لما كل بيت يبقى متصل بالإنترنت عن طريق إيثرنت أو فايبر بسرعة 100 أو 1000 ميجابت في الثانية؟"
 NOTE: 1 copied word(s) removed
 
-[val  doc 743  line 9]
-BEFORE FR: "ehna fe mar7ala tadreeb mowazefeena 3ala keyfeya est5dam majmo3at el robots 3ashan n2dar nedmeg el barnamga fe barnamagena ba3d el madrasa. ehna 3ayzeen ne2awwel el barnamag w fe el nehaya n2dar nestadef worshop fe nwadeena fe gamee3 2anab el mo7afaza lel shabab fe el mogtama3. ehna dayman benba7'o ...
-BEFORE AR: "إحنا في مرحلة تدريب موظفينا على كيفية استخدام مجموعات الروبوتات عشان نقدر ندمج البرمجة في برامجنا بعد المدرسة. إحنا عايزين نكبر البرنامج وفي النهاية نقدر نستضيف ورش عمل في نوادينا في جميع أنحاء المقاطعة الشمالية لشبابنا في المجتمع. إحنا دايماً بنبحث عن توسيع أنشطتنا القائمة على العلوم والتكنولوجيا  ...
-AFTER  FR: "ehna fe mar7ala tadreeb mowazefeena 3ala keyfeya est5dam majmo3at el robots 3ashan n2dar nedmeg el barnamga fe barnamagena ba3d el madrasa. ehna 3ayzeen ne2awwel el barnamag w fe el nehaya n2dar nestadef worshop fe nwadeena fe gamee3 2anab el mo7afaza lel shabab fe el mogtama3. ehna dayman benba7'o ...
-AFTER  AR: "إحنا في مرحلة تدريب موظفينا على كيفية استخدام مجموعات الروبوتات عشان نقدر ندمج البرمجة في برامجنا بعد المدرسة. إحنا عايزين نكبر البرنامج وفي النهاية نقدر نستضيف ورش عمل في نوادينا في جميع أنحاء المقاطعة الشمالية لشبابنا في المجتمع. إحنا دايماً بنبحث عن توسيع أنشطتنا القائمة على العلوم والتكنولوجيا  ...
+[train  doc 317  line 2]
+BEFORE FR: Elly 3agabny fel mawdoo3 dah enhom byesta5demo teknologia 7aditha zy tayarat F16 3ashan yetdarabo 3ala mowajahat el6ayarat elmesyera. Ya3ny begad bey3'melo kol elly fe was3hom 3ashan ye7afezu 3ala amn we estekrar elbalad.
+BEFORE AR: اللي عجبني في الموضوع ده إنهم بيستخدموا تكنولوجيا حديثة زي طيارات F16 عشان يتدربوا على مواجهة الطيارات المسيرة. يعني بجد بيعملوا كل اللي في وسعهم عشان يحافظوا على أمن واستقرار البلد.
+AFTER  FR: Elly 3agabny fel mawdoo3 dah enhom byesta5demo teknologia 7aditha zy tayarat 3ashan yetdarabo 3ala mowajahat el6ayarat elmesyera. Ya3ny begad bey3'melo kol elly fe was3hom 3ashan ye7afezu 3ala amn we estekrar elbalad.
+AFTER  AR: اللي عجبني في الموضوع ده إنهم بيستخدموا تكنولوجيا حديثة زي طيارات عشان يتدربوا على مواجهة الطيارات المسيرة. يعني بجد بيعملوا كل اللي في وسعهم عشان يحافظوا على أمن واستقرار البلد.
 NOTE: 1 copied word(s) removed
-
-[val  doc 743  line 10]
-BEFORE FR: el robots w el anshata el tanya fe el 3oloum w el technology w el handasa w el fan w el riyada (STEAM) fe nady el awlad wel banat fe San Diegoito hatestamer khlal ashhor el sayef. zwaro mawke3 bgcsummercamps.org.
-BEFORE AR: الروبوتات والأنشطة الأخرى في العلوم والتكنولوجيا والهندسة والفن والرياضيات (STEAM) في نادي الأولاد والبنات في سان ديجويتو هتستمر خلال أشهر الصيف. زوروا موقع bgcsummercamps.org.
-AFTER  FR: el robots w el anshata el tanya fe el 3oloum w el technology w el handasa w el fan w el riyada fe nady el awlad wel banat fe San Diegoito hatestamer khlal ashhor el sayef. zwaro mawke3
-AFTER  AR: الروبوتات والأنشطة الأخرى في العلوم والتكنولوجيا والهندسة والفن والرياضيات في نادي الأولاد والبنات في سان ديجويتو هتستمر خلال أشهر الصيف. زوروا موقع
-NOTE: 2 copied word(s) removed

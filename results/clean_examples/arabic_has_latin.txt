@@ -40,140 +40,1180 @@ AFTER  FR: Dah esdar w men by2adem nafs el-wazayef lel-Zeta w w
 AFTER  AR: ده إصدار و من بيقدم نفس الوظائف لـ Zeta و و
 NOTE: Latin left in Arabic: Zeta
 
-[val  doc 40  line 4]
-BEFORE FR: - Eltaare5 byewas2 awel hagm 3ala gherar el7erman men el5edma elly nemooh waled 3omro 15 sana beyet3araf be esm "Mafia Boy". fe 7'am 2000, nem elshab elkanadee selet hagmat el7erman men el5edma tjeh Amazon.com w eBay.com. hagmato tsebbt fe nesba kbeera ...
-BEFORE AR: توثق التاريخ أول هجوم على غرار الحرمان من الخدمة الذي نفذه صبي يبلغ من العمر 15 عامًا يُعرف باسم "مافيا بوي". في 7 فبراير 2000، نفذ الشاب الكندي سلسلة من هجمات الحرمان من الخدمة تجاه Amazon.com وeBay.com. تسببت هجماته في نسبة كبيرة ...
-AFTER  FR: - Eltaare5 byewas2 awel hagm 3ala gherar el7erman men el5edma elly nemooh waled 3omro 15 sana beyet3araf be esm "Mafia Boy". fe 7'am 2000, nem elshab elkanadee selet hagmat el7erman men el5edma tjeh w eBay.com. hagmato tsebbt fe nesba kbeera ...
-AFTER  AR: توثق التاريخ أول هجوم على غرار الحرمان من الخدمة الذي نفذه صبي يبلغ من العمر 15 عامًا يُعرف باسم "مافيا بوي". في 7 فبراير 2000، نفذ الشاب الكندي سلسلة من هجمات الحرمان من الخدمة تجاه وeBay.com. تسببت هجماته في نسبة كبيرة ...
-NOTE: Latin left in Arabic: وeBay.com.
+[train  doc 192  line 0]
+BEFORE FR: E7na 3ayshen fe 3asr el internet. Taqreeban kol el nas delwa2ty lehom tawajod 3ala el internet. El nas delwa2ty te2dar ta3mel ab7'ath online, te2ra kotob online, w teshtery 7agat online. Kemeyat kbeera men el ma3lomat el 7assa betmar fe sharayen el internet kol yom. 3ashan ne7my el beyanat de, benlg ...
+BEFORE AR: إحنا عايشين في عصر الإنترنت. تقريباً كل الناس دلوقتي ليهم تواجد على الإنترنت. الناس دلوقتي تقدر تعمل أبحاث أونلاين، تقرأ كتب أونلاين، وتشتري حاجات أونلاين. كميات كبيرة من المعلومات الحساسة بتمر في شرايين الإنترنت كل يوم. عشان نحمي البيانات دي، بنلجأ لصاحبنا العزيز المعروف ب-SSL (طبقة المقابس الآمنة) ...
+NOTE: Latin left in Arabic: ب-SSL
 
-[val  doc 139  line 2]
-BEFORE FR: Moraqaba el-enfegarat de heya el-me7ma el-2asasyya le-Swift, w-bay2adyha be-emteyaz. Shaf yemken ab3ad enfegarat koonyya etsha2fat 3ala el-2italaq, 3ala ba3d 13.14 meelyar sana daweya men el-2ard. W-shaf a2wa enfejar Ash3'a Gama etredad 3ala el-2italaq. W-kaman mas7 el-sama, w-bas 3ala el-daw2 el-3a ...
-BEFORE AR: مراقبة الانفجارات دي هي المهمة الأساسية لسويفت، وبيؤديها بامتياز. شاف يمكن أبعد انفجارات كونية اتشافت على الإطلاق، على بعد 13.14 مليار سنة ضوئية من الأرض. وشاف أقوى انفجار أشعة جاما اترصد على الإطلاق. وكمان مسح السما، وبص على الضوء العالي الطاقة من مصادر قريبة وبعيدة. ورسم خريطة لجيراننا المجريين ال ...
-NOTE: Latin left in Arabic: وTriangulum
+[train  doc 192  line 2]
+BEFORE FR: 3ala 2armet ahmeeyet SSL le amn el internet, fghareeb enna nel2a thoghrat mot3al2a be tanfeedh SSL fe monazamat keteer. Ana 3amelt mas7 lel keter men el thoghrat, w mzhl ennak tshof kemeyet el thoghrat el mot3al2a be-SSL. Takreeman lel keter men thoghrat tanfeedh SSL elly bel2aha kol yom, 7aset en d ...
+BEFORE AR: على الرغم من أهمية SSL لأمان الإنترنت، فغريب إننا نلاقي ثغرات متعلقة بتنفيذ SSL في منظمات كتير. أنا عملت مسح للكثير من الثغرات، ومذهل إنك تشوف كمية الثغرات المتعلقة ب-SSL. تكريماً للكثير من ثغرات تنفيذ SSL اللي بلاقيها كل يوم، حسيت إن دي فرصة كويسة نتكلم عن كام واحدة منهم.
+AFTER  FR: 3ala 2armet ahmeeyet le amn el internet, fghareeb enna nel2a thoghrat mot3al2a be tanfeedh fe monazamat keteer. Ana 3amelt mas7 lel keter men el thoghrat, w mzhl ennak tshof kemeyet el thoghrat el mot3al2a be-SSL. Takreeman lel keter men thoghrat tanfeedh elly bel2aha kol yom, 7aset en de far2a kway ...
+AFTER  AR: على الرغم من أهمية لأمان الإنترنت، فغريب إننا نلاقي ثغرات متعلقة بتنفيذ في منظمات كتير. أنا عملت مسح للكثير من الثغرات، ومذهل إنك تشوف كمية الثغرات المتعلقة ب-SSL. تكريماً للكثير من ثغرات تنفيذ اللي بلاقيها كل يوم، حسيت إن دي فرصة كويسة نتكلم عن كام واحدة منهم.
+NOTE: Latin left in Arabic: ب-SSL.
 
-[val  doc 139  line 10]
-BEFORE FR: El-sora: SN: NASA/CXC/M.Weiss; TARDIS: BBC; El-takween: Megan Argo
-BEFORE AR: الصورة: SN: ناسا/CXC/M.Weiss؛ تارديس: بي بي سي؛ التكوين: ميجان أرجو
-AFTER  FR: El-sora: NASA/CXC/M.Weiss; TARDIS: BBC; El-takween: Megan Argo
-AFTER  AR: الصورة: ناسا/CXC/M.Weiss؛ تارديس: بي بي سي؛ التكوين: ميجان أرجو
-NOTE: Latin left in Arabic: ناسا/CXC/M.Weiss؛
+[train  doc 229  line 11]
+BEFORE FR: m2abalat m3 a.d. fejay maneekafasajar mt7a. etsll bgael macknot 3la 0401625905 aw email@example.com lmzyed mn elma3lomat.
+BEFORE AR: مقابلات مع أ.د. فيجاي مانيكافاساجار متاحة. اتصل بجايل ماكنوت على 0401625905 أو firstname.lastname@example.org لمزيد من المعلومات.
+NOTE: Latin left in Arabic: firstname.lastname@example.org
 
-[val  doc 145  line 12]
-BEFORE FR: El elta7'9 b fosol Ready2Read mft7 delwa2ty! Fe fsl t'gryby mgan. L elmzeed mn el m3lomat, twasel ma3 firstname.lastname@example.org
-BEFORE AR: الالتحاق بفصول ريدي تو ريد مفتوح دلوقتي! في فصل تجريبي مجاني. للمزيد من المعلومات، تواصل مع email@example.com
+[train  doc 300  line 22]
+BEFORE FR: Tawfeer eltakaleef w'efawayed el23mal elly yewafro barnamj Adobe Sign
+BEFORE AR: توفير التكاليف وفوائد الأعمال التي يوفرها برنامج Adobe Signتحميل الآن
+AFTER  FR: Tawfeer eltakaleef w'efawayed el23mal elly yewafro barnamj Sign
+AFTER  AR: توفير التكاليف وفوائد الأعمال التي يوفرها برنامج Signتحميل الآن
+NOTE: Latin left in Arabic: Signتحميل
+
+[train  doc 332  line 2]
+BEFORE FR: el-keyas el-2ardi leqeta3 nahr nishafa el-3olwi fe 7awdh el-nahrel-keyas el-2ardi fe gomhoreya bolgaryaetla2 el-naar el-jeodesi 3ala maqate3 3aradiya lenahr nishafa fe el-jeza2 el-waqe3 bein madina goodich wqarya tudeenel-hadaf men 3amaliya el-tasweer el-jeodesi el-7aliya yeq3 fe gharb bolgarya w ho ...
+BEFORE AR: القياس الأرضي لقطاع نهر نيشافا العلوي في حوض النهرالقياس الأرضي في جمهورية بلغارياإطلاق النار الجيوديسي على مقاطع عرضية لنهر نيشافا في الجزء الواقع بين مدينة جوديتش وقرية تودينالهدف من عملية التصوير الجيوديسي الحالية يقع في غرب بلغاريا وهو جزء من أراضي مدينة جوديتش وقرية تودين، بلدية جوديتش. يتدفق ن ...
+AFTER  FR: el-keyas el-2ardi leqeta3 nahr nishafa el-3olwi fe 7awdh el-nahrel-keyas el-2ardi fe gomhoreya bolgaryaetla2 el-naar el-jeodesi 3ala maqate3 3aradiya lenahr nishafa fe el-jeza2 el-waqe3 bein madina goodich wqarya tudeenel-hadaf men 3amaliya el-tasweer el-jeodesi el-7aliya yeq3 fe gharb bolgarya w ho ...
+AFTER  AR: القياس الأرضي لقطاع نهر نيشافا العلوي في حوض النهرالقياس الأرضي في جمهورية بلغارياإطلاق النار الجيوديسي على مقاطع عرضية لنهر نيشافا في الجزء الواقع بين مدينة جوديتش وقرية تودينالهدف من عملية التصوير الجيوديسي الحالية يقع في غرب بلغاريا وهو جزء من أراضي مدينة جوديتش وقرية تودين، بلدية جوديتش. يتدفق ن ...
+NOTE: Latin left in Arabic: وTT39 وTT2477 وTT1802،
+
+[train  doc 333  line 3]
+BEFORE FR: def write_to_gzip_file(el-byanat, esm_el-melf) do
+BEFORE AR: def write_to_gzip_file(البيانات، اسم_الملف) do
+AFTER  FR: write_to_gzip_file(el-byanat, esm_el-melf)
+AFTER  AR: write_to_gzip_file(البيانات، اسم_الملف)
+NOTE: Latin left in Arabic: write_to_gzip_file(البيانات،
+
+[train  doc 333  line 4]
+BEFORE FR: el-melf = File.open(esm_el-melf, [:write, :binary])
+BEFORE AR: الملف = File.open(اسم_الملف, [:write, :binary])
+AFTER  FR: el-melf = File.open(esm_el-melf,
+AFTER  AR: الملف = File.open(اسم_الملف,
+NOTE: Latin left in Arabic: File.open(اسم_الملف,
+
+[train  doc 333  line 5]
+BEFORE FR: gz = :zlib.open(el-melf, [:gzip, :best_compression])
+BEFORE AR: gz = :zlib.open(الملف, [:gzip, :best_compression])
+AFTER  FR: = :zlib.open(el-melf,
+AFTER  AR: = :zlib.open(الملف,
+NOTE: Latin left in Arabic: :zlib.open(الملف,
+
+[train  doc 333  line 8]
+BEFORE FR: File.close(el-melf)
+BEFORE AR: File.close(الملف)
+NOTE: Latin left in Arabic: File.close(الملف)
+
+[train  doc 333  line 12]
+BEFORE FR: awl 7aga, el-dalet betfate7 melf gzip fe wad3 el-ketabt el-thnayeey b2est5dam File.open. ba3d keda, betfate7 stream gzip b2est5dam :zlib.open, w betmarr el-melf w khayarat da5t gzip (:gzip bet2ol l :zlib test5dem da5t gzip, w :best_compression bet2olha test5dem a3la mostawa mn el-da5t).
+BEFORE AR: أول حاجة، الدالة بتفتح ملف gzip في وضع الكتابة الثنائي باستخدام File.open. بعد كده، بتفتح ستريم gzip باستخدام :zlib.open، وبتمرر الملف وخيارات ضغط gzip (:gzip بتقول لـ :zlib تستخدم ضغط gzip، و:best_compression بتقولها تستخدم أعلى مستوى من الضغط).
+AFTER  FR: awl 7aga, el-dalet betfate7 melf fe wad3 el-ketabt el-thnayeey b2est5dam ba3d keda, betfate7 stream b2est5dam w betmarr el-melf w khayarat da5t bet2ol l test5dem da5t w :best_compression bet2olha test5dem a3la mostawa mn el-da5t).
+AFTER  AR: أول حاجة، الدالة بتفتح ملف في وضع الكتابة الثنائي باستخدام بعد كده، بتفتح ستريم باستخدام وبتمرر الملف وخيارات ضغط بتقول لـ تستخدم ضغط و:best_compression بتقولها تستخدم أعلى مستوى من الضغط).
+NOTE: Latin left in Arabic: و:best_compression
+
+[train  doc 418  line 2]
+BEFORE FR: lelmzyed mn el m3'loomaat, etwa5'al ma3 Dr. Peter Tolme 3la el bareed el ektroony: firstname.lastname@example.org
+BEFORE AR: للمزيد من المعلومات، اتواصل مع د. بيتر تولمي على البريد الإلكتروني email@example.com
 NOTE: Latin left in Arabic: email@example.com
 
-[val  doc 446  line 17]
-BEFORE FR: 2lala elnoom momken ta'ther 3la wazayef kteer llmo5, zy tary2a m3alaga elmalomat w tary2a tfkerek w et5az elqarat w tary2a t3lm elmham elbsyta. 2lala elnoom kmn momken ta'ther 3la zakrtk. Khlal mr7la noom 7araka el3en elsyra3a (REM), elmo5 by2om btarteb w tanzem zakraytak, flw enta msh btkhod kfaia  ...
-BEFORE AR: قلة النوم ممكن تأثر على وظائف كتير للمخ، زي طريقة معالجة المعلومات وطريقة تفكيرك واتخاذ القرارات وطريقة تعلمك للمهام البسيطة. قلة النوم كمان ممكن تأثر على ذاكرتك. خلال مرحلة نوم حركة العين السريعة (REM)، المخ بيقوم بترتيب وتنظيم ذكرياتك، فلو أنت مش بتاخد كفاية من نوم الـREM، ده ممكن يأثر على قدرتك ع ...
-AFTER  FR: 2lala elnoom momken ta'ther 3la wazayef kteer llmo5, zy tary2a m3alaga elmalomat w tary2a tfkerek w et5az elqarat w tary2a t3lm elmham elbsyta. 2lala elnoom kmn momken ta'ther 3la zakrtk. Khlal mr7la noom 7araka el3en elsyra3a elmo5 by2om btarteb w tanzem zakraytak, flw enta msh btkhod kfaia mn noom ...
-AFTER  AR: قلة النوم ممكن تأثر على وظائف كتير للمخ، زي طريقة معالجة المعلومات وطريقة تفكيرك واتخاذ القرارات وطريقة تعلمك للمهام البسيطة. قلة النوم كمان ممكن تأثر على ذاكرتك. خلال مرحلة نوم حركة العين السريعة المخ بيقوم بترتيب وتنظيم ذكرياتك، فلو أنت مش بتاخد كفاية من نوم الـREM، ده ممكن يأثر على قدرتك على التذ ...
-NOTE: Latin left in Arabic: الـREM،
+[train  doc 472  line 2]
+BEFORE FR: El-sada2 howa masdar 3am leselsela men akasid el7adeed, 3ada akasid 7amra, betetkoun men tfa3ol el7adeed ma3 el-oksijen fe wogoud elmaya aw r6oba el-hawa. El-sada2 howa el-masdar el-shaye3 le-ta2akol el7adeed wseba2ekoh zay el-salaab. Ma3 moroor el-wa2t el-kafi w el-oksijen w el-maya, ay katla 7adee ...
+BEFORE AR: الصدأ هو مصطلح عام لسلسلة من أكاسيد الحديد، عادة أكاسيد حمراء، بتتكون من تفاعل الحديد مع الأكسجين في وجود المية أو رطوبة الهوا. الصدأ هو المصطلح الشائع لتآكل الحديد وسبائكه زي الصلب. مع مرور الوقت الكافي والأكسجين والمية، أي كتلة حديد هتتحول في النهاية بالكامل لصدأ وتتفكك. المنتج الأحمر النهائي:Fe2O ...
+NOTE: Latin left in Arabic: النهائي:Fe2O3.H2O
 
-[val  doc 470  line 12]
-BEFORE FR: "Daisies 3eed el Malak Mikhaeel, wast el 7asha2 el mayeta,
-BEFORE AR: "دaisies عيد الملاك ميخائيل، وسط الحشائش الميتة،
-NOTE: Latin left in Arabic: "دaisies
+[train  doc 472  line 5]
+BEFORE FR: Eh el-far2 been Waxoyl w DINITROL?
+BEFORE AR: إيه الفرق بين Waxoyl وDINITROL؟
+AFTER  FR: Eh el-far2 been w DINITROL?
+AFTER  AR: إيه الفرق بين وDINITROL؟
+NOTE: Latin left in Arabic: وDINITROL؟
 
-[val  doc 775  line 14]
-BEFORE FR: A7mar 6 howa rabe3 mokawn fe balsam elshefaif el2asly men elpetrol. 7alya mawgood 3al2ama2a elFDA lel mawad elmulona elly mesh mesra7 beha aw etman3et besabab mawakhaf se7eya (9).
-BEFORE AR: أحمر 6 هو رابع مكون في بلسم الشفايف الأصلي من البترول. حالياً موجود على قائمة إدارة الغذاء و الدواء الأمريكية (FDA) للمواد الملونة اللي مش مصرح بيها أو اتمنعت بسبب مخاوف صحية (9).
-NOTE: Latin left in Arabic: (FDA)
+[train  doc 517  line 16]
+BEFORE FR: eb3tlna malf btsmeem tlaty el ab3ad bsygat STL 3la el barid el elktrony info@3d-butik.com w e7na hnb3tlak s3r takdery ll tb3a.
+BEFORE AR: ابعتلنا ملف بتصميم ثلاثي الأبعاد بصيغة STL على البريد الإلكتروني firstname.lastname@example.org واحنا هنبعتلك سعر تقديري للطباعة.
+AFTER  FR: eb3tlna malf btsmeem tlaty el ab3ad bsygat 3la el barid el elktrony info@3d-butik.com w e7na hnb3tlak s3r takdery ll tb3a.
+AFTER  AR: ابعتلنا ملف بتصميم ثلاثي الأبعاد بصيغة على البريد الإلكتروني firstname.lastname@example.org واحنا هنبعتلك سعر تقديري للطباعة.
+NOTE: Latin left in Arabic: firstname.lastname@example.org
 
-[val  doc 854  line 0]
-BEFORE FR: yungwan wang, s. 139. DSN/madrasa eltakhteet wtasmeem ele3lam, 2011.
-BEFORE AR: يونجوان وانج، ص. 139. DSN/مدرسة التخطيط وتصميم الإعلام، 2011.
-NOTE: Latin left in Arabic: DSN/مدرسة
+[train  doc 520  line 7]
+BEFORE FR: W fe 2021, de5let mahatat mayet w raf3 w m3alaga gadedda elkhadema, zy mahatat mayet (shma tarsh7 mubasher) w mahatat raf3 (abshesh, nader, geziret el7agar, ab5as, elraheb, bara el3gouz, kafar mansour, bqesa, shabra qabala, abshady, elmaqata3, shmandel, elswalmeya, el5or, w 3ezbet elkom el7amr). W k ...
+BEFORE AR: وفي 2021، دخلت محطات مياه ورفع ومعالجة جديدة الخدمة، زي محطات مياه (شما ترشيح مباشر) ومحطات رفع (أبشيش، نادر، جزيرة الحجر، أبخاص، الراهب، برة العجوز، كفر منصور، بقسا، شبرا قبالة، أبشادي، المقاطع، شمنديل، السوالمية، الخور، وعزبة الكوم الأحمر). وكمان في محطات حصلت على شهادة الإدارة الفنية المستدامة TS ...
+AFTER  FR: W fe 2021, de5let mahatat mayet w raf3 w m3alaga gadedda elkhadema, zy mahatat mayet (shma tarsh7 mubasher) w mahatat raf3 (abshesh, nader, geziret el7agar, ab5as, elraheb, bara el3gouz, kafar mansour, bqesa, shabra qabala, abshady, elmaqata3, shmandel, elswalmeya, el5or, w 3ezbet elkom el7amr). W k ...
+AFTER  AR: وفي 2021، دخلت محطات مياه ورفع ومعالجة جديدة الخدمة، زي محطات مياه (شما ترشيح مباشر) ومحطات رفع (أبشيش، نادر، جزيرة الحجر، أبخاص، الراهب، برة العجوز، كفر منصور، بقسا، شبرا قبالة، أبشادي، المقاطع، شمنديل، السوالمية، الخور، وعزبة الكوم الأحمر). وكمان في محطات حصلت على شهادة الإدارة الفنية المستدامة زي ...
+NOTE: Latin left in Arabic: TSM
 
-[test  doc 475  line 0]
-BEFORE FR: - ehya hya elinterfaces fe Hypernet?
-BEFORE AR: - إيه هيا الinterfaces في هايبرنيت؟
-NOTE: Latin left in Arabic: الinterfaces
+[train  doc 528  line 0]
+BEFORE FR: eltasneef: sh3a'eyat elza3aneef > rtbh elrengyiat > fselet elengraulya > t7t fselet elengrolyh
+BEFORE AR: التصنيف: شعاعيات الزعانف > رتبة الرنجيات > فصيلة الإنجraulية > تحت فصيلة الإنجرولية
+NOTE: Latin left in Arabic: الإنجraulية
 
-[test  doc 475  line 2]
-BEFORE FR: - eh howa elentity w anwa3oh?
-BEFORE AR: - إيه هو الentity وأنواعه؟
-NOTE: Latin left in Arabic: الentity
+[train  doc 540  line 4]
+BEFORE FR: qal jwzyf 'wnyyl, dktwra fe altb, 'ostath mshrak fe tb al'atfal fe kllya altb bjame3a 'iindyana w7'byb 'atfal fe mstshfa ryley, whw almu'alf alrayys ll'drasa aljadyda: "tzhr ntya'jena bwdw7 'an mqa3d alt3'zyz la t7my al'atfal bsbb 5ata' almst5dm. y7tag al'aba' 'iila m3rfa kyfyya w93 altfl fe mq3d al ...
+BEFORE AR: قال جوزيف أونيل، دكتوراه في الطب، أستاذ مشارك في طب الأطفال في كلية الطب بجامعة إنديانا وطبيب أطفال في مستشفى ريلي، وهو المؤلف الرئيسي للدراسة الجديدة: "تظهر نتائجنا بوضوح أن مقاعد التعزيز لا تحمي الأطفال بسبب خطأ المستخدم. يحتاج الآباء إلى معرفة كيفية وضع الطفل في مقعد التعزيز بشكل آمن، والإشراف عل ...
+AFTER  FR: qal jwzyf 'wnyyl, dktwra fe altb, 'ostath mshrak fe tb al'atfal fe kllya altb bjame3a 'iindyana w7'byb 'atfal fe mstshfa ryley, whw almu'alf alrayys ll'drasa aljadyda: "tzhr ntya'jena bwdw7 'an mqa3d alt3'zyz la t7my al'atfal bsbb 5ata' almst5dm. y7tag al'aba' 'iila m3rfa kyfyya w93 altfl fe mq3d al ...
+AFTER  AR: قال جوزيف أونيل، دكتوراه في الطب، أستاذ مشارك في طب الأطفال في كلية الطب بجامعة إنديانا وطبيب أطفال في مستشفى ريلي، وهو المؤلف الرئيسي للدراسة الجديدة: "تظهر نتائجنا بوضوح أن مقاعد التعزيز لا تحمي الأطفال بسبب خطأ المستخدم. يحتاج الآباء إلى معرفة كيفية وضع الطفل في مقعد التعزيز بشكل آمن، والإشراف عل ...
+NOTE: Latin left in Arabic: وwww.nhtsa.gov".
 
-[test  doc 475  line 3]
-BEFORE FR: - leh elcascade betetsta5dem fe Hypernet?
-BEFORE AR: - ليه الcascade بتستخدم في هايبرنيت؟
-NOTE: Latin left in Arabic: الcascade
+[train  doc 575  line 1]
+BEFORE FR: Aaraf aktar 3an shahadat el-APN wel-furs el-kteer fe magal el-tamreede el-motaqaddem.
+BEFORE AR: اعرف أكتر عن شهادات الAPN والفرص الكتير في مجال التمريض المتقدم.
+NOTE: Latin left in Arabic: الAPN
 
-[test  doc 475  line 4]
-BEFORE FR: - eh howa el@ID fe Hypernet?
-BEFORE AR: - إيه هو ال@ID في هايبرنيت؟
-NOTE: Latin left in Arabic: ال@ID
+[train  doc 575  line 4]
+BEFORE FR: Fe furs kteer fe magal el-tamreede el-motaqaddem besabab no2s el-momarradeen el-7ali we el-talab 3ala el-mohandeseen el-se7yeen el-mo2ahleen. Mesh bass el-APNs bey3emlou floss kwayesa we beyishtaghlu fe wa2t feeh furs lel-tamreede, laken kaman beyestamte3ou bel-radah el-youmi men mosa3ada el-marda f ...
+BEFORE AR: في فرص كتير في مجال التمريض المتقدم بسبب نقص الممرضين الحالي والطلب على المهنيين الصحيين المؤهلين. مش بس الAPNs بيعملوا فلوس كويسة وبيشتغلوا في وقت فيه فرص للتمريض، لكن كمان بيستمتعوا بالرضا اليومي من مساعدة المرضى في التعافي من الأمراض والإجراءات الطبية.
+NOTE: Latin left in Arabic: الAPNs
 
-[test  doc 475  line 5]
-BEFORE FR: - ezay elannotation betetshagel fe Spring?
-BEFORE AR: - إزاي الannotation بتشتغل في سبرينج؟
-NOTE: Latin left in Arabic: الannotation
+[train  doc 575  line 5]
+BEFORE FR: El-takhasosat weshahadat el-APN
+BEFORE AR: التخصصات وشهادات الAPN
+NOTE: Latin left in Arabic: الAPN
 
-[test  doc 475  line 9]
-BEFORE FR: - eh fayda elannotation fe Spring?
-BEFORE AR: - إيه فايدة الannotation في سبرينج؟
-NOTE: Latin left in Arabic: الannotation
+[train  doc 575  line 11]
+BEFORE FR: El-tamreede el-motaqaddem mozaher fe sen3'ya el-raya7a el-se7ya el-naharda besabab no2s el-momarradeen. El-APNs beyegadem khidmaat kant betet2adem abl keda 3ala eed el-dokatra. Qawanen mamarasa el-tamreede betekhtalef beshkel kebeer been el-welayat, we bet3aref belzabt el-momarradeen el-motaqaddamee ...
+BEFORE AR: التمريض المتقدم مزدهر في صناعة الرعاية الصحية النهاردة بسبب نقص الممرضين. الAPNs بيقدم خدمات كانت بتتقدم قبل كده على إيد الدكاترة. قوانين ممارسة التمريض بتختلف بشكل كبير بين الولايات، وبتعرف بالظبط الممرضين المتقدمين يقدروا يعملوا ايه.
+NOTE: Latin left in Arabic: الAPNs
 
-[test  doc 475  line 11]
-BEFORE FR: - eh elfar2 ben elentity w elobject?
-BEFORE AR: - إيه الفرق بين الentity والobject؟
-NOTE: Latin left in Arabic: الentity والobject؟
+[train  doc 575  line 14]
+BEFORE FR: - Mortabbat el-momarradeen lel-LPNs, RNs, wAPs
+BEFORE AR: - مرتبات الممرضين للLPNs، RNs، وAPs
+AFTER  FR: - Mortabbat el-momarradeen lel-LPNs, wAPs
+AFTER  AR: - مرتبات الممرضين للLPNs، وAPs
+NOTE: Latin left in Arabic: للLPNs، وAPs
 
-[test  doc 475  line 15]
-BEFORE FR: - eh elfar2 ben elentity w eltable?
-BEFORE AR: - إيه الفرق بين الentity والtable؟
-NOTE: Latin left in Arabic: الentity والtable؟
+[train  doc 598  line 3]
+BEFORE FR: magmo3et el CCG lel lagnat el takleef el 3elmy fe NHS sefton el ganoobeya w NHS southport w formby CCG 2amdo a7san el nasa7 3shan t2aflo sa7tkom kwayesa:
+BEFORE AR: مجموعة الـ CCG للجنة التكليف السريري في NHS سيفتون الجنوبية وNHS ساوثبورت وفورمبي CCG قدموا أحسن النصايح عشان تفضلوا صحتكم كويسة:
+AFTER  FR: magmo3et el lel lagnat el takleef el 3elmy fe sefton el ganoobeya w NHS southport w formby 2amdo a7san el nasa7 3shan t2aflo sa7tkom kwayesa:
+AFTER  AR: مجموعة الـ للجنة التكليف السريري في سيفتون الجنوبية وNHS ساوثبورت وفورمبي قدموا أحسن النصايح عشان تفضلوا صحتكم كويسة:
+NOTE: Latin left in Arabic: وNHS
 
-[test  doc 475  line 16]
-BEFORE FR: - eh howa elEntity ma3 mithal?
-BEFORE AR: - إيه هو الEntity مع مثال؟
-NOTE: Latin left in Arabic: الEntity
+[train  doc 608  line 1]
+BEFORE FR: Tare2a tanya le-tamtheel el-7ala fe prolog howa estekhlaas modda3'at el-tala3eb be 2a2eda el-beyanate el-medmadega "assert" we "retract". El-tare2a de el-ejra2eya de leha meza enha mesh m7taga el-modda3'at te5od 7ogaz ezdya2eya, bas lel-asaf mesh betetfa3el kwees ma3 el-traga3. We dah 3ashan "assert ...
+BEFORE AR: طريقة تانية لتمثيل الحالة في برولوغ هي استخدام مُدَّعَيات التلاعب بقاعدة البيانات المدمجة "assert" و"retract". الطريقة دي الإجرائية دي ليها ميزة إنها مش محتاجة المُدَّعَيات تاخد حُجج إضافية، بس للأسف مش بتتفاعل كويس مع التراجع. وده عشان "assert" و"retract" عمليات مُدمِّرة، يعني بتستمر حتى بعد التراج ...
+AFTER  FR: Tare2a tanya le-tamtheel el-7ala fe prolog howa estekhlaas modda3'at el-tala3eb be 2a2eda el-beyanate el-medmadega we "retract". El-tare2a de el-ejra2eya de leha meza enha mesh m7taga el-modda3'at te5od 7ogaz ezdya2eya, bas lel-asaf mesh betetfa3el kwees ma3 el-traga3. We dah 3ashan we "retract" 3am ...
+AFTER  AR: طريقة تانية لتمثيل الحالة في برولوغ هي استخدام مُدَّعَيات التلاعب بقاعدة البيانات المدمجة و"retract". الطريقة دي الإجرائية دي ليها ميزة إنها مش محتاجة المُدَّعَيات تاخد حُجج إضافية، بس للأسف مش بتتفاعل كويس مع التراجع. وده عشان و"retract" عمليات مُدمِّرة، يعني بتستمر حتى بعد التراجع. فـ لما بيحصل فش ...
+NOTE: Latin left in Arabic: و"retract". و"retract"
 
-[test  doc 475  line 17]
-BEFORE FR: - eh howa el@entity fe Java?
-BEFORE AR: - إيه هو ال@entity في جافا؟
-NOTE: Latin left in Arabic: ال@entity
+[train  doc 608  line 2]
+BEFORE FR: Law bas el-mobarmeg kan 3ando emkaneeyet el-wosool le neskh khasa men "assert" we "retract" elly betraga3 telka2yan atharha el-ganebeya lama betetraga3 3anha, el-tare2a el-ejra2eya kant hatemken men ba3d asaleeb el-barmaga el-mothera lel-2ahteyam elly mosta7eel ta3melha fe lougha ejra2eya "7a2e2eya" ...
+BEFORE AR: لو بس المبرمج كان عنده إمكانية الوصول لنسخ خاصة من "assert" و"retract" اللي بترجع تلقائيًا آثارها الجانبية لما بيتم التراجع عنها، الطريقة الإجرائية كانت هتمكن من بعض أساليب البرمجة المثيرة للاهتمام اللي مستحيل تعملها في لغة إجرائية "حقيقية". وبشكل مثير للاهتمام، تيم مينزز بيوضحلنا إزاي ننفذ النسخ دي ...
+AFTER  FR: Law bas el-mobarmeg kan 3ando emkaneeyet el-wosool le neskh khasa men we "retract" elly betraga3 telka2yan atharha el-ganebeya lama betetraga3 3anha, el-tare2a el-ejra2eya kant hatemken men ba3d asaleeb el-barmaga el-mothera lel-2ahteyam elly mosta7eel ta3melha fe lougha ejra2eya "7a2e2eya". We be s ...
+AFTER  AR: لو بس المبرمج كان عنده إمكانية الوصول لنسخ خاصة من و"retract" اللي بترجع تلقائيًا آثارها الجانبية لما بيتم التراجع عنها، الطريقة الإجرائية كانت هتمكن من بعض أساليب البرمجة المثيرة للاهتمام اللي مستحيل تعملها في لغة إجرائية "حقيقية". وبشكل مثير للاهتمام، تيم مينزز بيوضحلنا إزاي ننفذ النسخ دي في كام س ...
+NOTE: Latin left in Arabic: و"retract"
 
-[test  doc 475  line 18]
-BEFORE FR: - elinterfaces elasyasya fe etar 3amal Hypernet hya: Configuration.SessionFactory.Session.Query.Criteria.Transaction.
-BEFORE AR: - الinterfaces الأساسية في إطار عمل هايبرنيت هي: Configuration.SessionFactory.Session.Query.Criteria.Transaction.
-AFTER  FR: - elinterfaces elasyasya fe etar 3amal Hypernet hya:
-AFTER  AR: - الinterfaces الأساسية في إطار عمل هايبرنيت هي:
-NOTE: Latin left in Arabic: الinterfaces
+[train  doc 608  line 4]
+BEFORE FR: assert2(X) :- assert(X). El-sharteen el-2awaleen fo2 dol bey5alee "assert2" yetasaraf zy "assert" el-3ady law el-este3lam elly etest5dam feh nag7. Bas law el-este3lam fashl, el-program hayatabe3 el-traga3 le7ad el-no2ta elly etest5dam feha "assert2" we hayegarab el-shart el-tany, elly beyerga3 el-7a ...
+BEFORE AR: assert2(X) :- assert(X).الشرط الأولاني فوق ده بيخلي "assert2" يتصرف زي "assert" العادي لو الاستعلام اللي اتستخدم فيه نجح. بس لو الاستعلام فشل، البرنامج هيتابع التراجع لحد النقطة اللي اتستخدم فيها "assert2" وهيجرب الشرط التاني، اللي بيرجع الحقيقة اللي اتم تأكيدها بالشرط الأولاني.
+AFTER  FR: :- assert(X). El-sharteen el-2awaleen fo2 dol bey5alee yetasaraf zy el-3ady law el-este3lam elly etest5dam feh nag7. Bas law el-este3lam fashl, el-program hayatabe3 el-traga3 le7ad el-no2ta elly etest5dam feha we hayegarab el-shart el-tany, elly beyerga3 el-7a2e2a elly etm takyeedo bel-shart el-2aww ...
+AFTER  AR: :- assert(X).الشرط الأولاني فوق ده بيخلي يتصرف زي العادي لو الاستعلام اللي اتستخدم فيه نجح. بس لو الاستعلام فشل، البرنامج هيتابع التراجع لحد النقطة اللي اتستخدم فيها وهيجرب الشرط التاني، اللي بيرجع الحقيقة اللي اتم تأكيدها بالشرط الأولاني.
+NOTE: Latin left in Arabic: assert(X).الشرط
 
-[test  doc 475  line 19]
-BEFORE FR: - 3ad yeb2a dah kakhtelaf baset, bas darory. 3alama @Column(nullable = false) mesh 3andha ta'theer law Hypernet mesh bywaled ta3reef eltable. w dah ye3ni enak lazem tewelly ehtemam ezayad le nos 2a2eda elbaseeta law kont bet3mel mkhata6 baseeta elbaseeta bet3tek.
-BEFORE AR: - قد يبدو هذا كاختلاف بسيط، ولكنه ضروري. علامة @Column(nullable = false) ليس لها تأثير إذا لم يولد هايبرنيت تعريف الجدول. وهذا يعني أنه يجب عليك إيلاء اهتمام إضافي لنص قاعدة البيانات إذا كنت تقوم بإنشاء مخطط قاعدة البيانات الخاصة بك باستخدام Flyway أو Liquibase.
-AFTER  FR: - 3ad yeb2a dah kakhtelaf baset, bas darory. 3alama = mesh 3andha ta'theer law Hypernet mesh bywaled ta3reef eltable. w dah ye3ni enak lazem tewelly ehtemam ezayad le nos 2a2eda elbaseeta law kont bet3mel mkhata6 baseeta elbaseeta bet3tek.
-AFTER  AR: - قد يبدو هذا كاختلاف بسيط، ولكنه ضروري. علامة = ليس لها تأثير إذا لم يولد هايبرنيت تعريف الجدول. وهذا يعني أنه يجب عليك إيلاء اهتمام إضافي لنص قاعدة البيانات إذا كنت تقوم بإنشاء مخطط قاعدة البيانات الخاصة بك باستخدام Flyway أو Liquibase.
-NOTE: Latin left in Arabic: Flyway Liquibase.
+[train  doc 608  line 7]
+BEFORE FR: retract2(X) :- retract(X). Bas feekr fe elly hay7sal law el-7oje2a beta3et "retract2" mesh mawgooda aslan fe 2a2eda beyanat prolog. El-shart el-2awalany (elly byest5dem "retract") hayfashal, fa el-program hayegarab el-shart el-tany, elly hay2aked 7a2e2a makontsh etraga3et men el-asass! Momken nesla7 ...
+BEFORE AR: retract2(X) :- retract(X).بس فكر في اللي هيحصل لو الحُجَّة بتاعة "retract2" مش موجودة أصلاً في قاعدة بيانات برولوغ. الشرط الأولاني (اللي بيستخدم "retract") هيفشل، فـ البرنامج هيجرب الشرط التاني، اللي هيؤكد حقيقة مكنتش اتراجعت من الأساس! ممكن نصلح المشكلة دي بإعادة صياغة "retract2" لمُدَّعَيين، زي ما ...
+AFTER  FR: :- retract(X). Bas feekr fe elly hay7sal law el-7oje2a beta3et mesh mawgooda aslan fe 2a2eda beyanat prolog. El-shart el-2awalany (elly byest5dem hayfashal, fa el-program hayegarab el-shart el-tany, elly hay2aked 7a2e2a makontsh etraga3et men el-asass! Momken nesla7 el-moshkela de be-3eed seyaqa le  ...
+AFTER  AR: :- retract(X).بس فكر في اللي هيحصل لو الحُجَّة بتاعة مش موجودة أصلاً في قاعدة بيانات برولوغ. الشرط الأولاني (اللي بيستخدم هيفشل، فـ البرنامج هيجرب الشرط التاني، اللي هيؤكد حقيقة مكنتش اتراجعت من الأساس! ممكن نصلح المشكلة دي بإعادة صياغة لمُدَّعَيين، زي ما هو موضح تحت:
+NOTE: Latin left in Arabic: retract(X).بس
 
-[test  doc 475  line 21]
-BEFORE FR: - betetsta5dem elcascade fe Hypernet le tawfeer meza marya le tawfeer sotour elcode ellazem le edara 7ala elganeb eltany yadween. gawda betban kelmet "Cascade" 3ala rasm elkhara2et lelmagmo3at le edara 7ala elmagmo3a awtony.
-BEFORE AR: - يستخدم الcascade في هايبرنيت لتوفير ميزة مريحة لتوفير سطور الكود اللازمة لإدارة حالة الجانب الآخر يدويا. غالبا ما تظهر كلمة "Cascade" على رسم الخرائط للمجموعات لإدارة حالة المجموعة تلقائيا.
-AFTER  FR: - betetsta5dem elcascade fe Hypernet le tawfeer meza marya le tawfeer sotour elcode ellazem le edara 7ala elganeb eltany yadween. gawda betban kelmet 3ala rasm elkhara2et lelmagmo3at le edara 7ala elmagmo3a awtony.
-AFTER  AR: - يستخدم الcascade في هايبرنيت لتوفير ميزة مريحة لتوفير سطور الكود اللازمة لإدارة حالة الجانب الآخر يدويا. غالبا ما تظهر كلمة على رسم الخرائط للمجموعات لإدارة حالة المجموعة تلقائيا.
-NOTE: Latin left in Arabic: الcascade
+[train  doc 608  line 9]
+BEFORE FR: retract2(X) :- X, reallyRetract2(X). We khalas.
+BEFORE AR: retract2(X) :- X, reallyRetract2(X).وخلاص.
+AFTER  FR: :- reallyRetract2(X). We khalas.
+AFTER  AR: :- reallyRetract2(X).وخلاص.
+NOTE: Latin left in Arabic: reallyRetract2(X).وخلاص.
 
-[test  doc 475  line 33]
-BEFORE FR: - elkeian fe model elbaseeta howa bena2 logy, w eltable fe elbaseeta howa bena2 mady. el2etnen ta3beer 3an nafs elmofhom. 3ala tool, eltable "person" byemathal elly benet3'ar 3aleh logyan k-"person".
-BEFORE AR: - الكيان في نموذج قاعدة البيانات هو بناء منطقي، بينما الجدول في قاعدة البيانات هو بناء مادي. كلاهما تعبير عن نفس المفهوم. على سبيل المثال، يمثل الجدول "person" ما نعتبره منطقيا كـ "person".
-AFTER  FR: - elkeian fe model elbaseeta howa bena2 logy, w eltable fe elbaseeta howa bena2 mady. el2etnen ta3beer 3an nafs elmofhom. 3ala tool, eltable byemathal elly benet3'ar 3aleh logyan k-"person".
-AFTER  AR: - الكيان في نموذج قاعدة البيانات هو بناء منطقي، بينما الجدول في قاعدة البيانات هو بناء مادي. كلاهما تعبير عن نفس المفهوم. على سبيل المثال، يمثل الجدول ما نعتبره منطقيا كـ "person".
-NOTE: Latin left in Arabic: "person".
+[train  doc 662  line 2]
+BEFORE FR: Bayanat el wasf
+BEFORE AR: بيانات الوصفShow full item record
+NOTE: Latin left in Arabic: الوصفShow full item record
 
-[test  doc 648  line 1]
-BEFORE FR: Shebhet gazeera el qotb el ghenoubi heya wa7da men asra3 el manate2 e7'tera2an 3alard, laken tare5'ha el beyya el 2adeem gnoub khat 3ard 63 daraja mowathak besyeta 2ablan, w bey3temed asasan 3al sayjel el geologi el bahry w noy el gelid el 2aseera. Fe el wara2a de, ben2adem 2adela 3al taghyir el bey ...
-BEFORE AR: شبه جزيرة القطب الجنوبي هي واحدة من أسرع المناطق احتراراً على الأرض، لكن تاريخها البيئي القديم جنوب خط عرض 63 درجة موثق بشكل سيئ نسبيًا، ويعتمد بشكل أساسي على السجل الجيولوجي البحري ونوى الجليد القصيرة. في هذه الورقة، نقدم أدلة على التغير البيئي في العصر الرباعي المتأخر من منطقة خليج مارغريت، من خلا ...
-AFTER  FR: Shebhet gazeera el qotb el ghenoubi heya wa7da men asra3 el manate2 e7'tera2an 3alard, laken tare5'ha el beyya el 2adeem gnoub khat 3ard 63 daraja mowathak besyeta 2ablan, w bey3temed asasan 3al sayjel el geologi el bahry w noy el gelid el 2aseera. Fe el wara2a de, ben2adem 2adela 3al taghyir el bey ...
-AFTER  AR: شبه جزيرة القطب الجنوبي هي واحدة من أسرع المناطق احتراراً على الأرض، لكن تاريخها البيئي القديم جنوب خط عرض 63 درجة موثق بشكل سيئ نسبيًا، ويعتمد بشكل أساسي على السجل الجيولوجي البحري ونوى الجليد القصيرة. في هذه الورقة، نقدم أدلة على التغير البيئي في العصر الرباعي المتأخر من منطقة خليج مارغريت، من خلا ...
-NOTE: Latin left in Arabic: وδ13C
+[train  doc 682  line 16]
+BEFORE FR: 3and el enteqal men el wosool el thaabet lel wosool lel mobile, el protokolat bas etna2alet men el wosool el thaabet lel wosool lel mobile. Laken el adaa' 2al be sabab 3adam wogood protokolat 3aml makhasa. 3ashan nathamman el 7araka, 3amlo 3GPB w HLRs men 3'eer ay rab6 lel handasa el ra2eesya lel in ...
+BEFORE AR: عند الانتقال من الوصول الثابت للوصول للموبايل، البروتوكولات بس اتنقلت من الوصول الثابت للوصول للموبايل. لكن الأداء قل بسبب عدم وجود بروتوكولات عمل مخصصة. عشان نضمن الحركة، 3GPP وHLRs اتعملوا من غير أي رابط للهندسة الرئيسية للإنترنت. لو اتصمم بروتوكول صديق للموبايل، هيقلل التكلفة ويوفر فوائد أكتر وهي ...
+NOTE: Latin left in Arabic: 3GPP وHLRs
 
-[test  doc 658  line 1]
-BEFORE FR: ash'hr tansye2en le da3'6 elvideo fe masgelaat elvideo elragmeia gab H.264 kano Motion JPEG, aw M-JPEG (magmo3a khobara' eltasweer elfotograafi elmoshtarka), w MPEG-4 (magmo3a khobara' elsoor elmot7'araka). eltalata dol bey2adro ye3'rdo w yesgelo le 7ad 30 e6ar fe elthanya. bas fe ba3' el7agat elly  ...
-BEFORE AR: أشهر تنسيقين لضغط الفيديو في مسجلات الفيديو الرقمية قبل H.264 كانو Motion JPEG، أو M-JPEG (مجموعة خبراء التصوير الفوتوغرافي المشتركة)، وMPEG-4 (مجموعة خبراء الصور المتحركة). التلاتة دول بيقدرو يعرضو ويسجلو لحد 30 إطار في الثانية. بس في بعض الحاجات اللي بيختلفو فيها بشكل كبير.
-AFTER  FR: ash'hr tansye2en le da3'6 elvideo fe masgelaat elvideo elragmeia gab kano aw (magmo3a khobara' eltasweer elfotograafi elmoshtarka), w MPEG-4 (magmo3a khobara' elsoor elmot7'araka). eltalata dol bey2adro ye3'rdo w yesgelo le 7ad 30 e6ar fe elthanya. bas fe ba3' el7agat elly bey5talfo feha beshkel kbe ...
-AFTER  AR: أشهر تنسيقين لضغط الفيديو في مسجلات الفيديو الرقمية قبل كانو أو (مجموعة خبراء التصوير الفوتوغرافي المشتركة)، وMPEG-4 (مجموعة خبراء الصور المتحركة). التلاتة دول بيقدرو يعرضو ويسجلو لحد 30 إطار في الثانية. بس في بعض الحاجات اللي بيختلفو فيها بشكل كبير.
-NOTE: Latin left in Arabic: وMPEG-4
+[train  doc 713  line 6]
+BEFORE FR: Elfilm elwethay2y da bey3'ty nazra 3amma kwayesa 3ala elmoshkela elly betwageh elsal7'af elbahreya, w kaman ba3d el7oloul elmoqtare7a. Etfarag 3ala elfilm fo2 w etaba3 @PaceBaja w #PaceBaja 3ala Twitter lelneqash 7'lal elmawdoo3 elnaharda elsa3a 4.
+BEFORE AR: الفيلم الوثائقي ده بيعطي نظرة عامة كويسة على المشكلة اللي بتواجه السلاحف البحرية، وكمان بعض الحلول المقترحة. اتفرج على الفيلم فوق واتابع @PaceBaja و#PaceBaja على تويتر للنقاش حول الموضوع النهاردة الساعة 4.
+AFTER  FR: Elfilm elwethay2y da bey3'ty nazra 3amma kwayesa 3ala elmoshkela elly betwageh elsal7'af elbahreya, w kaman ba3d el7oloul elmoqtare7a. Etfarag 3ala elfilm fo2 w etaba3 w #PaceBaja 3ala Twitter lelneqash 7'lal elmawdoo3 elnaharda elsa3a 4.
+AFTER  AR: الفيلم الوثائقي ده بيعطي نظرة عامة كويسة على المشكلة اللي بتواجه السلاحف البحرية، وكمان بعض الحلول المقترحة. اتفرج على الفيلم فوق واتابع و#PaceBaja على تويتر للنقاش حول الموضوع النهاردة الساعة 4.
+NOTE: Latin left in Arabic: و#PaceBaja
+
+[train  doc 723  line 3]
+BEFORE FR: 3ala sebl el-mathal, bytustakhdem el-esm el-shaa2e3 "Palo Santo" men el-skan el-mahaly fe mnte2 jografeya mokhtelafa lesshif naw3een mokhtalefeen geddan: Bursera graveolens we Gonopterodendron (el-ma3roof sabaqan be-Bulnesia) sarmientoi. 3ala 3aks el-esm el-nabaty, el-asma2 el-shaa2e3a mesh bet2athe ...
+BEFORE AR: على سبيل المثال، يستخدم الاسم الشائع "بالو سانتو" من قبل السكان المحليين في مناطق جغرافية مختلفة لوصف نوعين مختلفين جداً: Bursera graveolens و Gonopterodendron (المعروف سابقاً باسم Bulnesia) sarmientoi. على عكس الاسم النباتي، لا تؤثر الأسماء الشائعة على التمييز العلمي للأنواع.
+AFTER  FR: 3ala sebl el-mathal, bytustakhdem el-esm el-shaa2e3 "Palo Santo" men el-skan el-mahaly fe mnte2 jografeya mokhtelafa lesshif naw3een mokhtalefeen geddan: we (el-ma3roof sabaqan be-Bulnesia) 3ala 3aks el-esm el-nabaty, el-asma2 el-shaa2e3a mesh bet2ather 3ala el-tamyeez el-3elmy lel-anwa3.
+AFTER  AR: على سبيل المثال، يستخدم الاسم الشائع "بالو سانتو" من قبل السكان المحليين في مناطق جغرافية مختلفة لوصف نوعين مختلفين جداً: و (المعروف سابقاً باسم Bulnesia) على عكس الاسم النباتي، لا تؤثر الأسماء الشائعة على التمييز العلمي للأنواع.
+NOTE: Latin left in Arabic: Bulnesia)
+
+[train  doc 755  line 7]
+BEFORE FR: 3la mstwa elard kkl, mnzma elagheza welzera3a (FAO) bet2ol en nsf el5shab el7sad kan llwawkod. wels2al howa: 2ed eh mn el5shab dah et7sad m5soos kawkod, w2ed eh kan "makhlfat" aw nfayat mn el7sad laghrad tanya (elakhshab, elmazare3, elmara3y, elm7asol, aw elest5dam elsena3y/eltjary/elsakny).
+BEFORE AR: على مستوى الأرض ككل، منظمة الأغذية والزراعة (FAO) بتقول إن نص الخشب المحصود كان للوقود. والسؤال هو: قد إيه من الخشب ده اتحصد مخصوص كوقود، may قد إيه كان "مخلفات" أو نفايات من الحصاد لأسباب تانية (الأخشاب، المزارع، المراعي، المحاصيل، أو الاستخدام الصناعي/التجاري/السكني).
+AFTER  FR: 3la mstwa elard kkl, mnzma elagheza welzera3a bet2ol en nsf el5shab el7sad kan llwawkod. wels2al howa: 2ed eh mn el5shab dah et7sad m5soos kawkod, w2ed eh kan "makhlfat" aw nfayat mn el7sad laghrad tanya (elakhshab, elmazare3, elmara3y, elm7asol, aw elest5dam elsena3y/eltjary/elsakny).
+AFTER  AR: على مستوى الأرض ككل، منظمة الأغذية والزراعة بتقول إن نص الخشب المحصود كان للوقود. والسؤال هو: قد إيه من الخشب ده اتحصد مخصوص كوقود، may قد إيه كان "مخلفات" أو نفايات من الحصاد لأسباب تانية (الأخشاب، المزارع، المراعي، المحاصيل، أو الاستخدام الصناعي/التجاري/السكني).
+NOTE: Latin left in Arabic: may
+
+[train  doc 769  line 0]
+BEFORE FR: zi ma shoft fe elshare7, fahmi lestekhdame sql_create_# elmafrood yekon sql_create_N(esm_elheykal, A, N, no3_elbyanat_1, elmotagher_1, ..., no3_elbyanat_N, elmotagher_N), fe3ln N heya 3edad elmotagherat w A ra2m lesh mesh fahemah belzabt bey3mel eh. nafs elkalem yen6abe2 3ala sql_create_simple_N. (s ...
+BEFORE AR: زي ما شفت في الشرح، فهمي لاستخدام sql_create_# المفروض يكون sql_create_N(اسم_الهيكل، A، N، نوع_البيانات_1، المتغير_1، ... ، نوع_البيانات_N، المتغير_N)، حيث N هي عدد المتغيرات و A رقم لسه مش فاهمه بالظبط بيعمل ايه. نفس الكلام ينطبق على sql_create_simple_N. (صححوني لو كنت غلطان)
+AFTER  FR: zi ma shoft fe elshare7, fahmi lestekhdame elmafrood yekon sql_create_N(esm_elheykal, no3_elbyanat_1, elmotagher_1, ..., no3_elbyanat_N, elmotagher_N), fe3ln heya 3edad elmotagherat w ra2m lesh mesh fahemah belzabt bey3mel eh. nafs elkalem yen6abe2 3ala (so77oony law kont 3'altan)
+AFTER  AR: زي ما شفت في الشرح، فهمي لاستخدام المفروض يكون sql_create_N(اسم_الهيكل، نوع_البيانات_1، المتغير_1، ... ، نوع_البيانات_N، المتغير_N)، حيث هي عدد المتغيرات و رقم لسه مش فاهمه بالظبط بيعمل ايه. نفس الكلام ينطبق على (صححوني لو كنت غلطان)
+NOTE: Latin left in Arabic: sql_create_N(اسم_الهيكل، نوع_البيانات_N، المتغير_N)،
+
+[train  doc 817  line 8]
+BEFORE FR: tlab be e t s e fe madrassa sawthern by3mlw by3 nbatat 5lal alasbw3 ally bybda2 mn 6 mayw. almshtryat mmkn ttm 3n try2 almwa3yd. rja2' 2bt3'o emyl l amy.email@example.com aw lenny.firstname.lastname@example.org aw etsalo 3la 919-560-3968 llmzyed mn alm3lomat. alf3alya de mhma gdn lnja7 albarnamg 3la ...
+BEFORE AR: طلاب بي إي تي سي في مدرسة ساوثرن بيعملوا بيع نباتات خلال الأسبوع اللي بيبدأ من 6 مايو. المشتريات ممكن تتم عن طريق المواعيد. رجاءً ابعتوا إيميل لـ firstname.lastname@example.org أو Lennie.email@example.com أو اتصلوا على 919-560-3968 للمزيد من المعلومات. الفاعلية دي مهمة جداً لنجاح البرنامج على المدى  ...
+NOTE: Latin left in Arabic: firstname.lastname@example.org Lennie.email@example.com
+
+[train  doc 822  line 1]
+BEFORE FR: Ana kmasry, fekhor gedan belly bet7aq2oh baladna fe magal elestethmar, w b3tbr elmonakh elestethmary fe masr w3d w bosra 5eer. Ya3ny t5ayel ma3aya, hnwsl lmar7la en shabakat elmawaslat el7aditha zy elqetarat elkahrabeya elsare3a, wel-LRT, welmonorel, wautobysat el-BRT, htkon ta7t edara w tshghyl she ...
+BEFORE AR: أنا كمصري، فخور جداً باللي بتحققه بلدنا في مجال الاستثمار، وبعتبر المناخ الاستثماري في مصر واعد وبشرى خير. يعني تخيلوا معايا، هنوصل لمرحلة إن شبكات المواصلات الحديثة زي القطارات الكهربائية السريعة، والـ LRT، والمونوريل، وأتوبيسات الـ BRT، هتكون تحت إدارة وتشغيل شركات قطاع خاص دولية متخصصة! دي حاجة ه ...
+NOTE: Latin left in Arabic: LRT، BRT،
+
+[train  doc 822  line 2]
+BEFORE FR: Elegtema3 khalas 3la kalam 3an elt3awn elfany w eltamwely fe mshro3 autobysat el-BRT elly htetmshi 3al tari2 eldayry. Galo lna enhom shghalen 3al ma7atat elmshro3, w en elt3awn ma3 elbank eldawly fe elmawdoo dah hykon edafa gamda llmshro3, elly awl mara ytnfeth fe masr.
+BEFORE AR: الاجتماع خلص على كلام عن التعاون الفني والتمويلي في مشروع أتوبيسات الـ BRT اللي هتتمشي على الطريق الدائري. قالولنا إنهم شغالين على محطات المشروع، وإن التعاون مع البنك الدولي في الموضوع ده هيكون إضافة جامدة للمشروع، اللي أول مرة يتنفذ في مصر.
+NOTE: Latin left in Arabic: BRT
+
+[train  doc 864  line 17]
+BEFORE FR: Kayleen Peterson momken tetwasly ma3aha 3al email: firstname.lastname@example.org.
+BEFORE AR: كايلين بيترسون ممكن تتواصلي معاها على الإيميل: email@example.com.
+NOTE: Latin left in Arabic: email@example.com.
+
+[train  doc 867  line 2]
+BEFORE FR: sharika Hewlett Packard (elly dol2ty esmaha Agilent) tawarret HP-IB kma3'yar dakhly lenaghl baitat el data wel awamer el fardeya been el aghrad wel computers, w bet3'raf el masaf7a wel 3'nonah wel protocol el 3am. HP-IB 7asal 3ala 9obool wase3 fel sena3a w et7'awel le GPIB (7afla wagha el 2est5dam e ...
+BEFORE AR: شركة هيوليت باكارد (اللي دلوقتي اسمها أجيلنت) طورت HP-IB كمعيار داخلي لنقل بايتات البيانات والأوامر الفردية بين الأجهزة والكمبيوترات، وبتعرف المصافحة والعنونة والبروتوكول العام. HP-IB حصل على قبول واسع في الصناعة واتحول لـ GPIB (حافلة واجهة الاستخدام العام)، واللي مبنية على معايير IEEE 488.1 و488.2. ...
+AFTER  FR: sharika Hewlett Packard (elly dol2ty esmaha Agilent) tawarret kma3'yar dakhly lenaghl baitat el data wel awamer el fardeya been el aghrad wel computers, w bet3'raf el masaf7a wel 3'nonah wel protocol el 3am. 7asal 3ala 9obool wase3 fel sena3a w et7'awel le (7afla wagha el 2est5dam el 3am), welly mab ...
+AFTER  AR: شركة هيوليت باكارد (اللي دلوقتي اسمها أجيلنت) طورت كمعيار داخلي لنقل بايتات البيانات والأوامر الفردية بين الأجهزة والكمبيوترات، وبتعرف المصافحة والعنونة والبروتوكول العام. حصل على قبول واسع في الصناعة واتحول لـ (حافلة واجهة الاستخدام العام)، واللي مبنية على معايير 488.1 و488.2. محاكاة كمان بتتنفذ عل ...
+NOTE: Latin left in Arabic: وUSB.
+
+[train  doc 894  line 1]
+BEFORE FR: Telat qawareb 5wat—Hōkūle’a wHikianalia wFaafaite—byed5oloh Howayin. (tasweer Daniel Hazama)
+BEFORE AR: تلات قوارب أخت—Hōkūle’a وHikianalia وFaafaite—بيدخلوا هواهين. (تصوير داني هازاما)
+NOTE: Latin left in Arabic: أخت—Hōkūle’a وHikianalia وFaafaite—بيدخلوا
+
+[train  doc 894  line 2]
+BEFORE FR: w bema en ta2em el re7la fe el ghoz2 el tany men el re7la el 3alamiya by3doh 3ala janoub el m7eet el hady, etwasoloh ma3 mogtama3at gezyya ketir fe Polinesia el faransawy. el magmo3a di hat3di bel qarebeen Hōkūle’a wHikianalia men Tahiti le Pago Pago, Samoa el amerikeya.
+BEFORE AR: وبينما طاقم الرحلة في الجزء التاني من الرحلة العالمية بيعدوا على جنوب المحيط الهادي، اتواصلوا مع مجتمعات جزرية كتير في بولينيزيا الفرنسية. المجموعة دي هتعدي بالقاربين Hōkūle’a وHikianalia من تاهيتي لپاجو پاجو، ساموا الأمريكية.
+AFTER  FR: w bema en ta2em el re7la fe el ghoz2 el tany men el re7la el 3alamiya by3doh 3ala janoub el m7eet el hady, etwasoloh ma3 mogtama3at gezyya ketir fe Polinesia el faransawy. el magmo3a di hat3di bel qarebeen wHikianalia men Tahiti le Pago Pago, Samoa el amerikeya.
+AFTER  AR: وبينما طاقم الرحلة في الجزء التاني من الرحلة العالمية بيعدوا على جنوب المحيط الهادي، اتواصلوا مع مجتمعات جزرية كتير في بولينيزيا الفرنسية. المجموعة دي هتعدي بالقاربين وHikianalia من تاهيتي لپاجو پاجو، ساموا الأمريكية.
+NOTE: Latin left in Arabic: وHikianalia
+
+[train  doc 894  line 3]
+BEFORE FR: bshakl 3am, el wa2t elly 2addoh a3da2 gam3eyet Polinesia lilmala7a fe Tahiti kan mejzy gedan, w bey2ked 3ala el rab6a el 2awya beyn mogtama3at Hawaii w Tahiti. lama wassoloh Polinesia el faransawy, awel ma7ata dawleya fel re7la el 4 sneen 7awal el 3alam, gam3eyet Polinesia lilmala7a shareket me7met  ...
+BEFORE AR: بشكل عام، الوقت اللي قضاه أعضاء جمعية بولينيزيا للملاحة في تاهيتي كان مجزي جدا، وبيأكد على الرابطة القوية بين مجتمعات هاواي وتاهيتي. لما وصلوا بولينيزيا الفرنسية، أول محطة دولية في رحلة الأربع سنين حوالين العالم، جمعية بولينيزيا للملاحة شاركت مهمة الرحلة العالمية—Mālama Honua—بالدعوة لحماية المحيط و ...
+AFTER  FR: bshakl 3am, el wa2t elly 2addoh a3da2 gam3eyet Polinesia lilmala7a fe Tahiti kan mejzy gedan, w bey2ked 3ala el rab6a el 2awya beyn mogtama3at Hawaii w Tahiti. lama wassoloh Polinesia el faransawy, awel ma7ata dawleya fel re7la el 4 sneen 7awal el 3alam, gam3eyet Polinesia lilmala7a shareket me7met  ...
+AFTER  AR: بشكل عام، الوقت اللي قضاه أعضاء جمعية بولينيزيا للملاحة في تاهيتي كان مجزي جدا، وبيأكد على الرابطة القوية بين مجتمعات هاواي وتاهيتي. لما وصلوا بولينيزيا الفرنسية، أول محطة دولية في رحلة الأربع سنين حوالين العالم، جمعية بولينيزيا للملاحة شاركت مهمة الرحلة العالمية—Mālama Honua—بالدعوة لحماية المحيط و ...
+NOTE: Latin left in Arabic: العالمية—Mālama Honua—بالدعوة
+
+[train  doc 894  line 5]
+BEFORE FR: el resala di etreddet 3ala shawat2 Tahiti lama gam3eyat bolynizya ketir, w men doonhom mo7taweyat Pew Foundation's Global Ocean Legacy fe Polinesia el faransawy, etgama3oh sawa ta7t esm Tainui—as7ab Hōkūle‘a 3ashan ye3lenoh ta3ahodhom lre7la w lel 3alam.
+BEFORE AR: الرسالة دي اترددت على شواطئ تاهيتي لما جمعيات بولينيزية كتير، ومن ضمنهم مشروع Pew Foundation's Global Ocean Legacy في بولينيزيا الفرنسية، اتجمعوا سوا تحت اسم Tainui—أصدقاء Hōkūle‘a عشان يعلنوا تعهدهم للرحلة وللعالم.
+AFTER  FR: el resala di etreddet 3ala shawat2 Tahiti lama gam3eyat bolynizya ketir, w men doonhom mo7taweyat fe Polinesia el faransawy, etgama3oh sawa ta7t esm Tainui—as7ab 3ashan ye3lenoh ta3ahodhom lre7la w lel 3alam.
+AFTER  AR: الرسالة دي اترددت على شواطئ تاهيتي لما جمعيات بولينيزية كتير، ومن ضمنهم مشروع في بولينيزيا الفرنسية، اتجمعوا سوا تحت اسم Tainui—أصدقاء عشان يعلنوا تعهدهم للرحلة وللعالم.
+NOTE: Latin left in Arabic: Tainui—أصدقاء
+
+[train  doc 918  line 2]
+BEFORE FR: - aywa ya sa7by, elmatch dah haykoon 3la 2an sport elmasreya, wdi 2anat mafto7a wmganya, ya3ny kolna hn2dar ntab3ha.
+BEFORE AR: - أيوة يا صاحبي، الماتش ده هيكون على قناة ON sport المصرية، ودي قناة مفتوحة ومجانية، يعني كلنا هنقدر نتابعها.
+AFTER  FR: - aywa ya sa7by, elmatch dah haykoon 3la 2an elmasreya, wdi 2anat mafto7a wmganya, ya3ny kolna hn2dar ntab3ha.
+AFTER  AR: - أيوة يا صاحبي، الماتش ده هيكون على قناة ON المصرية، ودي قناة مفتوحة ومجانية، يعني كلنا هنقدر نتابعها.
+NOTE: Latin left in Arabic: ON
+
+[train  doc 1017  line 1]
+BEFORE FR: El-qa3deya aw el-salaba el-karboneya, w de bt2es trekez el-karbonat w el-be-karbonat el-mazaba fe el-maya. El-salaba el-karboneya de mohema gedan fe tthbetet mostawa el-pH fe el-akwarium w lazem ttaba3ha, khososan fe el-akwarium el-bahry.
+BEFORE AR: القاعدية أو الصلابة الكربونية، ودي بتقيس تركيز الكربونات والبيكربونات المذابة في المية. الصلابة الكربونية دي مهمة جداً في تثبيت مستوى الـ pH في الأكواريوم ولازم تتابعها، خصوصي في الأكواريوم البحري.
+NOTE: Latin left in Arabic: pH
+
+[train  doc 1017  line 2]
+BEFORE FR: El-kamon el-keemyawy aw el-ORP, w dah by2es 2edret maya el-akwarium beta3tak 3al el-oksada aw ta2leel el-molwethat.
+BEFORE AR: الكمون الكيميائي أو الـ ORP، وده بيقيس قدرة مية الأكواريوم بتاعتك على الأكسدة أو تقليل الملوثات.
+NOTE: Latin left in Arabic: ORP،
+
+[train  doc 1133  line 23]
+BEFORE FR: estakshaaf aktar: Lockheed Martin tnaje7 fe tgm3 w7dat 2amar sany le NOAA GO
+BEFORE AR: استكشف أكثر: لوكهيد مارتن تنجح في تجميع وحدات قمر صناعي تابع لنوا GOES-R
+NOTE: Latin left in Arabic: GOES-R
+
+[train  doc 1204  line 15]
+BEFORE FR: Game3at Aryan Krooz Santo Tomas Bakaloryoos fe el-ta3leem el-thanawy firstname.lastname@example.org
+BEFORE AR: جامعة أريان كروز سانتو توماس بكالوريوس في التعليم الثانوي email@example.com
+NOTE: Latin left in Arabic: email@example.com
+
+[train  doc 1204  line 27]
+BEFORE FR: Zem el-mawaqe3 el-ta3leemeya le-WETA:
+BEFORE AR: قم بزيارة المواقع التعليمية لـ WETA:
+NOTE: Latin left in Arabic: WETA:
+
+[train  doc 1204  line 28]
+BEFORE FR: LD OnLine® 3alama tageerya mesjela le-WETA.
+BEFORE AR: LD OnLine® علامة تجارية مسجلة لـ WETA.
+AFTER  FR: 3alama tageerya mesjela le-WETA.
+AFTER  AR: علامة تجارية مسجلة لـ WETA.
+NOTE: Latin left in Arabic: WETA.
+
+[train  doc 1219  line 4]
+BEFORE FR: • Wahda el-t7'keem fe el-edara (MC): mykrokontrwler mte5ases mdmej fe el-law7a el-2m ll-computer l-morakaba w el-edara. w esm tany leha howa wahda el-t7'keem fe edara el-law7a el-2m (BMC). w bytstm3 MC w BMC bshkl mtbadel fe el-mstnd da.
+BEFORE AR: • وحدة التحكم في الإدارة (MC): ميكروكنترولر متخصص مدمج في اللوحة الأم للكمبيوتر لمراقبة وإدارة النظام. واسم تاني ليها هو وحدة التحكم في إدارة اللوحة الأم (BMC). وبيتم استخدام MC وBMC بشكل متبادل في المستند ده.
+AFTER  FR: • Wahda el-t7'keem fe el-edara mykrokontrwler mte5ases mdmej fe el-law7a el-2m ll-computer l-morakaba w el-edara. w esm tany leha howa wahda el-t7'keem fe edara el-law7a el-2m w bytstm3 w BMC bshkl mtbadel fe el-mstnd da.
+AFTER  AR: • وحدة التحكم في الإدارة ميكروكنترولر متخصص مدمج في اللوحة الأم للكمبيوتر لمراقبة وإدارة النظام. واسم تاني ليها هو وحدة التحكم في إدارة اللوحة الأم وبيتم استخدام وBMC بشكل متبادل في المستند ده.
+NOTE: Latin left in Arabic: وBMC
+
+[train  doc 1299  line 31]
+BEFORE FR: 3ashan tesajel fe ay men el barnameg dee, aw 3ashan me3lomat aktar aw as2ela, tawasel ma3 Ty Malojany, mone2q el ta3leem, 3al email: firstname.lastname@example.org aw 3al ra2m el telefoon: 205-254-2254.
+BEFORE AR: عشان تسجل في أي من البرامج دي، أو عشان معلومات أكتر أو أسئلة، تواصل مع تاي مالوجاني، منسق التعليم، على الإيميل: email@example.com أو على رقم التليفون: 205-254-2254.
+NOTE: Latin left in Arabic: email@example.com
+
+[train  doc 1300  line 4]
+BEFORE FR: Parkinson how mard bey2'sher 3ala khaleya el-a3sab fe el-mokh, we beyseb tibs fe el-3adalat we reshsha, we bemoror el-wa2t, bey7sal tadahor fe el-kalam, el-mashee, wel-me7'alat el-7arakiya. Lel-asaf, lesa mafeesh 3elaj ma3roof. Ma3 en momken mayeb2ash fe 3elaj, el-3olama wel-ba7'ateen la2o tare2 ket ...
+BEFORE AR: باركنسون هو مرض بيأثر على خلايا الأعصاب في المخ، وبيسبب تيبس في العضلات ورعشة، وبمرور الوقت، بيحصل تدهور في الكلام والمشي والمهارات الحركية. للأسف، لسة مفيش علاج معروف. مع إن ممكن ميبقاش فيه علاج، العلماء والباحثين لقوا طرق كتير لعلاج أعراض مرض باركنسون، ومنها الماريجوانا الطبية في فلوريدا. كتير من  ...
+AFTER  FR: Parkinson how mard bey2'sher 3ala khaleya el-a3sab fe el-mokh, we beyseb tibs fe el-3adalat we reshsha, we bemoror el-wa2t, bey7sal tadahor fe el-kalam, el-mashee, wel-me7'alat el-7arakiya. Lel-asaf, lesa mafeesh 3elaj ma3roof. Ma3 en momken mayeb2ash fe 3elaj, el-3olama wel-ba7'ateen la2o tare2 ket ...
+AFTER  AR: باركنسون هو مرض بيأثر على خلايا الأعصاب في المخ، وبيسبب تيبس في العضلات ورعشة، وبمرور الوقت، بيحصل تدهور في الكلام والمشي والمهارات الحركية. للأسف، لسة مفيش علاج معروف. مع إن ممكن ميبقاش فيه علاج، العلماء والباحثين لقوا طرق كتير لعلاج أعراض مرض باركنسون، ومنها الماريجوانا الطبية في فلوريدا. كتير من  ...
+NOTE: Latin left in Arabic: وCBD،
+
+[train  doc 1300  line 33]
+BEFORE FR: El-marijuana el-tibeya sa3adet shwaya. Lessa beygeely sara3 bas la2ezt en lama estekhlaf el-montag, beyesa3ed fe wa2t el-ta3afi beta3y. 3andy sara3 ba2aly 20 sana we garabt kol el-adwya elly et3'alet lel-sara3, 3'alt 3amleya fel-mokh we VNS, we brdo lesa beygeely sara3. Ana bastekhlaf el-bakhakha, e ...
+BEFORE AR: الماريجوانا الطبية ساعدت شوية. لسة بيجيلي صرع بس لاحظت إن لما استخدم المنتج، بيساعد في وقت التعافي بتاعي. عندي صرع بقالي 20 سنة وجربت كل الأدوية اللي اتعملت للصرع، عملت عملية في المخ وVNS، وبرضه لسة بيجيلي صرع. أنا باستخدم البخاخة، القطرات، والسجائر الإلكترونية. مع إني مش بيجيلي صرع قريب زي الأول، م ...
+AFTER  FR: El-marijuana el-tibeya sa3adet shwaya. Lessa beygeely sara3 bas la2ezt en lama estekhlaf el-montag, beyesa3ed fe wa2t el-ta3afi beta3y. 3andy sara3 ba2aly 20 sana we garabt kol el-adwya elly et3'alet lel-sara3, 3'alt 3amleya fel-mokh we VNS, we brdo lesa beygeely sara3. Ana bastekhlaf el-bakhakha, e ...
+AFTER  AR: الماريجوانا الطبية ساعدت شوية. لسة بيجيلي صرع بس لاحظت إن لما استخدم المنتج، بيساعد في وقت التعافي بتاعي. عندي صرع بقالي 20 سنة وجربت كل الأدوية اللي اتعملت للصرع، عملت عملية في المخ وVNS، وبرضه لسة بيجيلي صرع. أنا باستخدم البخاخة، القطرات، والسجائر الإلكترونية. مع إني مش بيجيلي صرع قريب زي الأول، م ...
+NOTE: Latin left in Arabic: وVNS،
+
+[train  doc 1304  line 1]
+BEFORE FR: Eltafa3ol el-Halkees (el-mabeen fo2) howa tafa3ol mamnoon nestakhdemoh 3ashan nsan3 mokarebat mefloora men mokarebat meklora. El-masar el-2aaly lel-tafa3ol howa tabadel mo7eb lel-nawa el-halogeenaat (SNAr). Tafa3ol Halkeis 3adaan bet3mel estekhdaman madayebat qotbeyya ghayr brotoneya (DMSO) w estekh ...
+BEFORE AR: تفاعل هالكيس (المبين فوق) هو تفاعل ممكن نستخدمه عشان نصنع مركبات مفلورة من مركبات مكلورة. المسار الآلي للتفاعل هو تبادل محب للنواة للهالوجينات (SNAr). تفاعل هالكيس عادةً بيتعمل باستخدام مذيبات قطبية غير بروتونية (DMSO) وباستخدام مصدر محب للنواة للفلور (KF, NaF, CsF, إلخ) عند درجة حرارة أقل من درجة غ ...
+AFTER  FR: Eltafa3ol el-Halkees (el-mabeen fo2) howa tafa3ol mamnoon nestakhdemoh 3ashan nsan3 mokarebat mefloora men mokarebat meklora. El-masar el-2aaly lel-tafa3ol howa tabadel mo7eb lel-nawa el-halogeenaat Tafa3ol Halkeis 3adaan bet3mel estekhdaman madayebat qotbeyya ghayr brotoneya w estekhdaman masdar mo ...
+AFTER  AR: تفاعل هالكيس (المبين فوق) هو تفاعل ممكن نستخدمه عشان نصنع مركبات مفلورة من مركبات مكلورة. المسار الآلي للتفاعل هو تبادل محب للنواة للهالوجينات تفاعل هالكيس عادةً بيتعمل باستخدام مذيبات قطبية غير بروتونية وباستخدام مصدر محب للنواة للفلور إلخ) عند درجة حرارة أقل من درجة غليان المذيب المستخدم. التفاعل  ...
+NOTE: Latin left in Arabic: N-فلورو.
+
+[train  doc 1334  line 0]
+BEFORE FR: GLUT di ashal tare2a lil-bada2 ma3 OpenGL. di 3ibara 3an magmo3at adawat nizam nawafeiz moshaddama khososan liketabat barameg OpenGL. muntasa Haskell betigi kamla ma3 magmo3a min irtebatat Haskell lil-GLUT. el-tawtheeq mesh mofeed awe fi msa2ala ezay tabda2, bas le7san el-7a2 feh 7azma Cabal kbeera  ...
+BEFORE AR: GLUT هي أسهل طريقة للبدء مع OpenGL. هي عبارة عن مجموعة أدوات نظام نوافذ مصممة خصيصًا لكتابة برامج OpenGL. منصة Haskell تأتي كاملة مع مجموعة من ارتباطات Haskell لـ GLUT. التوثيق مش مفيد أوي في مسألة إزاي تبدأ، بس لحسن الحظ فيه حزمة Cabal كبيرة فيها أمثلة كتير بتساعدك تبدأ.
+AFTER  FR: di ashal tare2a lil-bada2 ma3 di 3ibara 3an magmo3at adawat nizam nawafeiz moshaddama khososan liketabat barameg muntasa betigi kamla ma3 magmo3a min irtebatat lil-GLUT. el-tawtheeq mesh mofeed awe fi msa2ala ezay tabda2, bas le7san el-7a2 feh 7azma kbeera feha amthila kteer bitesa3dak tabda2.
+AFTER  AR: هي أسهل طريقة للبدء مع هي عبارة عن مجموعة أدوات نظام نوافذ مصممة خصيصًا لكتابة برامج منصة تأتي كاملة مع مجموعة من ارتباطات لـ GLUT. التوثيق مش مفيد أوي في مسألة إزاي تبدأ، بس لحسن الحظ فيه حزمة كبيرة فيها أمثلة كتير بتساعدك تبدأ.
+NOTE: Latin left in Arabic: GLUT.
+
+[train  doc 1334  line 4]
+BEFORE FR: 3ashan ner2am el-anwa3 el-badayia, maktaba GLUT fe Haskell beta3rad da2a esmaha renderPrimitive elly betekhad PrimitiveMode (zy Lines aw Quads aw Polygon) w 3amal IO. 3amal el-IO byemthal resm 2a2ema el-no2at, fakol elly mo7tageen na3melo how enna nelaf 3ala kol no2ta w nabni 3amal IO 3ashan nakhtea ...
+BEFORE AR: علشان نرسم الأنواع البدائية، مكتبة GLUT في Haskell بتعرض دالة اسمها renderPrimitive اللي بتاخد PrimitiveMode (زي Lines أو Quads أو Polygon) وعمل IO. عمل الـ IO بيمثل رسم قائمة النقاط، فكل اللي محتاجين نعمله هو إننا نلف على كل نقطة ونبني عمل IO علشان نختار لون ونعمل الرأس.
+AFTER  FR: 3ashan ner2am el-anwa3 el-badayia, maktaba fe beta3rad da2a esmaha elly betekhad (zy aw aw w 3amal 3amal el-IO byemthal resm 2a2ema el-no2at, fakol elly mo7tageen na3melo how enna nelaf 3ala kol no2ta w nabni 3amal 3ashan nakhtear loun w na3mel el-ra2s.
+AFTER  AR: علشان نرسم الأنواع البدائية، مكتبة في بتعرض دالة اسمها اللي بتاخد (زي أو أو وعمل عمل الـ بيمثل رسم قائمة النقاط، فكل اللي محتاجين نعمله هو إننا نلف على كل نقطة ونبني عمل IO علشان نختار لون ونعمل الرأس.
+NOTE: Latin left in Arabic: IO
+
+[train  doc 1334  line 6]
+BEFORE FR: kol el-7agat di ma3 ba3d ma3 shwaya m3aljat lil-7adase w taymarat htedik tatbeeq saghir lil-OpenGL (etgamem b2estekhla men ghc -O2 --make -lglut Main.hs MFluid.hs - ana mo7tag a7'od -lglut yadiyan 3ala el-2al fe jahazi).
+BEFORE AR: كل الحاجات دي مع بعض مع شوية معالجات للأحداث وتايمرات هتديك تطبيق صغير لـ OpenGL (اتجمّع باستخدام ghc -O2 --make -lglut Main.hs MFluid.hs - أنا محتاج أضيف -lglut يدويًا على الأقل في جهازي).
+AFTER  FR: kol el-7agat di ma3 ba3d ma3 shwaya m3aljat lil-7adase w taymarat htedik tatbeeq saghir lil-OpenGL (etgamem b2estekhla men - ana mo7tag a7'od yadiyan 3ala el-2al fe jahazi).
+AFTER  AR: كل الحاجات دي مع بعض مع شوية معالجات للأحداث وتايمرات هتديك تطبيق صغير لـ OpenGL (اتجمّع باستخدام - أنا محتاج أضيف يدويًا على الأقل في جهازي).
+NOTE: Latin left in Arabic: OpenGL
+
+[train  doc 1334  line 7]
+BEFORE FR: kont mostaghrab may elly kan sahel enny a3mel 7aga bel-Haskell 3ashan a3mel dah. law 2aret 3ala el-web, hatetawk3 ennak mo7tag takteb shar7 lil-monad w tefham nazaria el-fekra be3omk. fe el-wa2e3, kol elly mo7tageeh how ennak tenzel muntasa Haskell w tebda2. mesh mo7tag tefham kol el-tafaseel elly b ...
+BEFORE AR: كنت مستغرب قد إيه كان سهل إني أعمل حاجة بالـ Haskell علشان أعمل ده. لو قريت على الويب، هتتوقع إنك محتاج تكتب شرح للـ monad وتفهم نظرية الفئة بعمق. في الواقع، كل اللي محتاجه هو إنك تنزل منصة Haskell وتبدأ. مش محتاج تفهم كل التفاصيل اللي بتحصل تحت الغطاء على طول (مع إن ده أكيد هيساعد!).
+AFTER  FR: kont mostaghrab may elly kan sahel enny a3mel 7aga bel-Haskell 3ashan a3mel dah. law 2aret 3ala el-web, hatetawk3 ennak mo7tag takteb shar7 lil-monad w tefham nazaria el-fekra be3omk. fe el-wa2e3, kol elly mo7tageeh how ennak tenzel muntasa w tebda2. mesh mo7tag tefham kol el-tafaseel elly bet7sal t ...
+AFTER  AR: كنت مستغرب قد إيه كان سهل إني أعمل حاجة بالـ علشان أعمل ده. لو قريت على الويب، هتتوقع إنك محتاج تكتب شرح للـ monad وتفهم نظرية الفئة بعمق. في الواقع، كل اللي محتاجه هو إنك تنزل منصة Haskell وتبدأ. مش محتاج تفهم كل التفاصيل اللي بتحصل تحت الغطاء على طول (مع إن ده أكيد هيساعد!).
+NOTE: Latin left in Arabic: monad Haskell
+
+[train  doc 1346  line 5]
+BEFORE FR: Wel 3'areeb ba2a enhom bey2olo en fe 134 markaz ll tate3emat el dawleya, w kol dah 3ashan 5ater el QR code w el PCR dol! Howa ehna mesh kona kwayeseen bel kamama w el taba3od el egtema3y? Tab ma kona khalina zay ma ehna, badal el ta3ab dah koles.
+BEFORE AR: والغريب بقى إنهم بيقولوا إن فيه 134 مركز للتطعيمات الدولية، وكل ده عشان خاطر الـQR code والـPCR دول! هو إحنا مش كنا كويسين بالكمامة والتباعد الاجتماعي؟ طب ما كنا خلينا زي ما إحنا، بدل التعب ده كله.
+AFTER  FR: Wel 3'areeb ba2a enhom bey2olo en fe 134 markaz ll tate3emat el dawleya, w kol dah 3ashan 5ater el QR w el PCR dol! Howa ehna mesh kona kwayeseen bel kamama w el taba3od el egtema3y? Tab ma kona khalina zay ma ehna, badal el ta3ab dah koles.
+AFTER  AR: والغريب بقى إنهم بيقولوا إن فيه 134 مركز للتطعيمات الدولية، وكل ده عشان خاطر الـQR والـPCR دول! هو إحنا مش كنا كويسين بالكمامة والتباعد الاجتماعي؟ طب ما كنا خلينا زي ما إحنا، بدل التعب ده كله.
+NOTE: Latin left in Arabic: الـQR والـPCR
+
+[train  doc 1421  line 3]
+BEFORE FR: Ma'raf elwathika (el'2esdar elmnshor): 10.23889/SUthesis.40669
+BEFORE AR: معرف الوثيقة (الإصدار المنشور): ١٠٫٢٣٨٨٩/SUthesis.40669
+AFTER  FR: Ma'raf elwathika (el'2esdar elmnshor): 10.23889/SUthesis.40669
+AFTER  AR: معرف الوثيقة (الإصدار المنشور): 10٫23889/SUthesis.40669
+NOTE: Latin left in Arabic: 10٫23889/SUthesis.40669
+
+[train  doc 1432  line 5]
+BEFORE FR: 2019, 8½x11, war2y, 294 saf7a
+BEFORE AR: 2019، 8½x11، ورقي، 294 صفحة
+AFTER  FR: 2019, 81⁄2x11, war2y, 294 saf7a
+AFTER  AR: 2019، 8½x11، ورقي، 294 صفحة
+NOTE: Latin left in Arabic: 8½x11،
+
+[train  doc 1467  line 10]
+BEFORE FR: - The Alphabet's in My Mouth
+BEFORE AR: - The Alphabet’s in My Mouth
+AFTER  FR: - Alphabet's
+AFTER  AR: - Alphabet’s
+NOTE: Latin left in Arabic: Alphabet’s
+
+[train  doc 1473  line 6]
+BEFORE FR: el7adeed elly fee el'akl dah 3adaan byekon as3ab 3ala elgasem enno yemtasoh, bas fytameen c momken yes3ed fee elamtiza5. masader fytameen c fee elnezam elghizayee betedam elportugal welkiwi welfelfel.
+BEFORE AR: الحديد اللي في الأكل ده عادةً بيكون أصعب على الجسم إنه يمتصه، بس فيتامين سي ممكن يساعد في الامتصاص. مصادر فيتامين سي في النظام الغذائي بتضم البرتقال والكيwi والفلفل.
+NOTE: Latin left in Arabic: والكيwi
+
+[train  doc 1478  line 0]
+BEFORE FR: gdwl dwry alb7th dah wr2a b7th 3n algdwl aldawry w62000 wr2a tanya, mqalat gam3ya wab7ath mganya mta7a dl2ty 3la mwq3 reviewessayscom. tar5 algdwl aldawry mqalat mqal 3n nfse lmn7a drasya kynya mqal balmarathy 3n alklb mqal taylandy. hdf alma3ml dah kan astkshaf ezy btteghyr trtebatat alektrwat 7wal ...
+BEFORE AR: جدول دوري البحث ده ورقة بحث عن الجدول الدوري و62000 ورقة تانية، مقالات جامعية وأبحاث مجانية متاحة دلوقتي على موقع reviewessayscom. تاريخ الجدول الدوري مقالات مقال عن نفسي لمنحة دراسية كينيا مقال بالماراثي عن الكلب مقال تايلاندي. هدف المعمل ده كان استكشاف إزاي بتتغير ترتيبات الإلكترونات حوالي الجدول  ...
+AFTER  FR: gdwl dwry alb7th dah wr2a b7th 3n algdwl aldawry w62000 wr2a tanya, mqalat gam3ya wab7ath mganya mta7a dl2ty 3la mwq3 tar5 algdwl aldawry mqalat mqal 3n nfse lmn7a drasya kynya mqal balmarathy 3n alklb mqal taylandy. hdf alma3ml dah kan astkshaf ezy btteghyr trtebatat alektrwat 7waly algdwl aldawry, ...
+AFTER  AR: جدول دوري البحث ده ورقة بحث عن الجدول الدوري و62000 ورقة تانية، مقالات جامعية وأبحاث مجانية متاحة دلوقتي على موقع تاريخ الجدول الدوري مقالات مقال عن نفسي لمنحة دراسية كينيا مقال بالماراثي عن الكلب مقال تايلاندي. هدف المعمل ده كان استكشاف إزاي بتتغير ترتيبات الإلكترونات حوالي الجدول الدوري، المعمل كم ...
+NOTE: Latin left in Arabic: الحديد/Fe
+
+[train  doc 1532  line 5]
+BEFORE FR: 3ashan te3'kees el3amalya, men no3 ma3aleg elkalemat lenow3 m7'ar elnosoos, awdaat sot'r el2awamer fe unix zy fold(1) w fmt(1) hay2om belmaghmma.
+BEFORE AR: عشان تعكس العملية، من نوع معالج الكلمات لنوع محرر النصوص، أدوات سطر الأوامر في يونيكس زي fold(1) وfmt(1) هتقوم بالمهمة.
+AFTER  FR: 3ashan te3'kees el3amalya, men no3 ma3aleg elkalemat lenow3 m7'ar elnosoos, awdaat sot'r el2awamer fe unix zy w fmt(1) hay2om belmaghmma.
+AFTER  AR: عشان تعكس العملية، من نوع معالج الكلمات لنوع محرر النصوص، أدوات سطر الأوامر في يونيكس زي وfmt(1) هتقوم بالمهمة.
+NOTE: Latin left in Arabic: وfmt(1)
+
+[train  doc 1571  line 18]
+BEFORE FR: |an7'emat tash'eel|iOS, Android, Windows
+BEFORE AR: |أنظمة تشغيل|iOS، أندرويد، ويندوز
+NOTE: Latin left in Arabic: تشغيل|iOS،
+
+[train  doc 1571  line 21]
+BEFORE FR: |7ajem el-tahmeel|1A-3B: 500 meega-bait
+BEFORE AR: |حجم التحميل|1A-3B: 500 ميجابايت
+NOTE: Latin left in Arabic: التحميل|1A-3B:
+
+[train  doc 1584  line 3]
+BEFORE FR: 3shan ya3'alel el betagat el mothaqoba di, elly kanet ma3roofa awaln be esm "betagat Hollerith", 5ter3 alat tesgeel el data elly beteshte3'al be w7da 2eyar, zy ala el th2b we ala el foroz we ala el tabweeb. El 5ter3at di kanet asass sana3et me3alaga el data. Fe sana 1896 asasa sharika alat el tabwee ...
+BEFORE AR: عشان يعالج البطاقات المثقوبة دي، اللي كانت معروفة أولًا باسم "بطاقات هوليريث"، اخترع آلات تسجيل البيانات اللي بتشتغل بوحدة قياس، زي آلة الثقب وآلة الفرز وآلة التبويب. الاختراعات دي كانت أساس صناعة معالجة البيانات. في سنة 1896 أسس شركة آلات التبويب (اللي بعدين بقت نواة شركة IBM). إضافة لوحة تحكم (لوح ...
+AFTER  FR: 3shan ya3'alel el betagat el mothaqoba di, elly kanet ma3roofa awaln be esm "betagat Hollerith", 5ter3 alat tesgeel el data elly beteshte3'al be w7da 2eyar, zy ala el th2b we ala el foroz we ala el tabweeb. El 5ter3at di kanet asass sana3et me3alaga el data. Fe sana 1896 asasa sharika alat el tabwee ...
+AFTER  AR: عشان يعالج البطاقات المثقوبة دي، اللي كانت معروفة أولًا باسم "بطاقات هوليريث"، اخترع آلات تسجيل البيانات اللي بتشتغل بوحدة قياس، زي آلة الثقب وآلة الفرز وآلة التبويب. الاختراعات دي كانت أساس صناعة معالجة البيانات. في سنة 1896 أسس شركة آلات التبويب (اللي بعدين بقت نواة شركة إضافة لوحة تحكم (لوحة توصي ...
+NOTE: Latin left in Arabic: وIBM
+
+[train  doc 1596  line 2]
+BEFORE FR: - Ma3lesh ya 7abeby, ana bas kant basma3 el25bar fe eltelefzyon, 2alo en elmontakhab 3aml moran embare7 wel3'aba kolhom kanu mawgooden ma3ada Ayman Ashraf, 3ando esaba fe reglo. Bas el7amdellah, kol f7osat elpcr elly 3amloha elnaharda tala3et salbeya, ya3ny elfar2 aman.
+BEFORE AR: - معلش يا حبيبي، أنا بس كنت بسمع الأخبار في التليفزيون، قالوا إن المنتخب عمل مران امبارح واللاعيبة كلهم كانوا موجودين ما عدا أيمن أشرف، عنده إصابة في رِجله. بس الحمد لله، كل فحوصات الpcr اللي عملوها النهاردة طلعت سلبية، يعني الفريق أمان.
+NOTE: Latin left in Arabic: الpcr
+
+[train  doc 1607  line 6]
+BEFORE FR: El7a2eq di majmo3a men elma3lomat ally 7asalet 3aleha men 2areeb aw etneen, w ba3daha naskha men elinternet. Da5ltha hena 3ashan elmostafeedeen felmosta2bal yesta3melooha. 2arsel kol elma3lomat elzayeda w elsoor elgded w el2asater leya, Marv Banker 3al email email@example.com. Yom sa3eed.
+BEFORE AR: تم تجميع معظم هذه البيانات من المعلومات التي حصلت عليها من قريب أو قريبين، وبعضها تم نسخه من الإنترنت. أدخلها هنا للاستفادة من الباحثين المستقبليين قدر الإمكان. أرسل جميع البيانات الإضافية والصور القديمة والقصص لي، مارف بانكر على firstname.lastname@example.org. يوم سعيد.
+NOTE: Latin left in Arabic: firstname.lastname@example.org.
+
+[train  doc 1615  line 1]
+BEFORE FR: by7sl tghyrat fseelogyia ketir estjaba lel tamreen 3shan yt2alm ma3 e7teyatat el tgaiza el mzyada, wtkeen el mito2ondria, we zyada entag el anwa3 eltfa3lia lel oxygen (ROS) wel estjabat el eltehabia el 7ada. el mito2ondria hy 3'adyaat mawgoda fe kol khalya wbtkon daroria le entag adenoseen tla3'y el ...
+BEFORE AR: بيحصل تغيرات فسيولوجية كتير استجابة للتمرين عشان يتأقلم مع احتياجات الطاقة المتزايدة، وتكوين الميتوكوندريا، وزيادة إنتاج الأنواع التفاعلية للأكسجين (ROS) والاستجابات الالتهابية الحادة. الميتوكوندريا هي عضيات موجودة في كل خلية وبتكون ضرورية لإنتاج أدينوسين ثلاثي الفوسفات (ATP) وبتكون كمان منتج رئيسي  ...
+AFTER  FR: by7sl tghyrat fseelogyia ketir estjaba lel tamreen 3shan yt2alm ma3 e7teyatat el tgaiza el mzyada, wtkeen el mito2ondria, we zyada entag el anwa3 eltfa3lia lel oxygen wel estjabat el eltehabia el 7ada. el mito2ondria hy 3'adyaat mawgoda fe kol khalya wbtkon daroria le entag adenoseen tla3'y el fosfa ...
+AFTER  AR: بيحصل تغيرات فسيولوجية كتير استجابة للتمرين عشان يتأقلم مع احتياجات الطاقة المتزايدة، وتكوين الميتوكوندريا، وزيادة إنتاج الأنواع التفاعلية للأكسجين والاستجابات الالتهابية الحادة. الميتوكوندريا هي عضيات موجودة في كل خلية وبتكون ضرورية لإنتاج أدينوسين ثلاثي الفوسفات وبتكون كمان منتج رئيسي للأنواع التف ...
+NOTE: Latin left in Arabic: وSIRT1
+
+[train  doc 1700  line 8]
+BEFORE FR: Protocol IS-IS byed3em kol men CLNP (Protocol el shabaka bedoon etsala) we IP (Protocol el enternat).
+BEFORE AR: بروتوكول IS-IS بيدعم كل من CLNP (بروتوكول الشبكة بدون اتصال) وIP (بروتوكول الإنترنت).
+AFTER  FR: Protocol byed3em kol men (Protocol el shabaka bedoon etsala) we IP (Protocol el enternat).
+AFTER  AR: بروتوكول بيدعم كل من (بروتوكول الشبكة بدون اتصال) وIP (بروتوكول الإنترنت).
+NOTE: Latin left in Arabic: وIP
+
+[train  doc 1720  line 1]
+BEFORE FR: Nezam Opticom™ GPS, barnamg gedeed etanfed fe etnain taqata3at mazd7ema fe el-balad, beyedi el-awlaweya le morakebat el-tawarie2.
+BEFORE AR: نظام Opticom™ GPS، برنامج جديد اتنفذ في اتنين تقاطعات مزدحمة في البلد، بيدي الأولوية لمركبات الطوارئ.
+AFTER  FR: Nezam OpticomTM barnamg gedeed etanfed fe etnain taqata3at mazd7ema fe el-balad, beyedi el-awlaweya le morakebat el-tawarie2.
+AFTER  AR: نظام Opticom™ برنامج جديد اتنفذ في اتنين تقاطعات مزدحمة في البلد، بيدي الأولوية لمركبات الطوارئ.
+NOTE: Latin left in Arabic: Opticom™
+
+[train  doc 1720  line 4]
+BEFORE FR: "El-morour fe tari2 130 mmken yeb2a zahma gedan. Nezam Opticom™ beyedi aman akter w estejaba asrar lel-enzarat", dah elly 2alah Bob Tomson, 3odw magles edaret el-matafi w motatawe3 2adeem fe el-matafi. "Motatawe3ena bey7awelou men zaman yeshteghlou 3ashan yemorro el-mawdo3 dah. Dah bas beyedi aman a ...
+BEFORE AR: "المرور في طريق 130 ممكن يبقى زحمة جداً. نظام Opticom™ بيدي أمان أكتر واستجابة أسرع للإنذارات"، ده اللي قاله بوب تومسون، عضو مجلس إدارة المطافي ومتطوع قديم في المطافي. "متطوعينا بيحاولوا من زمان يشتغلوا عشان يمرروا الموضوع ده. ده بس بيدي أمان أكتر في المرور من التقاطع."
+AFTER  FR: "El-morour fe tari2 130 mmken yeb2a zahma gedan. Nezam OpticomTM beyedi aman akter w estejaba asrar lel-enzarat", dah elly 2alah Bob Tomson, 3odw magles edaret el-matafi w motatawe3 2adeem fe el-matafi. "Motatawe3ena bey7awelou men zaman yeshteghlou 3ashan yemorro el-mawdo3 dah. Dah bas beyedi aman  ...
+AFTER  AR: "المرور في طريق 130 ممكن يبقى زحمة جداً. نظام Opticom™ بيدي أمان أكتر واستجابة أسرع للإنذارات"، ده اللي قاله بوب تومسون، عضو مجلس إدارة المطافي ومتطوع قديم في المطافي. "متطوعينا بيحاولوا من زمان يشتغلوا عشان يمرروا الموضوع ده. ده بس بيدي أمان أكتر في المرور من التقاطع."
+NOTE: Latin left in Arabic: Opticom™
+
+[train  doc 1720  line 5]
+BEFORE FR: Khamset men asl 16 3arabeyet fe el-edara maghazzein bel-7asasat de, bel-2afada le 3arabeyat el-es3af. 3arabeyat matafi Hamilton Township w esh'arat el-morour maghazzein bel-f3l be7asasat Opticom™, 7asb kalam Tomson.
+BEFORE AR: خمسة من أصل 16 عربية في الإدارة مجهزين بالحساسات دي، بالإضافة لعربيات الإسعاف. عربيات مطافي هاملتون تاونشيب وإشارات المرور مجهزين بالفعل بحساسات Opticom™، حسب كلام تومسون.
+AFTER  FR: Khamset men asl 16 3arabeyet fe el-edara maghazzein bel-7asasat de, bel-2afada le 3arabeyat el-es3af. 3arabeyat matafi Hamilton Township w esh'arat el-morour maghazzein bel-f3l be7asasat OpticomTM, 7asb kalam Tomson.
+AFTER  AR: خمسة من أصل 16 عربية في الإدارة مجهزين بالحساسات دي، بالإضافة لعربيات الإسعاف. عربيات مطافي هاملتون تاونشيب وإشارات المرور مجهزين بالفعل بحساسات Opticom™، حسب كلام تومسون.
+NOTE: Latin left in Arabic: Opticom™،
+
+[train  doc 1720  line 6]
+BEFORE FR: Laken fe nafs el-wa2t elly nezam Opticom™ hay7mey feeh morakebat el-tawarie2 elly betdaghel taqata3at khatret, howa kaman beywaselhom lel-makan asrar.
+BEFORE AR: لكن في نفس الوقت اللي نظام Opticom™ هيحمي فيه مركبات الطوارئ اللي بتدخل تقاطعات خطرة، هو كمان بيوصلهم للمكان أسرع.
+AFTER  FR: Laken fe nafs el-wa2t elly nezam OpticomTM hay7mey feeh morakebat el-tawarie2 elly betdaghel taqata3at khatret, howa kaman beywaselhom lel-makan asrar.
+AFTER  AR: لكن في نفس الوقت اللي نظام Opticom™ هيحمي فيه مركبات الطوارئ اللي بتدخل تقاطعات خطرة، هو كمان بيوصلهم للمكان أسرع.
+NOTE: Latin left in Arabic: Opticom™
+
+[train  doc 1752  line 3]
+BEFORE FR: |alklmat aldayla:||Mycobacterium smegmatis؛ jynat gyr؛ dna jyraz؛ tbwzymraz؛ 3lm aljynwm almuqarn|
+BEFORE AR: |الكلمات الدالة:||Mycobacterium smegmatis؛ جينات gyr؛ دنا جيراز؛ توبويزوميراز؛ علم الجينوم المقارن|
+AFTER  FR: |alklmat aldayla:||Mycobacterium jynat dna jyraz؛ tbwzymraz؛ 3lm aljynwm almuqarn|
+AFTER  AR: |الكلمات الدالة:||Mycobacterium جينات دنا جيراز؛ توبويزوميراز؛ علم الجينوم المقارن|
+NOTE: Latin left in Arabic: الدالة:||Mycobacterium
+
+[train  doc 1756  line 6]
+BEFORE FR: Mola7'aza: El ma3lomat ely gayya de lel rab6 el mawared bel menahj el derasy m5sosa lel menahj el derasy el english w el menahj el derasy el Scottish. Ehna ben7'ales nafena fel wa2t el 7ali lel ta2men rab6 el mawared bel menahj el derasy lel mante2 el tanya; menhom South Africa, Australia, w New Zea ...
+BEFORE AR: ملاحظة: المعلومات التالية لربط وثائق المورد بالمنهج الدراسي مخصصة خصيصًا للمنهج الدراسي الوطني الإنجليزي والمنهج الدراسي الاسكتلندي للتميز. نحن نعمل حاليًا على توفير روابط موارد المنهج الدراسي المخصصة لأقاليم أخرى؛ بما في ذلك جنوب إفريقيا وأستراليا ونيوزيلندا. إذا كان لديك أي استفسارات حول روابط موا ...
+NOTE: Latin left in Arabic: firstname.lastname@example.org
+
+[train  doc 1822  line 3]
+BEFORE FR: mgom3a bdaya elketaba el-motesla ll-mobtadeen heya el-mawred el-mthal l-tahseen el-5ot el-motesl. eh el-mgom3a ll-ketaba el-motesla rafeeq ra2e3 l-bramg ta3leem elketaba zay zanner-bloser, we denealian el-taqledia el-motesla, we HWT.
+BEFORE AR: مجموعة بداية الكتابة المتصلة للمبتدئين هي المورد المثالي لتحسين الخط المتصل. هذه المجموعة للكتابة المتصلة رفيق رائع لبرامج تعليم الكتابة مثل زانر-بلوسر، ودنياليان التقليدية المتصلة، وHWT.
+NOTE: Latin left in Arabic: وHWT.
+
+[train  doc 1824  line 4]
+BEFORE FR: elzakra flash fe elmasgelt elraqmea hi fe teby3etha kahromaganteesya. hal el'arwah bet2dar te3mel nafs elshey w tethazem fel magal elmaganteesy lelmagnes? howa da elsabeb fe enna masm3nash elsawt mubashara? AZPIRS 7alyan bet3mel tajareb b2est5dam geetarat kahraba fe ba3d gelesat elEVP beta3etna.
+BEFORE AR: الذاكرة الفلاش في المسجلات الرقمية هي في طبيعتها كهرومغناطيسية. هل الأرواح بتقدر تعمل نفس الشيء وتتحكم في المجال المغناطيسي للمغناطيس؟ هو ده السبب في إننا مسمعناش الصوت مباشرة؟ AZPIRS حالياً بتعمل تجارب باستخدام جيتارات كهربائية في بعض جلسات الـEVP بتاعتنا.
+AFTER  FR: elzakra flash fe elmasgelt elraqmea hi fe teby3etha kahromaganteesya. hal el'arwah bet2dar te3mel nafs elshey w tethazem fel magal elmaganteesy lelmagnes? howa da elsabeb fe enna masm3nash elsawt mubashara? 7alyan bet3mel tajareb b2est5dam geetarat kahraba fe ba3d gelesat elEVP beta3etna.
+AFTER  AR: الذاكرة الفلاش في المسجلات الرقمية هي في طبيعتها كهرومغناطيسية. هل الأرواح بتقدر تعمل نفس الشيء وتتحكم في المجال المغناطيسي للمغناطيس؟ هو ده السبب في إننا مسمعناش الصوت مباشرة؟ حالياً بتعمل تجارب باستخدام جيتارات كهربائية في بعض جلسات الـEVP بتاعتنا.
+NOTE: Latin left in Arabic: الـEVP
+
+[train  doc 1826  line 7]
+BEFORE FR: tjdr al'iishara 'iilaa 'an jmy3 altknwlwja almst5dma taqryban fe mbaneyat ZEB mtwfr tjaray'an (an'zr alrsm albayany 'adhnah). bal'iidaf 'iilaa 'an, 'an alt5sws almtkaml m3 al'ihtmam bmwqe3 almban/alt5tyt/alghlf wal'an7'zma almykanykya wal'iiktrybya 'amr bal'iimya. wfqan lNBI, 'an almasar al'akthr fa ...
+BEFORE AR: تجدر الإشارة إلى أن جميع التكنولوجيا المستخدمة تقريبًا في مباني ZEB متوفرة تجاريًا (انظر الرسم البياني أدناه). بالإضافة إلى ذلك، فإن التصميم المتكامل مع الاهتمام بموقع المبنى/التخطيط/الغلاف والأنظمة الميكانيكية والكهربائية أمر بالغ الأهمية. وفقًا لـ NBI، فإن المسار الأكثر فعالية من حيث التكلفة للوصو ...
+AFTER  FR: tjdr al'iishara 'iilaa 'an jmy3 altknwlwja almst5dma taqryban fe mbaneyat mtwfr tjaray'an (an'zr alrsm albayany 'adhnah). bal'iidaf 'iilaa 'an, 'an alt5sws almtkaml m3 al'ihtmam bmwqe3 almban/alt5tyt/alghlf wal'an7'zma almykanykya wal'iiktrybya 'amr bal'iimya. wfqan lNBI, 'an almasar al'akthr fa3aly ...
+AFTER  AR: تجدر الإشارة إلى أن جميع التكنولوجيا المستخدمة تقريبًا في مباني متوفرة تجاريًا (انظر الرسم البياني أدناه). بالإضافة إلى ذلك، فإن التصميم المتكامل مع الاهتمام بموقع المبنى/التخطيط/الغلاف والأنظمة الميكانيكية والكهربائية أمر بالغ الأهمية. وفقًا لـ NBI، فإن المسار الأكثر فعالية من حيث التكلفة للوصول إل ...
+NOTE: Latin left in Arabic: NBI،
+
+[train  doc 1890  line 14]
+BEFORE FR: - Raidho, "el-ron-r", howa el-ron el-khamis mn aett el-awal mn Elder Futhark. bteshyr kosyda ron el-englezy el-2adeema, w qafeya ron el-norwegeya el-2adeema, w kosyda ron el-2eslandya el-2adeema kollohom lel-5ayol fe abyatohom 3la Raidho. kanet el-5ayol howa ezay kan el-nas byt7arako fe dak el-wa2t, ...
+BEFORE AR: - Raidho، "الرون-r"، هو الرون الخامس من aett الأول من Elder Futhark. تشير قصيدة رون الإنجليزية القديمة، وقافية رون النرويجية القديمة، وقصيدة رون الأيسلندية القديمة جميعها إلى الخيول في أبياتها على Raidho. كانت الخيول هي كيف كان الناس يتحركون في ذلك الوقت،...
+AFTER  FR: - "el-ron-r", howa el-ron el-khamis mn el-awal mn bteshyr kosyda ron el-englezy el-2adeema, w qafeya ron el-norwegeya el-2adeema, w kosyda ron el-2eslandya el-2adeema kollohom lel-5ayol fe abyatohom 3la kanet el-5ayol howa ezay kan el-nas byt7arako fe dak el-wa2t,...
+AFTER  AR: - "الرون-r"، هو الرون الخامس من الأول من تشير قصيدة رون الإنجليزية القديمة، وقافية رون النرويجية القديمة، وقصيدة رون الأيسلندية القديمة جميعها إلى الخيول في أبياتها على كانت الخيول هي كيف كان الناس يتحركون في ذلك الوقت،...
+NOTE: Latin left in Arabic: "الرون-r"،
+
+[train  doc 1898  line 0]
+BEFORE FR: 3aref ennak law 2addyit shwaya wa2t kol yom fe 7al algaz bet7afez demaghak, dah haysa3dak te7afez 3ala nashatak el3aqly w sora bdayetak 7atta wenta kbeer fe elson? law bet7eb elalgaz elly bet7afez tafkeerek w betestamt3 belfoz be gwa2ez 7elwa zena belzabt, 3andena tahady soghayar latheef leek 3ashan ...
+BEFORE AR: عارف انك لو قضيت شوية وقت كل يوم في حل ألغاز بتحفز دماغك، ده هيساعدك تحافظ على نشاطك العقلي وسرعة بديهتك حتى وانت كبير في السن؟ لو بتحب الألغاز اللي بتحفز تفكيرك وبتستمتع بالفوز بجوائز حلوة زينا بالظبط، عندنا تحدي صغير لطيف ليك عشان تحتفل معانا بيوم تدريب دماغك! جهزنا 3 تحديات للرياضيات والمنطق عشان ...
+NOTE: Latin left in Arabic: firstname.lastname@example.org
+
+[train  doc 1938  line 13]
+BEFORE FR: L-7osool 3ala manhag dorasiy akter tafseel, yerga el-etisal be el-modareb Lundy Grotjan aw el-mas2ool 3anna, el-sayeda Martha Geraghti (email@example.com).
+BEFORE AR: للحصول على منهج دراسي أكثر تفصيلا، يرجى التواصل مع المدرب لوندي جروتجان أو مسجلنا، السيدة مارثا جيراجتي (firstname.lastname@example.org).
+NOTE: Latin left in Arabic: (firstname.lastname@example.org).
+
+[train  doc 1957  line 4]
+BEFORE FR: hsb Duncan Mackie, 5aberny mn qbyla Anishenaby w morsal fe hya2t el eza3a el kndya le aktr mn 15 sana, "wa7ed mn kbar el sn 2al ly en el tary2a el wa7eda ally momkn hendy yzhr fe el akhbar hya lw kan wa7ed mn el 4Ds: bydq 3la el tabla, byr2s, skran, aw mayet." b3d kda Mackie drs el mawdo3 benfsy, w  ...
+BEFORE AR: حسب دونكان ماكيو، صحفي من قبيلة أنيشينابي و مراسل في هيئة الإذاعة الكندية لأكثر من 15 سنة، "واحد من كبار السن قال لي إن الطريقة الوحيدة اللي ممكن هندي يظهر في الأخبار هي لو كان واحد من الـ4Ds: بيدق على الطبلة، بيرقص، سكران، أو ميت." بعد كده ماكيو درس الموضوع بنفسه، و تفاجأ إنه بالإضافة إلى حرف "W" ا ...
+AFTER  FR: hsb Duncan Mackie, 5aberny mn qbyla Anishenaby morsal fe hya2t el eza3a el kndya le aktr mn 15 sana, "wa7ed mn kbar el sn 2al ly en el tary2a el wa7eda ally momkn hendy yzhr fe el akhbar hya lw kan wa7ed mn el 4Ds: bydq 3la el tabla, byr2s, skran, aw mayet." b3d kda Mackie drs el mawdo3 benfsy, w tf ...
+AFTER  AR: حسب دونكان ماكيو، صحفي من قبيلة أنيشينابي و مراسل في هيئة الإذاعة الكندية لأكثر من 15 سنة، "واحد من كبار السن قال لي إن الطريقة الوحيدة اللي ممكن هندي يظهر في الأخبار هي لو كان واحد من الـ4Ds: بيدق على الطبلة، بيرقص، سكران، أو ميت." بعد كده ماكيو درس الموضوع بنفسه، و تفاجأ إنه بالإضافة إلى حرف اللي  ...
+NOTE: Latin left in Arabic: الـ4Ds:
+
+[train  doc 1968  line 0]
+BEFORE FR: waget de aada sotr awamer any2a lelta7meel elmalafat men 7'lal protokowlat HTTP w HTTPS w FTP. keteer menna beyest5demha 3ashan y7'amel aw ye3eed ta7meel malafat (ya3ny yekmel ta7meel malaf na2es) aw y7'azen saf7at web bekol mo7twayatha (elmo3'rafa belta7meel eltarage3y). waget kaman momken tet7'ame ...
+BEFORE AR: وِجِت هي أداة سطر أوامر أنيقة لتحميل الملفات من خلال بروتوكولات HTTP وHTTPS وFTP. كتير مننا بيستخدمها عشان يحمل أو يعيد تحميل ملفات (يعني يكمل تحميل ملف ناقص) أو يحفظ صفحات ويب بكل محتوياتها (المعروفة بالتحميل التراجعي). وِجِت كمان ممكن تتحمل ملفات من خلال بروكسي. هي بتاخد عنوان البروكسي من متغير ال ...
+AFTER  FR: waget de aada sotr awamer any2a lelta7meel elmalafat men 7'lal protokowlat w HTTPS w FTP. keteer menna beyest5demha 3ashan y7'amel aw ye3eed ta7meel malafat (ya3ny yekmel ta7meel malaf na2es) aw y7'azen saf7at web bekol mo7twayatha (elmo3'rafa belta7meel eltarage3y). waget kaman momken tet7'amel mal ...
+AFTER  AR: وِجِت هي أداة سطر أوامر أنيقة لتحميل الملفات من خلال بروتوكولات وHTTPS وFTP. كتير مننا بيستخدمها عشان يحمل أو يعيد تحميل ملفات (يعني يكمل تحميل ملف ناقص) أو يحفظ صفحات ويب بكل محتوياتها (المعروفة بالتحميل التراجعي). وِجِت كمان ممكن تتحمل ملفات من خلال بروكسي. هي بتاخد عنوان البروكسي من متغير البيئة، ...
+NOTE: Latin left in Arabic: وHTTPS وFTP.
+
+[train  doc 2009  line 10]
+BEFORE FR: El-qara2 mad3oon le-taqdeem mqalat saf7at el-ra2y 3an mawade3 zat ehtemam e9tema3i aw 3am. Eb3at ma9alak el-mokon men 500 kelma lel-e3tibar ela Ann Norman 3ala email@example.com. El-maqalat lazma te7tawi 3ala seera zatiya sa9'era w-sora shakhssia lel-kateb. El-maqalat elly betred 3ala mawade3 el-nah ...
+BEFORE AR: القراء مدعوون لتقديم مقالات صفحة الرأي عن مواضيع ذات اهتمام إقليمي أو عام. ابعت مقالك المكون من 500 كلمة للاعتبار إلى آن نورمان على firstname.lastname@example.org. المقالات لازم تشمل سيرة ذاتية قصيرة وصورة شخصية للكاتب. المقالات اللي بترد على مواضيع النهارده مرحب بيها كمان.
+NOTE: Latin left in Arabic: firstname.lastname@example.org.
+
+[train  doc 2153  line 14]
+BEFORE FR: men fadlak 5od balk en miftah el egaabat mesh matdamen, bas momken teb3atly 3ala email@example.com law 3andak ay as2ela! :o)
+BEFORE AR: من فضلك خُد بالك إن مفتاح الإجابات مش متضمن، لكن ممكن تبعتلي على firstname.lastname@example.org لو عندك أي أسئلة! :o)
+AFTER  FR: men fadlak 5od balk en miftah el egaabat mesh matdamen, bas momken teb3atly 3ala email@example.com law 3andak ay as2ela!
+AFTER  AR: من فضلك خُد بالك إن مفتاح الإجابات مش متضمن، لكن ممكن تبعتلي على firstname.lastname@example.org لو عندك أي أسئلة!
+NOTE: Latin left in Arabic: firstname.lastname@example.org
+
+[train  doc 2167  line 1]
+BEFORE FR: 7add elba7ethoon en mostaweyat elsa2el elnakha2y (CSF) men protein sh7my E (apoE), we7ad men aham elproteins elmosharka fe n2l elmawad elda7'nya ben khaleya eldemagh elmokhtalafa, moratbita be shakel kebeer bmostaweyat elproteins elma3rofa betawrot'ha fe tawar Alzheimer, elprotein elsalafy lelbeta a ...
+BEFORE AR: حدد الباحثون أن مستويات السائل النخاعي (CSF) من بروتين شحمي E (apoE)، وهو أحد أهم البروتينات المشاركة في نقل المواد الدهنية بين خلايا الدماغ المختلفة، مرتبطة بشكل كبير بمستويات البروتينات المعروفة بتورطها في تطور مرض الزهايمر، البروتين السلفي للبيتا أميلويد (APP) وبروتين تاو. بينما أظهرت العديد من ا ...
+AFTER  FR: 7add elba7ethoon en mostaweyat elsa2el elnakha2y men protein sh7my we7ad men aham elproteins elmosharka fe n2l elmawad elda7'nya ben khaleya eldemagh elmokhtalafa, moratbita be shakel kebeer bmostaweyat elproteins elma3rofa betawrot'ha fe tawar Alzheimer, elprotein elsalafy lelbeta amyloid wprotein  ...
+AFTER  AR: حدد الباحثون أن مستويات السائل النخاعي من بروتين شحمي وهو أحد أهم البروتينات المشاركة في نقل المواد الدهنية بين خلايا الدماغ المختلفة، مرتبطة بشكل كبير بمستويات البروتينات المعروفة بتورطها في تطور مرض الزهايمر، البروتين السلفي للبيتا أميلويد وبروتين تاو. بينما أظهرت العديد من الدراسات السابقة أن جين ...
+NOTE: Latin left in Arabic: APP
+
+[train  doc 2184  line 8]
+BEFORE FR: - kemya ayonat el-hydroxyl bet7addad qalaweya el-meyeh: kol ma el-kemya tezid, qalaweya el-meyeh betezid, we bena2y qeymet el-pH. de heya el-meyeh el-ayoneya el-qalaweya ("el-7eya"). lama beneshrab el-meyeh el-ayoneya el-qalaweya, agsamna betekhod akter men el-oksajeen. 5ally balk en el-oksajeen hen ...
+BEFORE AR: - كمية أيونات الهيدروكسيل بتحدد قلوية الميّة: كل ما الكمية تزيد، قلوية الميّة بتزيد، وبالتالي قيمة ال pH. دي هي الميّة الأيونية القلوية ("الحية"). لما بنشرب الميّة الأيونية القلوية، أجسامنا بتاخد أكتر من الأكسجين. خلي بالك إن الأكسجين هنا مستقر جداً، لأنه محاط بمعادن قلوية. أيونات المعادن القلوية، ا ...
+NOTE: Latin left in Arabic: pH.
+
+[train  doc 2184  line 10]
+BEFORE FR: - el-meyeh el-ayoneya el-qalaweya heya masdar lemodadat el-oksada el-tab3eya. modadat el-oksada betenshet el-3amleya el-7yaweeya fel-gism, bet2awy gehaz el-mon3a we te7me el-5alaya dod dar el-DNA. bs el-ahm men keda, el-meyeh el-qalaweya bet7'tawy 3ala terkizat 3alya men el-ma3aden el-qalaweya zy el ...
+BEFORE AR: - الميّة الأيونية القلوية هي مصدر لمضادات الأكسدة الطبيعية. مضادات الأكسدة بتنشط العمليات الحيوية في الجسم، بتقوي جهاز المناعة وتحمي الخلايا ضد ضرر ال DNA. بس الأهم من كده، الميّة القلوية بتحتوي على تركيزات عالية من المعادن القلوية زي الكالسيوم، الماغنسيوم، البوتاسيوم والصوديوم، واللي ضرورية لتحييد  ...
+NOTE: Latin left in Arabic: DNA.
+
+[train  doc 2191  line 1]
+BEFORE FR: Teh'def hazehi el-deraasa ela tahleel we seyaaga el-seyasat wel-tahseen el-waqe3y lel-wosool wel-ensyaaf fe khadmaat el-ta3leem el-mobaker lel-tofolla. Wel-ghardhes men hazehi el-deraasa howa wasf: (1) 7ala el-tawse3 fe khadmaat el-wosool ela el-ta3leem el-mobaker lel-tofolla fe Batschitan, (2) khad ...
+BEFORE AR: تهدف هذه الدراسة إلى تحليل وصياغة السياسات والتحسين الواقعي للوصول والإنصاف في خدمات التعليم المبكر للطفولة. والغرض من هذه الدراسة هو وصف: (1) حالة التوسع في خدمات الوصول إلى التعليم المبكر للطفولة في باتشيتان، (2) خدمات الإنصاف في التعليم المبكر للطفولة في باتشيتان، (3) المحركات والمعوقات التي تؤثر ...
+AFTER  FR: Teh'def hazehi el-deraasa ela tahleel we seyaaga el-seyasat wel-tahseen el-waqe3y lel-wosool wel-ensyaaf fe khadmaat el-ta3leem el-mobaker lel-tofolla. Wel-ghardhes men hazehi el-deraasa howa wasf: (1) 7ala el-tawse3 fe khadmaat el-wosool ela el-ta3leem el-mobaker lel-tofolla fe Batschitan, (2) khad ...
+AFTER  AR: تهدف هذه الدراسة إلى تحليل وصياغة السياسات والتحسين الواقعي للوصول والإنصاف في خدمات التعليم المبكر للطفولة. والغرض من هذه الدراسة هو وصف: (1) حالة التوسع في خدمات الوصول إلى التعليم المبكر للطفولة في باتشيتان، (2) خدمات الإنصاف في التعليم المبكر للطفولة في باتشيتان، (3) المحركات والمعوقات التي تؤثر ...
+NOTE: Latin left in Arabic: وUPT
+
+[train  doc 2213  line 1]
+BEFORE FR: Mostala7 morag3a eltaqa beyeste5dem 3ashan yowsef magmo3a was3a mn eldoroselli betetraw7 mn gawla sreya llmawke3 l7ad elta7leel elshamel 3ashan yerdy elmostathmeren elmaleyeen. Fe ehrajat morag3a ketera ettworat mn monezmate mokhtalafa zy ASHRAE w IEA-EBC w Krarti w Turner w ISO w gherha. Fe jawharh ...
+BEFORE AR: مصطلح مراجعة الطاقة بيستخدم عشان يوصف مجموعة واسعة من الدراسات اللي بتتراوح من جولة سريعة للموقع لحد التحليل الشامل عشان يرضي المستثمرين الماليين. فيه إجراءات مراجعة كتيرة اتطورت من منظمات مختلفة زي ASHRAE وIEA-EBC وKrarti وTurner وISO وغيرها. في جوهرها، المراجعة دي بتقيم الأداء وبتحدد فرص توفير الط ...
+AFTER  FR: Mostala7 morag3a eltaqa beyeste5dem 3ashan yowsef magmo3a was3a mn eldoroselli betetraw7 mn gawla sreya llmawke3 l7ad elta7leel elshamel 3ashan yerdy elmostathmeren elmaleyeen. Fe ehrajat morag3a ketera ettworat mn monezmate mokhtalafa zy w IEA-EBC w Krarti w Turner w ISO w gherha. Fe jawharha, elmo ...
+AFTER  AR: مصطلح مراجعة الطاقة بيستخدم عشان يوصف مجموعة واسعة من الدراسات اللي بتتراوح من جولة سريعة للموقع لحد التحليل الشامل عشان يرضي المستثمرين الماليين. فيه إجراءات مراجعة كتيرة اتطورت من منظمات مختلفة زي وIEA-EBC وKrarti وTurner وISO وغيرها. في جوهرها، المراجعة دي بتقيم الأداء وبتحدد فرص توفير الطاقة الل ...
+NOTE: Latin left in Arabic: وIEA-EBC وKrarti وTurner وISO
+
+[train  doc 2224  line 9]
+BEFORE FR: Fe el nashat da (mawgood fe el saf7at 11-12 men malf el PDF), el mot3allemeen hay3malu nomazeg le teb2at el lava elly etkonet 3ala el 2amar.
+BEFORE AR: في النشاط ده (موجود في الصفحتين 11-12 من ملف الPDF)، المتعلمين هيعملوا نماذج لطبقات اللافا اللي اتكونت على القمر.
+NOTE: Latin left in Arabic: الPDF)،
+
+[train  doc 2224  line 11]
+BEFORE FR: El nashat da (mawgood fe el saf7a 3 men malf el PDF ta7t 3anwan GPS: nashat tadaffok el lava) howa ta7keeq esteksafy kamil 3an el 3ala2a ben ketla el gesm w el masafa elly beyetm qazfoh feha estekmalan bel qazefa.
+BEFORE AR: النشاط ده (موجود في الصفحة 3 من ملف الPDF تحت عنوان GPS: نشاط تدفق اللافا) هو تحقيق استقصائي كامل عن العلاقة بين كتلة الجسم والمسافة اللي بيتم قذفه فيها بواسطة قاذفة.
+AFTER  FR: El nashat da (mawgood fe el saf7a 3 men malf el PDF ta7t 3anwan nashat tadaffok el lava) howa ta7keeq esteksafy kamil 3an el 3ala2a ben ketla el gesm w el masafa elly beyetm qazfoh feha estekmalan bel qazefa.
+AFTER  AR: النشاط ده (موجود في الصفحة 3 من ملف الPDF تحت عنوان نشاط تدفق اللافا) هو تحقيق استقصائي كامل عن العلاقة بين كتلة الجسم والمسافة اللي بيتم قذفه فيها بواسطة قاذفة.
+NOTE: Latin left in Arabic: الPDF
+
+[train  doc 2266  line 6]
+BEFORE FR: - [sowar men NASA/Ames/JPL-Caltech]
+BEFORE AR: - [صور من ناسا/أيمز/JPL-Caltech]
+NOTE: Latin left in Arabic: ناسا/أيمز/JPL-Caltech]
+
+[train  doc 2273  line 4]
+BEFORE FR: Mo7adra 7sad elmayah: el-gom3a, 12 September, el-sa3a 1 dhoran, fe gaa2et Bren fe Game3et California, Santa Barbara, el-gharfa 4016. Maganana. Lelmazeed men el-ma3lomat, etasal be-Jamie Nielsen 3ala 893-2968 aw firstname.lastname@example.org.
+BEFORE AR: محاضرة حصاد المياه: الجمعة، 12 سبتمبر، الساعة 1 ظهرًا، في قاعة برين في جامعة كاليفورنيا، سانتا باربرا، الغرفة 4016. مجانا. للمزيد من المعلومات، اتصل بجامي نيلسن على 893-2968 أو email@example.com.
+NOTE: Latin left in Arabic: email@example.com.
+
+[train  doc 2278  line 5]
+BEFORE FR: batel shegl el boards wel 7elam - abad2 el tesne3 3ala tool! board Circuit Playground beta3et Adafruit malyana be LEDs we 7asasat we azrar we pads clip el temsa7 we aktar. 3amel mashro3 ma3 Circuit Playground fe kam da22a ma3 mawke3 el bormaga drag-and-drop MakeCode, et3allem 3oloum el computer este ...
+BEFORE AR: بطل شغل البوردات واللحام - ابدأ التصنيع على طول! بورد سيركت بلايجراوند بتاعة أدافرويت مليانة بLEDs وحساسات وأزرار وبادات كليب التمساح وأكتر. اعمل مشاريع مع سيركت بلايجراوند في كام دقيقة مع موقع البرمجة دراج-أند-دروب MakeCode، اتعلم علوم الكمبيوتر باستخدام فصل CS Discoveries على كود.أورج، اقفز لسي با ...
+AFTER  FR: batel shegl el boards wel 7elam - abad2 el tesne3 3ala tool! board Circuit Playground beta3et Adafruit malyana be LEDs we 7asasat we azrar we pads clip el temsa7 we aktar. 3amel mashro3 ma3 Circuit Playground fe kam da22a ma3 mawke3 el bormaga drag-and-drop et3allem 3oloum el computer estekmalan fel ...
+AFTER  AR: بطل شغل البوردات واللحام - ابدأ التصنيع على طول! بورد سيركت بلايجراوند بتاعة أدافرويت مليانة بLEDs وحساسات وأزرار وبادات كليب التمساح وأكتر. اعمل مشاريع مع سيركت بلايجراوند في كام دقيقة مع موقع البرمجة دراج-أند-دروب اتعلم علوم الكمبيوتر باستخدام فصل على كود.أورج، اقفز لسي بايثون عشان تتعلم بايثون وا ...
+NOTE: Latin left in Arabic: بLEDs الIDE
+
+[train  doc 2294  line 1]
+BEFORE FR: El5alafya: men elmotawaqa3 en tasaal nesba elnzilandyen elly 3omrohom 65 sana aw akter le 25% b7olol 2030, moma yew3od d'3'6 kbeer 3ala khadamat else7a wel e3a9a, bema feehom khadamat elreyada elskonya. El taghzyya elgameela darorya lel7efaz 3ala else7a wel esti9lalya welrefahya fe sen elsheykho5a,  ...
+BEFORE AR: الخلفية: من المتوقع أن تصل نسبة النيوزيلنديين الذين تبلغ أعمارهم 65 عامًا أو أكثر إلى 25% بحلول عام 2030، مما يضع ضغطًا كبيرًا على خدمات الصحة والإعاقة، بما في ذلك خدمات الرعاية السكنية. التغذية الجيدة ضرورية للحفاظ على الصحة والاستقلالية والرفاهية في سن الشيخوخة، ولتقليل العبء على خدمات الصحة من ال ...
+AFTER  FR: El5alafya: men elmotawaqa3 en tasaal nesba elnzilandyen elly 3omrohom 65 sana aw akter le 25% b7olol 2030, moma yew3od d'3'6 kbeer 3ala khadamat else7a wel e3a9a, bema feehom khadamat elreyada elskonya. El taghzyya elgameela darorya lel7efaz 3ala else7a wel esti9lalya welrefahya fe sen elsheykho5a,  ...
+AFTER  AR: الخلفية: من المتوقع أن تصل نسبة النيوزيلنديين الذين تبلغ أعمارهم 65 عامًا أو أكثر إلى 25% بحلول عام 2030، مما يضع ضغطًا كبيرًا على خدمات الصحة والإعاقة، بما في ذلك خدمات الرعاية السكنية. التغذية الجيدة ضرورية للحفاظ على الصحة والاستقلالية والرفاهية في سن الشيخوخة، ولتقليل العبء على خدمات الصحة من ال ...
+NOTE: Latin left in Arabic: وMUST
+
+[train  doc 2303  line 7]
+BEFORE FR: Qyas taredd nota wa7da bas haydi 2a2ema taqreebeya le-sora el-sawt. Taqneya a7san bektir howa qyas f w-l le-notat mokhtalafa, w-rasm byani.
+BEFORE AR: قياس تردد نوتة واحدة بس هيدي قيمة تقريبية لسرعة الصوت. تقنية أفضل بكتير هي قياس f و l لنوتات مختلفة، ورسم بياني.
+AFTER  FR: Qyas taredd nota wa7da bas haydi 2a2ema taqreebeya le-sora el-sawt. Taqneya a7san bektir howa qyas w-l le-notat mokhtalafa, w-rasm byani.
+AFTER  AR: قياس تردد نوتة واحدة بس هيدي قيمة تقريبية لسرعة الصوت. تقنية أفضل بكتير هي قياس و l لنوتات مختلفة، ورسم بياني.
+NOTE: Latin left in Arabic: l
+
+[train  doc 2303  line 8]
+BEFORE FR: A3mel jadwal le-tasgeel 2a2em f w-l w-1/l betaa2tak. Khaleek men w7adat el-qyas el-monaseba le-kol 3amood.
+BEFORE AR: اعمل جدول لتسجيل قيم f و l و1/ l بتاعتك. خلي بالك من وحدات القياس المناسبة لكل عمود.
+AFTER  FR: A3mel jadwal le-tasgeel 2a2em w-l w-1/l betaa2tak. Khaleek men w7adat el-qyas el-monaseba le-kol 3amood.
+AFTER  AR: اعمل جدول لتسجيل قيم و l و1/ l بتاعتك. خلي بالك من وحدات القياس المناسبة لكل عمود.
+NOTE: Latin left in Arabic: l l
+
+[train  doc 2303  line 9]
+BEFORE FR: Shaghal barnamaj PicoScope w-geeb m7allal el-teef 3ala el-shasha. A'dabbat nitaq el-taredd 3ala 1200 hertz, w-maksab X 3ala 1, w-el-edkhal A 3ala sawt, w-el-trigger 3ala Single w-Sound w-Rising w-40 mV*, w-e3dadat el-3ard (el-sandook elly 3ala yameen el-shasha) 3ala 0%. A'etbas GO w-3azef nota C zay ...
+BEFORE AR: شغل برنامج بيكو سكوب وجيب محلل الطيف على الشاشة. اضبط نطاق التردد على 1200 هرتز، ومكسب X على 1، والإدخال A على صوت، والـ Trigger على Single وSound وRising و40 mV*، وإعدادات العرض (الصندوق اللي على يمين الشاشة) على 0%. اضغط GO وعزف النوتة C زي ما هو مبين في الشكل أ11.2.
+AFTER  FR: Shaghal barnamaj PicoScope w-geeb m7allal el-teef 3ala el-shasha. A'dabbat nitaq el-taredd 3ala 1200 hertz, w-maksab 3ala 1, w-el-edkhal 3ala sawt, w-el-trigger 3ala w-Sound w-Rising w-40 w-e3dadat el-3ard (el-sandook elly 3ala yameen el-shasha) 3ala 0%. A'etbas w-3azef nota zay ma howa mawsoor fel- ...
+AFTER  AR: شغل برنامج بيكو سكوب وجيب محلل الطيف على الشاشة. اضبط نطاق التردد على 1200 هرتز، ومكسب على 1، والإدخال على صوت، والـ Trigger على وSound وRising و40 وإعدادات العرض (الصندوق اللي على يمين الشاشة) على 0%. اضغط وعزف النوتة زي ما هو مبين في الشكل أ11.2.
+NOTE: Latin left in Arabic: Trigger وSound وRising
+
+[train  doc 2303  line 10]
+BEFORE FR: * Momken t5alee el-2a2ema di 2a2al, bas lazem tekoon kefaya kefaya 3ashan tamen el-trigger men el-tashgeel el-mobakr.
+BEFORE AR: * ممكن تخلي القيمة دي أقل، بس لازم تكون كبيرة كفاية عشان تمنع الـ Trigger من التشغيل المبكر.
+NOTE: Latin left in Arabic: Trigger
+
+[train  doc 2303  line 15]
+BEFORE FR: 7aseb 1/l fel-7ala w-saggil el-2a2em di fel-jadwal kaman.
+BEFORE AR: احسب 1/ l في كل حالة وسجل القيم دي في الجدول كمان.
+NOTE: Latin left in Arabic: l
+
+[train  doc 2303  line 16]
+BEFORE FR: Arsem byani le-f dod 1/l, ma3 el-ehtemam betansyqoh:
+BEFORE AR: ارسم بياني لـ f ضد 1/ l، مع الاهتمام بتنسيقه:
+NOTE: Latin left in Arabic: f l،
+
+[train  doc 2324  line 0]
+BEFORE FR: Albany, NY - Estekhdam el-teknologia el-mahmola byebshir bekhair le-mardaa el-AIDS, khososan elly ma3andhomsh mawared kefaya welly fe el-manateq el-faqeera fe el-3alam, w dah 7sb wara2a bahthya gededa nashrha bahathin fe Game3at Albany.
+BEFORE AR: (HealthNewsDigest.com) - ألباني، نيويورك -- استخدام التكنولوجيا المحمولة بيبشر بخير لمرضى الإيدز، خاصة اللي معندهمش موارد كفاية واللي في المناطق الفقيرة في العالم، وده حسب ورقة بحثية جديدة نشرها باحثين في جامعة ألباني.
+NOTE: Latin left in Arabic: (HealthNewsDigest.com)
+
+[train  doc 2374  line 3]
+BEFORE FR: shar7 emte7an el IFR el t7reery:
+BEFORE AR: شرح امتحان الIFR التحريري:
+NOTE: Latin left in Arabic: الIFR
+
+[train  doc 2374  line 4]
+BEFORE FR: 2es2ela emte7an el IFR el t7reery:
+BEFORE AR: اسئلة امتحان الIFR التحريري:
+NOTE: Latin left in Arabic: الIFR
+
+[train  doc 2401  line 1]
+BEFORE FR: fe el-ba7th dah, bna3'rad ba3d el-natayej el-7aditha elly tam el-7osool 3aleha b2est5dam mawad estesh3ar mn no3 el-film zy el-poly vinylidene fluoride (PVDF) w film kahromekaniki (EMFi). el-mawad dee btawled volt lama bett3'arred l-tashwee7 mekaniki, laken bsabab teby3et'ha el-sa3oweya, fben2dar n2e ...
+BEFORE AR: في هذا البحث، بنعرض بعض النتائج الحديثة اللي تم الحصول عليها باستخدام مواد استشعار من نوع الفلم زي البولي فينيليدين فلوريد (PVDF) وفلم كهروميكانيكي (EMFi). المواد دي بتولد فولت لما بتتعرّض لتشويه ميكانيكي، لكن بسبب طبيعتها السعوية، فبنقدر نقيس بس التغيير في القوة الخارجية. وبالتالي، أجهزة الاستشعار  ...
+AFTER  FR: fe el-ba7th dah, bna3'rad ba3d el-natayej el-7aditha elly tam el-7osool 3aleha b2est5dam mawad estesh3ar mn no3 el-film zy el-poly vinylidene fluoride w film kahromekaniki el-mawad dee btawled volt lama bett3'arred l-tashwee7 mekaniki, laken bsabab teby3et'ha el-sa3oweya, fben2dar n2ees bas el-taghy ...
+AFTER  AR: في هذا البحث، بنعرض بعض النتائج الحديثة اللي تم الحصول عليها باستخدام مواد استشعار من نوع الفلم زي البولي فينيليدين فلوريد وفلم كهروميكانيكي المواد دي بتولد فولت لما بتتعرّض لتشويه ميكانيكي، لكن بسبب طبيعتها السعوية، فبنقدر نقيس بس التغيير في القوة الخارجية. وبالتالي، أجهزة الاستشعار المصنوعة من الم ...
+NOTE: Latin left in Arabic: وEMFi؛ وEMFi.
+
+[train  doc 2473  line 4]
+BEFORE FR: kel satr mn el-as7r el-n elly ba3daha bykoon feeh 3addeen sa77een xi, yi (1 ≤ xi, yi ≤ n) — argaam el-mobarmageen elly semahom el-mobarmag raqm i. momken en xi ≠ i, yi ≠ i, xi ≠ yi.
+BEFORE AR: كل سطر من الأسطر الـ n اللي بعدها بيكون فيه عددين صحيحين xi, yi (1 ≤ xi, yi ≤ n) — أرقام المبرمجين اللي سماهم المبرمج رقم i. مضمون إن xi ≠ i, yi ≠ i, xi ≠ yi.
+AFTER  FR: kel satr mn el-as7r el-n elly ba3daha bykoon feeh 3addeen sa77een (1 ≤ ≤ — argaam el-mobarmageen elly semahom el-mobarmag raqm momken en ≠ ≠ ≠
+AFTER  AR: كل سطر من الأسطر الـ اللي بعدها بيكون فيه عددين صحيحين (1 ≤ ≤ n) — أرقام المبرمجين اللي سماهم المبرمج رقم مضمون إن ≠ ≠ ≠
+NOTE: Latin left in Arabic: n)
+
+[train  doc 2503  line 3]
+BEFORE FR: el-ryadya le-tasmym 3'lbt tros el-torbynat m3'3ada, w bettalab t7alylat w m3'rfa el-7'amlat el-tashgelya 3la mdar 3'mr el-tasmym. el-namazg el-mst5dma bet5telaf fe el-t3'qyd w betdmg 3'alban mkonat morna le3'naser el-ra2e2'ya l3'lbt el-tros -- 3la sbeel el-mesal, magmo3at el-tros el-kokebya, magmo3a ...
+BEFORE AR: الرياضيات لتصميم علبة تروس التوربينات معقدة، وبتتطلب تحليلات ومعرفة الأحمال التشغيلية على مدار عمر التصميم. النماذج المستخدمة بتختلف في التعقيد وبتدمج عادة مكونات مرنة للعناصر الرئيسية لعلبة التروس — على سبيل المثال، مجموعات التروس الكوكبية، مجموعات التروس الحلزونية أو الأسطوانية، المحاور، والمحامل. ...
+AFTER  FR: el-ryadya le-tasmym 3'lbt tros el-torbynat m3'3ada, w bettalab t7alylat w m3'rfa el-7'amlat el-tashgelya 3la mdar 3'mr el-tasmym. el-namazg el-mst5dma bet5telaf fe el-t3'qyd w betdmg 3'alban mkonat morna le3'naser el-ra2e2'ya l3'lbt el-tros -- 3la sbeel el-mesal, magmo3at el-tros el-kokebya, magmo3a ...
+AFTER  AR: الرياضيات لتصميم علبة تروس التوربينات معقدة، وبتتطلب تحليلات ومعرفة الأحمال التشغيلية على مدار عمر التصميم. النماذج المستخدمة بتختلف في التعقيد وبتدمج عادة مكونات مرنة للعناصر الرئيسية لعلبة التروس — على سبيل المثال، مجموعات التروس الكوكبية، مجموعات التروس الحلزونية أو الأسطوانية، المحاور، والمحامل. ...
+NOTE: Latin left in Arabic: تيمoshenko
+
+[train  doc 2538  line 5]
+BEFORE FR: Wgod el da3m fe magal el MTHFR mawgood 3ashan ythaqaf w yerbout mojtama3 men mo2ademy el re3aya el se7ia w el mot3allemeen el moltezemeen bel sa7a. T2dr tl2y 2a2ema metzayeda men el mmarseen fe mnte2tak, w mokemlat ghizaiya, w (2areban) hadaya 3ashan tanshar el kalema le as7ab w 3a2ela geded, w kol  ...
+BEFORE AR: وجود الدعم في مجال الMTHFR موجود عشان يثقف ويربط مجتمع من مقدمي الرعاية الصحية والمتعلمين الملتزمين بالصحة. تقدر تلاقي قائمة متزايدة من الممارسين في منطقتك، ومكملات غذائية، و(قريباً) هدايا عشان تنشر الكلمة لأصدقاء وعائلة جدد، وكل ده مربوط بتطبيق ستيرلينج عشان يخلي المعقد أسهل للفهم ويسمح لمقدم الرعا ...
+NOTE: Latin left in Arabic: الMTHFR
+
+[train  doc 2559  line 13]
+BEFORE FR: - nqar elkhshb LewisMelanerpes lewis
+BEFORE AR: - نقار الخشب لويسMelanerpes lewis
+AFTER  FR: - nqar elkhshb LewisMelanerpes
+AFTER  AR: - نقار الخشب لويسMelanerpes
+NOTE: Latin left in Arabic: لويسMelanerpes
+
+[train  doc 2559  line 14]
+BEFORE FR: - nqar elkhshb akl elblwtMelanerpes formicivorus
+BEFORE AR: - نقار الخشب آكل البلوطMelanerpes formicivorus
+AFTER  FR: - nqar elkhshb akl elblwtMelanerpes
+AFTER  AR: - نقار الخشب آكل البلوطMelanerpes
+NOTE: Latin left in Arabic: البلوطMelanerpes
+
+[train  doc 2559  line 15]
+BEFORE FR: - sabssaker WilliamsonSphyrapicus thyroideus
+BEFORE AR: - سابساكر ويليامسونSphyrapicus thyroideus
+AFTER  FR: - sabssaker WilliamsonSphyrapicus
+AFTER  AR: - سابساكر ويليامسونSphyrapicus
+NOTE: Latin left in Arabic: ويليامسونSphyrapicus
+
+[train  doc 2559  line 16]
+BEFORE FR: - sabssaker elbatn elasfrSphyrapicus varius
+BEFORE AR: - سابساكر البطن الأصفرSphyrapicus varius
+AFTER  FR: - sabssaker elbatn elasfrSphyrapicus
+AFTER  AR: - سابساكر البطن الأصفرSphyrapicus
+NOTE: Latin left in Arabic: الأصفرSphyrapicus
+
+[train  doc 2559  line 17]
+BEFORE FR: - sabssaker elragba el7mraSphyrapicus nuchalis
+BEFORE AR: - سابساكر الرقبة الحمراءSphyrapicus nuchalis
+AFTER  FR: - sabssaker elragba el7mraSphyrapicus
+AFTER  AR: - سابساكر الرقبة الحمراءSphyrapicus
+NOTE: Latin left in Arabic: الحمراءSphyrapicus
+
+[train  doc 2559  line 18]
+BEFORE FR: - sabssaker alsadr ela7marSphyrapicus ruber
+BEFORE AR: - سابساكر الصدر الأحمرSphyrapicus ruber
+AFTER  FR: - sabssaker alsadr ela7marSphyrapicus
+AFTER  AR: - سابساكر الصدر الأحمرSphyrapicus
+NOTE: Latin left in Arabic: الأحمرSphyrapicus
+
+[train  doc 2559  line 19]
+BEFORE FR: - nqar elkhshb alsagherPicoides pubescens
+BEFORE AR: - نقار الخشب الصغيرPicoides pubescens
+AFTER  FR: - nqar elkhshb alsagherPicoides
+AFTER  AR: - نقار الخشب الصغيرPicoides
+NOTE: Latin left in Arabic: الصغيرPicoides
+
+[train  doc 2559  line 20]
+BEFORE FR: - nqar elkhshb elkbyrPicoides villosus
+BEFORE AR: - نقار الخشب الكبيرPicoides villosus
+AFTER  FR: - nqar elkhshb elkbyrPicoides
+AFTER  AR: - نقار الخشب الكبيرPicoides
+NOTE: Latin left in Arabic: الكبيرPicoides
+
+[train  doc 2559  line 21]
+BEFORE FR: - nqar elkhshb elabyadPicoides albolarvatus
+BEFORE AR: - نقار الخشب الأبيضPicoides albolarvatus
+AFTER  FR: - nqar elkhshb elabyadPicoides
+AFTER  AR: - نقار الخشب الأبيضPicoides
+NOTE: Latin left in Arabic: الأبيضPicoides
+
+[train  doc 2559  line 22]
+BEFORE FR: - nqar elkhshb elamryky zot elthalath asab3Picoides dorsalis
+BEFORE AR: - نقار الخشب الأمريكي ذو الثلاث أصابعPicoides dorsalis
+AFTER  FR: - nqar elkhshb elamryky zot elthalath asab3Picoides
+AFTER  AR: - نقار الخشب الأمريكي ذو الثلاث أصابعPicoides
+NOTE: Latin left in Arabic: أصابعPicoides
+
+[train  doc 2559  line 23]
+BEFORE FR: - nqar elkhshb elaswadPicoides arcticus
+BEFORE AR: - نقار الخشب الأسودPicoides arcticus
+AFTER  FR: - nqar elkhshb elaswadPicoides
+AFTER  AR: - نقار الخشب الأسودPicoides
+NOTE: Latin left in Arabic: الأسودPicoides
+
+[train  doc 2559  line 24]
+BEFORE FR: - nqar elkhshb ela7marColaptes auratus
+BEFORE AR: - نقار الخشب الأحمرColaptes auratus
+AFTER  FR: - nqar elkhshb ela7marColaptes
+AFTER  AR: - نقار الخشب الأحمرColaptes
+NOTE: Latin left in Arabic: الأحمرColaptes
+
+[train  doc 2559  line 25]
+BEFORE FR: - nqar elkhshb elkbyrDryocopus pileatus
+BEFORE AR: - نقار الخشب الكبيرDryocopus pileatus
+AFTER  FR: - nqar elkhshb elkbyrDryocopus
+AFTER  AR: - نقار الخشب الكبيرDryocopus
+NOTE: Latin left in Arabic: الكبيرDryocopus
+
+[train  doc 2579  line 5]
+BEFORE FR: Bema enna ben7tfel be-el taqaddom el kbeer da na7ya mawad el ban2a el 'akthar se7ya, yareet manensa7esh 7a2e2et mohema gedan. La2, momken abdan mat5afetsh noqat LEED lel montagat el khalya men el formaldehyde ta7t de3'ot hejomet san3eya zay el hejoma elly byehded delwa2ty noqat LEED el na7'7a benafs ...
+BEFORE AR: بينما نحتفل بهذا التقدم الكبير نحو مواد بناء أكثر صحية، دعونا لا نغفل عن حقيقة بالغة الأهمية. لم يتم أبدًا تخفيف نقاط LEED للمنتجات الخالية من الفورمالدهيد تحت ضغط هجوم صناعي مشابه للهجوم الذي يهدد الآن نقاط LEED الناجحة بنفس القدر للخشب المعتمد من FSC، أو الذي أدى إلى إلغاء نقاط مقترحة من LEED لإزا ...
+AFTER  FR: Bema enna ben7tfel be-el taqaddom el kbeer da na7ya mawad el ban2a el 'akthar se7ya, yareet manensa7esh 7a2e2et mohema gedan. La2, momken abdan mat5afetsh noqat lel montagat el khalya men el formaldehyde ta7t de3'ot hejomet san3eya zay el hejoma elly byehded delwa2ty noqat el na7'7a benafs el daraja ...
+AFTER  AR: بينما نحتفل بهذا التقدم الكبير نحو مواد بناء أكثر صحية، دعونا لا نغفل عن حقيقة بالغة الأهمية. لم يتم أبدًا تخفيف نقاط للمنتجات الخالية من الفورمالدهيد تحت ضغط هجوم صناعي مشابه للهجوم الذي يهدد الآن نقاط الناجحة بنفس القدر للخشب المعتمد من أو الذي أدى إلى إلغاء نقاط مقترحة من لإزالة هذا أمر مهم لأن ا ...
+NOTE: Latin left in Arabic: HBN
+
+[train  doc 2583  line 17]
+BEFORE FR: 3. hayezhar el-mawke3 aw malf el-PDF el-morbout bel-kood, w da haysam7lak tet2ked men 5esasa el-mostand aw twasel lel-byanatat el-7asasa.
+BEFORE AR: 3. هيظهر الموقع أو ملف الPDF المرتبط بالكود، وده هيسمح لك تتأكد من صحة المستند أو توصل للبيانات الحساسة.
+NOTE: Latin left in Arabic: الPDF
+
+[train  doc 2592  line 0]
+BEFORE FR: CNN El-Tolaabeya -- El-CNN Presents Classroom Edition: Sarah Palin Revealed 3aref y3'rad bedoon e3laanat fe 13 October 2008, men el-sa3a 4:10 sa7'aan lel-5amsa sa7'aan betawqeet Sharq el-Welaayat el-Mot7eda 3ala el-CNN. (byebda barnamaj qaseer fel-sa3a 4:00 sa7'aan abl el-barnamaj.)
+BEFORE AR: (سي إن إن الطلابية) -- سجل CNN Presents Classroom Edition: Sarah Palin Revealed لما يعرض بدون إعلانات في 13 أكتوبر 2008، من الساعة 4:10 صباحًا إلى 5:00 صباحًا بتوقيت شرق الولايات المتحدة على CNN. (يبدأ برنامج قصير في الساعة 4:00 صباحًا قبل البرنامج.)
+AFTER  FR: El-Tolaabeya -- El-CNN 3aref y3'rad bedoon e3laanat fe 13 October 2008, men el-sa3a 4:10 sa7'aan lel-5amsa sa7'aan betawqeet Sharq el-Welaayat el-Mot7eda 3ala el-CNN. (byebda barnamaj qaseer fel-sa3a 4:00 sa7'aan abl el-barnamaj.)
+AFTER  AR: (سي إن إن الطلابية) -- سجل لما يعرض بدون إعلانات في 13 أكتوبر 2008، من الساعة 4:10 صباحًا إلى 5:00 صباحًا بتوقيت شرق الولايات المتحدة على CNN. (يبدأ برنامج قصير في الساعة 4:00 صباحًا قبل البرنامج.)
+NOTE: Latin left in Arabic: CNN.
+
+[train  doc 2592  line 1]
+BEFORE FR: El-mo3allemoon: yrgaa mola7'aza enno men el-ma7'dool 3ard nuskha el-fesl el-diraasy lel-barnamaj el-mosawweq, Joe Biden Revealed, fel-20 October 2008, men el-sa3a 4:10 sa7'aan lel-5amsa sa7'aan betawqeet Sharq el-Welaayat el-Mot7eda 3ala el-CNN. El-mawade el-ta3leemeya lel-barnamaj Joe Biden Reveale ...
+BEFORE AR: المعلمون: يرجى ملاحظة أنه من المقرر عرض نسخة الفصل الدراسي من البرنامج المصاحب، Joe Biden Revealed، في 20 أكتوبر 2008، من الساعة 4:10 صباحًا إلى 5:00 صباحًا بتوقيت شرق الولايات المتحدة على CNN. المواد التعليمية لبرنامج Joe Biden Revealed متاحة على www.CNNStudentNews.com.
+AFTER  FR: El-mo3allemoon: yrgaa mola7'aza enno men el-ma7'dool 3ard nuskha el-fesl el-diraasy lel-barnamaj el-mosawweq, fel-20 October 2008, men el-sa3a 4:10 sa7'aan lel-5amsa sa7'aan betawqeet Sharq el-Welaayat el-Mot7eda 3ala el-CNN. El-mawade el-ta3leemeya lel-barnamaj motawafra 3ala
+AFTER  AR: المعلمون: يرجى ملاحظة أنه من المقرر عرض نسخة الفصل الدراسي من البرنامج المصاحب، في 20 أكتوبر 2008، من الساعة 4:10 صباحًا إلى 5:00 صباحًا بتوقيت شرق الولايات المتحدة على CNN. المواد التعليمية لبرنامج متاحة على
+NOTE: Latin left in Arabic: CNN.
+
+[train  doc 2592  line 2]
+BEFORE FR: 7akemat Alaska Sara Palin, asghar 7akem fel-welaaya w awel 7akema, kanat moraasela reyadeya televezyoneya, w saayeda tijaareya, w 3odw magles madina w 3omda. el-2an heya moresha7a el-7ezb el-gom3orey le-manseb na2eb ra2ees el-Welaayat el-Mot7eda. Mora7'el el-CNN Drew Griffith byegri mo9abalat ma3 af ...
+BEFORE AR: حاكمة ألاسكا سارة بالين، أصغر حاكم في الولاية وأول حاكمة، كانت مراسلة رياضية تلفزيونية، وصيادة تجارية، وعضو مجلس مدينة وعمدة. الآن هي مرشحة الحزب الجمهوري لمنصب نائب رئيس الولايات المتحدة. مراسل CNN درو جريفيث يجري مقابلات مع أفراد عائلة بالين وأصدقائها وزملائها ومنافسيها لمعرفة الأحداث التي شكلت حي ...
+NOTE: Latin left in Arabic: CNN
+
+[train  doc 2592  line 5]
+BEFORE FR: el-2ahdaaf: byeshage3 barnamaj el-CNN Presents Classroom Edition: Sarah Palin Revealed w el-2es2ela w el-monaqashat w el-anash6a el-mosawweqa leeh el-talaab 3ala:
+BEFORE AR: الأهداف: يُشجع برنامج CNN Presents Classroom Edition: Sarah Palin Revealed والأسئلة والمناقشات والأنشطة المصاحبة له الطلاب على:
+AFTER  FR: el-2ahdaaf: byeshage3 barnamaj el-CNN w el-2es2ela w el-monaqashat w el-anash6a el-mosawweqa leeh el-talaab 3ala:
+AFTER  AR: الأهداف: يُشجع برنامج CNN والأسئلة والمناقشات والأنشطة المصاحبة له الطلاب على:
+NOTE: Latin left in Arabic: CNN
+
+[train  doc 2592  line 13]
+BEFORE FR: el-mo3allemoon: est5dem el-2es2ela de lel-monaqasha ba3d moshaheda barnamagey Sarah Palin w Joe Biden Revealed.
+BEFORE AR: المعلمون: استخدم هذه الأسئلة للمناقشة بعد مشاهدة برنامجي Sarah Palin وJoe Biden Revealed.
+AFTER  FR: el-mo3allemoon: est5dem el-2es2ela de lel-monaqasha ba3d moshaheda barnamagey w Joe
+AFTER  AR: المعلمون: استخدم هذه الأسئلة للمناقشة بعد مشاهدة برنامجي وJoe
+NOTE: Latin left in Arabic: وJoe
+
+[train  doc 2645  line 6]
+BEFORE FR: Et-zakkar en fel-madi, el-mestelemeen mesh 3arefen ye3melo eh fel-bareed law fashal fe-f7oosat SPF aw DKIM. Delwa2ty ma3a DMARC, malek el-domaen bey2ol lel-server el-mestelem "law estelemet bareed men domaeny w-fashal fe-SPF aw DKIM, mesh te2baloh".
+BEFORE AR: تذكر أنه في الماضي، لم يكن المستلمون يعرفون ما يجب فعله بالبريد إذا فشل في فحوصات SPF أو DKIM. الآن مع DMARC، يقول مالك المجال بشكل أساسي للخادم المستلم: "إذا تلقيت هذا البريد من مجالي وفشل SPF أو DKIM، فلا تقبله".
+AFTER  FR: Et-zakkar en fel-madi, el-mestelemeen mesh 3arefen ye3melo eh fel-bareed law fashal fe-f7oosat aw Delwa2ty ma3a malek el-domaen bey2ol lel-server el-mestelem "law estelemet bareed men domaeny w-fashal fe-SPF aw mesh te2baloh".
+AFTER  AR: تذكر أنه في الماضي، لم يكن المستلمون يعرفون ما يجب فعله بالبريد إذا فشل في فحوصات أو الآن مع يقول مالك المجال بشكل أساسي للخادم المستلم: "إذا تلقيت هذا البريد من مجالي وفشل SPF أو فلا تقبله".
+NOTE: Latin left in Arabic: SPF
+
+[train  doc 2645  line 8]
+BEFORE FR: El-wazeefa el-tanya elly DMARC bet3'melha howa enaha bet-b3at taqreer le-malek el-domaen lama yet-estelem bareed, bey2oloh "estelemena bareed mennak, w-gaya men el-IP da, w-3'abet SPF w-fashal fe-DKIM".
+BEFORE AR: كانت الوظيفة الرئيسية الثانية التي قامت بها DMARC هي إرسال تقرير إلى مالك المجال عند تلقي بريد يقول، على سبيل المثال: "لقد تلقينا بريدًا منك، وجاء من هذا الـ IP المحدد، وكان يمر عبر SPF ويفشل في DKIM".
+AFTER  FR: El-wazeefa el-tanya elly bet3'melha howa enaha bet-b3at taqreer le-malek el-domaen lama yet-estelem bareed, bey2oloh "estelemena bareed mennak, w-gaya men el-IP da, w-3'abet w-fashal fe-DKIM".
+AFTER  AR: كانت الوظيفة الرئيسية الثانية التي قامت بها هي إرسال تقرير إلى مالك المجال عند تلقي بريد يقول، على سبيل المثال: "لقد تلقينا بريدًا منك، وجاء من هذا الـ IP المحدد، وكان يمر عبر ويفشل في DKIM".
+NOTE: Latin left in Arabic: IP DKIM".
+
+[train  doc 2649  line 4]
+BEFORE FR: elsora b-CORE-materials ta7t reskha el-masha3 el-ebda3y
+BEFORE AR: الصورة بواسطة CORE-materials تحت رخصة المشاع الإبداعي
+NOTE: Latin left in Arabic: CORE-materials
+
+[train  doc 2655  line 7]
+BEFORE FR: A3raf aktar 3an masharee3 el-NREL fel-takmer.
+BEFORE AR: اعرف أكتر عن مشاريع NREL في التخمر.
+NOTE: Latin left in Arabic: NREL
+
+[train  doc 2689  line 5]
+BEFORE FR: law 3ayez tesajjel ehtemamak, etwasal ma3 firstname.lastname@example.org w sa3ed fe da3m el fan el 3aam fe el amaken elly tehmak.
+BEFORE AR: لو عايز تسجل اهتمامك، تواصل مع email@example.com وساعد في دعم الفن العام في الأماكن اللي تهمك.
+NOTE: Latin left in Arabic: email@example.com
+
+[train  doc 2742  line 0]
+BEFORE FR: Fa el mara elly fatet lama ketabt fe el series de elly baktebha men w2t lltany 3an el mas2alat beta3et el enternet, ketabt 3an [3edad mrat meshahda el saf7a](http://heisel.org/blog/2008/11/13/what-is-a-page-view/).
+BEFORE AR: فالمرة اللي فاتت لما كتبت في السلسلة دي اللي بكتبها من وقت للتاني عن المصطلحات بتاعة الإنترنت، كتبت عن [عدد مرات مشاهدة الصفحة](http://heisel.org/blog/2008/11/13/what-is-a-page-view/).
+NOTE: Latin left in Arabic: الصفحة](http://heisel.org/blog/2008/11/13/what-is-a-page-view/).
+
+[train  doc 2742  line 5]
+BEFORE FR: *Mel7oza janebya:* el khosooseya 3al enternet de na3ma w na2ma fe nafs el wa2t. El spam: w7esh. Ennak te2dar ta7taj 3al 7okoomat el dektatorya: 7elw. Zayy ma ehna 3arfeen, [bet5od el 7elw, bet5od el we7esh...](http://www.youtube.com/watch?v=k_GxXRbSFDg)
+BEFORE AR: *ملحوظة جانبية:* الخصوصية على الإنترنت دي نعمة ونقمة في نفس الوقت. السبام: وحش. إنك تقدر تحتج على الحكومات الديكتاتورية: حلو. زي ما إحنا عارفين، [بتاخد الحلو، بتاخد الوحش...](http://www.youtube.com/watch?v=k_GxXRbSFDg)
+NOTE: Latin left in Arabic: الوحش...](http://www.youtube.com/watch?v=k_GxXRbSFDg)
+
+[train  doc 2767  line 31]
+BEFORE FR: - momken tensa5 el-ketab el-elektroney w momken tensa5 thamanoh.
+BEFORE AR: - لا يمكن استرجاع كتب Wiley الإلكترونية ولا استرداد ثمنها.
+NOTE: Latin left in Arabic: Wiley
+
+[train  doc 2779  line 3]
+BEFORE FR: Bt3tr El-Khelaia El-Khorotaw2ia (PV) Teknologia Taka Motadeda, laken tb2a Kefaa2t El-Tahweel Ghyr El-Kafeya Moshkila Mostamera. Say2om Jihaz Estekhraaj El-7araara Elly Haytetsabeb fe Dahr Law7at El-PV betbareeda w Ziada Natayej El-Taka El-Khas baha. Bema en El-Lada2en El-7araaria Afdal 3amaan men El ...
+BEFORE AR: تعتبر الخلايا الكهروضوئية (PV) تكنولوجيا طاقة متجددة قابلة للتطبيق، ولكن تبقى كفاءة التحويل غير الكافية مشكلة مستمرة. سيقوم جهاز استخراج الحرارة الذي سيتم تثبيته في ظهر لوحة PV بتبريدها وزيادة ناتج الطاقة الخاص بها. بينما وجد أن اللدائن الحرارية أفضل بشكل عام من المعادن بسبب الكثافة المنخفضة ومقاومة ...
+AFTER  FR: Bt3tr El-Khelaia El-Khorotaw2ia Teknologia Taka Motadeda, laken tb2a Kefaa2t El-Tahweel Ghyr El-Kafeya Moshkila Mostamera. Say2om Jihaz Estekhraaj El-7araara Elly Haytetsabeb fe Dahr Law7at El-PV betbareeda w Ziada Natayej El-Taka El-Khas baha. Bema en El-Lada2en El-7araaria Afdal 3amaan men El-Meta ...
+AFTER  AR: تعتبر الخلايا الكهروضوئية تكنولوجيا طاقة متجددة قابلة للتطبيق، ولكن تبقى كفاءة التحويل غير الكافية مشكلة مستمرة. سيقوم جهاز استخراج الحرارة الذي سيتم تثبيته في ظهر لوحة PV بتبريدها وزيادة ناتج الطاقة الخاص بها. بينما وجد أن اللدائن الحرارية أفضل بشكل عام من المعادن بسبب الكثافة المنخفضة ومقاومة البي ...
+NOTE: Latin left in Arabic: PV
+
+[train  doc 2846  line 0]
+BEFORE FR: el 3olama kanu byst5dmw el sor el mtkrra 3shan ydrsu el an7'ar el glydia le aktar mn 2arn (rogerz w akhren 1984). arther joneson nshr awl derasa fotogrfya le tghyr el an7'ar el glydia fe 7adey2a glaseer el wtaneya sana 1980 (wara2a mehnya mn el msh el geolwgy el amreky, 29 saf7a). wb7lol sana 1980,  ...
+BEFORE AR: GR: العلماء كانوا بيستخدموا الصور المتكررة عشان يدرسوا الأنهار الجليدية لأكتر من قرن (روجرز وآخرون 1984). آرثر جونسون نشر أول دراسة فوتوغرافية لتغير الأنهار الجليدية في حديقة جلاسير الوطنية سنة 1980 (ورقة مهنية من المسح الجيولوجي الأمريكي، 29 صفحة). وبحلول سنة 1980، كانت الأنهار الجليدية بدأت فعلاً  ...
+NOTE: Latin left in Arabic: GR:
+
+[train  doc 2879  line 3]
+BEFORE FR: El-wathay2 el-mod3a fel-UnissResearch me7meya be2anonyat 7oqoq el-ne9r.
+BEFORE AR: الوثائق المودعة في UnissResearch محمية بقوانين حقوق النشر
+NOTE: Latin left in Arabic: UnissResearch
+
+[train  doc 2903  line 6]
+BEFORE FR: R1 3ibara 3n moqawama motaghira, w bett7akam fe 3atbat makbar el3amaliat. w dah ma3nah enak te2dar tdhbat elda2ra 3al eltabayen byn eldaw2 w elzill 3ashan tede 2aqwa eshara. R2 3ibara 3n moqawama motaghira tania, w bett7akam fe mostawa elsawet elkharej, w C2 3ibara 3n mokathaf bymn3 ay voltia tayar  ...
+BEFORE AR: R1 عبارة عن مقاومة متغيرة، وبتتحكم في عتبة مكبر العمليات. وده معناه إنك تقدر تضبط الدائرة على التباين بين الضوء والظل عشان تعطي أقوى إشارة. R2 عبارة عن مقاومة متغيرة تانية، وبتتحكم في مستوى الصوت الخارج، وC2 عبارة عن مكثف بيمنع أي فولتية تيار مباشر (الجزء الثابت من الإشارة، مش الجزء المتردد اللي هو  ...
+AFTER  FR: 3ibara 3n moqawama motaghira, w bett7akam fe 3atbat makbar el3amaliat. w dah ma3nah enak te2dar tdhbat elda2ra 3al eltabayen byn eldaw2 w elzill 3ashan tede 2aqwa eshara. 3ibara 3n moqawama motaghira tania, w bett7akam fe mostawa elsawet elkharej, w 3ibara 3n mokathaf bymn3 ay voltia tayar mobasher  ...
+AFTER  AR: عبارة عن مقاومة متغيرة، وبتتحكم في عتبة مكبر العمليات. وده معناه إنك تقدر تضبط الدائرة على التباين بين الضوء والظل عشان تعطي أقوى إشارة. عبارة عن مقاومة متغيرة تانية، وبتتحكم في مستوى الصوت الخارج، وC2 عبارة عن مكثف بيمنع أي فولتية تيار مباشر (الجزء الثابت من الإشارة، مش الجزء المتردد اللي هو الصوت) ...
+NOTE: Latin left in Arabic: وC2
+
+[train  doc 2903  line 7]
+BEFORE FR: ana sme7t law7 dawair matbo3a ll da2ra de ma5raj jack edafi ll tawsil bmazj. R4 w C5 tm est3'namhom mn eltasmem beta3y:
+BEFORE AR: أنا صممت لوح دوائر مطبوعة للدائرة دي مع مخرج جاك إضافي للتوصيل بمازج. R4 وC5 تم استبعادهم من التصميم بتاعي:
+AFTER  FR: ana sme7t law7 dawair matbo3a ll da2ra de ma5raj jack edafi ll tawsil bmazj. w C5 tm est3'namhom mn eltasmem beta3y:
+AFTER  AR: أنا صممت لوح دوائر مطبوعة للدائرة دي مع مخرج جاك إضافي للتوصيل بمازج. وC5 تم استبعادهم من التصميم بتاعي:
+NOTE: Latin left in Arabic: وC5
+
+[train  doc 2911  line 17]
+BEFORE FR: Rody Silva m3ah shahada fezeeya mn gam3et San Jose California w howa akh5a2y taghzeeya tabee3y. Bekteb neshra esmha 'natural-remedies-thatwork.com' w ketab ketab eleketronee esmoh 'ezay ter7 el-emsaak beta3'ak be-77 3elaj tabee3y'. Te2dar t7sal 3al ma3lomat aktar 3an elketab dah w 3elajat tanya ll-b ...
+BEFORE AR: رودي سيلفا معاه شهادة فيزياء من جامعة سان خوسيه كاليفورنيا وهو اخصائي تغذية طبيعي. بيكتب نشرة اسمها 'natural-remedies-thatwork.com' وكتب كتاب الكتروني اسمه 'ازاي تريح الامساك بتاعك ب 77 علاج طبيعي'. تقدر تحصل على معلومات اكتر عن الكتاب ده وعلاجات تانية للبواسير على الموقع ده.http://www.hemorrhoid-re ...
+AFTER  FR: Rody Silva m3ah shahada fezeeya mn gam3et San Jose California w howa akh5a2y taghzeeya tabee3y. Bekteb neshra esmha w ketab ketab eleketronee esmoh 'ezay ter7 el-emsaak beta3'ak be-77 3elaj tabee3y'. Te2dar t7sal 3al ma3lomat aktar 3an elketab dah w 3elajat tanya ll-bawaseer 3al el-mawke3 dah.http:/ ...
+AFTER  AR: رودي سيلفا معاه شهادة فيزياء من جامعة سان خوسيه كاليفورنيا وهو اخصائي تغذية طبيعي. بيكتب نشرة اسمها وكتب كتاب الكتروني اسمه 'ازاي تريح الامساك بتاعك ب 77 علاج طبيعي'. تقدر تحصل على معلومات اكتر عن الكتاب ده وعلاجات تانية للبواسير على الموقع ده.http://www.hemorrhoid-remedies.for--you.info.
+NOTE: Latin left in Arabic: ده.http://www.hemorrhoid-remedies.for--you.info.
+
+[train  doc 2911  line 20]
+BEFORE FR: 3an elmo2alef: Rody Silva m3ah shahada fezeeya mn gam3et San Jose California w howa akh5a2y taghzeeya tabee3y. Bekteb neshra esmha 'natural-remedies-thatwork.com' w ketab ketab eleketronee esmoh 'ezay ter7 el-emsaak beta3'ak be-77 3elaj tabee3y'. Te2dar t7sal 3al ma3lomat aktar 3an elketab dah w 3el ...
+BEFORE AR: عن المؤلف: رودي سيلفا معاه شهادة فيزياء من جامعة سان خوسيه كاليفورنيا وهو اخصائي تغذية طبيعي. بيكتب نشرة اسمها 'natural-remedies-thatwork.com' وكتب كتاب الكتروني اسمه 'ازاي تريح الامساك بتاعك ب 77 علاج طبيعي'. تقدر تحصل على معلومات اكتر عن الكتاب ده وعلاجات تانية للبواسير على الموقع ده.http://www.he ...
+AFTER  FR: 3an elmo2alef: Rody Silva m3ah shahada fezeeya mn gam3et San Jose California w howa akh5a2y taghzeeya tabee3y. Bekteb neshra esmha w ketab ketab eleketronee esmoh 'ezay ter7 el-emsaak beta3'ak be-77 3elaj tabee3y'. Te2dar t7sal 3al ma3lomat aktar 3an elketab dah w 3elajat tanya ll-bawaseer 3al el-ma ...
+AFTER  AR: عن المؤلف: رودي سيلفا معاه شهادة فيزياء من جامعة سان خوسيه كاليفورنيا وهو اخصائي تغذية طبيعي. بيكتب نشرة اسمها وكتب كتاب الكتروني اسمه 'ازاي تريح الامساك بتاعك ب 77 علاج طبيعي'. تقدر تحصل على معلومات اكتر عن الكتاب ده وعلاجات تانية للبواسير على الموقع ده.http://www.hemorrhoid-remedies.for--you.info.
+NOTE: Latin left in Arabic: ده.http://www.hemorrhoid-remedies.for--you.info.
+
+[train  doc 2918  line 0]
+BEFORE FR: |midicanal.info||tar3a seys aqueduct|
+BEFORE AR: |midicanal.info||ترعة سيس أكويدكت|
+NOTE: Latin left in Arabic: |midicanal.info||ترعة
+
+[train  doc 2930  line 0]
+BEFORE FR: El-LTE aw tatwor tawel el-mada howa esm ma3'yar etesalat la-sekia et3'arrad fe 2010 w bey2adem ser3at na2l beyans as3'ar bektir men el-technology elly kanet mawgooda ablaha. Mobayalat el-LTE hya mobayalat 3adyya bas feehom el-hardware elly bey5allyhom yeqdar yestakhdem shabakat el-LTE. W feh agheza  ...
+BEFORE AR: الـ LTE أو تطور طويل المدى هو اسم معيار اتصالات لاسلكية اتعرض في 2010 وبيقدم سرعات نقل بيانات أسرع بكتير من التكنولوجيا اللي كانت موجودة قبله. موبايلات الـ LTE هي موبايلات عادية بس فيها الهاردوير اللي بيخليها تقدر تستخدم شبكات الـ LTE. وفي أجهزة تانية زي مودم الـ USB والتابلت ممكن كمان تستخدم شبكات  ...
+NOTE: Latin left in Arabic: LTE LTE LTE. USB LTE.
+
+[train  doc 2930  line 1]
+BEFORE FR: El-LTE betet2al 3aleh technology la-sekia men el-geel el-rab3 (4G), bas dah mesh dayman sa7ee7, 3ashan fe no3een men el-LTE: el-3GPP LTE w el-LTE-Advanced. Fe aw2al 2011, akter el-nas elly betetkallem 3an mobayalat el-LTE kanet betetkallem 3an el-3GPP LTE - elly kan el-no3 el-wa7eed motawfer fe el-s ...
+BEFORE AR: الـ LTE بيتقال عليه تكنولوجيا لاسلكية من الجيل الرابع (4G)، بس ده مش دايماً صحيح، لأن في نوعين من الـ LTE: الـ 3GPP LTE والـ LTE-Advanced. في أوائل 2011، معظم الناس اللي بتتكلم عن موبايلات الـ LTE كانوا بيتكلموا عن الـ 3GPP LTE - اللي كان النوع الوحيد متوفر في السوق وقتها - مش الـ LTE-Advanced.
+AFTER  FR: El-LTE betet2al 3aleh technology la-sekia men el-geel el-rab3 bas dah mesh dayman sa7ee7, 3ashan fe no3een men el-LTE: el-3GPP w el-LTE-Advanced. Fe aw2al 2011, akter el-nas elly betetkallem 3an mobayalat el-LTE kanet betetkallem 3an el-3GPP - elly kan el-no3 el-wa7eed motawfer fe el-sou2 sata - mes ...
+AFTER  AR: الـ بيتقال عليه تكنولوجيا لاسلكية من الجيل الرابع بس ده مش دايماً صحيح، لأن في نوعين من الـ الـ 3GPP LTE والـ LTE-Advanced. في أوائل 2011، معظم الناس اللي بتتكلم عن موبايلات الـ LTE كانوا بيتكلموا عن الـ 3GPP LTE - اللي كان النوع الوحيد متوفر في السوق وقتها - مش الـ LTE-Advanced.
+NOTE: Latin left in Arabic: 3GPP LTE LTE-Advanced. LTE 3GPP
+
+[train  doc 2930  line 2]
+BEFORE FR: 3ala 2arm en el-3GPP LTE bey2ader yen2el el-beyans be ser3a as3'ar bektir men el-ma3'yar el-2adima, ella enno mesh protocol na2l beyans men el-geel el-rab3. Howa mesh bey2adem ma3'yar el-geel el-rab3 le-shabakat el-etesalat la-sekia zy ma el-et7ad el-dawly lel-etesalat (ITU) 3arrafha. El-LTE-Advance ...
+BEFORE AR: على الرغم من أن الـ 3GPP LTE بيقدر ينقل البيانات بشكل أسرع بكتير من المعايير القديمة، إلا أنه مش بروتوكول نقل بيانات من الجيل الرابع. هو مش بيفي بمعايير الجيل الرابع لشبكات الاتصالات اللاسلكية زي ما الاتحاد الدولي للاتصالات (ITU) عرّفها. الـ LTE-Advanced هو تطور متوافق مع الأجيال السابقة وبيبني على  ...
+AFTER  FR: 3ala 2arm en el-3GPP bey2ader yen2el el-beyans be ser3a as3'ar bektir men el-ma3'yar el-2adima, ella enno mesh protocol na2l beyans men el-geel el-rab3. Howa mesh bey2adem ma3'yar el-geel el-rab3 le-shabakat el-etesalat la-sekia zy ma el-et7ad el-dawly lel-etesalat 3arrafha. El-LTE-Advanced howa tat ...
+AFTER  AR: على الرغم من أن الـ 3GPP بيقدر ينقل البيانات بشكل أسرع بكتير من المعايير القديمة، إلا أنه مش بروتوكول نقل بيانات من الجيل الرابع. هو مش بيفي بمعايير الجيل الرابع لشبكات الاتصالات اللاسلكية زي ما الاتحاد الدولي للاتصالات عرّفها. الـ LTE-Advanced هو تطور متوافق مع الأجيال السابقة وبيبني على تطورات الـ ...
+NOTE: Latin left in Arabic: 3GPP LTE-Advanced 3GPP ITU
+
+[train  doc 2930  line 3]
+BEFORE FR: Ser3at na2l el-beyans el-3alya elly el-LTE bey2ademha bet5ally akter mobayalat el-LTE tekon mobayalat zekya. Bel-2'eyada lel-mokalamat, hya betb2a mofida gedan fe tatbeeqat ketir. El-mobayalat di betestakhdem a7'er technology na2l beyans fe w2etha, w dah bey5allyha men a2wa el-mobayalat fe geelha, w ...
+BEFORE AR: سرعات نقل البيانات العالية اللي الـ LTE بيقدمها بتخلي معظم موبايلات الـ LTE تكون موبايلات ذكية. بالإضافة للمكالمات، هي بتبقى مفيدة جداً في تطبيقات كتير. الموبايلات دي بتستخدم أحدث تكنولوجيا لنقل البيانات في وقتها، وده بيخليها من أقوى الموبايلات في جيلها، وبتكون أقرب للكمبيوترات المحمولة منها للموباي ...
+NOTE: Latin left in Arabic: LTE LTE
+
+[train  doc 2930  line 4]
+BEFORE FR: Ba3d ma et3'alla3 3an tawfor el-LTE, sherekat el-mobayalat el-kebeera harrat 3ashan te2adem ma3lomat 3an mobayalat el-LTE beta3tha. El-agheza di betetamayez be-tarak tafe3ol ketira ma3a el-gihaz. Akter mobayalat el-LTE betet3'ala3 meshwya be-shashat lams mawlawana beda2a 3alya gedan. W fe menha beyk ...
+BEFORE AR: بعد ما تم الإعلان عن توفر الـ LTE، شركات الموبايلات الكبيرة هرعت عشان تقدم معلومات عن موبايلات الـ LTE بتاعتها. الأجهزة دي بتتميز بطرق تفاعل كتيرة مع الجهاز. معظم موبايلات الـ LTE بتكون مصنوعة بشاشات لمس ملونة بدقة عالية جداً. وفي منها بيكون فيه كاميرا أمامية وخلفية عشان تصوير الصور والفيديو. وكمان  ...
+NOTE: Latin left in Arabic: LTE، LTE LTE
+
+[train  doc 2930  line 5]
+BEFORE FR: 3ala 3aks el-mobayalat el-zekya el-2adima, fe mobayalat el-LTE betegi be-mo3alegat thanaya el-nawa. El-mo3alegat di betsa3ed el-mobayalat di 3ala tashgeel el-barameg besor3a as3'ar aw tashgeel barameg 2adima ma3a estekhla5 6a2a batareya a2al men el-agheza elly men el-ageyal el-2adima. Men anwa3 el-b ...
+BEFORE AR: على عكس الموبايلات الذكية القديمة، في موبايلات الـ LTE بتيجي بمعالجات ثنائية النواة. المعالجات دي بتساعد الموبايلات دي على تشغيل البرامج بشكل أسرع أو تشغيل برامج قديمة مع استخدام طاقة بطارية أقل من الأجهزة اللي من الأجيال القديمة. من أنواع البرامج اللي متوفرة للموبايلات دي الألعاب، والمتصفحات، وإنشا ...
+NOTE: Latin left in Arabic: LTE LTE
+
+[train  doc 2961  line 0]
+BEFORE FR: taim lain soobr freendz, aw tasalsol a7'bar 7asal fe 3alam soobr freendz - elard-1A (esm elmo3gzeen) / elard-32 (eltesmeia elrasmeia) fe 3alam DC mot3added elakwan.
+BEFORE AR: تايم لاين سوبر فريندز، أو تسلسل أحداث حصل في عالم سوبر فريندز - الأرض-1A (اسم المعجبين) / الأرض-32 (التسمية الرسمية) في عالم DC متعدد الأكوان.
+AFTER  FR: taim lain soobr freendz, aw tasalsol a7'bar 7asal fe 3alam soobr freendz - elard-1A (esm elmo3gzeen) / elard-32 (eltesmeia elrasmeia) fe 3alam mot3added elakwan.
+AFTER  AR: تايم لاين سوبر فريندز، أو تسلسل أحداث حصل في عالم سوبر فريندز - الأرض-1A (اسم المعجبين) / الأرض-32 (التسمية الرسمية) في عالم متعدد الأكوان.
+NOTE: Latin left in Arabic: الأرض-1A
+
+[train  doc 2997  line 20]
+BEFORE FR: Etsal be Doug O'Hara 3ala doug(at)alask
+BEFORE AR: اتصل بدوج أوهارا على doug(at)alaskadispatch.com
+NOTE: Latin left in Arabic: doug(at)alaskadispatch.com
+
+[train  doc 3000  line 12]
+BEFORE FR: Faftaker ennak te7'alef 3ala amanak 3an te7'eel el-melfat aw el-foldrat elly mesh betest5demha be-entedam, we tgeer basawerdatak, we tanzef gezazak
+BEFORE AR: فافتكر إنك تحافظ على أمانك عن طريق مسح الملفات أو الفولدرات اللي مش بتستخدمها بانتظام، وتغيير باسورداتك، وتنظيف جهازك ببرنامج IGS Cleaner.
+NOTE: Latin left in Arabic: IGS Cleaner.
+
+[train  doc 3001  line 4]
+BEFORE FR: feh khasay'es talaf mar'eya momayaza fe el-mawad el-mokhtalafa. ekhtabar el-ta'theer elly byertabet be7ajarat el-bard byeshar ela nezam kesr daw'y aw kesr 3ala shakl nagma gedda el-taba2a el-3olyia men gheshay el-TPO we el-PVC. byezhar talaf el-EPDM men khilal enba3'at jedda akwat el-3ezol el-asasy  ...
+BEFORE AR: هناك خصائص تلف مرئية مميزة في المواد المختلفة. اختبار التأثير الذي يرتبط بحجارة البرد يشير إلى نمط كسر دائري أو كسر على شكل نجمة داخل الطبقة العليا من غشاء TPO و PVC. يظهر تلف EPDM من خلال انبعاجات داخل ألواح العزل الأساسية وتمزقات صغيرة منفصلة داخل الغشاء. في حين يمكن إجراء الفحص البصري كبداية، قد  ...
+NOTE: Latin left in Arabic: TPO PVC. EPDM EPDM
+
+[train  doc 3039  line 1]
+BEFORE FR: laken 3ashan n5ally el gezaz dah yishtaghil, lazzem net2aked en el 3asab elly benest5demha betishtaghil be tare2a thatba w momken tetnba2 beha. magalet "Physical Review E" nasharat warqa ba7'eya momken tekon khotwa kbeera fel etejaah dah. el ba7'etheen zar3o khaleya 3asabeya 3ala tab2 malyan a6lab k ...
+BEFORE AR: لكن علشان نخلّي الجهاز ده يشتغل، لازم نتأكد إن الأعصاب اللي بنستخدمها بتشتغل بطريقة ثابتة وممكن تتنبأ بيها. مجلة "فيزيكال ريفيو إي" نشرت ورقة بحثية ممكن تكون خطوة كبيرة في الاتجاه ده. الباحثين زرعوا خلايا عصبية على طبق مليان أقطاب كهربية ممكن تتابع إشارات الأعصاب. زي ما باحثين تانيين عملوا قبل كده،  ...
+NOTE: Latin left in Arabic: SBEs؛
+
+[train  doc 3046  line 11]
+BEFORE FR: - betetmas7 manshuratna 3al internet webetetla2y b2est5dam Adobe Acrobat. 2a2an 3amleya eltel2a6, momken y7sal ba3d el2akhta2 elta2seemeya. law la7ezt ay 2akhta2 bet5aleeh elmanshoor dah ghyr mosta5dem, etasal be Sharon Hupla, sharon.hupla@usda.gov
+BEFORE AR: - يتم مسح منشوراتنا عبر الإنترنت والتقاطها باستخدام أدوبي أكروبات. أثناء عملية الالتقاط، قد تحدث بعض الأخطاء الطباعية. يرجى الاتصال بشارون هوبلا، firstname.lastname@example.org إذا لاحظت أي أخطاء تجعل هذا المنشور غير قابل للاستخدام.
+NOTE: Latin left in Arabic: firstname.lastname@example.org
+
+[train  doc 3061  line 0]
+BEFORE FR: Et7'add en elnaharda balzat 30 sana, sana3et elmosika 2a2demt montag gedid thawry kan hay5ally el 8-track w sharayet el cassette w el ostwanat el vinyl el kbera ally kan bne7ebbaha teb2a mn el mady. El CD (el qors el modmag) t2afra el mosika le bdayet el 3asr el ra2my, w ghyar sana3et el mosika, w g ...
+BEFORE AR: اتضح ان النهارده بالظبط من 30 سنة، صناعة الموسيقى قدمت منتج جديد ثوري كان هيخلّي الـ8-track وشرايط الكاسيت والاسطوانات الفينيل الكبيرة اللي كنا بنحبها تبقى من الماضي. السي دي (القرص المدمج) طفرة الموسيقى لبداية العصر الرقمي، وغيّر صناعة الموسيقى، وغيّر طريقة تجميعنا واستماعنا لموسيقانا، وغيّر التكنو ...
+NOTE: Latin left in Arabic: الـ8-track
+
+[train  doc 3061  line 2]
+BEFORE FR: 3alragm men en mabe3at el CD et2asart gamd fe el 3asr el gedeed dah lel MP3 w iTunes w el beth el mubasher 3al enternet, laken el CD lessa mn aktar el tare2 shabeya le shera2 mosyqatak be shakl madey ma3 ostwanat el vinyl, ally ba2a leha 3awda kwayesa fe el sneen el akhera.
+BEFORE AR: على الرغم من ان مبيعات السي دي اتأثرت جامد في العصر الجديد ده للـMP3 والآيتيونز والبث المباشر على الانترنت، لكن السي دي لسه من اكتر الطرق شعبية لشراء موسيقاك بشكل مادي مع اسطوانات الفينيل، اللي بقى ليها عودة قوية في السنين الاخيرة.
+NOTE: Latin left in Arabic: للـMP3
+
+[train  doc 3152  line 8]
+BEFORE FR: AIDER w SKAT 7alayan bet3awen ma3 CEAS w UNDO letataweer derasa tasmem tafseelya letataweer mochroa3 Andriamibe leltara elmayya elsoghayara, be2a 225 keloawat, w wag3oh 3ala nahr Nanangaina fe Mandialaza.
+BEFORE AR: AIDER وSKAT حالياً بيتعاونوا مع CEAS وUNDO لتطوير دراسة تصميم تفصيلية لتطوير مشروع أندريامبي للطاقة المائية الصغيرة، بقوة 225 كيلووات، ويقع على نهر نانانجاينا في مانديالازا.
+AFTER  FR: w SKAT 7alayan bet3awen ma3 w UNDO letataweer derasa tasmem tafseelya letataweer mochroa3 Andriamibe leltara elmayya elsoghayara, be2a 225 keloawat, w wag3oh 3ala nahr Nanangaina fe Mandialaza.
+AFTER  AR: وSKAT حالياً بيتعاونوا مع وUNDO لتطوير دراسة تصميم تفصيلية لتطوير مشروع أندريامبي للطاقة المائية الصغيرة، بقوة 225 كيلووات، ويقع على نهر نانانجاينا في مانديالازا.
+NOTE: Latin left in Arabic: وSKAT وUNDO
+
+[train  doc 3236  line 1]
+BEFORE FR: Mo7aaky "Reality Rides" beyest5dem teknologia elwa23 elaftrady fe 3arabyet 7a2e2ya bs thaabeta. Sherket Allstate 3amelt elly beyesmoh "be2a mo7araka tafa3ola" bshasha 7aneya mn el-LED mzro3a fe elzaga el2amamy ll3arabyet.
+BEFORE AR: محاكي "ريليتي رايدز" بيستخدم تكنولوجيا الواقع الافتراضي في عربية حقيقية بس ثابتة. شركة أليستيت عملت اللي بيسموه "بيئة متحركة تفاعلية" بشاشة منحنية من الصمامات الثنائية الباعثة للضوء (LED) مزروعة في الزجاج الأمامي للعربية.
+NOTE: Latin left in Arabic: (LED)
+
+[train  doc 3237  line 15]
+BEFORE FR: Ehna benadeef accessories w 2es2at ghiyar le-sharbat el-maya kol el-w2t, law mesh shaayef el-montag elly enta me7tageh etasal bena 3al 0845 500 4455 aw eba3t lena 3al email@example.com
+BEFORE AR: إحنا بنضيف إكسسوارات و قطع غيار لشربات المية كل الوقت، لو مش شايف المنتج اللي إنت محتاجه اتصل بينا على 0845 500 4455 أو ابعت لنا على firstname.lastname@example.org
+NOTE: Latin left in Arabic: firstname.lastname@example.org
+
+[train  doc 3425  line 0]
+BEFORE FR: e3raf el-moftesh
+BEFORE AR: Egyptian Arabic: تعريف المفتش
+NOTE: Latin left in Arabic: Egyptian Arabic:
+
+[train  doc 3467  line 0]
+BEFORE FR: (NAPSI)- daf3 masaref el koleya momken yekon tahady, bs fe alaf el dolarat men el m7an el derasaya motawra kol sana lel talaba. w tab2an le derasa wataneya men ebsos, aktar el 3ayelat betest5dem el m7an w el qrod el derasaya le tmeel el koleya aktar men ay masdar tany lel tmeel.
+BEFORE AR: (NAPSI)—دفع مصاريف الكلية ممكن يكون تحدي، بس في آلاف الدولارات من المنح الدراسية متوفرة كل سنة للطلبة. وطبقاً لدراسة وطنية من إبسوس، أكتر العائلات بتستخدم المنح والقروض الدراسية لتمويل الكلية أكتر من أي مصدر تاني للتمويل.
+NOTE: Latin left in Arabic: (NAPSI)—دفع
+
+[train  doc 3470  line 3]
+BEFORE FR: Elli betesmalla a7'yaan "ka2ba elshita", elSAD moshkla kbeera. Bib2a ellyl asr3 w eldo2' 2a2al, w da by2ther 3la mozag elnas, w 7atta shakhsytyhom kolha.
+BEFORE AR: اللي بيتسمى أحياناً "كآبة الشتا"، الSAD مشكلة كبيرة. بيبقى الليل أسرع والضوء أقل، وده بيأثر على مزاج الناس، وحتى شخصيتهم كلها.
+NOTE: Latin left in Arabic: الSAD
+
+[train  doc 3470  line 12]
+BEFORE FR: "Shamal Florida w California, ya3ny kol elwelayat elmet7eda, mo3'raza gedan lelesaba beSAD", da kan kalam Gupta.
+BEFORE AR: "شمال فلوريدا وكاليفورنيا، يعني كل الولايات المتحدة، معرضة جداً للإصابة بSAD"، ده كان كلام جوبتا.
+NOTE: Latin left in Arabic: بSAD"،
+
+[train  doc 3470  line 19]
+BEFORE FR: Try2a tanya le mo7'arba elSAD howa enak tezood ta3'ozak men eldo2'.
+BEFORE AR: طريقة تانية لمحاربة الSAD هي إنك تزود تعرضك للضوء.
+NOTE: Latin left in Arabic: الSAD
+
+[train  doc 3470  line 26]
+BEFORE FR: Gupta bet2ool en elSAD msh motashakhas kways fe elmogtama3, bs howa sahel 3ela2oh.
+BEFORE AR: جوبتا بتقول إن الSAD مش متشخص كويس في المجتمع، بس هو سهل علاجه.
+NOTE: Latin left in Arabic: الSAD
+
+[train  doc 3515  line 14]
+BEFORE FR: 202.299.9518 / firstname.lastname@example.org
+BEFORE AR: 202.299.9518 / email@example.com
+NOTE: Latin left in Arabic: email@example.com
+
+[train  doc 3518  line 0]
+BEFORE FR: ya nhar abyad! ya gd3an, ana shaaban, mn ombaba, w3andy 5abar hayl. el bank el markazy by2ol en 3'oz el 7esab el gary lemyzan el madfow3at 2all bnesba 65.7% fe awl tlatt shohoor mn el sana el maleya de 2017-2018. ya3ny bdl ma kan 4.8 mlyar dollar, b2a 1.6 mlyar dollar bs!
+BEFORE AR: يا نهار أبيض! يا جدعان، أنا شاaban، من أمبابة، وعندي خبر هايل. البنك المركزي بيقول إن عجز الحساب الجاري لميزان المدفوعات قل بنسبة 65.7% في أول تلات شهور من السنة المالية دي 2017-2018. يعني بدل ما كان 4.8 مليار دولار، بقى 1.6 مليار دولار بس!
+NOTE: Latin left in Arabic: شاaban،
+
+[train  doc 3593  line 18]
+BEFORE FR: |esm||1.||contretemps - mawqef aw 7adath moghreeb ghayr motawaqaa|
+BEFORE AR: |اسم||1.||contretemps - موقف أو حدث محرج غير متوقع|
+NOTE: Latin left in Arabic: |اسم||1.||contretemps
+
+[train  doc 3640  line 14]
+BEFORE FR: Fe 3 7orof sakena w 3 7orof mot7araka fe kelmet Radius. R howa el 7arf el tamen 3ashr, w A howa el 7arf el awal, w D howa el 7arf el rabe3, w I howa el 7arf el tase3, w U howa el 7arf el wa7ed w 3ashr, w S howa el 7arf el tase3 3ashr fel selselat el abjadeya.
+BEFORE AR: هناك 3 حروف ساكنة و 3 حروف متحركة في كلمة Radius. R هو الحرف الثامن عشر، وA هو الحرف الأول، وD هو الحرف الرابع، وI هو الحرف التاسع، وU هو الحرف الحادي والعشرون، وS هو الحرف التاسع عشر في سلسلة الأبجدية.
+AFTER  FR: Fe 3 7orof sakena w 3 7orof mot7araka fe kelmet howa el 7arf el tamen 3ashr, w A howa el 7arf el awal, w D howa el 7arf el rabe3, w I howa el 7arf el tase3, w U howa el 7arf el wa7ed w 3ashr, w S howa el 7arf el tase3 3ashr fel selselat el abjadeya.
+AFTER  AR: هناك 3 حروف ساكنة و 3 حروف متحركة في كلمة هو الحرف الثامن عشر، وA هو الحرف الأول، وD هو الحرف الرابع، وI هو الحرف التاسع، وU هو الحرف الحادي والعشرون، وS هو الحرف التاسع عشر في سلسلة الأبجدية.
+NOTE: Latin left in Arabic: وA وD وI وU وS
+
+[train  doc 3669  line 7]
+BEFORE FR: - El-3arabeyat el-gdedda el-masna3'a ba3d 2010 motawaf2a ma3 el-benzeen B7 w-E10
+BEFORE AR: - العربيات الجديدة المصنعة بعد 2010 متوافقة مع البنزين B7 وE10
+AFTER  FR: - El-3arabeyat el-gdedda el-masna3'a ba3d 2010 motawaf2a ma3 el-benzeen w-E10
+AFTER  AR: - العربيات الجديدة المصنعة بعد 2010 متوافقة مع البنزين وE10
+NOTE: Latin left in Arabic: وE10
+
+[train  doc 3736  line 26]
+BEFORE FR: bd kda ws'l kabel el ethernet fe mad5l WAN aw el internet fe el router bta3'k (b3d el routers lyha mad5al WAN w LAN m5sasa; w el b3d el tany bykon feh mad5l tla2y el estsh3ar).
+BEFORE AR: بعد كده وصل كابل الإيثرنت في مدخل WAN أو الإنترنت في الراوتر بتاعك (بعض الراوترات ليها مداخل WAN وLAN مخصصة؛ والبعض التاني بيكون فيه مداخل تلقائية الاستشعار).
+AFTER  FR: bd kda ws'l kabel el ethernet fe mad5l aw el internet fe el router bta3'k (b3d el routers lyha mad5al w LAN m5sasa; w el b3d el tany bykon feh mad5l tla2y el estsh3ar).
+AFTER  AR: بعد كده وصل كابل الإيثرنت في مدخل أو الإنترنت في الراوتر بتاعك (بعض الراوترات ليها مداخل وLAN مخصصة؛ والبعض التاني بيكون فيه مداخل تلقائية الاستشعار).
+NOTE: Latin left in Arabic: وLAN
+
+[train  doc 3749  line 11]
+BEFORE FR: +44 (0)1895 268965 firstname.lastname@example.org
+BEFORE AR: +44 (0)1895 268965 email@example.com
+NOTE: Latin left in Arabic: email@example.com
+
+[train  doc 3792  line 0]
+BEFORE FR: El-pH law 2al 3an 7.35 yeb2a 2aleel.
+BEFORE AR: الـ pH لو قل عن 7.35 يبقى قليل.
+NOTE: Latin left in Arabic: pH
+
+[train  doc 3792  line 19]
+BEFORE FR: Khalaya beta betettadar bsebb el-fayro7at w el-bakterya. Lama el-pH yeb2a 2aleel, bey7sal na2s fi el-oxygen fi el-gesm (la2en el-gesm beyest5dem el-oxygen ka2awal 7'ataz 3ashan yekhalli el-pH motawazen), w dah bey5alli el-bab mftou7 3ala masra3eyeh lel fayro7at w el-bakterya enhom yehajem el-khalaya ...
+BEFORE AR: خلايا بيتا بتتضرر بسبب الفيروسات والبكتيريا. لما الـ pH يبقى قليل، بيحصل نقص في الأكسجين في الجسم (لأن الجسم بيستخدم الأكسجين كأول حاجز عشان يخلي الـ pH متوازن)، وده بيخلي الباب مفتوح على مصراعيه للفيروسات والبكتيريا إنها تهاجم الخلايا.
+NOTE: Latin left in Arabic: pH pH
+
+[train  doc 3792  line 21]
+BEFORE FR: El-emoonadio momken kaman ysa3ed 3ala el-7efz 3ala tawazon el-pH fi el-gesm, 3ashan el-dayra el-mafraga di matb2ash men el-asass.
+BEFORE AR: الإيميوناديو ممكن كمان يساعد على الحفاظ على توازن الـ pH في الجسم، عشان الدايرة المفرغة دي متبدأش من الأساس.
+NOTE: Latin left in Arabic: pH
+
+[train  doc 3792  line 24]
+BEFORE FR: El-nas elly 3andhom zeyada fi el-wazn bsebb tarakom el-7'amoud fi khalaya el-dohon, momken kaman yestafidou men el-emoonadio. Awel 7aga, el-emoonadio howa2zan el-pH beta3hom, f tarakom el-dohon 3ashan 7ameya el-a3da2 men enkhfad el-pH heb2a mesh daroury - w ba3dha entag el-ensoulin, w kaman mosta2ba ...
+BEFORE AR: الناس اللي عندهم زيادة في الوزن بسبب تراكم الأحماض في خلايا الدهون، ممكن كمان يستفيدوا من الإيميوناديو. أول حاجة، الإيميوناديو هيوازن الـ pH بتاعهم، فتراكم الدهون عشان حماية الأعضاء من انخفاض الـ pH هيبقى مش ضروري - وبعدها إنتاج الأنسولين، وكمان مستقبلات الأنسولين، هتستقر تاني.
+NOTE: Latin left in Arabic: pH pH
+
+[train  doc 3792  line 25]
+BEFORE FR: Lemzid men el-ma3lomat: 012 546 8937 aw www.facebook.com/nadue
+BEFORE AR: لمزيد من المعلومات: 012 546 8937 أو www.facebook.comnadue
+NOTE: Latin left in Arabic: www.facebook.comnadue
+
+[train  doc 3795  line 5]
+BEFORE FR: elswra mn gam3a San Diego State/IEEE
+BEFORE AR: الصورة من جامعة سان دييجو ستيت/IEEE
+NOTE: Latin left in Arabic: ستيت/IEEE
+
+[train  doc 3850  line 11]
+BEFORE FR: kol mofat7at programat maple w mathematica (example.ms, example.ma) metd'a2'a fe 7azmat feek el-d'a3'at 3ashan te2der tenzel kol el-mofat7at be-d'a3'ta zr.
+BEFORE AR: جميع ملفات برنامجي مابل وماثيماتيكا (مثال.ms، مثال.ma) مضغوطة في حزم فك الضغط التلقائي بحيث يمكنك تنزيل مجموعة الملفات بأكملها بنقرة زر واحدة.
+NOTE: Latin left in Arabic: (مثال.ms، مثال.ma)
+
+[train  doc 3873  line 1]
+BEFORE FR: di da2era sha7'an battariya rassas 7amasya b2est5dam IC LM317. el-IC di bt2adem voltia elsha7'n elsa7'7a llbattariya. elbattariya lazma titcha7'an bvoltia tasa7'i 1/10 mn 9eymtha Ah. da2'rat elsha7'n di msemma bna2'an 3al 7a2i2a di. tayaar elsha7'n llbattariya beyet7'am feeh Q1, R1, R4 w R5. elmoqaa ...
+BEFORE AR: دي دائرة شاحن بطارية رصاص حمضية باستخدام IC LM317. الـ IC دي بتقدم فولتية الشحن الصحيحة للبطارية. البطارية لازم تتشحن بفولتية تساوي 1/10 من قيمتها Ah. دائرة الشحن دي مصممة بناءًا على الحقيقة دي. تيار الشحن للبطارية بيتحكم فيه Q1,R1,R4 و R5. المقاومة المتغيرة R5 ممكن تستخدم عشان تضبط تيار الشحن. لما  ...
+AFTER  FR: di da2era sha7'an battariya rassas 7amasya b2est5dam el-IC di bt2adem voltia elsha7'n elsa7'7a llbattariya. elbattariya lazma titcha7'an bvoltia tasa7'i 1/10 mn 9eymtha da2'rat elsha7'n di msemma bna2'an 3al 7a2i2a di. tayaar elsha7'n llbattariya beyet7'am feeh Q1, R4 w elmoqaawma elmutaghyra momken ...
+AFTER  AR: دي دائرة شاحن بطارية رصاص حمضية باستخدام الـ IC دي بتقدم فولتية الشحن الصحيحة للبطارية. البطارية لازم تتشحن بفولتية تساوي 1/10 من قيمتها دائرة الشحن دي مصممة بناءًا على الحقيقة دي. تيار الشحن للبطارية بيتحكم فيه Q1,R1,R4 و المقاومة المتغيرة ممكن تستخدم عشان تضبط تيار الشحن. لما البطارية تتشحن، التيا ...
+NOTE: Latin left in Arabic: IC Q1,R1,R4
+
+[train  doc 3894  line 14]
+BEFORE FR: Bronwen Evans men New Zealand bet7eb el7aky - bet2'ol aflam, ketab w masra7yat. Demagh'ha dayman melyana
+BEFORE AR: برونوين إيفانز من نيوزيلندا بتحب الحكي - بتاكل أفلام، كتب ومسرحيات. دماغها دايماً مليانة شخصيات وحكايات، خصوصًا العشاق اللي في ضيق. في 2007، بتشجيع من صاحبة مقربة بتعاني من مرض معيق، برونوين بدأت طريق النشر بانضمامها لـ RWA، The Beau Monde، RWAustralia وRWNZ. أول رواية ليها، "دعوة للخراب"، أخدت تقيي ...
+NOTE: Latin left in Arabic: RWA، The Beau Monde، RWAustralia
+
+[train  doc 3899  line 1]
+BEFORE FR: Noshret derasa gded 2awret ezay 2a3dyl fe 3mleya tb3'a 3'er t2ady 3shan t2odam no2ta 3'er 2a3'tebarya le 2ntaj alwan mot3'dda mn 7abr wa7ed.
+BEFORE AR: نُشرت دراسة جديدة تُظهر كيفية توفير عملية طباعة ثلاثية الأبعاد معدلة لنهج متعدد الاستخدامات لإنتاج ألوان متعددة من حبر واحد في مجلة Science Advances.
+NOTE: Latin left in Arabic: Science Advances.
+
+[train  doc 3954  line 11]
+BEFORE FR: el classes elly 3andha tanfeez le tare2a "quack" hat2dar tenady (kayanat Duck w Goose) laken lel taba2a "Dog" elly mesh bet2adem tanfeez le tare2a "quack", hat5od 5ata "AttributeError" law 7awelna nemarr kayan.
+BEFORE AR: الكلاسات اللي عندها تنفيذ لطريقة "quack" هتقدر تنادي (كائنات Duck وGoose) لكن بالنسبة لطبقة "Dog" اللي مش بتقدم تنفيذ لطريقة "quack"، هتاخد خطأ "AttributeError" لو حاولنا نمرر كائن.
+AFTER  FR: el classes elly 3andha tanfeez le tare2a hat2dar tenady (kayanat w Goose) laken lel taba2a elly mesh bet2adem tanfeez le tare2a hat5od 5ata law 7awelna nemarr kayan.
+AFTER  AR: الكلاسات اللي عندها تنفيذ لطريقة هتقدر تنادي (كائنات وGoose) لكن بالنسبة لطبقة اللي مش بتقدم تنفيذ لطريقة هتاخد خطأ لو حاولنا نمرر كائن.
+NOTE: Latin left in Arabic: وGoose)
+
+[train  doc 3954  line 18]
+BEFORE FR: - el no3 w isinstance fe python
+BEFORE AR: - النوع وisinstance في بايثون
+NOTE: Latin left in Arabic: وisinstance
+
+[train  doc 4007  line 0]
+BEFORE FR: © 2016 B. L. Freebourn
+BEFORE AR: © 2016 B. L. Freebورن
+AFTER  FR: © 2016 Freebourn
+AFTER  AR: © 2016 Freebورن
+NOTE: Latin left in Arabic: Freebورن
+
+[train  doc 4017  line 13]
+BEFORE FR: el-bareed el-2lktroony: email@example.com
+BEFORE AR: البريد الإلكتروني: firstname.lastname@example.org
+NOTE: Latin left in Arabic: firstname.lastname@example.org
+
+[train  doc 4024  line 5]
+BEFORE FR: 3shan eltawasol elf3al, lazml elmtklm y5ly nyetoh wadha 2d el emkan llmst3m, welmst3m yl2eha sahela enoh yfhm el ma3na el maqsood mn elmtklm. bs lghtna gzan by7tawy 3la 3anasr ketir ma3anyha ghyr m7adad bte3'et eltwasel elloghwy fe mr7la el ma3alja. el ghmood el mta5al dah byshml: 1) mn elklam nafso ...
+BEFORE AR: عشان التواصل الفعال، لازم المتكلم يخلي نيته واضحة قد الإمكان للمستمع، والمستمع يلاقيها سهلة إنه يفهم المعنى المقصود من المتكلم. بس لغتنا غالباً بتحتوي على عناصر كتير معانيها غير محددة بطبيعتها لأن التواصل اللغوي في مرحلة المعالجة. الغموض المتأصل ده بيشمل: 1) من الكلام نفسه: في الجمل 1a و2a، واضح جدا ...
+AFTER  FR: 3shan eltawasol elf3al, lazml elmtklm y5ly nyetoh wadha 2d el emkan llmst3m, welmst3m yl2eha sahela enoh yfhm el ma3na el maqsood mn elmtklm. bs lghtna gzan by7tawy 3la 3anasr ketir ma3anyha ghyr m7adad bte3'et eltwasel elloghwy fe mr7la el ma3alja. el ghmood el mta5al dah byshml: 1) mn elklam nafso ...
+AFTER  AR: عشان التواصل الفعال، لازم المتكلم يخلي نيته واضحة قد الإمكان للمستمع، والمستمع يلاقيها سهلة إنه يفهم المعنى المقصود من المتكلم. بس لغتنا غالباً بتحتوي على عناصر كتير معانيها غير محددة بطبيعتها لأن التواصل اللغوي في مرحلة المعالجة. الغموض المتأصل ده بيشمل: 1) من الكلام نفسه: في الجمل و2a، واضح جداً إ ...
+NOTE: Latin left in Arabic: و2a، و2a و'this' و'for و'this

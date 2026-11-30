@@ -1,9 +1,1031 @@
-[val  doc 443  line 0]
-BEFORE FR: - 7awadeth fe 7ayat fatat 3abeda le Harriet Jacobs (1861)
-BEFORE AR: الاحتجاجات العالمية ضد وحشية الشرطة والعنصرية المؤسسية بعد مقتل جورج فلويد أثناء احتجازه من قبل الشرطة في 25 مايو ألهمت الكثير من الناس من جميع الخلفيات لمعرفة المزيد عن تاريخ وثقافة وأدب السود. كمعلم، أعتقد أن القراءة والمناقشة والتفكير الذاتي ضرورية لكل من التحول الفردي والثورة الجماعية. ومن هذا ا ...
+[train  doc 220  line 12]
+BEFORE FR: Hatta el wa2t dah, barnamaj tabadel el 7akn fe Colorado mawgooda bshakl ra2eesi 3ala tol el gabha el amamia, ma3 wogood barnamaj tany fe Grand Junction 3ala el mon7'ad el ghar
+BEFORE AR: حتى الآن، برامج تبادل الحقن في كولورادو موجودة بشكل رئيسي على طول الجبهة الأمامية، مع وجود برنامج آخر في جراند جنكشن على المنحدر الغربي للولاية. ومع ذلك، ليس من غير المألوف أن تجذب هذه البرامج أشخاص من المناطق الريفية، والتي تفتقر إلى برامج تبادل الحقن الخاصة بها. مقاطعة بروورز، على السهول الشرقية ل ...
+NOTE: ratio = 0.31
+
+[train  doc 222  line 5]
+BEFORE FR: fee alsha'oon el5'arejiya, da3'at el7okoma elsofyat, elly tsb7' l'9'9a roosya mn al7'arb el3'almya el'9'9ly, al9'9wat elmot7'arba ela hdna w salaam doon '9'9m arady. r'9'9at al9'9wat elmot7'arba haza elneda2', lkn 'almanya w 7'al'f'ha waf'9'9o 3la w'9'9 elnaar. bdaat almfaw'9'9at fee desember 1917.  ...
+BEFORE AR: في الشؤون الخارجية، دعت الحكومة السوفيتية، التي تسعى إلى إبعاد روسيا عن الحرب العالمية الأولى، القوى المتحاربة إلى هدنة وسلام دون ضم أراضي. رفضت القوى المتحالفة هذا النداء، لكن ألمانيا وحلفاءها وافقوا على وقف إطلاق النار. بدأت المفاوضات في ديسمبر 1917. بعد إملاء شروط قاسية لم تقبلها الحكومة السوفيتي ...
+NOTE: ratio = 0.49
+
+[train  doc 351  line 1]
+BEFORE FR: El-mo2alefoon we tatawor el-ta3leem el-mostamir: Winifred Sholtz-Kron, PhD, OTR/L, OTD, FAOTA we Helen Polatajko, PhD, OT, FCAOT, FCAHS
+BEFORE AR: المؤلفون وتطوير التعليم المستمر: وينفريد شولتز-كرون، دكتوراه، أخصائية العلاج المهني المرخصة، بكالوريوس في العلاج المهني، زميلة الجمعية الأمريكية للعلاج المهني وهيلين بولاتاجكو، دكتوراه، أخصائية العلاج المهني، زميلة الجمعية الكندية للعلاج المهني، زميلة الجمعية الكندية للعلوم الصحية
+NOTE: ratio = 0.48
+
+[train  doc 351  line 10]
+BEFORE FR: Moharero el-ta3leem el-mostamir: Gloria Frolek Clark, PhD, OTR/L, OTD, FAOTA we Barbara E. Chandler, PhD, OTR/L, FAOTA
+BEFORE AR: محررو التعليم المستمر: جلوريا فروليك كلارك، دكتوراه، أخصائية العلاج المهني المرخصة، بكالوريوس في العلاج المهني، زميلة الجمعية الأمريكية للعلاج المهني وباربرا إي تشاندلر، دكتوراه، أخصائية العلاج المهني المرخصة، زميلة الجمعية الأمريكية للعلاج المهني
+NOTE: ratio = 0.48
+
+[train  doc 449  line 21]
+BEFORE FR: ydb 'an ytlb mn almzar3yn al7fAz 3la khtA mktoba lslAma al'25'Am, wyjb 'an tD
+BEFORE AR: يجب أن يُطلب من المزارعين الحفاظ على خطة مكتوبة لسلامة الأغذية، وينبغي لإدارة الغذاء والدواء وضع معايير موحدة لتلك الخطط وتفتيشها بشكل روتيني، وفقًا لما ذكرته مجموعة الدعوة غير الربحية في بيان لها.
+NOTE: ratio = 0.39
+
+[train  doc 544  line 0]
+BEFORE FR: - el ta7'yir el mn5'etef elly 7'aleeh el 3alam delwa2ty w elly by7sal fe asia w el m7eet el pacyfy, m3 zw'od 7adath el feyodanat w el 3asawef el shidida, by7'ty fel bal el 5atar elly momken yet3'ayar el 7ayah 3ala el kora el ardy. el 7agat de momken t7sal 3ashan 3'er el 7agat el tab3eya elly 7asalet ...
+BEFORE AR: |النوع:||أوراق ومذكرات|
+NOTE: ratio = 17.00
+
+[train  doc 544  line 1]
+BEFORE FR: - el mny7a w el 7arat el gaweya betzood el 5atar 3ala el 7agat elly 3ala el shate2, w da by7'ty fel bal el 7agat elly 3ala el shate2 fe el ganob w el shar2 el aswy w shar2 asia. el 7agat de momken t5aser 3ala el 7agat elly 3andaha 5asarat 5feefa w mota6awesta.
+BEFORE AR: عرض 4 علامات
+NOTE: ratio = 21.67
+
+[train  doc 544  line 2]
+BEFORE FR: - el 7agat de momken t5aser 3ala el taqadom elly 7asal fe el 30 sana elly fatet fe el 7agat elly 3ala el shate2 fe asia w el m7eet el pacyfy, w da by7'ty fel bal el 7agat elly 3ala el shate2 fel ganob w el shar2 el aswy w shar2 asia.
+BEFORE AR: تغير المناخ؛ التقييم؛ البيئة؛ المياه
+NOTE: ratio = 6.47
+
+[train  doc 544  line 3]
+BEFORE FR: - el mawdoo3 da by7'ty fel bal el 7agat elly 3ala el shate2 fel ganob w el shar2 el aswy w shar2 asia, w momken ykon 3'er el 7agat el tab3eya elly 7asalet, fe 3'er kaman fe el 7agat elly 3ala el shate2 fel m7eet el pacyfy.
+BEFORE AR: |السلسلة:||أوراق التقييم العرضية|
+NOTE: ratio = 6.73
+
+[train  doc 544  line 4]
+BEFORE FR: - el 7agat elly 3ala el shate2 fe el m7eet el pacyfy w asia w el 3alam kolloh, momken yet5aser 3aleehom el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh.
+BEFORE AR: تزايد وتيرة الفيضانات والعواصف الشديدة على مستوى العالم، خاصة في آسيا والمحيط الهادئ، وسط شبح تغير المناخ. يرتبط بهذه الكوارث الطبيعية هطول الأمطار ودرجات الحرارة المتغيرة والمتطرفة كما هو مسجل في قواعد البيانات المتاحة للجمهور للعالم وآسيا والمحيط الهادئ والفلبين، الحالة التي تم فحصها بالتفصيل. تنش ...
+NOTE: ratio = 0.36
+
+[train  doc 544  line 5]
+BEFORE FR: - el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh, momken yet5aser 3aleehom el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh.
+BEFORE AR: الاقتصادات على طول المناطق الساحلية في جنوب وجنوب شرق (على سبيل المثال الفلبين) وشرق آسيا معرضة لأكبر المخاطر، مع أكبر الخسائر على الاقتصادات المنخفضة والمتوسطة الدخل. تهدد هذه الكوارث التقدم الدراماتيكي على الحد من الفقر في العقود الثلاثة الماضية في آسيا والمحيط الهادئ. يشير هذا المنظور إلى الحاجة  ...
+NOTE: ratio = 0.38
+
+[train  doc 544  line 6]
+BEFORE FR: - el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh, momken yet5aser 3aleehom el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh.
+BEFORE AR: - القلق المتزايد بشأن الكوارث الطبيعية
+NOTE: ratio = 4.63
+
+[train  doc 544  line 7]
+BEFORE FR: - el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh, momken yet5aser 3aleehom el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh.
+BEFORE AR: - أنماط واتجاهات الكوارث
+NOTE: ratio = 7.33
+
+[train  doc 544  line 8]
+BEFORE FR: - el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh, momken yet5aser 3aleehom el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh.
+BEFORE AR: - المناخ المتغير والمخاطر المتغيرة
+NOTE: ratio = 5.18
+
+[train  doc 544  line 9]
+BEFORE FR: - el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh, momken yet5aser 3aleehom el 7agat elly 3ala el shate2 fel m7eet el pacyfy w asia w el 3alam kolloh.
+BEFORE AR: - الظروف المناخية في الفلبين
+NOTE: ratio = 6.29
+
+[train  doc 1246  line 5]
+BEFORE FR: ba3d el ma3lomat el asaseya 7awal el mazameer haytfa3el taleb el ketab el mokadas 3ando be7'et el 7a2ayeg el 3azema mafesh 7eta men el ketab el mokadas betet2ara2 keteer zay ketab el mazameer betet7'atel 7a2ayeg mokhtalefa 7awal el masi7 fe el mazameer hayko
+BEFORE AR: بعض المعلومات الأساسية حول المزامير ستساعد طالب الكتاب المقدس أثناء نظره إلى الحقائق العظيمة لا يوجد جزء من الكتاب المقدس يُقرأ في كثير من الأحيان مثل كتاب المزامير يتم طرح حقائق مختلفة حول المسيح في المزامير سيكون كل من الإلهي. كتاب الحياة في الوحي يحتوي على اسمك إذا كنت تؤمن بيسوع المسيح رباً ومخل ...
+NOTE: ratio = 0.22
+
+[train  doc 2020  line 19]
+BEFORE FR: el eether w XRP betetnafaso 3ala el markez el tany w m
+BEFORE AR: الإيثر و XRP بيتنافسوا على المركز التاني و محللين كتير بيتوقعوا إن ريبل هتتفوق على الإيثر قبل نهاية 2018.
+AFTER  FR: el eether w betetnafaso 3ala el markez el tany w m
+AFTER  AR: الإيثر و بيتنافسوا على المركز التاني و محللين كتير بيتوقعوا إن ريبل هتتفوق على الإيثر قبل نهاية 2018.
+NOTE: ratio = 0.50
+
+[train  doc 2228  line 31]
+BEFORE FR: w kaman bywade7 3elajat tanya mo7tamila momken el modaf3een 3an el mayya ye2tar7oha lel
+BEFORE AR: و كمان بيوضح علاجات تانية محتملة ممكن المدافعين عن المية يقترحوها للعملاء - خصوصاً، تقديم مطالبة تحت قانون الإسكان العادل الأمريكي.
+NOTE: ratio = 0.66
+
+[train  doc 2244  line 17]
+BEFORE FR: da.
+BEFORE AR: وبوضع اللمسات الأخيرة على أخبار عام 2009 المثيرة إلى حد ما، تقول جمعية طاقة الرياح الأمريكية أن القدرة الإضافية للرياح في الولايات المتحدة تتجنب أو توفر أكثر من 60 مليون طن متري من انبعاثات ثاني أكسيد الكربون السنوية، و200 ألف طن من ثاني أكسيد الكبريت، و80 ألف طن من أكسيد النيتروز، و20 مليار طن من ا ...
+NOTE: ratio = 0.01
+
+[train  doc 2244  line 18]
+BEFORE FR: wbewda3 el-lmsat el-a5yra 3la akhbar 3am 2009 el-mothra ela 7d ma, t2ol jm3yt taqa elry7 elamrekeya an elqdrt el-edafya lry7 fee elwlayat elmt7da ttjnb aw twfr akthr mn 60 mlywn ton mtry mn 2nb3at thany 2oksyd elkarbwn elsnwy, w200 alf ton mn thany 2oksyd elkbryt, w80 alf ton mn 2oksyd elnytrooz, w2 ...
+BEFORE AR: أن خبراء الأرقام لديهم توصلوا إلى هذه النتائج سواء تم اعتبار التوليد
+NOTE: ratio = 5.43
+
+[train  doc 2244  line 20]
+BEFORE FR: elly 7lha taqa elry7 howa m3dl el-mzeej elwatany aw el-mzeej el-m7adad elly
+BEFORE AR: يحل محله توربينات محددة. وتفخر الجمعية - وبحق! - بأن كمية طاقة الرياح التي تم تركيبها في العام الماضي في الولايات المتحدة كانت تعادل كمية القدرة الجديدة للغاز الطبيعي التي تم تركيبها. وبشكل مشترك، شكلت طاقة الرياح والغاز 80 في المائة من القدرة التوليدية الجديدة في الولايات المتحدة في عام 2009.
+NOTE: ratio = 0.26
+
+[train  doc 2244  line 21]
+BEFORE FR: 7lha twrbynaat m7adad. wtfdar eljm3ya - wb7q! - an kmya taqa elry7 ally tm trakybha fee el3am elmadhy fee elwlayat elmt7da kant ta3adl kmya elqdrt el-gdyda llgaz el-7yawy ally tm trakybha. wbshkl mshtrk, shklt taqa elry7 wlgaz 80 fee el-m2a mn elqdrt eltwlydya el-gdyda fee elwlayat elmt7da fee 3am 2 ...
+BEFORE AR: ولإبقاء الأمور في نصابها، تجدر الإشارة إلى أنه عندما يتم مقارنة قدرة طاقة الرياح (أو الطاقة الشمسية) بقدرة التوليد الأساسية من الوقود الأحفوري أو الطاقة النووية، يتم تقسيمها عادة بعامل ثلاثة أو أربعة أو حتى خمسة، لمراعاة التذبذب. (لا تهب الرياح دائما ولا تشرق الشمس دائما.) ووفقا لهذا المعيار، فإن ال ...
+NOTE: ratio = 0.59
+
+[train  doc 2244  line 23]
+BEFORE FR: wfee asttla3 wtwd7 etjahat takalyf taqa elry7, ylzm sawyer 3wamel 5ra kant t3ml. w5lal snwat elnmo el2k9a 3ndma kan eltalab el3alami yd3'6 3la elqdrt, sa7mt swa2 elb3'at fee t5alod eltakalyf. wka2na, fee b3d el7alat, kan a7sn mwa93 ltaqa elry7 btstnfd wkan yt3yn trakyb twrbynaat gdyda fee 7alat aktr ...
+BEFORE AR: ومع ذلك، أجرت جمعية طاقة الرياح الأوروبية دراسة في الربيع الماضي وجد فيها أن طاقة الرياح تنافسية من حيث التكلفة مع جميع مصادر الكهرباء الأخرى
+NOTE: ratio = 2.87
+
+[train  doc 2244  line 24]
+BEFORE FR: wma3 elzlk, 2a7t jm3yt taqa elry7 elawropeya drasa fee el-rby3 elmadhy wjd feeha an taqa elry7 tanafsyya mn 7yth eltklyf ma3a jmy3 mswr elkhrba2
+BEFORE AR: في النطاق الحالي لأسعار الكربون، بسرعات رياح تبلغ 7 أمتار في الثانية أو أكثر على اليابسة و8.25 مترا/ثانية في البحر. ويرى سوير أن طاقة الرياح البحرية في نفس مكان طاقة الرياح على اليابسة قبل عشر أو خمس عشرة سنة من حيث التكنولوجيا والاقتصاد؛ وقد حان الوقت الآن لطاقة الرياح البحرية "للحاق بالركب".
+NOTE: ratio = 0.49
+
+[train  doc 2244  line 26]
+BEFORE FR: wbnlzr ela elmost9bl, fa sawyer wathq mn an taqa elry7 ststmr fee elnmo bmdlat qwy. wy2ol en fee elanzmah ally btd5l nsbh kbyra mn taqa elry7, fa taqa elry7 bt25l eltalab 3la eltaqa elghalya fee awqat elzrw fa bkda by5fd eltakalyf el-e9meya ll-anzmah. wy3te9d an mnhjya ela9tyat elqeyasy 9lalt mn had ...
+BEFORE AR: مزيد من المعلومات حول التاكو
+NOTE: ratio = 13.39
+
+[train  doc 2252  line 12]
+BEFORE FR: |mn 2lbtk|
+BEFORE AR: |من خلال مكتبتك|
+NOTE: ratio = 0.62
+
+[train  doc 2706  line 7]
+BEFORE FR: 2abl ma tet3amel el2aleb, el2asnan kan lazema tetghasel. we dah et3amel belqoton welkohol. adwat tanzef tanya, zy farash el2asnan, kanet mamno3a tamaman, l2enaha momken te3mel 3alamat gededa 3ala el2asnan. lamma el2asnan nashfet, et7at 3ala kol sen gel 2asnan alginat, howa 3amel tashkeel, ma3roof ak ...
+BEFORE AR: قبل ما تتعمل القوالب، الأسنان كان لازم تتغسل. وده اتعمل بالقطن والكحول. أدوات تنضيف تانية، زي فرش الأسنان، كانت ممنوعة تمامًا، لأنها ممكن تعمل علامات جديدة على الأسنان. لما الأسنان نشفت، اتحط على كل سن جيل أسنان أَلْجِينَات، وهو عامل تشكيل، معروف أكتر وسط موظفين هيراكونپوليس على إنه "الجيل الأزرق" ب ...
+NOTE: ratio = 0.56
+
+[train  doc 2753  line 17]
+BEFORE FR: elnharda, esm flora cool dezny
+BEFORE AR: النهاردة، اسم فلورا كول ديزني ممكن ميكونش معروف على نطاق واسع زي اسم ابنها المشهور، بس روحها وحبها ممكن يحسوا بيهم في العالم اللي والت ديزني خلقه. في طرق كتير، سحر ديزني ممكن يترجع لأم وحبها وإيمانها بأحلام ابنها، وذكرى فلورا كول ديزني هتفضل دايماً جزء من العالم الساحر اللي ساعدت في إلهامه.
+NOTE: ratio = 0.10
+
+[train  doc 2815  line 30]
+BEFORE FR: - Ana shaay
+BEFORE AR: - أنا شايف إن الحكومة بتلعب دور كبير في دعم التكنولوجيا، وده بيخلي في تطور أكتر وبيحسن من جودة الخدمات. يعني مثلاً التقرير بيقول إن في اهتمام كبير بتطوير المراكز التكنولوجية، وده بيخلي في خدمات أفضل للمواطنين.
+NOTE: ratio = 0.05
+
+[train  doc 2862  line 14]
+BEFORE FR: nyw york: jones & bartley learning.
+BEFORE AR: منظورات حول أخلاقيات الكمبيوتر. نيويورك: جونز آند بارتليت ليرنينج.
+NOTE: ratio = 0.53
+
+[train  doc 2863  line 14]
+BEFORE FR: El-ta7feez el-thaky le-no2at el-wakhz bel-ebar 3ala tool el-meridians byesa3ed 3ala e
+BEFORE AR: التحفيز الذكي لنقاط الوخز بالإبر على طول المريديانز بيساعد على إذابة التراكمات وتحسين التدفق. في النهاية، الرفاهية بتتبع التدفق الحر لطاقة الچي.
+NOTE: ratio = 0.59
+
+[train  doc 3002  line 0]
+BEFORE FR: daaleel derasaat el a7'yaa
+BEFORE AR: دليل دراسة الأحياءموضوعات الدليل:الجهاز الهرموني | الجهاز اللمفاوي | الدم | الجهاز الدوري | عظام الجمجمة | الجمجمة والدماغ البشري | أنواع الأنسجة | الخلية | الحمض النووي | نماذج التشريح | سلسلة نقل الإلكترون | تاريخ علم الأحياء الدقيقة | تشريح جسم الإنسان | مربعات بانيت | ما هي الانقسام المتساوي | م ...
+NOTE: ratio = 0.04
+
+[train  doc 3002  line 1]
+BEFORE FR: mawdoo3at el daaleel:
+BEFORE AR: عروض تقديمية على الإنترنتعظام الجمجمة البشرية | أنواع الأنسجة | الأوساط الانتقائية والتفاضلية
+NOTE: ratio = 0.23
+
+[train  doc 3002  line 2]
+BEFORE FR: el gihaz el hormoni | el gihaz el lymfawy | el dam | el gihaz el dawry | 3'adam el gamagma | el gamagma w el demagh el bashary | anwa3 el ansjja | el khalya | el 7'amid el nwawy | namadej el tashree7 | selsele na2l el electron | tareekh 3elm el a7'yaa el mikrwyia | tashree7 gam el ensan | mrab3at ba ...
+BEFORE AR: أنشطة الفصلنشاط فصل الحمض النووي المُعاد تركيبه: قص ولصق
+NOTE: ratio = 12.82
+
+[train  doc 3002  line 3]
+BEFORE FR: 3ar'od taqdeemyia 3ala el enternet
+BEFORE AR: الفيروسات كائنات حية بسيطة نسبيًا (على الرغم من أنه يمكن الجدال فيما إذا كانت تعتبر كائنات حية أم لا). فهي لا تتكون من أكثر من غلاف بروتيني وحمض نووي (حمض نووي ريبوزي منقوص الأكسجين أو حمض نووي ريبوزي). والفيروسات أصغر بكثير من معظم الكائنات الحية، حتى البكتيريا التي يبلغ قطرها حوالي 20 نانومتر. ولا ...
+NOTE: ratio = 0.08
+
+[train  doc 3002  line 5]
+BEFORE FR: an'6'et el fasl
+BEFORE AR: يمكن أن تأتي قُفيصة الفيروس في أشكال مختلفة: عصا أو متعددة الوجوه أو معقدة.
+NOTE: ratio = 0.20
+
+[train  doc 3002  line 6]
+BEFORE FR: nsh'at fasl el 7'amid el nwawy el mo3ad tarkyboh: qas w las2
+BEFORE AR: لبعض الفيروسات غلاف إضافي يُسمى الغلاف الفيروسي الذي يساعدها على الالتصاق بغشاء الخلايا المضيفة التي تصيبها. والقُفيصة والغلاف الفيروسي هما أيضًا الجزء الأكثر عرضة للطفرة في الفيروس. وهذا مفيد للفيروس لأنه يساعده على البقاء دون اكتشاف لفترة أطول من قبل الاستجابة المناعية للمضيف.
+NOTE: ratio = 0.22
+
+[train  doc 3002  line 8]
+BEFORE FR: el 3'elaf el b'roteeny el kharegy lel fayroos byet2asam el qofeesa.
+BEFORE AR: هناك دورتان رئيسيتان للإصابة الفيروسية، وهما الدورة التحليلية للإصابة الفيروسية والدورة التكاثرية للإصابة الفيروسية.
+NOTE: ratio = 0.58
+
+[train  doc 3002  line 9]
+BEFORE FR: momken el qofeesa el fayroos tiji fe ashkal mokhtalafa: 3'sa aw mot3'addeda el wajooh aw m3'a2ada.
+BEFORE AR: في الدورة التحليلية للإصابة الفيروسية، يستخدم الفيروس الألياف الذيلية أو الغلاف الفيروسي للالتصاق بالسطح الخارجي للفيروس. ثم يقوم الفيروس بحقن حمضه النووي (حمض نووي ريبوزي منقوص الأكسجين أو حمض نووي ريبوزي) في المضيف. وستسقط القُفيصة الفارغة للفيروس من الخلية المضيفة. ثم يتم تحليل الحمض النووي الفير ...
 NOTE: ratio = 0.06
 
-[val  doc 443  line 5]
-BEFORE FR: El e7teja2at el 3alameya elli kanet ded w7shyt el shorta wel 3onsorya el mo2sessya ba3d ma George Floyd et2atel w howa fe 7'ed 7'ez el shorta fe 25 Mayo, 2albet 7amas kteer men el nas men kol el khalafeyat 3ashan yet3alemo aktar 3an tar5 el sood w 7'eltyhom w adabhom. Kmo3alem, ba2ol en el 2era2a, e ...
-BEFORE AR: - بين العالم وبيني لتا-نيهيسي كوتس (2015)
-NOTE: ratio = 27.63
+[train  doc 3002  line 10]
+BEFORE FR: leba3d el fayroosat 3'elaf ezayda byet2asam el 3'elaf el fayroosy elly byesa3'edoh 3ala el eltesa2 bel ghesam el khaleia el mody'a elly byesebohom. w el qofeesa w el 3'elaf el fayroosy homa kaman el 2agza el aktr 3'arada lel 6'afra fe el fayroos. w da mofeed lel fayroos 3ashan byesa3'doh 3ala el ba2 ...
+BEFORE AR: الفيروسات الحديثة اليوم أكثر تعقيدًا أيضًا من مجرد فيروسات تحليلية أو تكاثرية. فيروس نقص المناعة البشرية، أو فيروس نقص المناعة البشرية، هو مثال على الفيروسات القهقرية. والفيروسات القهقرية تستخدم الحمض النووي الريبوزي كموادها الوراثية وهي معقدة للغاية في طرقها التناسلية. وللفيروسات القهقرية إنزيم يسم ...
+NOTE: ratio = 0.58
+
+[train  doc 3002  line 13]
+BEFORE FR: fe el dawara el t7leelya lel esaba el fayroosya, byesta5dem el fayroos el al'af el d'ayla aw el 3'elaf el fayroosy lel eltesa2 bel se7'a el kharegy lel fayroos. b3d keda el fayroos by7'on 7'amidah el nwawy (7'amid nwawy r'ebowy mn2ox el 2'oks'j'een aw 7'amid r'ebowy) fe el mody'. w el qofeesa el far ...
+BEFORE AR: وبعض الفيروسات قادرة على إصابة البكتيريا وتُعرف باسم العاثيات.
+NOTE: ratio = 28.94
+
+[train  doc 3144  line 17]
+BEFORE FR: A3raf khayarat tawafor w estekhram nezam el-
+BEFORE AR: اعرف خيارات توافر و استخدام نظام المتحرشين جنسيا و بوابة تبادل المعلومات.
+NOTE: ratio = 0.60
+
+[train  doc 3357  line 7]
+BEFORE FR: 5ata tanfeeth el-etefaqeya el-nehaya lel-2omma el-2awla le-Selkirk jadwal el-mo7tawayat tahdeed 7odoood arady el-mostawta7a eyda3 5otat el-mes7 fe maktab tesjeel
+BEFORE AR: خطة تنفيذ الاتفاقية النهائية للأمة الأولى لسيلكيرك جدول المحتويات تحديد حدود أراضي المستوطنة إيداع خطط المسح في مكتب تسجيل الأراضي أو أي خليفة. كاثي - شكرًا لك على الرد لدي نسخة من عام 1997 من مستوطني سيلكيرك في النهر الأحمر وذريتهم أنا مدرج في الكتاب (روبرت جيمس بارك - #8040).
+NOTE: ratio = 0.58
+
+[train  doc 3440  line 18]
+BEFORE FR: Qesm el-ra2y betentej men el-qesm el-
+BEFORE AR: قسم الرأي بيتنتج بواسطة القسم التحريري لتشجيع النقاش عن القضايا الرئيسية. مجلس التحرير بيمثل الصوت المؤسسي لصحيفة ستار تريبيون وبيشتغل بشكل مستقل عن غرفة الأخبار.
+NOTE: ratio = 0.23
+
+[train  doc 3662  line 0]
+BEFORE FR: 3ala rghm mn 2hmeyet el2etman fe 7yatenna elyawmeyya, ella enno lesa loghz lel3'adyd men elamrekeen. lel2sf ma3ndhomsh fe3lan fekra 3an el2etman w 7asabeto. 3ashan keda 7abena n2om be2estb3ad 3'er t2eleedy 3an el2etman w nshof elnas 3arfa eh w mesh 3arfa eh.
+BEFORE AR: على الرغم من أهمية الائتمان في حياتنا اليومية، إلا أنه لا يزال لغزًا للعديد من الأمريكيين. لذلك قررنا اختبار معلوماتهم.
+NOTE: ratio = 2.17
+
+[train  doc 3746  line 5]
+BEFORE FR: email aw ICQ #8355705
+BEFORE AR: البريد الإلكتروني أو ICQ #8355705
+AFTER  FR: email aw #8355705
+AFTER  AR: البريد الإلكتروني أو #8355705
+NOTE: ratio = 0.59
+
+[train  doc 3969  line 9]
+BEFORE FR: Weinberger SE. Sarkwidoz. Goldman L, Ausiello D. Cecil Textbook of Medicine. El tab3a el talta we el eshrun. Feladelphia, PA: Saunders Elsevier; 2007:chap 95.
+BEFORE AR: وِينْبِيرْجِرْ سِي إِي. سَرْكُويْدُوزْ. جُولْدْمَانْ لِي، أُوسِيلُّو دِي. سِيسِلْ تِكْسْتْ بُوكْ أُوفْ مِيدِيسِينْ. الْطَّبْعَةْ الْتَالِتَةْ وَالْعِشْرُونْ. فِيلَادِيلْفِيَا، بِي إِي: سَاوُنْدِرْزْ إِلْسِيفِيرْ؛ 2007:شَابْ 95.
+NOTE: ratio = 0.70
+
+[train  doc 4133  line 0]
+BEFORE FR: 1 men 18
+BEFORE AR: صورة 1 من 18
+NOTE: ratio = 0.67
+
+[train  doc 4195  line 1]
+BEFORE FR: Katew be-el-bedaaya
+BEFORE AR: كاتو بيدر
+NOTE: ratio = 2.11
+
+[train  doc 4210  line 14]
+BEFORE FR: mmt3 w bsyt w mmt3. m7'yef law etba3t n7'b mla2 el faraghat 2.
+BEFORE AR: ممتع وبسيط وممتع. مشرق إذا اتبعت مسار ملء الفراغات، فلا يزال لديك خيارات لمشاركة أفضل ومشاركة أفضل.
+NOTE: ratio = 0.63
+
+[train  doc 4287  line 0]
+BEFORE FR: HTML w CSS Reference
+BEFORE AR: إتش تي إم إل وسي إس إس ريفيرنس
+NOTE: ratio = 0.67
+
+[train  doc 4415  line 13]
+BEFORE FR: "saykon el-t7dy el-mstmr lhm how ma3yra qyasathm w-tqlyl awjeh 3dm el-yqyn el-mnhgya", 2alat shirly how, 3alma elfezeaa el-fekya fe gam3et carnegie mellon, wllly msh tntemy ela el-ta3awn. btat3 ely nshar mjm3a byanat sana el-2ola el-kbyra ll-drasa w-kh
+BEFORE AR: "سيكون التحدي المستمر لهم هو معايرة قياساتهم وتقليل أوجه عدم اليقين المنهجية"، قالت شيرلي هو، عالمة الفيزياء الفلكية في جامعة كارنيجي ميلون، والتي لا تنتمي إلى التعاون. تتطلع إلى نشر مجموعة بيانات السنة الأولى الكبيرة للدراسة وخريطتها، "والتي ستكون مثيرة للعمل معها"، كما قالت. "علماء مسح الطاقة المظ ...
+NOTE: ratio = 0.60
+
+[train  doc 4497  line 22]
+BEFORE FR: Elfosol elly rabena bey7otna feha betko
+BEFORE AR: الفصول اللي ربنا بيحطنا فيها بتكون مؤلمة أحيانًا؛ لكن كل اللي حضروها عمرهم ما هيختاروا مدرسة تانية.
+NOTE: ratio = 0.39
+
+[train  doc 4608  line 1]
+BEFORE FR: Kan sakane gezyret el 3eish mon3azleen 3an el 3alam aktar men ay wa2t madey. Ay amal fel harob men el gezyra el medmera kan beytdamar besabab no2s el khashab. El marakeeb el wa7eda elly kanu ye2deru ye2ammo bema7'ar zawa2'e9 saghyra we 9awarib masno3a men nabat el torotoro. 7atta el sayed kan be2a s ...
+BEFORE AR: ٥. ظهور طائفة جديدة
+AFTER  FR: Kan sakane gezyret el 3eish mon3azleen 3an el 3alam aktar men ay wa2t madey. Ay amal fel harob men el gezyra el medmera kan beytdamar besabab no2s el khashab. El marakeeb el wa7eda elly kanu ye2deru ye2ammo bema7'ar zawa2'e9 saghyra we 9awarib masno3a men nabat el torotoro. 7atta el sayed kan be2a s ...
+AFTER  AR: 5. ظهور طائفة جديدة
+NOTE: ratio = 17.00
+
+[train  doc 4608  line 3]
+BEFORE FR: Fo2: 7afet rano kaw be2a markez ta2efa el ragel el 6ayer fel gezyra.
+BEFORE AR: الجزيرة كانت عبارة عن أرض قاحلة، والتربة المنهكة كانت بالكاد بتنتج كفاية من الغذاء عشان السكان القليلين يعيشوا. في ظل الظروف دي، ظهرت طائفة الرجل الطائر.
+NOTE: ratio = 0.44
+
+[train  doc 4608  line 4]
+BEFORE FR: Momken tekon mmarasat el ragel el 6ayer kant shaghala 2a2t 7okm ta2efa el tamathel; bas fel nehayat, se7'et el ta2efa de 3al deen el sa2ed fel gezyra, we kanet lessa mawgoda 7atta sana 1866-1867.
+BEFORE AR: فوق: حافة رانو كاو بقى مركز طائفة الرجل الطائر في جزيرة الفصح
+NOTE: ratio = 3.20
+
+[train  doc 4608  line 6]
+BEFORE FR: Kol sana, kant keyadet el gezyra betet7added bel fard elly ye2dar yenzel el man7'aref el 3amodya, we ye6la3 wa7ed men talat gezer saghyra fel mayet melya bel 9aresh, we yerge3 bel bayda el salema le6ayer el samna elly bey3eshsh feha. El fard elly bey3mel keda benaga7 kan beyte3'abar el ragel el 6aye ...
+BEFORE AR: على حافة الفوهة المعروفة باسم رانو كاو كانت قرية أورنغو الاحتفالية. اتبنت عشان عبادة إله الخصوبة ماكيماكي، وبقت موقع مسابقة شاقة.
+NOTE: ratio = 2.74
+
+[train  doc 4608  line 8]
+BEFORE FR: Sor el ragel el 6ayer 7awelt el soghor, we sakane el gezyra kaman et7'awelt. Kan wa7'ed en el thakafa bedet te3'eer nafsha. Omarna ma hen3raf law kan sakane raba noy kanu hayeb2o 2adreen 3al el bo2' we el ezdehar, le2anno fe sana 1862, mawga wara mawga men tegar el 3abeed nazlu 3al gezyra we khadu k ...
+BEFORE AR: واحد من أكتر المناظر المذهلة في أورنغو هي مئات النقوش الصخرية المنحوتة بصور الرجل الطائر وماكيماكي. منحوتة في صخور البازلت، وقاومت عصور من الطقس القاسي. اتقترح إن الصور دي بتمثل الفائزين في مسابقة الرجل الطائر. أكتر من ٤٨٠ نقش صخري للرجل الطائر اتوجدوا على الجزيرة، معظمهم حوالي أورنغو.
+AFTER  FR: Sor el ragel el 6ayer 7awelt el soghor, we sakane el gezyra kaman et7'awelt. Kan wa7'ed en el thakafa bedet te3'eer nafsha. Omarna ma hen3raf law kan sakane raba noy kanu hayeb2o 2adreen 3al el bo2' we el ezdehar, le2anno fe sana 1862, mawga wara mawga men tegar el 3abeed nazlu 3al gezyra we khadu k ...
+AFTER  AR: واحد من أكتر المناظر المذهلة في أورنغو هي مئات النقوش الصخرية المنحوتة بصور الرجل الطائر وماكيماكي. منحوتة في صخور البازلت، وقاومت عصور من الطقس القاسي. اتقترح إن الصور دي بتمثل الفائزين في مسابقة الرجل الطائر. أكتر من 480 نقش صخري للرجل الطائر اتوجدوا على الجزيرة، معظمهم حوالي أورنغو.
+NOTE: ratio = 2.14
+
+[train  doc 4608  line 9]
+BEFORE FR: 6. 5'osran men el madey
+BEFORE AR: صور الرجل الطائر حولت الصخور، وسكان الجزيرة كمان اتحولوا. كان واضح إن الثقافة بدأت تعيد بناء نفسها. عمرنا ما هنعرف إذا كان سكان رابا نوي كانوا هيبقوا قادرين على البقاء والازدهار، لأن في سنة ١٨٦٢، موجة ورا موجة من تجار العبيد نزلوا على جزيرة الفصح وخدوا كل الأفراد الأصحاء. في خلال سنة واحدة، مستوى من ...
+AFTER  FR: 6. 5'osran men el madey
+AFTER  AR: صور الرجل الطائر حولت الصخور، وسكان الجزيرة كمان اتحولوا. كان واضح إن الثقافة بدأت تعيد بناء نفسها. عمرنا ما هنعرف إذا كان سكان رابا نوي كانوا هيبقوا قادرين على البقاء والازدهار، لأن في سنة 1862، موجة ورا موجة من تجار العبيد نزلوا على جزيرة الفصح وخدوا كل الأفراد الأصحاء. في خلال سنة واحدة، مستوى من ...
+NOTE: ratio = 0.05
+
+[train  doc 4828  line 7]
+BEFORE FR: ketleen hayetkrem be jayza lel ebda3 men metacs, ely hyet2ademelha fe 7afla fe ottawa yom el talata.
+BEFORE AR: سيتم تكريم ميرون بجائزة للابتكار المتميز من ميتاكس، وهي منظمة وطنية غير ربحية لتعزيز الأبحاث الكندية، والتي سيتم تقديمها لها في حفل في أوتاوا يوم الثلاثاء.
+NOTE: ratio = 0.65
+
+[train  doc 4851  line 8]
+BEFORE FR: Qanat el-so3s el-gded de 7aga m
+BEFORE AR: قناة السويس الجديدة دي حاجة مفاجئة بجد، وبتثبت إن مصر ممكن تعمل حاجات عظيمة لما تاخد قرارات جريئة. أنا فخورة ببلدي وبقدر مجهودات القائمين على القناة، وبشوف إن ده هيجيب تقدير واحترام عالمي لمصر.
+NOTE: ratio = 0.16
+
+[train  doc 4946  line 14]
+BEFORE FR: · Mo3had el ekhtebar bey2ol fe ma9al "lisa fe amal lel kawkab" en el takseer el hdrolyky 2all
+BEFORE AR: · معهد الاختراق بيقول في مقال "لسه فيه أمل للكوكب" إن التكسير الهيدروليكي قلل انبعاثات أمريكا بنسبة 7% وإن نظام الكاب اند تريد الأوروبي "مفيش دليل" إنه قلل الانبعاثات في أوروبا. نقطتهم في رفض دعوات تسعير الكربون مقابل الحلول التكنولوجية هي إن الاستثمار طويل المدى في التكنولوجيا الجديدة هو دور أفضل ل ...
+NOTE: ratio = 0.30
+
+[train  doc 4954  line 42]
+BEFORE FR: Eh el 7eraf el yadeya el mafdal leek beta3et Youm
+BEFORE AR: إيه الحرف اليدوية المفضلة ليك بتاعة يوم الأرض أو الحرف اليدوية من مواد معاد تدويرها؟
+NOTE: ratio = 0.58
+
+[train  doc 4977  line 6]
+BEFORE FR: ejabat so2al el-emte7an el-tadreeebi l-DNAT w-Security+
+BEFORE AR: س: محتاج تتأكد إن كل ترافيك الإنترنت اللي داخل من خلال فايروول باستخدام المنفذ 8080 بيتوجه لسيرفر ويب داخلي. إيه اللي هتظبطه على الفايروول؟
+NOTE: ratio = 0.40
+
+[train  doc 4977  line 9]
+BEFORE FR: eftared le7'et en Joe 3ando shabaka da5'elya fe bayto. feha firewall bey3'amel targema 3'anwan el-shabaka el-taqleedyia (NAT) ben 3'anaween el-IP el-3amma 3ala el-internet, w-3'anaween el-IP el-5asa 3ala shabketo el-da5'elya. Joe 3'amel server web 3ala shabketo el-da5'elya w-3'anwan el-IP beta3o 192 ...
+BEFORE AR: الإنترنت -> الفايروول -> سيرفر الويب الداخلي
+NOTE: ratio = 8.43
+
+[train  doc 5061  line 11]
+BEFORE FR: 5alat nom el-atfal - momken kman tnt2l mn sh5s le tany fe el-amaken el-3amya, zay ghorof tghyr el-mla6s w el-dsh. lkl mn el-dw
+BEFORE AR: اضطرابات نوم الأطفال - يمكن أن تنتقل أيضًا من شخص لآخر في الأماكن العامة، مثل غرف تغيير الملابس والدش. لكل من هذين الدواءين بعض الآثار الضارة للغاية التي قد لا تكون مناسبة لبعض الأشخاص.
+NOTE: ratio = 0.68
+
+[train  doc 5066  line 20]
+BEFORE FR: Momkenesh n5ale 3adam el ra7a men tedakhol el dawla
+BEFORE AR: ممكنش نخلي عدم الراحة من تدخل الدولة في الحياة العائلية يوقفنا عن الطريقة الأكثر فاعلية اجتماعيًا واقتصاديًا في التعامل مع الحرمان. المشكلة السياسية الحقيقية مع التدخل المبكر هي إن الفوائد ممكن متظهرش في دورة انتخابية.
+NOTE: ratio = 0.23
+
+[train  doc 5080  line 1]
+BEFORE FR: Gay EF Nash, Dr1; Zahid Jaweed, PharmD2; Paul Tanner, BSc1; Daryl Rigel, MD3
+BEFORE AR: جاي إف ناش، دكتوراه1؛ زاهد جاويد، دكتور في الصيدلة2؛ بول تانر، بكالوريوس العلوم1؛ داريل ريجيل، دكتور في الطب3
+NOTE: ratio = 0.70
+
+[train  doc 5127  line 1]
+BEFORE FR: Copyright © 2012
+BEFORE AR: حقوق الطبع والنشر © 2012
+NOTE: ratio = 0.67
+
+[train  doc 5305  line 5]
+BEFORE FR: - Etkhallas men ay dabasees aw meshabeek aw plastik aw ma3aden fe el-mestkhadamat abl el-ferm.
+BEFORE AR: كيفية إعادة تدوير الورق المفروم
+NOTE: ratio = 3.03
+
+[train  doc 5305  line 7]
+BEFORE FR: - Emsek kel 2eshas el-warg el-mefroom fe akees plastik shafafa 3ashan tetgama3 men 3'eer marakez e3ada tadoer tegareyya.
+BEFORE AR: افصل الورق المفروم عن الكرتون وورق المكتب والجرايد.
+NOTE: ratio = 2.35
+
+[train  doc 5305  line 9]
+BEFORE FR: - El-makeynat betshagel 3ashan tefakkek el-warg lekhyoot—w betsheel el-7abr w el-rawabet fe nafs el-wa2t.
+BEFORE AR: الورق المفروم بيتكبس وبيتبعت لمصنع إعادة التدوير.
+NOTE: ratio = 2.14
+
+[train  doc 5305  line 11]
+BEFORE FR: Le2anno khyoot el-warg el-mefroom asghar men el-kartoon w montagat wargeya tanya, 3ada tanet betetdawar le montagat aqal gowda—laken benafs el-ehmeeya—zy flatir el-gahwa, w 3elabat el-bayd, w mnadil el-warg.
+BEFORE AR: الخيوط بتتلف وتتسيّح قبل ما تتبعت عشان تصنع منتجات جديدة.
+NOTE: ratio = 3.63
+
+[train  doc 5431  line 2]
+BEFORE FR: El-arba3a2, 12 November 1997, 22:58:03 EST
+BEFORE AR: الأربعاء، 12 نوفمبر 1997، 22:58:03 بتوقيت شرق الولايات المتحدة
+NOTE: ratio = 0.68
+
+[train  doc 5588  line 18]
+BEFORE FR: kma by2tr7 tlaab el gam3a, "mn el 7elo tkon mthly, tlaama en el 7aya hatkon 7tma2 as3ab lk ksh5s mthly. w
+BEFORE AR: كما يقترح طالب الجامعة، "من الجيد أن تكون مثليًا، طالما أنك تدرك أن الحياة ستكون حتمًا أصعب بالنسبة لك كشخص مثلي. وربما عليك أيضًا الاستثمار في سترة واقية من الرصاص".
+NOTE: ratio = 0.63
+
+[train  doc 5606  line 24]
+BEFORE FR: elma3lomat elly fe elmoghala dah etmarag3et we
+BEFORE AR: المعلومات الموجودة في المقال ده تم مراجعتها وتحديثها آخر مرة في فبراير 2009، بواسطة الأكاديمية الأمريكية لطب العيون.
+NOTE: ratio = 0.40
+
+[train  doc 5633  line 18]
+BEFORE FR: ehna ben3ady fe el 3alam zy ragol matared men shor6y w benshof lam7at basyta men gamalo
+BEFORE AR: احنا بنعدي في العالم زي راجل مطارد من شرطي و بنشوف لمحات بسيطة من جماله. كل الخوف ده اللي بيطاردنا جاي من الايمان بالمادة. المادة بتاخد وجودها كله من وجود العقل وراها. اللي بنشوفه هو ربنا اللي بيعبر من خلال الطبيعة. (هنا "الطبيعة" تعني المادة و العقل.)
+NOTE: ratio = 0.35
+
+[train  doc 5692  line 1]
+BEFORE FR: 3an 2'areeb qanaat erie, elnaher betet5'alel beba7'er erie, we 3an 2'areeb qanaat champlain betet5'alel beba7'er champlain, we 3an 2'areeb qanaat delaware betet5'alel benahr delaware; we 2'ahmeyetoh eltejar'eya kawaseela leltejar'a mesh momken tet3'alab 3'aleeh ay an7'ar tanya fi el3'alam. 3ala
+BEFORE AR: عن طريق قناة إيري، النهر بيتصل ببحيرة إيري، وعن طريق قناة شامبلين بيتصل ببحيرة شامبلين، وعن طريق قناة ديلاوير بيتصل بنهر ديلاوير؛ وأهميته التجارية كوسيلة للتجارة مش ممكن تتغلب عليها أي أنهار تانية في العالم. على نهر هدسون، فولتون، مخترع الملاحة البخارية، عمل أول تجربة ناجحة ليه. خط سكة حديد هدسون بي ...
+NOTE: ratio = 0.35
+
+[train  doc 5723  line 8]
+BEFORE FR: Wade7 en ana bakhed el ra2y el tany. W dah may3'nish taba3an enny bafdl "el 7'odam el deny" fe el gharb, wala enny "bed3'
+BEFORE AR: واضح إن أنا باخد الرأي التاني. وده ميعنيش طبعاً إني بفضل "الحكم الديني" في الغرب، ولا إني "بدعم" داعش (أيًا كان معنى الكلمة دي)، ولا إني عايز أروح أعيش في إيران، إلخ. زي ناس كتير، أنا مرتاح أكتر في الوسط الديني اللي أنا متعود عليه - يعني تحت كنيسة العلمانية. في السياق الأمريكي، أنا بشك إن حل أفضل أو ...
+NOTE: ratio = 0.15
+
+[train  doc 5772  line 5]
+BEFORE FR: t7deeth: masader aktar: mol5as sere3 mn vebool, tfenedy elmdamer lel2ed3a2 en roma sa2at bsabab elhegra elmafto7a (de testah elqera2a!), elpost dah, posty 3an el2ajaneb fe el
+BEFORE AR: تحديث: مصادر أكتر: ملخص سريع من فيبول، تفنيدي المدمر للإدعاء إن روما سقطت بسبب الهجرة المفتوحة (دي تستاهل القراءة!)، البوست ده، بوستي عن الأجانب في اليونان القديمة، وبوستي الطويل عن العهد القديم. شوف كمان صفحتنا عن استعارة "الغزو الأجنبي"؛ بوست فيبول عن ليه الهجرة كانت أكتر حرية في القرن التاسع عشر، ...
+NOTE: ratio = 0.51
+
+[train  doc 5845  line 20]
+BEFORE FR: moqtatafat men ketab "alaha armenia abl el mas7eya" beta3 hofik narsesyan (192
+BEFORE AR: مقتطفات من كتاب "آلهة أرمينيا قبل المسيحية" بتاع هوفيك نرسيسيان (1921-2009)، جلانديل، 2007. نرسيسيان ألف كتب ومقالات كتير. كان عالم معروف اتمنح عضوية أكاديمية العلوم في نيويورك سنة 1991 بسبب إنجازاته في الدراسات الإيرانية وبالأخص بسبب دراسته لأقدم نسخة موجودة من أفستا.
+NOTE: ratio = 0.29
+
+[train  doc 5858  line 22]
+BEFORE FR: tab3an, el derasa hena mesh ma3naha en el shabab lazem yderaso 3ashan yeb2o ra7ban. enak teb2a ra7ab mesh el 7adfa el asleya. el 7adfa el asleya howa enak tedeef 3a2lek, w tede
+BEFORE AR: بالطبع، الدراسة هنا لا تعني أنه يتعين على الشباب الدراسة ليصبحوا رهبانًا. أن تصبح راهبًا ليس الهدف الأساسي. الهدف الرئيسي هو ضبط عقليتك، والسماح لنفسك بالتعلم في التخلي عن الاندفاع والقلق، والسماح لنفسك بالهدوء والتعامل بشكل أفضل مع مختلف صعوبات الحياة من أجل الاستمتاع. بنفسك بحياة أفضل.
+NOTE: ratio = 0.61
+
+[train  doc 5966  line 0]
+BEFORE FR: ana 3ayez at2aked en el ketab da mawgood fel ketalogo beta3 Maktabat Game3et North Carolina fel Chapel Hill.
+BEFORE AR: الكتاب التالت في سلسلة "كارولينا كازينز"، "نِڤر تو ليت" بيحكي قصة جوزيفا (سيفي). كانت سيفي عبدة في طفولتها، وعدت صعوبات شخصية كبيرة، ابتدت لما اتباعت بعيد عن عيلتها كعقاب وهي عندها سبع سنين. خططت للهروب من العبودية لسنوات، وحاولت في الآخر - وفشلت - تروح للشمال عن طريق السكة الحديدية السرية. القصة بت ...
+NOTE: ratio = 0.19
+
+[train  doc 5966  line 1]
+BEFORE FR: el ketab el talet fel sereyet Carolina Cousins, "Never 2 Late" bey7eki 2oset Josepha (Ceevee). Kanet Ceevee 3abda fel tofolla w 3adet so3obat shakhsia kbeera, ebtadet lama etba3et ba3eed 3an 3ayletaha k3ekab wehy 3andha sab3 sneen. Khatettet lel horoub men el 3obodeya lesaneen, w 7awelt fel akher -  ...
+BEFORE AR: اتأكد من توافر العنوان ده في كتالوج مكتبة جامعة نورث كارولينا في تشابل هيل.
+NOTE: ratio = 9.59
+
+[train  doc 6101  line 6]
+BEFORE FR: law dah yban lak ghyr 3adel, htkoon sa7. fe mashaakel kteer fe estekhlaas nta2ej el-ekhtibarat el-maw7ada w el-ekhtibarat el-marj3ya l-lmo3ayyer 3ashan el-mas2ola
+BEFORE AR: لو ده يبان لك غير عادل، هتكون صح. في مشاكل كتير في استخدام نتائج الاختبارات الموحدة والاختبارات المرجعية للمعايير علشان المساءلة، ودي مشاكل اتكلمت عنها قبل كده هنا وهنا وهنا. لكن بالنسبة للمعلمين اللي بيبصوا على تقييمات "متوسطة"، المشكلة دي مهمة. فعالية المعلم مالهاش علاقة بحجم فصله.
+NOTE: ratio = 0.57
+
+[train  doc 6266  line 2]
+BEFORE FR: by: Southeastern Directions for Life
+BEFORE AR: بواسطة: Southeastern Directions for Life
+AFTER  FR: by:
+AFTER  AR: بواسطة:
+NOTE: ratio = 0.43
+
+[train  doc 6436  line 8]
+BEFORE FR: 7waly wagt 7adithat el marakeb, a3da2 el rg7a beda yeheso
+BEFORE AR: حوالي وقت حادثة المركب، أعضاء الرحلة بدأوا يحسوا إنهم قريبين من مجموعات من السكان الأصليين. ساكاجاويا أثبتت فايدتها تاني لما عرفت تحدد علامات وجودهم المخفية بعناية وتقرر إنهم مش من الشوشون.
+NOTE: ratio = 0.30
+
+[train  doc 6485  line 22]
+BEFORE FR: |MBO TRS 1300 B|
+BEFORE AR: |إم بي أو تي آر إس 1300 بي|
+NOTE: ratio = 0.59
+
+[train  doc 6485  line 23]
+BEFORE FR: |TIS R 56 w PC 100 A|
+BEFORE AR: |تي آي إس آر 56 وبي سي 100 إيه|
+NOTE: ratio = 0.68
+
+[train  doc 6611  line 10]
+BEFORE FR: - - El-ly lazem yet3'amel:
+BEFORE AR: ما يجب فعله
+NOTE: ratio = 2.36
+
+[train  doc 6713  line 7]
+BEFORE FR: Bwas6a: Peter Denoble, MD, PhD
+BEFORE AR: بواسطة: بيتر دينوبل، دكتوراه في الطب، دكتوراه في العلوم
+NOTE: ratio = 0.55
+
+[train  doc 6880  line 25]
+BEFORE FR: Magmo3a fair
+BEFORE AR: مجموعة فيرفاكس الإعلامية فخورة بدعمها لمشروع سرطان العيال، اللي بينظم شهر التوعية بسرطان الأطفال في سبتمبر ده.
+NOTE: ratio = 0.11
+
+[train  doc 6960  line 0]
+BEFORE FR: FDA
+BEFORE AR: إدارة الأغذية والعقاقير
+NOTE: ratio = 0.13
+
+[train  doc 6960  line 1]
+BEFORE FR: FDA
+BEFORE AR: إدارة الأغذية والعقاقير
+NOTE: ratio = 0.13
+
+[train  doc 6960  line 25]
+BEFORE FR: el sh3ar el rasmy le FDA.
+BEFORE AR: الشعار الرسمي لإدارة الأغذية والعقاقير.
+NOTE: ratio = 0.64
+
+[train  doc 7019  line 3]
+BEFORE FR: El mawade3 el kimayra shbha mawade3 frankshtein, laken el far2 en mawade3 frankshtein btkon 3n 5ata2, bs mawade3 el kimayra btkon 3n 2asd.
+BEFORE AR: مقالات الكيمايرا شبيهة بمقالات فرانكشتاين، لكن الفرق إن مقالات فرانكشتاين بتبقى بالصدفة (بسبب عدم الدقة في تجميع المواد من المصادر)، بينما مقالات الكيمايرا بتتعمل عن قصد (بسبب الانطباع إن المواضيع المتشابهة لكن المختلفة ممكن تتحط في نفس المقالة).
+NOTE: ratio = 0.56
+
+[train  doc 7283  line 7]
+BEFORE FR: 24.05.2018 | Columbia Engineering
+BEFORE AR: 24.05.2018 | كلية كولومبيا للهندسة والعلوم التطبيقية
+NOTE: ratio = 0.63
+
+[train  doc 7435  line 15]
+BEFORE FR: Eftakry, el beyanaat mesh 3
+BEFORE AR: افتكري، البيانات مش عدوك. البيانات الفارغة اللي ملهاش تحليل، واللي بتنتج من دموع الشباب اللي بيتم اختبارهم كتير، هي العدو. البيانات اللي بتساعد على بناء السلم للطلاب عشان يوصلوا لأهدافهم هي صديقتك المفضلة.
+NOTE: ratio = 0.13
+
+[train  doc 7739  line 8]
+BEFORE FR: El enteshar: el takasor el saree3 lel khalya
+BEFORE AR: الانتشار: التكاثر السريع للخلية الانتشار: التكاثر السريع للخلية
+NOTE: ratio = 0.70
+
+[train  doc 7901  line 0]
+BEFORE FR: ١٢٤٦ - ٧elmawdo3 da mn el-mawadee3 el-gamda gedan fel-tarikh. Ana 7a2olko 3an 7adess 3'areeb 7asal fel-3asr el-eslamy.
+BEFORE AR: مواضيع كلام في النص
+AFTER  FR: 1246 - 7elmawdo3 da mn el-mawadee3 el-gamda gedan fel-tarikh. Ana 7a2olko 3an 7adess 3'areeb 7asal fel-3asr el-eslamy.
+AFTER  AR: مواضيع كلام في النص
+NOTE: ratio = 6.21
+
+[train  doc 7901  line 1]
+BEFORE FR: El-7adess da kan 7assal sanna 702 Hegra, fel-3a2eda el-3arabeya el-famosa, el-3a2eda el-3arabeya el-islamya. El-7adess da kan 3an 7arbet "Dhat el-Sawary" elly 7asalet bein el-3askar el-3araby el-eslamy w el-3askar el-3araby el-mota7alef. El-7arb da kan men el-7arabat el-3arabeya el-masha7era, w kane ...
+BEFORE AR: ١٢٤٦ أوصف حدث تاريخي مثير للاهتمام تعرفه
+AFTER  FR: El-7adess da kan 7assal sanna 702 Hegra, fel-3a2eda el-3arabeya el-famosa, el-3a2eda el-3arabeya el-islamya. El-7adess da kan 3an 7arbet "Dhat el-Sawary" elly 7asalet bein el-3askar el-3araby el-eslamy w el-3askar el-3araby el-mota7alef. El-7arb da kan men el-7arabat el-3arabeya el-masha7era, w kane ...
+AFTER  AR: 1246 أوصف حدث تاريخي مثير للاهتمام تعرفه
+NOTE: ratio = 9.05
+
+[train  doc 7901  line 2]
+BEFORE FR: El-7adess da kan men 2ayamy el-7elwa fel-tarikh, w kanet 7arbet 3azyma w maw2ra. El-3askar el-eslamy kan men 2ayamy el-7elwa, w kan men 2ayamy el-3azyma, w kan men 2ayamy el-3azyma gedan. El-7adess da kan men el-7arabat el-3arabeya el-masha7era, w kanet 7arbet 3azymet el-3askar el-eslamy w el-3askar ...
+BEFORE AR: يجب أن تقول
+NOTE: ratio = 28.55
+
+[train  doc 7901  line 3]
+BEFORE FR: Ana 3aref el-7adess da men ketab kanet momtaza 3andy fel-tarikh, w kanet bet2ol el-7ekaya bel-tafseel. El-7adess da men el-7arabat el-3arabeya el-masha7era, w kanet 7arbet 3azyma w maw2ra.
+BEFORE AR: مين كان الحدث ده
+NOTE: ratio = 11.75
+
+[train  doc 7901  line 4]
+BEFORE FR: W men ra2y, el-7adess da kan mofeed gedan 3ashan nefham ezay kanet el-7ayat fel-3asr el-eslamy w ezay kanet el-7arabat w el-7oroub.
+BEFORE AR: امتى وفين حصل
+NOTE: ratio = 10.08
+
+[train  doc 7901  line 5]
+BEFORE FR: ---
+BEFORE AR: مين كان بيقود الحدث
+NOTE: ratio = 0.16
+
+[train  doc 7901  line 6]
+BEFORE FR: ٧٥٦ - Tanyan, ta3leem yeb2a mesh bas 3ashan y3alem el-talaba el-mawadee3, laken kaman yshaga3hom yfekro w yeb2a 3andohom afkarhom el-khassa. Da bysa3edhom yeb2o mowatenyyn a7san w yefhamo el-donia 7awalihom aktar.
+BEFORE AR: ازاي عرفته
+AFTER  FR: 756 - Tanyan, ta3leem yeb2a mesh bas 3ashan y3alem el-talaba el-mawadee3, laken kaman yshaga3hom yfekro w yeb2a 3andohom afkarhom el-khassa. Da bysa3edhom yeb2o mowatenyyn a7san w yefhamo el-donia 7awalihom aktar.
+AFTER  AR: ازاي عرفته
+NOTE: ratio = 21.30
+
+[train  doc 7901  line 7]
+BEFORE FR: ---
+BEFORE AR: واشرح ليه تعتقد انه كان مثير للاهتمام
+NOTE: ratio = 0.08
+
+[train  doc 7901  line 8]
+BEFORE FR: - Ana 3andy 7aga mohema gedan, w howa el-laptop beta3y. Ana sharetoh men 3'er mamty fel-3eed el-sana elly fatet. 3andy 3ahdoh 3am w byesta5demoh fel-gamez w el-b7oth el-3elmya. El-laptop da mesh bas mohem 3ashan el-gamez, laken kaman bysa3edny atwasel ma3 as7aby w 3aylty fel-khareg.
+BEFORE AR: موضوع الكلام ده من مستخدمين تانيين:
+NOTE: ratio = 8.09
+
+[train  doc 7901  line 9]
+BEFORE FR: ---
+BEFORE AR: كلام المستخدم
+NOTE: ratio = 0.23
+
+[train  doc 7901  line 11]
+BEFORE FR: ---
+BEFORE AR: - أوصف حاجة بتاعتك مهمة جدًا بالنسبالك. لازم تقول منين جبتها، بقالك قد ايه معاك، بتستخدمها في ايه، وليه هي مهمة جدًا
+NOTE: ratio = 0.03
+
+[train  doc 7901  line 12]
+BEFORE FR: ٦٦ - Sa7by da kan 3ando tahaddy kbeer lama ra7 el-game3a ba3d ma kan 3amalo fel-shoghl. El-tahaddy da kan enno yewafez 3ala el-moghamarat el-game3eya w el-dars w el-mogtama3 el-game3y. El-mogtama3 el-game3y byeb2a moghtalef gedan 3an mogtama3 el-shoghl, w da kan tahaddy kbeer laho.
+BEFORE AR: - لو تقدر تغير اسمك، هتعمل كده؟
+AFTER  FR: 66 - Sa7by da kan 3ando tahaddy kbeer lama ra7 el-game3a ba3d ma kan 3amalo fel-shoghl. El-tahaddy da kan enno yewafez 3ala el-moghamarat el-game3eya w el-dars w el-mogtama3 el-game3y. El-mogtama3 el-game3y byeb2a moghtalef gedan 3an mogtama3 el-shoghl, w da kan tahaddy kbeer laho.
+AFTER  AR: - لو تقدر تغير اسمك، هتعمل كده؟
+NOTE: ratio = 9.10
+
+[train  doc 7901  line 13]
+BEFORE FR: ---
+BEFORE AR: - صاحبك راح الشغل على طول بعد الثانوية وعدى الجامعة. لكن دلوقتي بعد عشر سنين، قرر انه يروح الجامعة. اتكلم عن على الأقل تحدي واحد هيقابله لما يروح الجامعة في سن كبير. ٦٦
+AFTER  FR: ---
+AFTER  AR: - صاحبك راح الشغل على طول بعد الثانوية وعدى الجامعة. لكن دلوقتي بعد عشر سنين، قرر انه يروح الجامعة. اتكلم عن على الأقل تحدي واحد هيقابله لما يروح الجامعة في سن كبير. 66
+NOTE: ratio = 0.02
+
+[train  doc 7901  line 14]
+BEFORE FR: ٢٠١٠ - Ana mesh 3andy awlad bas law 3andy, mesh hatmanna a3aqabhom. A3taqed en el-tashge3 w el-tashge3 el-ejaby byekon a7san w byesa3ed el-tifl yet3allam men 3'elto.
+BEFORE AR: - ٢٠١٠ ازاي بتعاقب طفلك؟
+AFTER  FR: 2010 - Ana mesh 3andy awlad bas law 3andy, mesh hatmanna a3aqabhom. A3taqed en el-tashge3 w el-tashge3 el-ejaby byekon a7san w byesa3ed el-tifl yet3allam men 3'elto.
+AFTER  AR: - 2010 ازاي بتعاقب طفلك؟
+NOTE: ratio = 6.88
+
+[train  doc 7949  line 1]
+BEFORE FR: *Distillation: Di el taree2a el asaseya le 3amal el 3atar. El nabatat, el bzoor, w el azhaar betet7'anen w el bokhar betetkasaf w yetgama3.
+BEFORE AR: دي شوية تعريفات سريعة:
+NOTE: ratio = 6.32
+
+[train  doc 7972  line 2]
+BEFORE FR: a2raf aktar:
+BEFORE AR: اضغط على أيقونة عشان تعرف أكتر:
+NOTE: ratio = 0.39
+
+[train  doc 8170  line 35]
+BEFORE FR: jm3'hm
+BEFORE AR: جمعهم ومراجعتهم هتفيدك في معرفة تفكيرهم وأنت بتختم درس النهاردة. ممكن تختار الإجابة على بعض أسئلتهم وأنت بتبدأ الوحدة الجاية.
+NOTE: ratio = 0.05
+
+[train  doc 8364  line 11]
+BEFORE FR: lmoda 44 sana, 2a2an ESA 5la mlak elarady a3da2 ll anwa3 elmehadda belanqrad. 3la el22l, lzm n5ly mlak el
+BEFORE AR: لمدة 44 سنة، قانون ESA خلى ملاك الأراضي أعداء للأنواع المهددة بالانقراض. على الأقل، لازم نخلي ملاك الأراضي حلفاء في الحفاظ على الأنواع عن طريق تعويضهم عن الخسائر اللي بيتحملوها لما بيحموا الحيوانات والنباتات المهددة بالانقراض.
+AFTER  FR: lmoda 44 sana, 2a2an 5la mlak elarady a3da2 ll anwa3 elmehadda belanqrad. 3la el22l, lzm n5ly mlak el
+AFTER  AR: لمدة 44 سنة، قانون خلى ملاك الأراضي أعداء للأنواع المهددة بالانقراض. على الأقل، لازم نخلي ملاك الأراضي حلفاء في الحفاظ على الأنواع عن طريق تعويضهم عن الخسائر اللي بيتحملوها لما بيحموا الحيوانات والنباتات المهددة بالانقراض.
+NOTE: ratio = 0.45
+
+[train  doc 8385  line 15]
+BEFORE FR: elglid elb7ry fe elsyr kman bywfr mwtan darory 3lshan y7afez 3la 23dad sa7ya mn eldbba elqotbya w elfz w 2sod elb7r. ma3 25
+BEFORE AR: الجليد البحري في الصيف كمان بيوفر موطن ضروري علشان يحافظ على أعداد صحية من الدببة القطبية والفظ وأسود البحر. مع اختفاء المنصة دي للصيد والتعشيش، الحيوانات البحرية لازم تسبح مسافات أطول أو تقضي وقت أكتر على الشاطئ، وده بيخليهم يلاقوا أكل أقل أو يتجنبوا المفترسات. الولايات المتحدة صنفت الدب القطبي كنو ...
+NOTE: ratio = 0.30
+
+[train  doc 8848  line 26]
+BEFORE FR: Da el
+BEFORE AR: ده الجزء التاني من سلسلة من تلات أجزاء عن حدائق البيت الأبيض. الجزء التالت هيقولك حاجات مفاجئة يمكن متعرفهاش عن الحدائق دي. الجزء الأول كان عن حديقة مطبخ البيت الأبيض بتاعة ميشيل أوباما.
+NOTE: ratio = 0.03
+
+[train  doc 9026  line 0]
+BEFORE FR: - m5zy; m3yb.
+BEFORE AR: - صفة. مُخزي؛ مُعيب.
+NOTE: ratio = 0.65
+
+[train  doc 9026  line 3]
+BEFORE FR: - m5zy; m3yb.
+BEFORE AR: - صفة. مُخزي؛ مُعيب.
+NOTE: ratio = 0.65
+
+[train  doc 9026  line 4]
+BEFORE FR: - msy2.
+BEFORE AR: - صفة. مُسيء.
+NOTE: ratio = 0.54
+
+[train  doc 9026  line 6]
+BEFORE FR: - m7rg; m5jl.
+BEFORE AR: - صفة. مُحرج؛ مُخجل.
+NOTE: ratio = 0.65
+
+[train  doc 9043  line 13]
+BEFORE FR: Elheroin: Dah mad5'er 2'wawy beyseb el-sh3'or bel-nshwa aw el-esterkha'. Jehaz el-
+BEFORE AR: الهيروين: ده مخدر أفيوني بيسبب الشعور بالنشوة أو الاسترخاء. جهاز التنفس بيتباطئ بسبب استخدام الهيروين وبيزود خطر الأمراض المعدية الخطيرة خصوصاً عند استنشاقه عن طريق الوريد. أدوية أفيونية تانية مرتبطة بيه زي الفيكودين والأوكسي كونتين والبيركودان والمورفين ليها استخدامات طبية شرعية، لكن تعاطي المادة د ...
+NOTE: ratio = 0.23
+
+[train  doc 9237  line 17]
+BEFORE FR: 3shan t3'rf 'aktr 3n kod elslamah mn el7ray2, w ezay tl'tzm bmt'6lab'h, ets'l bel5bra2' fe shrka APFE
+BEFORE AR: عشان تعرف أكتر عن كود السلامة من الحرائق، وإزاي تلتزم بمتطلباته، اتصل بالخبراء في شركة APFE على الرقم 1-866-353-2790. محترفينا المرخصين هيكونوا سعداء بالإجابة على أي أسئلة عندك.
+AFTER  FR: 3shan t3'rf 'aktr 3n kod elslamah mn el7ray2, w ezay tl'tzm bmt'6lab'h, ets'l bel5bra2' fe shrka
+AFTER  AR: عشان تعرف أكتر عن كود السلامة من الحرائق، وإزاي تلتزم بمتطلباته، اتصل بالخبراء في شركة على الرقم 1-866-353-2790. محترفينا المرخصين هيكونوا سعداء بالإجابة على أي أسئلة عندك.
+NOTE: ratio = 0.56
+
+[train  doc 9430  line 0]
+BEFORE FR: tab3an mawdoo2 el-taween dah mohem gedan, w 7elw enak betetkalem 3an el-7alool el-shamsiya.
+BEFORE AR: تموين مياه الشرب بالطاقة الشمسية
+NOTE: ratio = 2.84
+
+[train  doc 9474  line 28]
+BEFORE FR: Lama Mosa shaf el-rab, 7sb ketab el-2adad fe elketab el-m2das, weshoh kan mady2 le
+BEFORE AR: لما موسى شاف الرب، حسب كتاب الأعداد في الكتاب المقدس، وشه كان مضيء لأيام. علماء سيرن مستنين بفارغ الصبر إنهم يشوفوا الجزيء اللي بيتسمى "جزيء الرب".
+NOTE: ratio = 0.56
+
+[train  doc 9693  line 1]
+BEFORE FR: da 3esh ghrabyat ya baba?
+BEFORE AR: مسا في البيت
+NOTE: ratio = 2.08
+
+[train  doc 9693  line 2]
+BEFORE FR: S. aywa. betasma3 sawt el za3ee2 elly bey3mlouh el tayour de?
+BEFORE AR: ده عش غرابيات يا بابا؟
+NOTE: ratio = 2.77
+
+[train  doc 9693  line 5]
+BEFORE FR: S. homa no3 men el ghrabeen.
+BEFORE AR: بين الأغصان. هل الغرابيات دول مش نفسهم الغرابين؟
+NOTE: ratio = 0.58
+
+[train  doc 9693  line 6]
+BEFORE FR: lakenhom bey5talfo 3an el ghrabeen el zabaleen w el ghorban, fe enhom mesh beyaklou
+BEFORE AR: س. هما نوع من الغرابين.
+NOTE: ratio = 3.61
+
+[train  doc 9693  line 12]
+BEFORE FR: F. hel kol el ghrabyat bet3eesh fe
+BEFORE AR: اللي لو سابوها تكبر و تبقى حشرات مجنحة، هتضر الشجر و النباتات.
+NOTE: ratio = 0.55
+
+[train  doc 9693  line 13]
+BEFORE FR: S. de teby3et'hom
+BEFORE AR: ف. هل كل الغرابيات بتعيش في
+NOTE: ratio = 0.63
+
+[train  doc 9693  line 14]
+BEFORE FR: enohom ye3eesho ma3 ba3d, w beybno 3ashashom fe nafs el shagar, aw fe shagar ganb
+BEFORE AR: س. دي طبيعتهم
+NOTE: ratio = 6.23
+
+[train  doc 9693  line 18]
+BEFORE FR: F. ana fakr en 3esh el ghrabyat da
+BEFORE AR: عش غرابيات. و ممكن حتى يبنوا أعشاشهم على شجر في وسط البلد.
+NOTE: ratio = 0.59
+
+[train  doc 9693  line 19]
+BEFORE FR: no3 men
+BEFORE AR: ف. أنا فاكر إن عش الغرابيات ده
+NOTE: ratio = 0.23
+
+[train  doc 9693  line 20]
+BEFORE FR: S. aywa - 2arya fe el sama, melyana nas
+BEFORE AR: نوع من
+NOTE: ratio = 6.50
+
+[train  doc 9693  line 21]
+BEFORE FR: kteer; w mafeesh 7aga momken tekoun maslaya aktar men ennak tshofhom kolhom fe
+BEFORE AR: س. أيوة - قرية في السما، مليانة ناس
+NOTE: ratio = 2.23
+
+[train  doc 9693  line 24]
+BEFORE FR: F. hel kolhom beyishtaghlo ma3 ba3d, walla
+BEFORE AR: بيبقوا مشغولين فيه. في أول السنة بيبتدوا يصلحوا أعشاشهم، أو يبنوا
+NOTE: ratio = 0.65
+
+[train  doc 9693  line 25]
+BEFORE FR: kol wa7ed law7doh?
+BEFORE AR: ف. هل كلهم بيشتغلوا مع بعض، ولا
+NOTE: ratio = 0.58
+
+[train  doc 9693  line 26]
+BEFORE FR: S. kol zawj, ba3d ma beyetgawzo,
+BEFORE AR: كل واحد لوحده؟
+NOTE: ratio = 2.29
+
+[train  doc 9693  line 27]
+BEFORE FR: beyebny 3eshoh; w badal ma yes3ado ba3d, homa beyesar2o el mawad men ba3d. law
+BEFORE AR: س. كل زوج، بعد ما بيتجوزوا،
+NOTE: ratio = 2.89
+
+[train  doc 9693  line 35]
+BEFORE FR: wosthom.
+BEFORE AR: غضب، هجموا عليهم مرة واحدة، و هدوا عشهم، و ضربوهم جامد، و طردوهم من
+NOTE: ratio = 0.12
+
+[train  doc 9693  line 36]
+BEFORE FR: F. laken leeh bey3eesho ma3 ba3d, law mesh
+BEFORE AR: وسطهم.
+NOTE: ratio = 7.00
+
+[train  doc 9693  line 37]
+BEFORE FR: beysa3do ba3d?
+BEFORE AR: ف. لكن ليه بيعيشوا مع بعض، لو مش
+NOTE: ratio = 0.44
+
+[train  doc 9693  line 38]
+BEFORE FR: S. homa aked beyestamto3o be so7ba
+BEFORE AR: بيساعدوا بعض؟
+NOTE: ratio = 2.62
+
+[train  doc 9693  line 39]
+BEFORE FR: 2amthalhom, zy ma bey3mel el bashar w hayawanat tanya kteer. w ma3 enhom mesh
+BEFORE AR: س. هم أكيد بيستمتعوا بصحبة
+NOTE: ratio = 2.96
+
+[train  doc 9693  line 43]
+BEFORE FR: 7awalohm, 3ashan ye7athro law fe khatar.
+BEFORE AR: عشان يطردوه. و لما بياكلوا مع بعض، بيقفوا حراسة على الشجر اللي
+NOTE: ratio = 0.65
+
+[train  doc 9693  line 46]
+BEFORE FR: law et2ata3 el shagar, beyeb2o modtarbeen gedan, w beyefadalo yehawmo 7awaloha w heya
+BEFORE AR: س. أيوة؛ هما متعلقين بيها جداً، و
+NOTE: ratio = 2.58
+
+[train  doc 9693  line 51]
+BEFORE FR: betetshabah ma3 mojta3at el bashar; w mojta3 el ghrabyat zy mojta3at el bashar fe
+BEFORE AR: س. أكيد. مجتمعات الحيوانات
+NOTE: ratio = 3.12
+
+[train  doc 9693  line 54]
+BEFORE FR: 3'eer
+BEFORE AR: التحالف للعون و الدفاع، لكن كل واحد حر يعمل اللي هو عايزه، من غير
+NOTE: ratio = 0.08
+
+[train  doc 9731  line 5]
+BEFORE FR: W khasa2'es el fda el ghrwya el mdaadda lel mkrwbat etbnet fe t5'een es
+BEFORE AR: و خصائص الفضة الغروية المضاده للميكروبات اتبنت فى تصنيع الصابون و الصابون ده بقى مشهور. و الاستخدام المنتظم للصابون ده مش بس بيساعد على نظافه و صحه الجلد, لكن كمان بيقوى جهاز المناعه, و كده بيمنع عدوى الكانديدا. و حتى دكاتره الجلد بينصحوا باستخدام الصابون اللى فيه الفضة الغروية للمرضى اللى عندهم عدو ...
+NOTE: ratio = 0.14
+
+[train  doc 9779  line 19]
+BEFORE FR: El-sabbar byet3abar nabat me3geza
+BEFORE AR: الصبار يعتبر نبات معجزة. فيه فيتامينات ومعادن وأحماض أمينية ومضادات أكسدة بتساعد في استعادة المظهر الشبابي الطبيعي، وهو مضاد طبيعي للالتهابات. الصبار ممكن يحسن المرونة الطبيعية للبشرة، يحافظ على ترطيبها، ويقلل حب الشباب. النبات ده كمان بيزود إنتاج الكولاجين الطبيعي في الجسم ويوفر الأكسجين للبشرة الل ...
+NOTE: ratio = 0.10
+
+[train  doc 9797  line 17]
+BEFORE FR: No3 mose7'at el-7areeq di kan beyest5dem fe me3alaga el-athath el-mongad w-el-mokhadat w-el-marateb le7ad ma etmana3 fel-sok fe-sena 2005.
+BEFORE AR: نوع مثبطات الحريق دي كان بيستخدم في معالجة الأثاث المنجد والمخدات والمراتب لحد ما اتمنع في السوق بسبب مستويات السمية العالية. استثمر في أثاث جديد وفكر في التخلص من القطع القديمة اللي اتصنعت قبل 2005.
+NOTE: ratio = 0.69
+
+[train  doc 9886  line 21]
+BEFORE FR: Zay ma el 9asah de
+BEFORE AR: زي ما القصة دي بتوضح، لو بتطبق التفكير الخطي على أي جانب من إستراتيجية الصيانة بتاعتك، يبقى إنت غلط. تخفيض 80 في المية من تكاليف الصيانة بتاعتك هيكون غالباً من 20 في المية من مجهود الصيانة بتاعك. السر في تحديد الـ 20 في المية المهمة.
+NOTE: ratio = 0.08
+
+[train  doc 9986  line 10]
+BEFORE FR: zyada el moghadhyat momken kaman tekon moshkela lel nezam el by2eya de. Fe a3maq motawaset el daw2, fe anwa3 a2al betakl el nabatat (el 3ashabat) mqaranet bel a3maq el daysha. W bena2y, law 7asal ezdehar lel 7'alaab (zyada sere3a fe 3edad el 7'alaab) besabab zyada el moghadhyat, mesh haykon fe anwa3 ...
+BEFORE AR: زيادة المغذيات ممكن كمان تكون مشكلة للنظم البيئية دي. في أعماق متوسطة الضوء، فيه أنواع أقل بتاكل النباتات (العاشبات) مقارنةً بالأعماق الضحلة. وبالتالي، لو حصل ازدهار للطحالب (زيادة سريعة في عدد الطحالب) بسبب زيادة المغذيات، مش هيكون فيه أنواع كفاية موجودة عشان تقلل من تأثير ازدهار الطحالب. التأثيرات ...
+NOTE: ratio = 0.50
+
+[train  doc 10148  line 8]
+BEFORE FR: le 7'sn el 7'6, hena fel ganoob el gharby 7'na ma7'6een ded el naw3 dah men el 7adath el gaweya el sree3a w el wase3a
+BEFORE AR: لحسن الحظ، هنا في الجنوب الغربي إحنا محصنين ضد النوع ده من الأحداث الجوية السريعة والواسعة النطاق زي ساندي. لكن ده مش معناه إن إحنا مش حاسين بتأثيرات أحداث جوية أو مناخية تانية ممكن تستمر سنين (زي الجفاف الشديد)، أسابيع (زي الحرائق)، أو أيام (زي الفيضانات من أحداث إل نينيو أو العواصف الموسمية). لما  ...
+NOTE: ratio = 0.22
+
+[train  doc 10247  line 23]
+BEFORE FR: beena ma nwada3 3alm eltasmeem mota7adeed elkyas el5ayaaly, narge3lek m3 el7ekma el'a5eera de: e7'tan el'7'az, '2taqan el7'arfa, we da5' elteq
+BEFORE AR: بينما نودع عالم التصميم متساوي القياس الخيالي، نتركك مع هذه الحكمة الأخيرة: احتضن اللغز، أتقن الحرفة، ودع هذه التقنية السحرية تنفخ الحياة في رسوماتك ثنائية الأبعاد كما لم يحدث من قبل. حان الوقت للغوص في عالم التصميم متساوي القياس المذهل - وشاهد بإعجاب فنك وهو يرتفع إلى ارتفاعات جديدة مذهلة.
+NOTE: ratio = 0.49
+
+[train  doc 10417  line 12]
+BEFORE FR: be sha'6'a 3aam, el e'7ra2at el met5'a'za le mokaf7'at tafshe el marad betem'6'el 9'oyood jedeya 3ala 7'o2o2 kan'na benet'6'er'ha 'amran maf'roghan menoh 7't'l el 'an. mon'6'amat 3ala el qeyam zay el et7'ad el owroby w magles owropa momken ykoon leha dawr kamon'6'er syasy w 'a7'laqy le kel men sena' ...
+BEFORE AR: بشكل عام، الإجراءات المتخذة لمكافحة تفشي المرض بتمثل قيود جدية على حقوق كنا بنعتبرها أمراً مفروغاً منه حتى الآن. منظمات قائمة على القيم زي الاتحاد الأوروبي ومجلس أوروبا ممكن يكون ليها دور كمؤشر سياسي وأخلاقي لكل من صناع السياسات والمواطنين خلال الفترة دي. زي ما تم التأكيد عليه صراحة في خطة عمل الاتح ...
+NOTE: ratio = 0.62
+
+[train  doc 10506  line 5]
+BEFORE FR: El-wathieqa di momken teshteeriha mn hena: https://www.cambridge.org/core/books/handbook-of-partial-logic/5960C78702E44B29069567598299169D
+BEFORE AR: هذه الوثيقة لم تعد متاحة مجاناً.
+NOTE: ratio = 4.31
+
+[train  doc 10738  line 9]
+BEFORE FR: - 7aseb log_a(a^b).
+BEFORE AR: - احسب .
+NOTE: ratio = 2.38
+
+[train  doc 10738  line 10]
+BEFORE FR: - 7aseb log_a(a^b).
+BEFORE AR: - احسب .
+NOTE: ratio = 2.38
+
+[train  doc 10738  line 11]
+BEFORE FR: - baset log_a(x) 7ayth x > 0.
+BEFORE AR: - بسط حيث .
+NOTE: ratio = 2.64
+
+[train  doc 10796  line 0]
+BEFORE FR: ya3ny mslan:
+BEFORE AR: كود المنفذ التسلسلي الأساسي المعتمد على الأردوينو مش موجود في السكتش بتاعك غير لو إنت فعلاً بتستخدمه. يعني مثلاً:
+NOTE: ratio = 0.11
+
+[train  doc 10821  line 20]
+BEFORE FR: 2alt: "korona howa aktr thdyd bywageh elbasharya elnharda, bs mnnsash en tghyr elmanakh howa akbr thdyd bywageh elbasharya 3la elmdy eltwyl
+BEFORE AR: قالت: "كورونا هو أخطر تهديد بيواجه البشرية النهاردة، بس مننساش إن تغير المناخ هو أكبر تهديد بيواجه البشرية على المدى الطويل." "قريب، الاقتصاديات هتبدأ تاني. دي فرصة للدول عشان تتعافى بشكل أفضل، وتضم أكتر الناس ضعفًا في الخطط دي، وفرصة لتشكيل اقتصاد القرن الواحد وعشرين بطريقة نظيفة وخضراء وصحية وعادل ...
+NOTE: ratio = 0.43
+
+[train  doc 10886  line 10]
+BEFORE FR: # Mo9adema:
+BEFORE AR: **مقدمة** في عالم صناعة المعادن والتعدين والطاقة السريع، تعد السلامة والأمان من الأولويات القصوى عندما يتعلق الأمر بتخزين المواد القيمة مثل الصلب الغير قابل للصدأ. مع ظهور خزانات صوامع الصلب الغير قابل للصدأ الصينية، أصبح لدى الشركات الآن حل موثوق لتعزيز حماية مواد الصلب الغير قابل للصدأ الخاصة بها. ...
+NOTE: ratio = 0.03
+
+[train  doc 10886  line 12]
+BEFORE FR: # 5azanaat sawame3 el-selleb el-gheir 2a2el lilsada2:
+BEFORE AR: # مقدمة تلعب مواد الصلب الغير قابل للصدأ دورًا حيويًا في مختلف الصناعات، بما في ذلك صناعة المعادن والتعدين والطاقة. تعتبر إدارة هذه المواد بكفاءة أمرًا ضروريًا لضمان سير العمليات بسلاسة وتعظيم الإنتاجية. أحد الحلول المبتكرة التي اكتسبت شعبية في السنوات الأخيرة هو استخدام خزانات صوامع الصلب الغير قاب ...
+NOTE: ratio = 0.15
+
+[train  doc 10886  line 15]
+BEFORE FR: 3. El-5asoos el-se7'ya: betemtelak 5azanaat sawame3 el-selleb el-gheir 2a2el lilsada2 5asoos se7'ya momteaza, ba3'ed keda betsame7ha te7'azen el-mawad el-sena3eya el-tare2a wel-mawad el
+BEFORE AR: هل تبحث عن معدات تخمير البيرة المصنوعة من الصلب الغير قابل للصدأ عالية الجودة لتلبية احتياجات التغليف الخاصة بك؟ لا تبحث أكثر من ذلك! في عالم حاويات التغليف المعدنية السريع، من الضروري أن تظل متقدمًا في اللعبة بأحدث وأكثر الأدوات كفاءة. لهذا السبب نحن متحمسون لتقديم معدات تخمير البيرة المصنوعة من ال ...
+NOTE: ratio = 0.46
+
+[train  doc 11361  line 0]
+BEFORE FR: el 2ara el 3amma en 2ara2bet el 3agel 3endohom kol el 7o2o2 w el wagibat bta3t so2a2 el 3arabeyat, 7asab jam3eyet washington le 2ara2bet el 3agel (waba). el gomla de ma3nah 2en el rakab yefdal yestanna 3and el esharat el 7amra w yesma7 lel 3arabeyat bel moroor 3and 3alamat e3t2 el awlaweyya, zay el  ...
+BEFORE AR: قراية القوانين عمومًا مملة زي متابعة الطلاء وهو بيجف، بس في حاجات مهمة لازم كل راكبي العجل يعرفوها عشان يركبوا بأمان. أول حاجة، لازم أوضح إن القوانين المتعلقة براكبي العجل في الشوارع بتختلف من ولاية للتانية. زي قوانين المرور للسيارات، مفيش قانون اتحادي بخصوص قواعد مرور العجل، لكن على عكس قواعد المرو ...
+NOTE: ratio = 0.63
+
+[train  doc 11675  line 19]
+BEFORE FR: - Steyr AUG
+BEFORE AR: - ستاير إيه يو جي
+NOTE: ratio = 0.65
+
+[train  doc 11675  line 20]
+BEFORE FR: - FN F2000
+BEFORE AR: - إف إن إف 2000
+NOTE: ratio = 0.67
+
+[train  doc 11675  line 25]
+BEFORE FR: - LWR 5.56 - M6A4
+BEFORE AR: - إل دابليو آر سي بندقية المشاة الآلية - إم 6 إيه 4
+NOTE: ratio = 0.33
+
+[train  doc 11745  line 6]
+BEFORE FR: English, 157 KB
+BEFORE AR: الإنجليزية، 157 كيلوبايت
+NOTE: ratio = 0.62
+
+[train  doc 11745  line 8]
+BEFORE FR: English, 70 KB
+BEFORE AR: الإنجليزية، 70 كيلوبايت
+NOTE: ratio = 0.61
+
+[train  doc 11745  line 10]
+BEFORE FR: English, 427 KB
+BEFORE AR: الإنجليزية، 427 كيلوبايت
+NOTE: ratio = 0.62
+
+[train  doc 11745  line 12]
+BEFORE FR: English, 248 KB
+BEFORE AR: الإنجليزية، 248 كيلوبايت
+NOTE: ratio = 0.62
+
+[train  doc 11745  line 14]
+BEFORE FR: English, 108 KB
+BEFORE AR: الإنجليزية، 108 كيلوبايت
+NOTE: ratio = 0.62
+
+[train  doc 11745  line 16]
+BEFORE FR: English, 2338 KB
+BEFORE AR: الإنجليزية، 2338 كيلوبايت
+NOTE: ratio = 0.64
+
+[train  doc 11785  line 12]
+BEFORE FR: Felnehaaya, elta3'eedat
+BEFORE AR: في النهاية، التعقيدات والآثار الجانبية، وأحياناً حتى الفشل الكامل، كلها جزء من الحياة. محدش كامل، لكن عن طريق تعلم التركيز على الحاجات الصح، نقدر نطور القدرة على التحمل والاستعداد لمواجهة التحديات اللي ممكن تواجهنا. كمان، عن طريق القوة وتطوير موقف إيجابي، هيكون أسهل إننا نقلل من أي ضرر، نتعلم الدروس ...
+NOTE: ratio = 0.07
+
+[train  doc 11840  line 11]
+BEFORE FR: barkly lab how ma3ml watany lwezara elta
+BEFORE AR: بيركلي لاب هو معمل وطني لوزارة الطاقة موجود في بيركلي، كاليفورنيا. هو بيعمل أبحاث غير سرية وبيتم إدارته بواسطة جامعة كاليفورنيا.
+NOTE: ratio = 0.31
+
+[train  doc 12309  line 27]
+BEFORE FR: hel 3andak ramz mstany ennak test5'emoh
+BEFORE AR: هل عندك رمز مستني إنك تستخدمه ممكن يثري ويزيد خصوبة تربة مدرستك؟
+NOTE: ratio = 0.61
+
+[train  doc 12331  line 13]
+BEFORE FR: Nanditha taleba magester fe magal el'i3lam. Ba3d ma 5alast bakaloryoos tegara
+BEFORE AR: نانديثا طالبة ماجستير في مجال الإعلام. بعد ما خلصت بكالوريوس تجارة، اشتغلت مع جوجل لفترة قبل ما تدرس أطفال في مدرسة ابتدائية في تشيناي لفترة. أثناء دراستها للماجستير، اهتمت بالبحث وكمان التواصل التنموي. بتحب تنتقد الأفلام، وتناقش قطع الكتابة الصحفية الجيدة، وتشوف برامج الطهي غير قراءة الكتب لما تلاق ...
+NOTE: ratio = 0.25
+
+[train  doc 12428  line 44]
+BEFORE FR: le
+BEFORE AR: لمزيد من المعلومات حول ولاية المقررة الخاصة، انظر:
+NOTE: ratio = 0.04
+
+[train  doc 12513  line 15]
+BEFORE FR: Ta7deed qeyamak by
+BEFORE AR: تحديد قيمك بيديك القوة إنك تتغير من وعي الضحية لوعي الشخص اللي بيخلق حياة مليانة شغف. كتبت قايمتك لسه؟ اكتبها دلوقتي، عشان أحلامك تتحقق.
+NOTE: ratio = 0.13
+
+[train  doc 12634  line 26]
+BEFORE FR: zy ma shoft, ta3leemat elmasra7 msh
+BEFORE AR: زي ما شفت، تعليمات المسرح مش مجرد إنك تقول للممثل يقف فين ويمشي إمتى. ممكن تساعد في تشكيل المسرحية وتدي المخرج والمثل نقطة بداية عند تطوير الشخصيات والعوالم الخيالية. من المهم إنك تعترف بأهمية تعليمات المسرح عند قراءة مسرحية أو التمثيل فيها. المرة الجاية لما تشتغل على مسرحية، فكر في الأسباب اللي ورا ...
+NOTE: ratio = 0.09
+
+[train  doc 12658  line 7]
+BEFORE FR: Elizabet berry-krafis, MD, PhD,
+BEFORE AR: إليزابيث بيري-كرافيس، دكتوراه في الطب، دكتوراه في الفلسفة،
+NOTE: ratio = 0.53
+
+[train  doc 12720  line 26]
+BEFORE FR: El-3ol2a el-nahaya mn el-yashab hatkoon 2ekseswar momayez 3
+BEFORE AR: العُلّيقة النهائية من اليشب هتكون إكسسوار مميز على البلوزات أو البلوفرات الفاتحة. هتدي كمان تباين كويس على الهدوم الغامقة اللي مفهاش تصميم معقد.
+NOTE: ratio = 0.41
+
+[train  doc 12772  line 15]
+BEFORE FR: men el-mawared el-2'iira elly test7'a9 el-dhekr heya mol5as el-syasat: el-etjahat el-3alamyia fi tashree3at w-mqa9'at tghyr el-mna5': lam7'a 3an 2018, howa taqrir sharek fi e3'dado el-et7'ad el-
+BEFORE AR: من الموارد الأخرى اللي تستحق الذكر هي ملخص السياسات: الاتجاهات العالمية في تشريعات ومقاضاة تغير المناخ: لمحة عن 2018، وهو تقرير شارك في إعداده الإتحاد البرلماني الدولي وكلية لندن للاقتصاد وجامعة ليدز وكلية الحقوق بجامعة كولومبيا، بيحلل الاتجاهات العالمية، ومجموعة أدوات الدعوة للإتحاد البرلماني الدول ...
+NOTE: ratio = 0.37
+
+[train  doc 13009  line 10]
+BEFORE FR: lw 7aml aw 7ta btftkry fe al7ml w bt2mny tfl s7y, yb2a mhm jdn enk tb3dy 3n almkhdrat 2a2n al7ml. almkhdrat algyr qanwnya zy alkawkyn w al7shysh w almaythamfytamyn msh hy bs almkhdrat alkhtra 3la nmo aljnen; aladwya alsha23a ally bdwn wsfa tbya, m3 mwad zy alkafyn w alkhlwl, mmkn
+BEFORE AR: لو حامل أو حتى بتفكري في الحمل وبتتمني طفل صحي، يبقى مهم جداً إنك تبعدي عن المخدرات أثناء الحمل. المخدرات الغير قانونية زي الكوكايين والحشيش والميثامفيتامين مش هي بس المخدرات الخطيرة على نمو الجنين؛ الأدوية الشائعة اللي بدون وصفة طبية، مع مواد زي الكافيين والكحول، ممكن كمان يكون ليها تأثيرات طويلة ا ...
+NOTE: ratio = 0.60
+
+[train  doc 13288  line 20]
+BEFORE FR: T3awant hay2t el-mawared el-6ab3eya fe Wales ma3 el-shoraka2 fe kol 7eta fe Wales le tahdeed el-awlawyyet el-ra2eseya lel-edara el-mostadama lel-b7ar, ally et7'adet fe bayana el-mnte2a el-b7rya. Jaa da el-taqreer ne7yet lel-7araka el
+BEFORE AR: تعاونت هيئة الموارد الطبيعية في ويلز مع الشركاء في جميع أنحاء ويلز لتحديد الأولويات الرئيسية للإدارة المستدامة لبحارنا، والتي تم تحديدها في بيان المنطقة البحرية. جاء هذا التقرير نتيجة للإجراءات المتخذة تحت موضوعي "بناء مرونة النظم البيئية البحرية" و"الاستفادة القصوى من التخطيط البحري". تُعد استعادة  ...
+NOTE: ratio = 0.48
+
+[train  doc 13403  line 19]
+BEFORE FR: "el 5at el amamy fe bo2ret el terkiz" 7alyan betshte3'l men soorya w lebya
+BEFORE AR: "الخط الأمامي في بؤرة التركيز" حالياً بتشتغل من سوريا وليبيا واليمن. كمان أطلقنا منصة "اليد الصغيرة" من ثلاث سنين، واللي متخصصة في تغطية قصص الأطفال في مناطق الحرب، المناطق اللي فيها الأطفال أكثر عرضة للخطر.
+NOTE: ratio = 0.36
+
+[train  doc 13472  line 4]
+BEFORE FR: "Ro7 el ensan entafaslat 3an el nezam el 2adeem lel ashya2" heya el gomla el drama2eya w el monaseba elly beybda beha Hegel "Zaheriyat el ro7". Hena howa bey7addad agenda le falsafa menhaweya mawdo3ha mesh bas el 3a2l el wa3y w elly bedra2 el ashya2, zey ma kan 3and waretho el falsafeen el mabashree ...
+BEFORE AR: "روح الإنسان انفصلت عن النظام القديم للأشياء" هي الجملة الدرامية والمناسبة اللي بيبدأ بيها هيجل "ظاهريات الروح". هنا هو بيحدد أجندته لفلسفة منهجية موضوعها مش بس العقل الواعي واللي بيدرك الأشياء، زي ما كان عند ورثته الفلسفيين المباشرين زي كانط، لكن كائنات اجتماعية اللي بيوجهوا نفسهم للعالم بشكل جماعي ...
+NOTE: ratio = 0.69
+
+[train  doc 13582  line 7]
+BEFORE FR: Elmodarees lazem
+BEFORE AR: المدرسين لازم يقيمّوا الاختيارات دي عشان يتأكدوا إنهم بيبينوا فهم للمفردات. شغلك هو إنك تعمل اختبار التفضيل بأكثر طريقة علمية ممكنة باستخدام إجراء مزدوج التعمية. الطلبة لازم يعملوا رسم بياني بالأعمدة لنتائجهم، كل متغير مقابل النسبة الصحيحة. ممكن كمان يكون عندك متطوع مش مشارك يساعد في ده. عالم نفس مع ...
+NOTE: ratio = 0.02
+
+[train  doc 13605  line 9]
+BEFORE FR: "Ma7adatesh 3omry ma3 7ad, be7es belwa7da elshadeeda." Bet2ol mrato Curly le Len le2ono howa elsha5s elwa7eed fe elmazra3a elly beyshofha zay sa7eb, mesh zay mo3kada. Fel5etam, fe rowayet "Feran w Reghal", betban elwa7da zay el2asalob elra2eesi elly soroho John Steinbeck. Lelwa7da ta2theer kbeer 3al ...
+BEFORE AR: "لم أتحدث أبداً مع أحد، أشعر بالوحدة الشديدة. تخبر زوجة كيرلي لين بذلك لأنه الشخص الوحيد في المزرعة الذي يراها كصديق، وليس كمشكلة. في الختام، في رواية "فئران ورجال"، تبدو الوحدة كأنها الأسلوب الرئيسي الذي صوره جون شتاينبك. لها تأثير كبير على طريقة تفكير سويتي وكروكس وزوجة كيرلي وتصرفاتهم. هناك تغيير ...
+NOTE: ratio = 0.63
+
+[train  doc 13992  line 4]
+BEFORE FR: El email: [email protected]
+BEFORE AR: البريد الإلكتروني: [email protected]
+AFTER  FR: El [email
+AFTER  AR: البريد الإلكتروني:
+NOTE: ratio = 0.50
+
+[train  doc 14061  line 13]
+BEFORE FR: lma betdor 3ala m3adad gededa le nezam el sawt beta3tek, dol homa el talat mothanebeen le tajroba estema3 sa2ia. h
+BEFORE AR: لما بتدور على معدات جديدة لنظام الصوت بتاعك، دول هما التلات مذنبين لتجربة استماع سيئة. هنا شراء مكونات عالية الجودة بيعمل فرق كبير في صوت الموسيقى بتاعتك. هتصرف شوية فلوس زيادة عشان هندسة وتصميم مكونات عالية الجودة اللي مبتعملش كميات ملحوظة من التشويه، بس ودانك وجودة حياتك تستاهل.
+NOTE: ratio = 0.41
+
+[train  doc 14103  line 0]
+BEFORE FR: a^n + b^n = c^n
+BEFORE AR: حل a^n + b^n = c^n
+AFTER  FR: + =
+AFTER  AR: حل + =
+NOTE: ratio = 0.50
+
+[train  doc 14129  line 18]
+BEFORE FR: edward el talet 3amal el sabab el kamel 3shan yeroh el 7arb w yest3
+BEFORE AR: ادوارد التالت عمل السبب الكامل عشان يروح الحرب ويستعيد كل ثروة وقوة اجداده ويرجع مجد عيلته. بكسب حرب المية سنة ادوارد التالت كان عايز يحقق طموحه انه يبقى ملك القوة العليا في اوروبا الغربية. اكبر بكتير من اسبانيا او الامبراطورية الرومانية المقدسة المتباينة. قوة كانت هتغير طبيعة العالم زي ما احنا عارف ...
+NOTE: ratio = 0.21
+
+[train  doc 14158  line 20]
+BEFORE FR: *Shokr 5as le Dave Kastner 3ala 5ale
+BEFORE AR: *شكر خاص لديف كاستنر على خلق صورة "البطاقة الموحدة" اللي فوق.
+NOTE: ratio = 0.59
+
+[train  doc 14222  line 15]
+BEFORE FR: Naomi, Washington DC, USA
+BEFORE AR: نعومي، واشنطن دي سي، الولايات المتحدة الأمريكية
+NOTE: ratio = 0.53

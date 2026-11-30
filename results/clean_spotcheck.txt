@@ -1,83 +1,83 @@
 20 random KEPT pairs. Check by eye: is AR really the Arabic of FR?
 
-[train  doc 106  line 4]
-BEFORE FR: Fe 7ayatenna fe 2owa mo3areda kteer - ba3dha 6ab3'y, zy elry7 aw elamtar, welb3d el2ar nateget llesharr. Botros el2wla 5:8 btshbeh elshy6an b"2asd za3'2". Hykon fe awqat hy7'lom feha el3'dw 3la 7ayatenna, za3'2 bghadbo, m7awel y5ofna wyth'bot 3zemetna. Lama tygy awqat elmo3areda de - mhma kant 2wa z ...
-BEFORE AR: في حياتنا في قوى معارضة كتير - بعضها طبيعي، زي الرياح أو الأمطار، والبعض الآخر نتيجة للشر. بطرس الأولى 5:8 بتشبه الشيطان ب"أسد زاعق". هيكون في أوقات هيهجم فيها العدو على حياتنا، زاعق بغضبه، محاولاً يخوفنا ويثبط عزيمتنا. لما تيجي أوقات المعارضة دي - مهما كانت قوة الزئير - ممكن نلاقي راحة في رقة الخرو ...
+[train  doc 87357  line 12]
+BEFORE FR: "Ayam est5'dam mabyd el-glyphosate ba3d d'ohor el-7asha2esh khalaset", dah kalam Carol Mosley, m'deer 3alama mabydat el-a3shab fe Shareka Syngenta le-7'maya el-mahasol. "Ehna mesh benensa7 b-est5'dam el-glyphosate lw7'doh, khososan ma3 w'ood kbeer men 7asha2esh el-ma' aw 7asha2esh el-5anzeer."
+BEFORE AR: "أيام استخدام مبيد الجليفوسات بعد ظهور الحشائش خلصت"، ده كلام كارول موسلي، مدير علامة مبيدات الأعشاب في شركة سينجنتا لحماية المحاصيل. "إحنا مش بننصح باستخدام الجليفوسات لوحده، خصوصاً مع وجود ضغط كبير من حشائش الماء أو حشائش الخنزير."
 
-[train  doc 101  line 1]
-BEFORE FR: Ta5ayalo ba2a, elnas nazlet bel alfyat fel share3 dah 3ashan e7tfel belmsada2a 3ala eldostor elgedeed elly elra2ees Saeed kan 3amlo estefta2 3aleh. Wedah kollo ba3d ma est6la3at elray 2azhart en elaghlebya elsa7qa men elnakhebeen waf2o 3ala eldostor dah. Ya3ny nseba 92.3% men elnas sawtaw be na3am!  ...
-BEFORE AR: تخيلوا بقى، الناس نزلت بالآلاف في الشارع ده عشان تحتفل بالمصادقة على الدستور الجديد اللي الرئيس سعيد كان عامله استفتاء عليه. وده كله بعد ما استطلاعات الرأي أظهرت إن الأغلبية الساحقة من الناخبين وافقوا على الدستور ده. يعني نسبة 92.3% من الناس صوتوا بنعم! حاجة كده زي الفضيحة للمعارضين بتاع الرئيس، وبت ...
+[val  doc 43430  line 8]
+BEFORE FR: F law kont motada2 w 3ayez teakel, yefdal ennak teakel carbohydrates mo3'a2ada w sa7ya w moghzia.
+BEFORE AR: فلو كنت متضايق وعايز تأكل، يفضل إنك تأكل كربوهيدرات معقدة وصحية ومغذية.
 
-[val  doc 303  line 0]
-BEFORE FR: Ya nhar abyad! Elboorsa elmasreya kanat 3amla zy eltars elly baz fe makina kbeera, yom el-etneen elly fat, 14 yanayer 2019. Elmo2asharat kolha nazlet, wel sabab kan da3'6 bey3 men elmot3amelin el3'arab wel'agaaneb. Ras elmal elso2i khesar 8.4 melyar geneih, wab2a 761.5 melyar geneih bas.
-BEFORE AR: يا نهار أبيض! البورصة المصرية كانت عاملة زي الترس اللي باظ في ماكينة كبيرة، يوم الاتنين اللي فات، 14 يناير 2019. المؤشرات كلها نزلت، والسبب كان ضغط بيع من المتعاملين العرب والأجانب. رأس المال السوقي خسر 8.4 مليار جنيه، وبقى 761.5 مليار جنيه بس.
+[train  doc 429262  line 4]
+BEFORE FR: awl 7aga, 5alena nshof balzat 2nfloenza el2ott eh: hya 3dwa fe eljihaz eltanafosy el3olwy, 3ada btb2a bsbb fayroos. 7waly 80 l 90% mn el7alat btkoon bsbb wa7ed mn fayrooseen, fayroos elherpes el2otty (FHV) aw fayroos Kalicy el2otty (FCV).
+BEFORE AR: اول حاجة، خلينا نشوف بالظبط انفلونزا القطط ايه: هي عدوى في الجهاز التنفسي العلوي، عادة بتكون بسبب فيروس. حوالي 80 ل 90% من الحالات بتكون بسبب واحد من فيروسين، فيروس الهربس القططي (FHV) او فيروس كاليسي القططي (FCV).
+AFTER  FR: awl 7aga, 5alena nshof balzat 2nfloenza el2ott eh: hya 3dwa fe eljihaz eltanafosy el3olwy, 3ada btb2a bsbb fayroos. 7waly 80 l 90% mn el7alat btkoon bsbb wa7ed mn fayrooseen, fayroos elherpes el2otty aw fayroos Kalicy el2otty
+AFTER  AR: اول حاجة، خلينا نشوف بالظبط انفلونزا القطط ايه: هي عدوى في الجهاز التنفسي العلوي، عادة بتكون بسبب فيروس. حوالي 80 ل 90% من الحالات بتكون بسبب واحد من فيروسين، فيروس الهربس القططي او فيروس كاليسي القططي
 
-[train  doc 5  line 5]
-BEFORE FR: meshal: 50 ba2ara x 30 ratl teben lekol ba2ara x 100 yom = 150,000 ratl.
-BEFORE AR: مثال: 50 بقرة × 30 رطل تبن لكل بقرة × 100 يوم = 150,000 رطل.
+[test  doc 460751  line 3]
+BEFORE FR: amma 3an eqrar 3adam 7odoor el-taleb lel-madrasa law ekhtar enno yodros men el-beet, fda bykoon be-eqrar byewqa3 3aleh waly el-2amr bel-ra2m el-gawmy, w bey7tawy 3ala beyanat el-taleb zy esmo w saffo el-darsy wel-madrasa el-moqaid feha, w bey2ool feeh waly el-2amr enno mesh hay7'odor lel-madrasa ben ...
+BEFORE AR: أما عن إقرار عدم حضور الطالب للمدرسة لو اختار إنه يدرس من البيت، فده بيكون بإقرار بيوقع عليه ولي الأمر بالرقم القومي، وبيحتوي على بيانات الطالب زي اسمه وصفه الدراسي والمدرسة المقيد فيها، وبيقول فيه ولي الأمر إنه مش هيحضر للمدرسة بناء على رغبته الشخصية وهيتابع الدراسة من البيت من خلال المنصات والقنوا ...
 
-[train  doc 89  line 2]
-BEFORE FR: El mohandes Tamer Hedayat bey2ol en Masr 3andha forsa wa3da fi tasdeer el teknologia lel afreeka, w dah kalam mazboot. Ana shayef en Afreeka ard khasba l el estethmar fi el teknologia, khososan ma3 enteshar el internet w el khidmat el ra2meyya hnak. Ya3ny zy ma bey2olo, Kenya 3andha mashro3 Silicon  ...
-BEFORE AR: المهندس تامر هدايت بيقول إن مصر عندها فرص واعدة في تصدير التكنولوجيا لأفريقيا، وده كلام مظبوط. أنا شايف إن أفريقيا أرض خصبة للاستثمار في التكنولوجيا، خصوصًا مع انتشار الإنترنت والخدمات الرقمية هناك. يعني زي ما بيقولوا، كينيا عندها مشروع سيليكون سافانا، ونيجيريا عندها مركز يابا التكنولوجي، وأوغندا بت ...
+[train  doc 111100  line 12]
+BEFORE FR: Law el tashkhees mesh wa7'ed, aw feh 3alamat ta7zerya mawgooda, aw el doctor mesh 2ader yeshouf el 7al2 kways, betet3'amal ekhtbarat el bal3 (zy so3oba el bal3 - shoof "A3rad el etterabat el hazemya: el ekhtbarat"). El ekhtbarat el nomozajeya betetman tasweer el mery el 3ady aw bel fedyo, w qyas wa2 ...
+BEFORE AR: لو التشخيص مش واضح، أو فيه علامات تحذيرية موجودة، أو الدكتور مش قادر يشوف الحلق كويس، بتتعمل اختبارات البلع (زي صعوبة البلع - شوف "أعراض الاضطرابات الهضمية: الاختبارات"). الاختبارات النموذجية بتتضمن تصوير المريء العادي أو بالفيديو، و قياس وقت البلع، و أشعة على الصدر، و قياس ضغط المريء (شوف "قياس ضغط ...
 
-[val  doc 543  line 3]
-BEFORE FR: Reeks, Kristofer. "Tennyson Tennyson". ma9aleat fe el taqdeer. Oksford: matba3a game3et Oksford, 1998. 172-205. matboo3.
-BEFORE AR: ريكس، كريستوفر. "تنيسون تنيسون". مقالات فى التقدير. اوكسفورد: مطبعة جامعة اوكسفورد، 1998. 172-205. مطبوع.
+[train  doc 142616  line 13]
+BEFORE FR: - El3'yon eltwrma w eldmwya. Law el7marar weltehab 7sl fe elgld elmwafk 3la el3en, el3en momken kman tetwrm w tdm3.
+BEFORE AR: - العيون الورمة والدموية. لو الاحمرار والالتهاب حصل في الجلد المحيط بالعين، العين ممكن كمان تتورم وتدمع.
 
-[test  doc 208  line 19]
-BEFORE FR: -El malek el qediss Fernando III, waled ba3d 100
-BEFORE AR: - الملك القديس فرناندو الثالث، ولد بعد ١٠٠
-AFTER  FR: -El malek el qediss Fernando III, waled ba3d 100
-AFTER  AR: - الملك القديس فرناندو الثالث، ولد بعد 100
+[train  doc 120969  line 11]
+BEFORE FR: "El tawazon kamen mohem lel 7efaz 3ala el kowat. tamaren 3ala el tawazon 3an tar2 el wokoof 3ala regl wa7da enta betestaNa el ghalaya aw qahwet el sabah. khaleha as3ab 3an tar2 be2afal 3enek".
+BEFORE AR: "التوازن كمان مهم للحفاظ على القوة. تمرن على التوازن عن طريق الوقوف على رجل واحدة وانت بتستنى الغلاية أو قهوة الصبح. خليها أصعب عن طريق قفل عينيك".
 
-[train  doc 63  line 10]
-BEFORE FR: bost el m3adala
-BEFORE AR: بسط المعادلة
+[val  doc 268271  line 15]
+BEFORE FR: t3'eed 7odoos asaseya fe me7aneka el-kwant be-tasgeer teqneya wasayel el-takzeen el-7adeya. We betet2asem el-n7'6a el-gededa men est5dam ma yosamma be-jezy2at el-enteqal el-magzely k-2asghar we7da takzeen momken. Zay el-2as7'ab el-3adeya, momken lel-jezy2at de te7'azen el-m3loomat 3'er 7alataha el-m ...
+BEFORE AR: تُعيق حدود أساسية في ميكانيكا الكم تصغير تكنولوجيا وسائط التخزين الحالية. ويتكون النهج الجديد من استخدام ما يسمى بجزيئات الانتقال المغزلي كأصغر وحدة تخزين ممكنة. مثل الأقراص الصلبة العادية، يمكن لهذه الجزيئات الخاصة حفظ المعلومات عبر حالتها المغناطيسية. وقد نجح فريق بحثي من جامعة كيل في وضع فئة جديد ...
 
-[train  doc 24  line 18]
-BEFORE FR: - Gene el-qoton bey7assen gawda el-2alef el-bany
-BEFORE AR: - جين القطن بيحسن جودة الألياف البنية
+[train  doc 344240  line 1]
+BEFORE FR: - Ahla ya Set Sohair, el7amdellah kwayesa, bas sam3et 5abar 7elw 3ayza a2olak 3aleh.
+BEFORE AR: - أهلا يا ست سهير، الحمد لله كويسة، بس سمعت خبر حلو عايزة أقولك عليه.
 
-[train  doc 20  line 0]
-BEFORE FR: Ya nhar abyad! Ana Ibraheem, men el-sa3eed, w 3andy 22 sana, w 3ayez asharakkom rayye fel khabar dah elly shoftoh 3ala Bawabet el-Gomhoreya Online.
-BEFORE AR: يا نهار أبيض! أنا ابراهيم، من الصعيد، وعندي 22 سنة، وعايز أشارككم رأيي في الخبر ده اللي شفته على بوابة الجمهورية أون لاين.
+[train  doc 245590  line 5]
+BEFORE FR: w kaman el far22 mahmoud 7agazy, ra2ees arkan 7arb el awet el mosalaha, 3'ata barga2ya tahne2a llseesy benafs el monasba. w el far22 awel sedky sob7y asdar tawgeeh be tahne2a llga2ada w el dafat w el saf w el sana3 el 3askaryeen w jnoood el awet el mosalaha w 2awet enfath el 9anoon fe senaa w elmosh ...
+BEFORE AR: وكمان الفريق محمود حجازي، رئيس أركان حرب القوات المسلحة، بعت برقية تهنئة للسيسي بنفس المناسبة. والفريق أول صدقي صبحي أصدر توجيه بتهنئة القادة والضباط والصف والصناع العسكريين وجنود القوات المسلحة وقوات إنفاذ القانون في سيناء والمشاركين في حفظ السلام والعاملين المدنيين بالقوات المسلحة ووزارة الإنتاج ا ...
 
-[test  doc 182  line 2]
-BEFORE FR: Sa7by: aywa keda, akheeran hib2a fe tanzim w kol 7aga htmashe zy el sa3a.
-BEFORE AR: صاحبي: أيوا كده، أخيراً هيبقى في تنظيم وكل حاجة هتمشي زي الساعة.
+[train  doc 60337  line 12]
+BEFORE FR: - el-akl 3aly mo2sher el-sokkar (70 w a3'la): dah bysabab ertefa3 moghrag w kbeer fe mostawa el-2ensooleen
+BEFORE AR: - الأكل عالي مؤشر السكر (70 و أعلى): ده بيسبب ارتفاع مفاجئ و كبير في مستوى الأنسولين
 
-[train  doc 14  line 7]
-BEFORE FR: Seeb elplaystation w etla3 barra shwaya - htettafa2e2 belly htshofoh - bork, gadawel, anhar, w 7atta masat7at mayya kbera esmaha mo7eet... w b7ar. Bas mat2al2esh men elwa23 - mesh htta2ezy. Law kont ma7zoz bgd, momken tshof 7aga bt2a3 men elsama. Mat2al2esh, mesh htta2ezy, di 7aga esmaha matar w bet ...
-BEFORE AR: سيّب البلايستيشن واطلع بره شوية - هتتفاجئ باللي هتشوفه - برك، جداول، أنهار، وحتى مسطحات مائية كبيرة اسمها محيطات... وبحار. بس متقلقش من الواقع - مش هتتأذي. لو كنت محظوظ بجد، ممكن تشوف حاجة بتقع من السما. متقلقش، مش هتتأذي، دي حاجة اسمها مطر وبتتكون من مية سايلة!
+[train  doc 90748  line 15, sentence 2 of 4]
+BEFORE FR: qad y9m almst5dmwn be2taha haza almadh fe m7awla lzyada alwa3y walfahm ll9'9aya almt3l2a bal7'6oo9 almadanya wal2qtsad w7'6oo9 al'2frad walsh'2on aldwlyat walharfa wal3lm waltknwlwja, '2lkh.
+BEFORE AR: قد يقوم المستخدمون بإتاحة هذه المواد في محاولة لزيادة الوعي والفهم للقضايا المتعلقة بالحقوق المدنية والاقتصاد وحقوق الأفراد والشؤون الدولية والحرية والعلم والتكنولوجيا، إلخ.
 
-[test  doc 892  line 13]
-BEFORE FR: • 3dm elnozr fe el3yn
-BEFORE AR: • عدم النظر في العين
+[train  doc 43461  line 6]
+BEFORE FR: Arkhebeel Galapagos aw Colon byt3br thrat tabi3y, 3la r2m enno kan 2ard lel9araseen leqroon. mawgood 3la ba3d 7waly 1000 km men Ekwaador, w bytkon mn 13 gazra kbeera, w 6 gazr mtewset el7ajm, w mgom3 215 gazra sghayara w nto2at sakhreya sghayara bttwza3 7waly khat el2staw2.
+BEFORE AR: أرخبيل جالاباجوس أو كولون بيتعتبر تراث طبيعي، على الرغم من إنه كان أرض للقراصنة لقرون. موجود على بعد حوالي 1000 كيلومتر من إكوادور، وبيتكون من 13 جزيرة كبيرة، و6 جزر متوسطة الحجم، ومجموع 215 جزيرة صغيرة ونتوءات صخرية صغيرة بتتوزع حول خط الاستواء.
 
-[train  doc 14  line 6]
-BEFORE FR: 2al men 3% men maya el3alam 3azba.
-BEFORE AR: أقل من 3% من مية العالم عذبة.
+[test  doc 169845  line 3]
+BEFORE FR: Zekraha betetfakar youm el-7ad el-5ames ba3d 3eed el-3anseera, lama mawkeb tekreeman l el-Qdeesa Paulina byemer fel madina w Oloumok bet7tfel be mahrjan el madina.
+BEFORE AR: ذكراها بيتذكر يوم الأحد الخامس بعد عيد العنصرة، لما موكب تكريماً للقديسة بولينا بيمر في المدينة وأولوموك بتحتفل بمهرجان المدينة.
 
-[test  doc 922  line 1]
-BEFORE FR: - Ahla ya benty, el7amdellah, rabena ydayem 3alena nemah. Ba2aly kteer ma 7adartsh mo7adra zay de, eh el mawdoo3 elly hntkalem feeh elnaharda?
-BEFORE AR: - أهلا يا بنتي، الحمد لله، ربنا يديم علينا نعمه. بقالي كتير ما حضرتش محاضرة زي دي، إيه الموضوع اللي هنتكلم فيه النهاردة؟
+[train  doc 192966  line 2]
+BEFORE FR: tool saif 1776, estamrt elta3zezat elbrtganeya fe elwosool. 3asharat elsofan wasalat arasef kybek le tafarigh atonat men elmon, w3asharat elmadfa3 elmadany eln7asy w2alaf eljnoood men awrooba. wasalat elafwaj 9 w20 w21 w24 w47 w53 w62, kda zay elqanasah men elafwaj 29 w31 w34, bso7bt 7'ales 500 madf ...
+BEFORE AR: طوال صيف 1776، استمرت التعزيزات البريطانية في الوصول. عشرات السفن وصلت أرصفة كيبيك لتفريغ أطنان من المؤن، وعشرات المدافع الميدانية النحاسية وآلاف الجنود من أوروبا. وصلت الأفواج 9 و20 و21 و24 و47 و53 و62، وكذلك القناصة من الأفواج 29 و31 و34، بصحبة حوالي 500 مدفعي. لكن بلا شك كان أكثر ما أدهش الكنديين ...
 
-[val  doc 768  line 15]
-BEFORE FR: almsdr: ma3had ohayo llt2meen
-BEFORE AR: المصدر: معهد أوهايو للتأمين
+[train  doc 431092  line 23, sentence 1 of 7]
+BEFORE FR: |Elmo7tawa hena, ma lam ykon ma3roof 3ala 5alaf da eno felmaydan el3am, 7o2oq elnashr 1995-2014 - shabaka Media Space.
+BEFORE AR: |المحتوى هنا، ما لم يكن معروفًا على خلاف ذلك أنه في المجال العام، حقوق الطبع والنشر 1995-2014 - شبكة ميديا سبيس.
 
-[val  doc 446  line 7]
-BEFORE FR: L2n mstwa hormonat eltwtr 3ndak 3aly bsbb 2lala elnoom, dah byzod 5atar esabetak berta3a' dmo3 eldam, aw ma y3rf beldmo3 el3aly. Fel7'a2ya, b3d eldrasat 2zhrt en 2lala elnoom momken ta'ther 3la dmo3 damk khlal 24 sa3a. 3la elmada eltwel, dah momken y2ody l2mrad el2alb. Flw enta btnm akal mn set sa3a ...
-BEFORE AR: لأن مستوى هرمونات التوتر عندك عالي بسبب قلة النوم، ده بيزود خطر إصابتك بارتفاع ضغط الدم، أو ما يُعرف بالضغط العالي. في الحقيقة، بعض الدراسات أظهرت إن قلة النوم ممكن تأثر على ضغط دمك خلال 24 ساعة. على المدى الطويل، ده ممكن يؤدي لأمراض القلب. فلو أنت بتنام أقل من ست ساعات كل ليلة، فرصتك في الإصابة بار ...
+[train  doc 308698  line 5]
+BEFORE FR: Led3'et el 3ankboot el sa2ed Aizoobeda mo2lema lel bany adameen, w betsebb torom w wogo3.
+BEFORE AR: لدغة العنكبوت الصياد آيزوبيدا مؤلمة للبني آدمين، وبتسبب تورم ووجع.
 
-[train  doc 159  line 19]
-BEFORE FR: - Moqadem men:
-BEFORE AR: - مقدم من:
+[train  doc 214227  line 0, sentence 6 of 6]
+BEFORE FR: El3elaj el-shakh5ani da hysa3dna nkhtar el-adwya el-mnasba lkol sha5s.
+BEFORE AR: العلاج الشخصاني ده هيساعدنا نختار الأدوية المناسبة لكل شخص.
 
-[train  doc 90  line 0]
-BEFORE FR: - Walla ya g3dan, ana sam3t 5abar mohem elnaharda, 7aga keda tefre7 ay masry aseel.
-BEFORE AR: - والله يا جدعان، أنا سمعت خبر مهم النهاردة، حاجة كده تفرح أي مصري أصيل.
+[train  doc 160031  line 0]
+BEFORE FR: ktbt: Maria R. Gonzales
+BEFORE AR: كتبت: ماريا ر. جونزاليز
 
-[val  doc 419  line 6]
-BEFORE FR: Rabena yebarak fe kol elly beyesa3ed we yektar men amthalhom, we Rabena yeg3alna dayman sabab fel sa3ada gherena. We Rabena yektebna men 2ol el 3amleen el 5eer. Ameen.
-BEFORE AR: ربنا يبارك في كل اللي بيساعدوا ويكتر من أمثالهم، وربنا يجعلنا دايماً سبب في سعادة غيرنا. وربنا يتقبل منا صالح الأعمال. آمين.
+[train  doc 133459  line 4, sentence 3 of 4]
+BEFORE FR: elta3leem mohem, fekol most5demeen elcomputer elmafrood yesharko elme3lomat ma3 ba3dhom 3an barameg mkhaf7at elfayroosat we jodran el7'dma welbarameg eltanya elly betshage3 3ala elwa3y beaman elcomputer wel3adat el2amena fe est5dam elcomputer.
+BEFORE AR: التعليم مهم، فكل مستخدمي الكمبيوتر المفروض يشاركوا المعلومات مع بعضها عن برامج مكافحة الفيروسات وجدران الحماية والبرامج التانية اللي بتشجع على الوعي بأمان الكمبيوتر والعادات الآمنة في استخدام الكمبيوتر.

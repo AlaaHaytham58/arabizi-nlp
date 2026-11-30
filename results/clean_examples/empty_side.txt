@@ -1,6 +1,1399 @@
-[val  doc 481  line 28]
-BEFORE FR: RE: Re: Easy question: Infinite Series, Infinite Sequences
-BEFORE AR: RE: Re: Easy question: Infinite Series, Infinite Sequences
+[train  doc 333  line 2]
+BEFORE FR: require :zlib
+BEFORE AR: require :zlib
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 2 copied word(s) removed
+
+[train  doc 333  line 7]
+BEFORE FR: :zlib.close(gz)
+BEFORE AR: :zlib.close(gz)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 333  line 9]
+BEFORE FR: end
+BEFORE AR: end
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 333  line 10]
+BEFORE FR: end
+BEFORE AR: end
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 894  line 14]
+BEFORE FR: Me ‘oukou pākahi ke aloha o ko Hawai‘i Pae ‘Āina a hiki i ka ho‘i hou ‘ana mai o ua mau wa‘a kaulua ‘elua nei ma ka moana mālinolino o Polenekia Palani—me he mau ‘iwa ala e kīkaha ha‘aheo ai ma ka hokua o ka ‘ale i ka ‘ili o ka moana uliuli.
+BEFORE AR: Me ‘oukou pākahi ke aloha o ko Hawai‘i Pae ‘Āina a hiki i ka ho‘i hou ‘ana mai o ua mau wa‘a kaulua ‘elua nei ma ka moana mālinolino o Polenekia Palani—me he mau ‘iwa ala e kīkaha ha‘aheo ai ma ka hokua o ka ‘ale i ka ‘ili o ka moana uliuli.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 53 copied word(s) removed
+
+[train  doc 894  line 15]
+BEFORE FR: Ke aloha nō*
+BEFORE AR: Ke aloha nō*
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 1021  line 8]
+BEFORE FR: `C-x k BUFNAME RET'
+BEFORE AR: `C-x k BUFNAME RET'
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 1455  line 5]
+BEFORE FR: public int Sum(int x, int y); public int Sum(int x, int y, int z); public int Sum(int x, int y, int z, int i);
+BEFORE AR: public int Sum(int x, int y); public int Sum(int x, int y, int z); public int Sum(int x, int y, int z, int i);
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 24 copied word(s) removed
+
+[train  doc 1455  line 12]
+BEFORE FR: AddCustomer("Rais", address: "Pakistan", lastName: "Hussain");
+BEFORE AR: AddCustomer("Rais", address: "Pakistan", lastName: "Hussain");
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 1532  line 4]
+BEFORE FR: C-u M-| perl -lp00e's/\n/ /g' RET
+BEFORE AR: C-u M-| perl -lp00e's/\n/ /g' RET
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 1968  line 1]
+BEFORE FR: http_proxy="http://192.168.0.1:8080" wget http://www.somewebsite.com/somefile.iso
+BEFORE AR: http_proxy="http://192.168.0.1:8080" wget http://www.somewebsite.com/somefile.iso
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 1968  line 2]
+BEFORE FR: export http_proxy=http://192.168.0.1:8080/ wget http://www.somewebsite.com/somefile.iso
+BEFORE AR: export http_proxy=http://192.168.0.1:8080/ wget http://www.somewebsite.com/somefile.iso
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 2177  line 2]
+BEFORE FR: none /usr/bin/dpkg none /usr/bin/dpkg-deb doc /usr/share/man1/dpkg-deb.1.gz doc /usr/share/man8/dpkg.8.gz conf /etc/dpkg/origins/debian
+BEFORE AR: none /usr/bin/dpkg none /usr/bin/dpkg-deb doc /usr/share/man1/dpkg-deb.1.gz doc /usr/share/man8/dpkg.8.gz conf /etc/dpkg/origins/debian
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 2244  line 1]
+BEFORE FR: andre.kesteloot at verizon.net
+BEFORE AR: andre.kesteloot at verizon.net
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 2745  line 7]
+BEFORE FR: X X X
+BEFORE AR: X X X
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 3593  line 6]
+BEFORE FR: contretemps
+BEFORE AR: contretemps
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 3593  line 12]
+BEFORE FR: contretemps
+BEFORE AR: contretemps
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 3640  line 10]
+BEFORE FR: is ai as ad si ar id us
+BEFORE AR: is ai as ad si ar id us
 AFTER  FR: 
 AFTER  AR: 
 NOTE: 8 copied word(s) removed
+
+[train  doc 3640  line 16]
+BEFORE FR: r, ra, rad,
+BEFORE AR: r, ra, rad,
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 3640  line 17]
+BEFORE FR: s, us, ius,
+BEFORE AR: s, us, ius,
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 3640  line 18]
+BEFORE FR: r ar dr ir ur s
+BEFORE AR: r ar dr ir ur s
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 3640  line 19]
+BEFORE FR: s us is ds as r
+BEFORE AR: s us is ds as r
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 4122  line 0]
+BEFORE FR: SQL Server Native Client (ODBC)
+BEFORE AR: SQL Server Native Client (ODBC)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 4287  line 6]
+BEFORE FR: <input name="initials" type="text" pattern="[A-Z]+" title="Your initials should be supplied in uppercase with no spaces.">
+BEFORE AR: <input name="initials" type="text" pattern="[A-Z]+" title="Your initials should be supplied in uppercase with no spaces.">
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 14 copied word(s) removed
+
+[train  doc 4410  line 17]
+BEFORE FR: I18n.backend.send(:init_translations) unless I18n.backend.initialized?
+BEFORE AR: I18n.backend.send(:init_translations) unless I18n.backend.initialized?
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 4605  line 20]
+BEFORE FR: N+to V P
+BEFORE AR: N+to V P
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 4724  line 11]
+BEFORE FR: "Free Diffusion Calomel Electrodes"
+BEFORE AR: "Free Diffusion Calomel Electrodes"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 4724  line 13]
+BEFORE FR: "Silver-Silver Chloride Electrode prepared using Molten Silver Chloride"
+BEFORE AR: "Silver-Silver Chloride Electrode prepared using Molten Silver Chloride"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 4872  line 2]
+BEFORE FR: doi:10.1016/S0140-6736(13)60064-1Cite or Link Using DOI
+BEFORE AR: doi:10.1016/S0140-6736(13)60064-1Cite or Link Using DOI
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 5645  line 3]
+BEFORE FR: Poa juncifolia Scribn.
+BEFORE AR: Poa juncifolia Scribn.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 6216  line 11]
+BEFORE FR: <xsd:schema id="MyDataSet" elementFormDefault="qualified" targetNamespace="http://www.tempuri.org/MyDataSet.xsd" xmlns="http://www.tempuri.org/MyDataSet.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"> </xsd:schema>
+BEFORE AR: <xsd:schema id="MyDataSet" elementFormDefault="qualified" targetNamespace="http://www.tempuri.org/MyDataSet.xsd" xmlns="http://www.tempuri.org/MyDataSet.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"> </xsd:schema>
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 6681  line 8]
+BEFORE FR: åka pulka, åka skidor, åka längd, åka skridskor, åka slalom, åka snöskoter
+BEFORE AR: åka pulka، åka skidor، åka längd، åka skridskor، åka slalom، åka snöskoter
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 12 copied word(s) removed
+
+[train  doc 6681  line 9]
+BEFORE FR: göra snöänglar, kasta snöboll, bygga snölyktor
+BEFORE AR: göra snöänglar، kasta snöboll، bygga snölyktor
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 6967  line 19]
+BEFORE FR: |STRIKE A NEW POSE||URW Palladio L Bold||LimeGreen2|
+BEFORE AR: |STRIKE A NEW POSE||URW Palladio L Bold||LimeGreen2|
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 7 copied word(s) removed
+
+[train  doc 6967  line 23]
+BEFORE FR: FROM THE DIGITAL SUTRA OF INDIA
+BEFORE AR: FROM THE DIGITAL SUTRA OF INDIA
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 7113  line 7]
+BEFORE FR: 8.S.1A.8.S.1B.1; 8.P.2A; 8.EEI.8
+BEFORE AR: 8.S.1A.8.S.1B.1; 8.P.2A; 8.EEI.8
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 7635  line 1]
+BEFORE FR: kl7uw at acsalaska.net
+BEFORE AR: kl7uw at acsalaska.net
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 7670  line 3]
+BEFORE FR: [http://idisk. mac. com/tykarl/Public/cialis. html cialis]
+BEFORE AR: [http://idisk. mac. com/tykarl/Public/cialis. html cialis]
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 7670  line 5]
+BEFORE FR: [http://idisk. mac. com/tykarl/Public/lortab. html lortab]
+BEFORE AR: [http://idisk. mac. com/tykarl/Public/lortab. html lortab]
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 7923  line 30]
+BEFORE FR: RSE and PSHE mixed Y3 Y4 Cycle A &B.pdf
+BEFORE AR: RSE and PSHE mixed Y3 Y4 Cycle A &B.pdf
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 7923  line 34]
+BEFORE FR: |RSE and PSHE mixed Y3 Y4 Cycle A &B.pdf
+BEFORE AR: |RSE and PSHE mixed Y3 Y4 Cycle A &B.pdf
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 7970  line 0]
+BEFORE FR: #include <strings.h>
+BEFORE AR: #include <strings.h>
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 2 copied word(s) removed
+
+[train  doc 8654  line 3]
+BEFORE FR: syscalls(2), getauxval(3), proc(5), feature_test_macros(7), man-pages(7), standards(7), vdso(7)
+BEFORE AR: syscalls(2)، getauxval(3)، proc(5)، feature_test_macros(7)، man-pages(7)، standards(7)، vdso(7)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 7 copied word(s) removed
+
+[train  doc 8703  line 9]
+BEFORE FR: --enable-profiling option of
+BEFORE AR: --enable-profiling option of
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 9003  line 4]
+BEFORE FR: http://ioneblackamericaweb.files.wordpress.com/2013/11/november-17-1950-howardrollins.jpg?w=180&h=180&crop=1 http://ioneblackamericaweb.files.wordpress.com/2013/11/november-18-1996-lionelr.jpg?w=180&h=180&crop=1 http://ioneblackamericaweb.files.wordpress.com/2013/11/november-19-1964-thesupremes.jpg? ...
+BEFORE AR: http://ioneblackamericaweb.files.wordpress.com/2013/11/november-17-1950-howardrollins.jpg?w=180&h=180&crop=1 http://ioneblackamericaweb.files.wordpress.com/2013/11/november-18-1996-lionelr.jpg?w=180&h=180&crop=1 http://ioneblackamericaweb.files.wordpress.com/2013/11/november-19-1964-thesupremes.jpg? ...
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 9030  line 18]
+BEFORE FR: build.properties.
+BEFORE AR: build.properties.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 9030  line 25]
+BEFORE FR: activator new.
+BEFORE AR: activator new.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 2 copied word(s) removed
+
+[train  doc 9030  line 34]
+BEFORE FR: import sbt._ import Keys._ import play.Play.autoImport._ import PlayKeys._
+BEFORE AR: import sbt._ import Keys._ import play.Play.autoImport._ import PlayKeys._
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 9030  line 37]
+BEFORE FR: import com.typesafe.sbt.less.autoImport._ import LessKeys._
+BEFORE AR: import com.typesafe.sbt.less.autoImport._ import LessKeys._
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 9612  line 0]
+BEFORE FR: #include <stdio.h>
+BEFORE AR: #include <stdio.h>
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 2 copied word(s) removed
+
+[train  doc 10700  line 1]
+BEFORE FR: Stellaria pungens Brongn. APNI*
+BEFORE AR: Stellaria pungens Brongn. APNI*
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 10728  line 0]
+BEFORE FR: gordonr at cc.UManitoba.ca
+BEFORE AR: gordonr at cc.UManitoba.CA
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 10732  line 16]
+BEFORE FR: #alllanguagealliance #japanesetranslation #businessdocumenttranslation #certifiedtranslation #certifiedtranslationservices #mokusatsu #japanesetranslator #certifieddocumenttranslationservices #sworntranslationservices #notarizedtranslationservices #japaneseinterpreter
+BEFORE AR: #alllanguagealliance #japanesetranslation #businessdocumenttranslation #certifiedtranslation #certifiedtranslationservices #mokusatsu #japanesetranslator #certifieddocumenttranslationservices #sworntranslationservices #notarizedtranslationservices #japaneseinterpreter
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 11 copied word(s) removed
+
+[train  doc 10796  line 1]
+BEFORE FR: Serial.println("Using Arduino supplied HardwareSerial");
+BEFORE AR: Serial.println("Using Arduino supplied HardwareSerial");
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 10796  line 4]
+BEFORE FR: port.println("Using SerialPort class");
+BEFORE AR: port.println("Using SerialPort class");
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 10898  line 2]
+BEFORE FR: DOI Bookmark: http://doi.ieeecomputersociety.org/10.1109/MAHC.2013.21
+BEFORE AR: DOI Bookmark: http://doi.ieeecomputersociety.org/10.1109/MAHC.2013.21
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11131  line 3]
+BEFORE FR: http://www.birdskorea.org/Gallery/BK-GA-Gallery.shtml
+BEFORE AR: http://www.birdskorea.org/Gallery/BK-GA-Gallery.shtml
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 11414  line 7]
+BEFORE FR: Amazingly exceptionally incredibly
+BEFORE AR: amazingly exceptionally incredibly
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11414  line 8]
+BEFORE FR: Remarkably particularly unusually
+BEFORE AR: remarkably particularly unusually
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11469  line 5]
+BEFORE FR: CREATE TABLE Customer
+BEFORE AR: CREATE TABLE Customer
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11469  line 6]
+BEFORE FR: (SID integer NOT NULL,
+BEFORE AR: (SID integer NOT NULL,
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 11469  line 10]
+BEFORE FR: INSERT INTO Customer (Last_Name, First_Name) VALUES ('Smith', 'Ken');
+BEFORE AR: INSERT INTO Customer (Last_Name, First_Name) VALUES ('Smith', 'Ken');
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 11987  line 2]
+BEFORE FR: public class Elevators
+BEFORE AR: public class Elevators
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11987  line 3]
+BEFORE FR: public static void main (String args)
+BEFORE AR: public static void main (String args)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 11987  line 7]
+BEFORE FR: public static String stop_elevator(ElevatorController elevator_name)
+BEFORE AR: public static String stop_elevator(ElevatorController elevator_name)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 11987  line 9]
+BEFORE FR: public void move_up()
+BEFORE AR: public void move_up()
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11987  line 11]
+BEFORE FR: public void move_down()
+BEFORE AR: public void move_down()
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 11987  line 13]
+BEFORE FR: private void report_elevator_name()
+BEFORE AR: private void report_elevator_name()
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 12494  line 3]
+BEFORE FR: "Do I feel lucky?" Well, do ya punk?"
+BEFORE AR: "Do I feel lucky?" Well, do ya punk?"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 12657  line 23]
+BEFORE FR: |Tags: The FARM Co Crops Seeding Time of Sowing|
+BEFORE AR: |Tags: The FARM Co Crops Seeding Time of Sowing|
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 12814  line 14]
+BEFORE FR: CAMA Working Papers
+BEFORE AR: CAMA Working Papers
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 12939  line 2]
+BEFORE FR: asadmin command_verb --user username command_arguments
+BEFORE AR: asadmin command_verb --user username command_arguments
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 12939  line 8]
+BEFORE FR: asadmin start-domain domain1
+BEFORE AR: asadmin start-domain domain1
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 12939  line 11]
+BEFORE FR: Starting Domain domain1, please wait. Log redirected to domain_dir/domain1/logs/server.log...
+BEFORE AR: Starting Domain domain1, please wait. Log redirected to domain_dir/domain1/logs/server.log...
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 12939  line 13]
+BEFORE FR: Domain domain1 started
+BEFORE AR: Domain domain1 started
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 12939  line 24]
+BEFORE FR: Starting Domain domain1, please wait. Log redirected to domain_dir\domain1\logs\server.log...
+BEFORE AR: Starting Domain domain1, please wait. Log redirected to domain_dir\domain1\logs\server.log...
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 13006  line 8]
+BEFORE FR: Transparency Market Research
+BEFORE AR: Transparency Market Research
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 14141  line 8]
+BEFORE FR: public void SelectCharacter(Character selectedCharacter)
+BEFORE AR: public void SelectCharacter(Character selectedCharacter)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 6]
+BEFORE FR: swinstall -s /pathtodepot/sudodepot.depot
+BEFORE AR: swinstall -s /pathtodepot/sudodepot.depot
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 14148  line 11]
+BEFORE FR: untar source, ./configure, make, make install
+BEFORE AR: untar source, ./configure, make, make install
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 14148  line 22]
+BEFORE FR: find: cannot open /opt/hpsmh/tomcat/conf20
+BEFORE AR: find: cannot open /opt/hpsmh/tomcat/conf20
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 23]
+BEFORE FR: find: cannot open /opt/hpsmh/tomcat/conf22
+BEFORE AR: find: cannot open /opt/hpsmh/tomcat/conf22
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 24]
+BEFORE FR: find: cannot open /opt/hpsmh/tomcat/work
+BEFORE AR: find: cannot open /opt/hpsmh/tomcat/work
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 25]
+BEFORE FR: find: cannot open /opt/sfm/bin
+BEFORE AR: find: cannot open /opt/sfm/bin
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 26]
+BEFORE FR: find: cannot open /opt/hpws22/webmin/conf
+BEFORE AR: find: cannot open /opt/hpws22/webmin/conf
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 27]
+BEFORE FR: find: cannot open /opt/hpws22/webmin/logs
+BEFORE AR: find: cannot open /opt/hpws22/webmin/logs
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 28]
+BEFORE FR: find: cannot open /opt/hpws22/webmin/newconfig/opt
+BEFORE AR: find: cannot open /opt/hpws22/webmin/newconfig/opt
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 29]
+BEFORE FR: find: cannot search /opt/ssh/src
+BEFORE AR: find: cannot search /opt/ssh/src
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 30]
+BEFORE FR: find: cannot open /opt/uxprov/bin
+BEFORE AR: find: cannot open /opt/uxprov/bin
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 31]
+BEFORE FR: find: cannot open /opt/swa/mx
+BEFORE AR: find: cannot open /opt/swa/mx
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 32]
+BEFORE FR: find: cannot open /opt/swa/mxhelp
+BEFORE AR: find: cannot open /opt/swa/mxhelp
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14148  line 33]
+BEFORE FR: find: cannot open /opt/hpwebadmin
+BEFORE AR: find: cannot open /opt/hpwebadmin
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 14181  line 1]
+BEFORE FR: byorgey at seas.upenn.edu
+BEFORE AR: byorgey at seas.upenn.edu
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 14627  line 8]
+BEFORE FR: Esta es la tierra ancestral de las Primeras Personas, los Kumeyaay.
+BEFORE AR: Esta es la tierra ancestral de las Primeras Personas, los Kumeyaay.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 11 copied word(s) removed
+
+[train  doc 14961  line 1]
+BEFORE FR: [widgets_on_pages id="Personal Skills"]
+BEFORE AR: [widgets_on_pages id="Personal Skills"]
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 15446  line 8]
+BEFORE FR: K L L S U
+BEFORE AR: K L L S U
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 15766  line 13]
+BEFORE FR: DigitalNC, Gaston County: http://digitalnc.org/counties/gaston-county
+BEFORE AR: DigitalNC, Gaston County: http://digitalnc.org/counties/gaston-county
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 16067  line 8]
+BEFORE FR: <configuration> <runtime> <gcServer enabled="true"/> </runtime></configuration>
+BEFORE AR: <configuration> <runtime> <gcServer enabled="true"/> </runtime></configuration>
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 16266  line 6]
+BEFORE FR: fix mix nix six
+BEFORE AR: fix mix nix six
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 16266  line 8]
+BEFORE FR: pia pic pie pig pin pip pis pit piu
+BEFORE AR: pia pic pie pig pin pip pis pit piu
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 16266  line 13]
+BEFORE FR: p, pi, pix,
+BEFORE AR: p, pi, pix,
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16266  line 14]
+BEFORE FR: x, ix, pix,
+BEFORE AR: x, ix, pix,
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16266  line 15]
+BEFORE FR: p ip x
+BEFORE AR: p ip x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16266  line 16]
+BEFORE FR: x ix p
+BEFORE AR: x ix p
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16301  line 20]
+BEFORE FR: Getty Images/Stephen Dunn
+BEFORE AR: Getty Images/Stephen Dunn
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16497  line 10]
+BEFORE FR: fs.ftruncate(fd, len, callback)
+BEFORE AR: fs.ftruncate(fd, len, callback)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16707  line 20]
+BEFORE FR: delete f, a, b:
+BEFORE AR: delete f, a, b:
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 16707  line 25]
+BEFORE FR: delete f, g:
+BEFORE AR: delete f, g:
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 16738  line 10]
+BEFORE FR: |DATCD007||Pleiadians||I.F.O. [I.dentified F.lying O.bject] (23xFile, MP3, Album, RE, RM)||DAT Records||DATCD007||Italy||2015|
+BEFORE AR: |DATCD007||Pleiadians||I.F.O. [I.dentified F.lying O.bject] (23xFile, MP3, Album, RE, RM)||DAT Records||DATCD007||Italy||2015|
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 16738  line 11]
+BEFORE FR: |DATCD007||Pleiadians||I.F.O. [I.dentified F.lying O.bject] (23xFile, WAV, Album, RE, RM)||DAT Records||DATCD007||Italy||2015|
+BEFORE AR: |DATCD007||Pleiadians||I.F.O. [I.dentified F.lying O.bject] (23xFile, WAV, Album, RE, RM)||DAT Records||DATCD007||Italy||2015|
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 17503  line 6]
+BEFORE FR: GEORGIUS IV DEI GRATIA
+BEFORE AR: GEORGIUS IV DEI GRATIA
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 17503  line 10]
+BEFORE FR: BRITANNIARUM REX FID: DEF:
+BEFORE AR: BRITANNIARUM REX FID: DEF:
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 17764  line 1]
+BEFORE FR: SHAHOS at net.sote.hu
+BEFORE AR: SHAHOS at net.sote.hu
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 18059  line 3]
+BEFORE FR: https://www.youtube.com/watch?v=fxjlRkWPtkY
+BEFORE AR: https://www.youtube.com/watch?v=fxjlRkWPtkY
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 18560  line 30]
+BEFORE FR: education.qld.gov.au/ library/ notice/ prof/ newtechtitles.html
+BEFORE AR: education.qld.gov.au/ library/ notice/ prof/ newtechtitles.html
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 18560  line 35]
+BEFORE FR: www.shu.ac.uk/ research/ cre/ teammspublications.htm
+BEFORE AR: www.shu.ac.uk/ research/ cre/ teammspublications.htm
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 18560  line 40]
+BEFORE FR: ijklo.org/ Volume4/ IJELLOv4p205-223Craig510.pdf
+BEFORE AR: ijklo.org/ Volume4/ IJELLOv4p205-223Craig510.pdf
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 18560  line 45]
+BEFORE FR: www.springerlink.com/ index/ G54434773762N274.pdf
+BEFORE AR: www.springerlink.com/ index/ G54434773762N274.pdf
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 18674  line 40]
+BEFORE FR: American Family Physician
+BEFORE AR: American Family Physician
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 18674  line 41]
+BEFORE FR: American Heart Association
+BEFORE AR: American Heart Association
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 18674  line 42]
+BEFORE FR: Canadian Cardiovascular Society
+BEFORE AR: Canadian Cardiovascular Society
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 18674  line 43]
+BEFORE FR: Heart and Stroke Foundation of Canada
+BEFORE AR: Heart and Stroke Foundation of Canada
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 19136  line 2]
+BEFORE FR: Pack my box with five dozen liquor jugs.
+BEFORE AR: Pack my box with five dozen liquor jugs.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 19136  line 3]
+BEFORE FR: The quick brown fox jumps over the lazy dog.
+BEFORE AR: The quick brown fox jumps over the lazy dog.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 19136  line 4]
+BEFORE FR: Jackdaws love my big sphinx of quartz.
+BEFORE AR: Jackdaws love my big sphinx of quartz.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 7 copied word(s) removed
+
+[train  doc 19136  line 5]
+BEFORE FR: A quick movement of the enemy will jeopardize six gunboats.
+BEFORE AR: A quick movement of the enemy will jeopardize six gunboats.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 19136  line 6]
+BEFORE FR: Wafting zephyrs quickly vexed Jumbo.
+BEFORE AR: Wafting zephyrs quickly vexed Jumbo.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 19136  line 7]
+BEFORE FR: The five boxing wizards jump quickly.
+BEFORE AR: The five boxing wizards jump quickly.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 19136  line 8]
+BEFORE FR: Crazy Fredericka bought many very exquisite opal jewels.
+BEFORE AR: Crazy Fredericka bought many very exquisite opal jewels.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 19136  line 9]
+BEFORE FR: Amazingly few discotheques provide jukeboxes.
+BEFORE AR: Amazingly few discotheques provide jukeboxes.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 19136  line 10]
+BEFORE FR: Sphinx of black quartz, judge my vow!
+BEFORE AR: Sphinx of black quartz, judge my vow!
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 7 copied word(s) removed
+
+[train  doc 19136  line 11]
+BEFORE FR: Brawny gods just flocked up to quiz and vex him.
+BEFORE AR: Brawny gods just flocked up to quiz and vex him.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 19136  line 12]
+BEFORE FR: J.H.P. Brady gave me a black walnut box of quite a small size.
+BEFORE AR: J.H.P. Brady gave me a black walnut box of quite a small size.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 13 copied word(s) removed
+
+[train  doc 19262  line 5]
+BEFORE FR: GET http://www.server.com/path/file.html HTTP/1.1
+BEFORE AR: GET http://www.server.com/path/file.html HTTP/1.1
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 19262  line 6]
+BEFORE FR: User-agent: My HTTP Browser test
+BEFORE AR: User-agent: My HTTP Browser test
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 20419  line 24]
+BEFORE FR: <option value="Internet Explorer">
+BEFORE AR: <option value="Internet Explorer">
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 20741  line 3]
+BEFORE FR: I was reading.
+BEFORE AR: I was reading.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 20741  line 4]
+BEFORE FR: You were reading.
+BEFORE AR: You were reading.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 20741  line 5]
+BEFORE FR: She was reading.
+BEFORE AR: She was reading.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 20741  line 7]
+BEFORE FR: Was I reading?
+BEFORE AR: Was I reading?
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 20741  line 8]
+BEFORE FR: Were you reading?
+BEFORE AR: Were you reading?
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 20741  line 10]
+BEFORE FR: I was not (wasn’t) reading.
+BEFORE AR: I was not (wasn’t) reading.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 20741  line 11]
+BEFORE FR: You were not (weren’t) reading.
+BEFORE AR: You were not (weren’t) reading.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 20741  line 16]
+BEFORE FR: One quiet spring morning I was strolling down a beautiful walkway. The sun was shining, and the birds were singing around me.
+BEFORE AR: One quiet spring morning I was strolling down a beautiful walkway. The sun was shining, and the birds were singing around me.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 22 copied word(s) removed
+
+[train  doc 20741  line 18]
+BEFORE FR: I was walking down the street when I saw an old friend.
+BEFORE AR: I was walking down the street when I saw an old friend.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 12 copied word(s) removed
+
+[train  doc 20741  line 20]
+BEFORE FR: He was listening to the music while he was driving to work.
+BEFORE AR: He was listening to the music while he was driving to work.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 12 copied word(s) removed
+
+[train  doc 20762  line 56]
+BEFORE FR: Dauway EL، Giuliano R، Haddad F، et al. Lymphatic mapping in breast cancer.
+BEFORE AR: Dauway EL، Giuliano R، Haddad F، et al. Lymphatic mapping in breast cancer.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 13 copied word(s) removed
+
+[train  doc 20762  line 58]
+BEFORE FR: Leong SP. The role of sentinel lymph nodes in malignant melanoma.
+BEFORE AR: Leong SP. The role of sentinel lymph nodes in malignant melanoma.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 11 copied word(s) removed
+
+[train  doc 20762  line 62]
+BEFORE FR: Veronesi U، Paganelli G، Viale G، et al. Sentinel-lymph-node biopsy as a staging procedure in breast cancer: update of a randomized controlled study.
+BEFORE AR: Veronesi U، Paganelli G، Viale G، et al. Sentinel-lymph-node biopsy as a staging procedure in breast cancer: update of a randomized controlled study.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 23 copied word(s) removed
+
+[train  doc 20762  line 65]
+BEFORE FR: http://www.ebscohost.com/dynamed: Torres Lacomba M، Yuste Sánchez MJ، Zapico Goñi A، et al. Effectiveness of early physiotherapy to prevent lymphoedema after surgery for breast cancer: randomised، single blinded، clinical trial.
+BEFORE AR: http://www.ebscohost.com/dynamed: Torres Lacomba M، Yuste Sánchez MJ، Zapico Goñi A، et al. Effectiveness of early physiotherapy to prevent lymphoedema after surgery for breast cancer: randomised, single blinded, clinical trial.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 29 copied word(s) removed
+
+[train  doc 20772  line 19]
+BEFORE FR: "User financing in a national payments for environmental services program: Costa Rican hydropower,"
+BEFORE AR: "User financing in a national payments for environmental services program: Costa Rican hydropower,"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 13 copied word(s) removed
+
+[train  doc 20869  line 11]
+BEFORE FR: BASE (number, base, [min_length])
+BEFORE AR: BASE (number, base, [min_length])
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 21080  line 1]
+BEFORE FR: http://www.ibiblio.org/sohp
+BEFORE AR: http://www.ibiblio.org/sohp
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 21266  line 1]
+BEFORE FR: mailing_lists at evotex.ch
+BEFORE AR: mailing_lists at evotex.ch
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 21652  line 26]
+BEFORE FR: ufl.edu: Tim Davis: SuiteSparse
+BEFORE AR: ufl.edu: Tim Davis: SuiteSparse
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 21652  line 28]
+BEFORE FR: Joel on Software: Things You Should Never Do, Part I
+BEFORE AR: Joel on Software: Things You Should Never Do, Part I
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 21742  line 14]
+BEFORE FR: Drawn to Nature Through the Journals of Clare Walker Leslie
+BEFORE AR: Drawn to Nature Through the Journals of Clare Walker Leslie
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 10 copied word(s) removed
+
+[train  doc 21742  line 16]
+BEFORE FR: Keeping a Nature Journal: Discover a Whole New Way of Seeing the World Around You
+BEFORE AR: Keeping a Nature Journal: Discover a Whole New Way of Seeing the World Around You
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 15 copied word(s) removed
+
+[train  doc 22072  line 7]
+BEFORE FR: Fact Check https://www.factcheck.org/
+BEFORE AR: Fact Check https://www.factcheck.org/
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 22611  line 3]
+BEFORE FR: expect -c "spawn ls"
+BEFORE AR: expect -c "spawn ls"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 22611  line 8]
+BEFORE FR: mkdir -v ../binutils-build cd ../binutils-build
+BEFORE AR: mkdir -v ../binutils-build cd ../binutils-build
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 22611  line 16]
+BEFORE FR: make tooldir=/usr install
+BEFORE AR: make tooldir=/usr install
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 22989  line 2]
+BEFORE FR: http://www.aknight.info/pages/publications/miscellaneous/politics.htm
+BEFORE AR: http://www.aknight.info/pages/publications/miscellaneous/politics.htm
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 22993  line 1]
+BEFORE FR: buffer [-S size] [-b blocks] [-s size] [-m size] [-p percentage] [-u microseconds] [-B] [-t] [-Z] [-i filename] [-o filename]
+BEFORE AR: buffer [−S size] [−b blocks] [−s size] [−m size] [−p percentage] [−u microseconds] [-B] [-t] [-Z] [-i filename] [-o filename]
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 20 copied word(s) removed
+
+[train  doc 22993  line 27]
+BEFORE FR: dd(1)، tar(1)، rsh(1)
+BEFORE AR: dd(1)، tar(1)، rsh(1)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 23141  line 1]
+BEFORE FR: kent37 at tds.net
+BEFORE AR: kent37 at tds.net
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 23141  line 8]
+BEFORE FR: getattr(getattr(b, x), y)
+BEFORE AR: getattr(getattr(b, x), y)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 23598  line 18]
+BEFORE FR: mathomatic(1), matho-primes(1), primorial(1), matho-mult(1), matho-sum(1), matho-pascal(1), matho-sumsq(1)
+BEFORE AR: mathomatic(1)، matho-primes(1)، primorial(1)، matho-mult(1)، matho-sum(1)، matho-pascal(1)، matho-sumsq(1)
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 7 copied word(s) removed
+
+[train  doc 23844  line 2]
+BEFORE FR: LM338 5A Variable regulator Better life with high current in same voltage 1.25V to 30V.
+BEFORE AR: LM338 5A Variable regulator Better life with high current in same voltage 1.25V to 30V.
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 15 copied word(s) removed
+
+[train  doc 23844  line 12]
+BEFORE FR: GET UPDATE VIA EMAIL
+BEFORE AR: GET UPDATE VIA EMAIL
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 23956  line 10]
+BEFORE FR: print "Content-Type: text/plain\n\n"
+BEFORE AR: print "Content-Type: text/plain\n\n"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 23956  line 12]
+BEFORE FR: print "Hello, World!\n"
+BEFORE AR: print "Hello, World!\n"
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 24312  line 17]
+BEFORE FR: git add -A git commit -m “Commit” git push origin master
+BEFORE AR: git add -A git commit -m “Commit” git push origin master
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 11 copied word(s) removed
+
+[train  doc 24312  line 19]
+BEFORE FR: phing push “-Dm=Commit”
+BEFORE AR: phing push “-Dm=Commit”
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 24312  line 23]
+BEFORE FR: phing dump phing db-restore
+BEFORE AR: phing dump phing db-restore
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 24733  line 2]
+BEFORE FR: LIVIN’ IN A VAN DOWN BY THE RIVER
+BEFORE AR: LIVIN’ IN A VAN DOWN BY THE RIVER
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 8 copied word(s) removed
+
+[train  doc 24794  line 5]
+BEFORE FR: %halfnorm(resp=count, class=sex response, model=sex|year|response@2);
+BEFORE AR: %halfnorm(resp=count, class=sex response, model=sex|year|response@2);
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 25414  line 13]
+BEFORE FR: https://en.wikipedia.org/wiki/Activity-based_costing
+BEFORE AR: https://en.wikipedia.org/wiki/Activity-based_costing
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 1 copied word(s) removed
+
+[train  doc 26722  line 6]
+BEFORE FR: server ntplocal.example.com prefer
+BEFORE AR: server ntplocal.example.com prefer
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 27308  line 6]
+BEFORE FR: BMC Pregnancy and Childbirth
+BEFORE AR: BMC Pregnancy and Childbirth
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 28012  line 1]
+BEFORE FR: [ivory-search id=”22950″ title=”Default Search Form”] [google-translator]
+BEFORE AR: [ivory-search id=”22950″ title=”Default Search Form”] [google-translator]
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 6 copied word(s) removed
+
+[train  doc 28164  line 7]
+BEFORE FR: C E E I N O S S S
+BEFORE AR: C E E I N O S S S
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 9 copied word(s) removed
+
+[train  doc 28949  line 18]
+BEFORE FR: git checkout -b 1.0.x
+BEFORE AR: git checkout -b 1.0.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 28949  line 19]
+BEFORE FR: git push -u origin 1.0.x
+BEFORE AR: git push -u origin 1.0.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 28949  line 21]
+BEFORE FR: git checkout -b 1.2.x-checkout-widget
+BEFORE AR: git checkout -b 1.2.x-checkout-widget
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 28949  line 23]
+BEFORE FR: git pull --rebase origin 1.2.x
+BEFORE AR: git pull --rebase origin 1.2.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 28949  line 24]
+BEFORE FR: git push origin 1.2.x-checkout-widget
+BEFORE AR: git push origin 1.2.x-checkout-widget
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 28949  line 26]
+BEFORE FR: git checkout 1.2.x-checkout-widget
+BEFORE AR: git checkout 1.2.x-checkout-widget
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 28949  line 27]
+BEFORE FR: git pull --rebase 1.2.x
+BEFORE AR: git pull --rebase 1.2.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 28949  line 29]
+BEFORE FR: git checkout 1.2.x
+BEFORE AR: git checkout 1.2.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 28949  line 30]
+BEFORE FR: git merge 1.2.x-checkout-widget
+BEFORE AR: git merge 1.2.x-checkout-widget
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 3 copied word(s) removed
+
+[train  doc 28949  line 39]
+BEFORE FR: git checkout -b 1.3.x
+BEFORE AR: git checkout -b 1.3.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 4 copied word(s) removed
+
+[train  doc 28949  line 40]
+BEFORE FR: git push -u origin 1.3.x
+BEFORE AR: git push -u origin 1.3.x
+AFTER  FR: 
+AFTER  AR: 
+NOTE: 5 copied word(s) removed
+
+[train  doc 28962  line 5]
+BEFORE FR: tā zài shuō huà
+BEFORE AR: 她在说话 (tā zài shuō huà)
+AFTER  FR: 
+AFTER  AR: 她在说话
+NOTE: 4 copied word(s) removed
+
+[train  doc 28962  line 9]
+BEFORE FR: zài nà lǐ
+BEFORE AR: 在那里 (zài nà lǐ)
+AFTER  FR: 
+AFTER  AR: 在那里
+NOTE: 3 copied word(s) removed
+
+[train  doc 28962  line 12]
+BEFORE FR: zài nǎ lǐ
+BEFORE AR: 在哪里? (zài nǎ lǐ)
+AFTER  FR: 
+AFTER  AR: 在哪里?
+NOTE: 3 copied word(s) removed
+
+[train  doc 28962  line 16]
+BEFORE FR: zài jiàn
+BEFORE AR: 再见 (zài jiàn)
+AFTER  FR: 
+AFTER  AR: 再见
+NOTE: 2 copied word(s) removed
+
+[train  doc 28962  line 18]
+BEFORE FR: zài yī cì
+BEFORE AR: 再一次 (zài yī cì)
+AFTER  FR: 
+AFTER  AR: 再一次
+NOTE: 3 copied word(s) removed
+
+[train  doc 28962  line 21]
+BEFORE FR: wǒ huì zài gěi nǐ yī zhī qiān bǐ
+BEFORE AR: 我会再给你一支铅笔 (wǒ huì zài gěi nǐ yī zhī qiān bǐ)
+AFTER  FR: 
+AFTER  AR: 我会再给你一支铅笔
+NOTE: 9 copied word(s) removed
+
+[train  doc 28962  line 24]
+BEFORE FR: zài gěi wǒ yī diǎn shí jiān
+BEFORE AR: 再给我一点时间 (zài gěi wǒ yī diǎn shí jiān)
+AFTER  FR: 
+AFTER  AR: 再给我一点时间
+NOTE: 7 copied word(s) removed

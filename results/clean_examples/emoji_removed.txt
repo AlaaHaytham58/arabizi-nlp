@@ -1,11 +1,1199 @@
-[val  doc 400  line 16]
-BEFORE FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga! 😅
-BEFORE AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة! 😅
-AFTER  FR: - kent 3ayza at2aked ennek mesh men el mokhabarat wala 7aga!
-AFTER  AR: - كنت عايزة أتأكد إنك مش من المخابرات ولا حاجة!
+[train  doc 649  line 8]
+BEFORE FR: fadel morkez fe ezay enta betet3alem. fadel fodool we wa3y le ezay el nas eltanya betet3alem 🙂
+BEFORE AR: فضل مركز في إزاي إنت بتتعلم. فضل فضولي وواعي لإزاي الناس التانية بتتعلم 🙂
+AFTER  FR: fadel morkez fe ezay enta betet3alem. fadel fodool we wa3y le ezay el nas eltanya betet3alem
+AFTER  AR: فضل مركز في إزاي إنت بتتعلم. فضل فضولي وواعي لإزاي الناس التانية بتتعلم
 
-[val  doc 584  line 7]
-BEFORE FR: T7ya Masr! T7ya nqaba el23lamyeen! 😊🎤📺
-BEFORE AR: تحيا مصر! وتحيا نقابة الإعلاميين! 😊🎤📺
-AFTER  FR: T7ya Masr! T7ya nqaba el23lamyeen!
-AFTER  AR: تحيا مصر! وتحيا نقابة الإعلاميين!
+[train  doc 706  line 0]
+BEFORE FR: ya nhar abyad! howa ana b2et wazeer el thakafa wla eh? tb momken akhd el sagayer? 😅
+BEFORE AR: يا نهار ابيض! هو انا بقيت وزير الثقافة ولا ايه؟ طب ممكن أخد السجاير؟ 😅
+AFTER  FR: ya nhar abyad! howa ana b2et wazeer el thakafa wla eh? tb momken akhd el sagayer?
+AFTER  AR: يا نهار ابيض! هو انا بقيت وزير الثقافة ولا ايه؟ طب ممكن أخد السجاير؟
+
+[train  doc 765  line 6]
+BEFORE FR: Rabena ydeem 3lena el3yad welfr7a, wyktr mn elayam el7lwa di. Wkoll sana wento taybeen! 😊🌷🎉
+BEFORE AR: ربنا يديم علينا الأعياد والفرحة، ويكتر من الأيام الحلوة دي. وكل سنة وإنتوا طيبين! 😊🌷🎉
+AFTER  FR: Rabena ydeem 3lena el3yad welfr7a, wyktr mn elayam el7lwa di. Wkoll sana wento taybeen!
+AFTER  AR: ربنا يديم علينا الأعياد والفرحة، ويكتر من الأيام الحلوة دي. وكل سنة وإنتوا طيبين!
+
+[train  doc 861  line 5]
+BEFORE FR: Salaam! 😊
+BEFORE AR: سلام! 😊
+AFTER  FR: Salaam!
+AFTER  AR: سلام!
+
+[train  doc 1000  line 2]
+BEFORE FR: fee el video da, benty kristena, btshra7 ezay 3alamna 7afidty zoy ezay teqsher w te2ta3 el moz. da wa7ed men el videos el mafdalet leya! rad fa3l zoy byda7kony kol marra. 🙂
+BEFORE AR: في الفيديو ده، بنتي كريستينا، بتشرح ازاي علمنا حفيدتي زوي ازاي تقشر وتقطع الموز. ده واحد من الفيديوهات المفضلة ليا! رد فعل زوي بيضحكني كل مرة. 🙂
+AFTER  FR: fee el video da, benty kristena, btshra7 ezay 3alamna 7afidty zoy ezay teqsher w te2ta3 el moz. da wa7ed men el videos el mafdalet leya! rad fa3l zoy byda7kony kol marra.
+AFTER  AR: في الفيديو ده، بنتي كريستينا، بتشرح ازاي علمنا حفيدتي زوي ازاي تقشر وتقطع الموز. ده واحد من الفيديوهات المفضلة ليا! رد فعل زوي بيضحكني كل مرة.
+
+[train  doc 1032  line 4]
+BEFORE FR: Ana b7b ataba3 el5abar di 3shan btfidny fe 7yaty elyomya, w khososan en eltechnology bted5ol fe kl 7aga dl2ty. Rabna ywfe2hom w ywfe2na klna, w yb3d 3anna shr el7asdeen! 😊
+BEFORE AR: أنا بحب أتابع الأخبار دي عشان بتفيدني في حياتي اليومية، وخصوصاً إن التكنولوجيا بتدخل في كل حاجة دلوقتي. ربنا يوفقهم ويوفقنا كلنا، ويبعد عننا شر الحاسدين! 😊
+AFTER  FR: Ana b7b ataba3 el5abar di 3shan btfidny fe 7yaty elyomya, w khososan en eltechnology bted5ol fe kl 7aga dl2ty. Rabna ywfe2hom w ywfe2na klna, w yb3d 3anna shr el7asdeen!
+AFTER  AR: أنا بحب أتابع الأخبار دي عشان بتفيدني في حياتي اليومية، وخصوصاً إن التكنولوجيا بتدخل في كل حاجة دلوقتي. ربنا يوفقهم ويوفقنا كلنا، ويبعد عننا شر الحاسدين!
+
+[train  doc 1128  line 6]
+BEFORE FR: Msh 3ayez t3raf? 😀
+BEFORE AR: مش عايز تعرف؟ 😀
+AFTER  FR: Msh 3ayez t3raf?
+AFTER  AR: مش عايز تعرف؟
+
+[train  doc 1200  line 9]
+BEFORE FR: Yalla, mstanya ara2'kom fel mawdoo3, w law 7ad garab Bank SABB yaret y2olna tajarbeto. W rabena yeser elomoor laljamee3! 😊🤲🏼
+BEFORE AR: يلا، مستنية آرائكم في الموضوع، ولو حد جرب بنك ساب ياريت يقولنا تجربته. وربنا ييسر الأمور للجميع! 😊🤲🏼
+AFTER  FR: Yalla, mstanya ara2'kom fel mawdoo3, w law 7ad garab Bank SABB yaret y2olna tajarbeto. W rabena yeser elomoor laljamee3!
+AFTER  AR: يلا، مستنية آرائكم في الموضوع، ولو حد جرب بنك ساب ياريت يقولنا تجربته. وربنا ييسر الأمور للجميع!
+
+[train  doc 1467  line 1]
+BEFORE FR: Leeh aghani el-abgadeya mohema fel-3amleya ta3leem el-7orouf? Walla ana mabsoot ennak sa2alt! 🙂 Ahim sabab howa ennah taree2a maseleya le-ta3zeez asma2 el-7orouf w el-tarteeb el-abjady w aswat el-7orouf, etc. El-atfal bey7ebbo el-ghena2 w el-ra2s, leeh menesta3melsh 7obohom lel-musiqa fel-ta3leemhom ...
+BEFORE AR: ليه أغاني الأبجدية مهمة في عملية تعلم الحروف؟ والله أنا مبسوط إنك سألت! 🙂 أهم سبب هو إنها طريقة مسلية لتعزيز أسماء الحروف والترتيب الأبجدي وأصوات الحروف، إلخ. الأطفال بيحبوا الغناء والرقص، فليه منستغلش حبهم للموسيقى في تعليمهم الحروف؟! كتير من الأغاني دي بتدمج حركات جسدية، وكمان بتكون أغاني مسلية. ا ...
+AFTER  FR: Leeh aghani el-abgadeya mohema fel-3amleya ta3leem el-7orouf? Walla ana mabsoot ennak sa2alt! Ahim sabab howa ennah taree2a maseleya le-ta3zeez asma2 el-7orouf w el-tarteeb el-abjady w aswat el-7orouf, etc. El-atfal bey7ebbo el-ghena2 w el-ra2s, leeh menesta3melsh 7obohom lel-musiqa fel-ta3leemhom e ...
+AFTER  AR: ليه أغاني الأبجدية مهمة في عملية تعلم الحروف؟ والله أنا مبسوط إنك سألت! أهم سبب هو إنها طريقة مسلية لتعزيز أسماء الحروف والترتيب الأبجدي وأصوات الحروف، إلخ. الأطفال بيحبوا الغناء والرقص، فليه منستغلش حبهم للموسيقى في تعليمهم الحروف؟! كتير من الأغاني دي بتدمج حركات جسدية، وكمان بتكون أغاني مسلية. الأ ...
+
+[train  doc 1467  line 21]
+BEFORE FR: Eh aghani el-abgadeya el-mofaddala 3andeko lel-atfal? Ana nafsi azeed aktar men keda lel-2a2ema, yareet tesharkony el-aghany el-mofaddala 3andeko fel-ta3leeqat ta7t! 🙂 Feeh kamya kbera men el-afkar el-edafeya lel-qera2a w el-ketaba 3al board benty Pinterest bety lel-qera2a w el-ketaba el-motawazana.
+BEFORE AR: إيه أغاني الأبجدية المفضلة عندكوا للأطفال؟ أنا نفسي أضيف أكتر من كده للقائمة، ياريت تشاركوني الأغاني المفضلة عندكوا في التعليقات تحت! 🙂 فيه كمية كبيرة من الأفكار الإضافية للقراءة والكتابة على بورد بينترست بتاعي للقراءة والكتابة المتوازنة.
+AFTER  FR: Eh aghani el-abgadeya el-mofaddala 3andeko lel-atfal? Ana nafsi azeed aktar men keda lel-2a2ema, yareet tesharkony el-aghany el-mofaddala 3andeko fel-ta3leeqat ta7t! Feeh kamya kbera men el-afkar el-edafeya lel-qera2a w el-ketaba 3al board benty Pinterest bety lel-qera2a w el-ketaba el-motawazana.
+AFTER  AR: إيه أغاني الأبجدية المفضلة عندكوا للأطفال؟ أنا نفسي أضيف أكتر من كده للقائمة، ياريت تشاركوني الأغاني المفضلة عندكوا في التعليقات تحت! فيه كمية كبيرة من الأفكار الإضافية للقراءة والكتابة على بورد بينترست بتاعي للقراءة والكتابة المتوازنة.
+
+[train  doc 1569  line 2]
+BEFORE FR: El 7amla de hatestamer le7ad nehayet September, w far7et awy lama sheft nas kteer gaya tetebre3. El helal el ahmar el masry manteher fe kol 7eta, 3andhom fero3 fe kol mo7afzat el gomhoreya, ya3ny 27 far3 fe el qahera, w el giza, w el 3skndreya, w marsa matrou7, w bors3eed, w el esma3eelya, w el sooe ...
+BEFORE AR: الحملة دي هتستمر لحد نهاية سبتمبر، وفرحت أوي لما شفت ناس كتير جاية تتبرع. الهلال الأحمر المصري منتشر في كل حتة، عندهم فروع في كل محافظات الجمهورية، يعني ٢٧ فرع في القاهرة، والجيزة، والإسكندرية، ومرسى مطروح، وبورسعيد، والإسماعيلية، والسويس، وشمال سيناء، وجنوب سيناء، والشرقية (أيوة الشرقية بتاعتنا 😎)، ...
+AFTER  FR: El 7amla de hatestamer le7ad nehayet September, w far7et awy lama sheft nas kteer gaya tetebre3. El helal el ahmar el masry manteher fe kol 7eta, 3andhom fero3 fe kol mo7afzat el gomhoreya, ya3ny 27 far3 fe el qahera, w el giza, w el 3skndreya, w marsa matrou7, w bors3eed, w el esma3eelya, w el sooe ...
+AFTER  AR: الحملة دي هتستمر لحد نهاية سبتمبر، وفرحت أوي لما شفت ناس كتير جاية تتبرع. الهلال الأحمر المصري منتشر في كل حتة، عندهم فروع في كل محافظات الجمهورية، يعني 27 فرع في القاهرة، والجيزة، والإسكندرية، ومرسى مطروح، وبورسعيد، والإسماعيلية، والسويس، وشمال سيناء، وجنوب سيناء، والشرقية (أيوة الشرقية بتاعتنا )،  ...
+
+[train  doc 1641  line 5]
+BEFORE FR: Ana besara7a 7aset en el-khotba de btkhtabny bshakl shakhsy, khososan eny ba7eb el-7lwayat wbt3br nafsi "madmen 7lwayat" 😅, wbshtry keteer mn el-7alawiyat. Fefakrt en lazmm at2ked en elly bta3aml ma3ahom dol tgar ameenen, wmyghashony fe el-7lwayat elly bshtereeha.
+BEFORE AR: أنا بصراحة حسيت إن الخطبة دي بتخاطبني بشكل شخصي، خصوصًا إني بحب الحلويات وبعتبر نفسي "مدمن حلويات" 😅، وبشتري كتير من المحلات. ففكرت إن لازم أتأكد إن اللي بتعامل معاهم دول تجار أمينين، وميغشونيش في الحلويات اللي بشتريها.
+AFTER  FR: Ana besara7a 7aset en el-khotba de btkhtabny bshakl shakhsy, khososan eny ba7eb el-7lwayat wbt3br nafsi "madmen 7lwayat" , wbshtry keteer mn el-7alawiyat. Fefakrt en lazmm at2ked en elly bta3aml ma3ahom dol tgar ameenen, wmyghashony fe el-7lwayat elly bshtereeha.
+AFTER  AR: أنا بصراحة حسيت إن الخطبة دي بتخاطبني بشكل شخصي، خصوصًا إني بحب الحلويات وبعتبر نفسي "مدمن حلويات" ، وبشتري كتير من المحلات. ففكرت إن لازم أتأكد إن اللي بتعامل معاهم دول تجار أمينين، وميغشونيش في الحلويات اللي بشتريها.
+
+[train  doc 2092  line 6]
+BEFORE FR: te7ya masr! w elly 3ando kalema 7elwa y2olha, w elly msh 3agbo, ana msh ray7 esra2el ya elfat! 😂😎
+BEFORE AR: تحيا مصر! واللي عنده كلمة حلوة يقولها، واللي مش عاجبه، أنا مش رايح اسرائيل يا الفت! 😂😎
+AFTER  FR: te7ya masr! w elly 3ando kalema 7elwa y2olha, w elly msh 3agbo, ana msh ray7 esra2el ya elfat!
+AFTER  AR: تحيا مصر! واللي عنده كلمة حلوة يقولها، واللي مش عاجبه، أنا مش رايح اسرائيل يا الفت!
+
+[train  doc 2226  line 6]
+BEFORE FR: Salamy leekom game3an, w rabena yewafak elgamee3. 😊🤲
+BEFORE AR: سلامي ليكم جميعاً، وربنا يوفق الجميع. 😊🤲
+AFTER  FR: Salamy leekom game3an, w rabena yewafak elgamee3.
+AFTER  AR: سلامي ليكم جميعاً، وربنا يوفق الجميع.
+
+[train  doc 2227  line 6]
+BEFORE FR: salam ya a7la nas! 😊
+BEFORE AR: سلام يا أحلى ناس! 😊
+AFTER  FR: salam ya a7la nas!
+AFTER  AR: سلام يا أحلى ناس!
+
+[train  doc 2453  line 14]
+BEFORE FR: - ☆ fe le3bet el-basebol, enno ykoon rami e3'atha le (rami tany).
+BEFORE AR: - ☆ في لعبة البيسبول، أن يكون رامي إغاثة ل (رامي آخر).
+AFTER  FR: - fe le3bet el-basebol, enno ykoon rami e3'atha le (rami tany).
+AFTER  AR: - في لعبة البيسبول، أن يكون رامي إغاثة ل (رامي آخر).
+
+[train  doc 2527  line 5]
+BEFORE FR: Ta7ya Masr! 🇪🇬🌾🙏
+BEFORE AR: تحيا مصر! 🇪🇬🌾🙏
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 2537  line 4]
+BEFORE FR: tasweer el mosalsal hayebtedy 2a5er el shahr dah, ya3ny qareeb gedan! ana ba7eb ataba3 2a5bar el mosalsalat abl ramadan, w ba7es en dah zy keshk batates beybe3 jarayed, kol shwaya tetla3 5abar geded 3an el mosalsal zy matetla3 batates mo7amara men el keshk. 😅
+BEFORE AR: تصوير المسلسل هيبتدي آخر الشهر ده، يعني قريب جداً! أنا بحب أتابع أخبار المسلسلات قبل رمضان، وبحس إن ده زي كشك بطاطس بيبيع جرايد، كل شوية تطلع خبر جديد عن المسلسل زي ما بيطلع بطاطس محمرة من الكشك. 😅
+AFTER  FR: tasweer el mosalsal hayebtedy 2a5er el shahr dah, ya3ny qareeb gedan! ana ba7eb ataba3 2a5bar el mosalsalat abl ramadan, w ba7es en dah zy keshk batates beybe3 jarayed, kol shwaya tetla3 5abar geded 3an el mosalsal zy matetla3 batates mo7amara men el keshk.
+AFTER  AR: تصوير المسلسل هيبتدي آخر الشهر ده، يعني قريب جداً! أنا بحب أتابع أخبار المسلسلات قبل رمضان، وبحس إن ده زي كشك بطاطس بيبيع جرايد، كل شوية تطلع خبر جديد عن المسلسل زي ما بيطلع بطاطس محمرة من الكشك.
+
+[train  doc 2537  line 8]
+BEFORE FR: yalla ya rab, mestanin ramadan w el mosalsal 3ala nar! 😍
+BEFORE AR: يلا يا رب، مستنين رمضان والمسلسل على نار! 😍
+AFTER  FR: yalla ya rab, mestanin ramadan w el mosalsal 3ala nar!
+AFTER  AR: يلا يا رب، مستنين رمضان والمسلسل على نار!
+
+[train  doc 2539  line 0]
+BEFORE FR: Helal ♏ El3'orab
+BEFORE AR: هلال ♏ العقرب
+AFTER  FR: Helal El3'orab
+AFTER  AR: هلال العقرب
+
+[train  doc 2539  line 3]
+BEFORE FR: Yamor el-2amar 3abr 2eta2 zodiak madary ♏ El3'orab be zawayya taqreebeya qodroha ∠7°.
+BEFORE AR: يمر القمر عبر قطاع زودياك مداري ♏ العقرب بزاوية تقريبية قدرها ∠7°.
+AFTER  FR: Yamor el-2amar 3abr 2eta2 zodiak madary El3'orab be zawayya taqreebeya qodroha ∠7°.
+AFTER  AR: يمر القمر عبر قطاع زودياك مداري العقرب بزاوية تقريبية قدرها ∠7°.
+
+[train  doc 2539  line 11]
+BEFORE FR: Ba3d 13 yom men no2tet el-2awj fe 16 December 2029 el-sa3a 13:58 fe ♉ Elthawr. El-madar el-2amry by2tarb, laken el-2amar byt7arak 2etjah el-2ard. Hay7afez 3ala hadh el-2etjah khlal el-yomayn el-ga2eden, 7atta yewsel le no2tet el-7adeed el-ga2eda fe 1 January 2030 el-sa3a 15:33 fe ♐ Elqaws.
+BEFORE AR: بعد 13 يومًا من نقطة الأوج في 16 ديسمبر 2029 الساعة 13:58 في ♉ الثور. المدار القمري يقترب، بينما يتحرك القمر باتجاه الأرض. سيحافظ على هذا الاتجاه خلال اليومين المقبلين، حتى يصل إلى نقطة الحضيض القادمة في 1 يناير 2030 الساعة 15:33 في ♐ القوس.
+AFTER  FR: Ba3d 13 yom men no2tet el-2awj fe 16 December 2029 el-sa3a 13:58 fe Elthawr. El-madar el-2amry by2tarb, laken el-2amar byt7arak 2etjah el-2ard. Hay7afez 3ala hadh el-2etjah khlal el-yomayn el-ga2eden, 7atta yewsel le no2tet el-7adeed el-ga2eda fe 1 January 2030 el-sa3a 15:33 fe Elqaws.
+AFTER  AR: بعد 13 يومًا من نقطة الأوج في 16 ديسمبر 2029 الساعة 13:58 في الثور. المدار القمري يقترب، بينما يتحرك القمر باتجاه الأرض. سيحافظ على هذا الاتجاه خلال اليومين المقبلين، حتى يصل إلى نقطة الحضيض القادمة في 1 يناير 2030 الساعة 15:33 في القوس.
+
+[train  doc 2539  line 13]
+BEFORE FR: Ba3d 9 ayam men 3oqdet el-hobot el-5asa bih fe 20 December 2029 el-sa3a 15:21 fe ♊ Eljowayza, bey7'etey el-2amar el-gaza el-janouby men madaro khlal el-3 ayam el-ga2eda, 7atta y3'oz masar el-shams men el-janoub lel-shamal fe 3oqdet el-so3ood fe 2 January 2030 el-sa3a 20:31 fe ♐ Elqaws.
+BEFORE AR: بعد 9 أيام من عقدة الهبوط الخاصة به في 20 ديسمبر 2029 الساعة 15:21 في ♊ الجوزاء، يتبع القمر الجزء الجنوبي من مداره خلال الأيام الثلاثة القادمة، حتى يعبر مسار الشمس من الجنوب إلى الشمال في عقدة الصعود في 2 يناير 2030 الساعة 20:31 في ♐ القوس.
+AFTER  FR: Ba3d 9 ayam men 3oqdet el-hobot el-5asa bih fe 20 December 2029 el-sa3a 15:21 fe Eljowayza, bey7'etey el-2amar el-gaza el-janouby men madaro khlal el-3 ayam el-ga2eda, 7atta y3'oz masar el-shams men el-janoub lel-shamal fe 3oqdet el-so3ood fe 2 January 2030 el-sa3a 20:31 fe Elqaws.
+AFTER  AR: بعد 9 أيام من عقدة الهبوط الخاصة به في 20 ديسمبر 2029 الساعة 15:21 في الجوزاء، يتبع القمر الجزء الجنوبي من مداره خلال الأيام الثلاثة القادمة، حتى يعبر مسار الشمس من الجنوب إلى الشمال في عقدة الصعود في 2 يناير 2030 الساعة 20:31 في القوس.
+
+[train  doc 2539  line 14]
+BEFORE FR: Ba3d 24 yom men bdayet el-shahr el-taneen el-ga2ed fe ♐ Elqaws, byt7arak el-2amar men el-gaza el-thany lel-gaza el-2akhir menno.
+BEFORE AR: بعد 24 يومًا من بداية الشهر التنين الحالي في ♐ القوس، يتحرك القمر من الجزء الثاني إلى الجزء الأخير منه.
+AFTER  FR: Ba3d 24 yom men bdayet el-shahr el-taneen el-ga2ed fe Elqaws, byt7arak el-2amar men el-gaza el-thany lel-gaza el-2akhir menno.
+AFTER  AR: بعد 24 يومًا من بداية الشهر التنين الحالي في القوس، يتحرك القمر من الجزء الثاني إلى الجزء الأخير منه.
+
+[train  doc 2539  line 15]
+BEFORE FR: Ba3d 10 ayam men el-w2of el-shamaly el-saba2 fe 20 December 2029 el-sa3a 00:22 fe ♊ Eljowayza, lamma wsal el-2amar le meel shamaly qodro ∠23.577°. Khlal el-yomayn el-ga2eden, byt7arak madar el-2amar ganoban le-mowa7'aht meel janouby qodro ∠-23.575° fe el-w2of el-janouby el-gayed fe 2 January 2030 el ...
+BEFORE AR: بعد 10 أيام من الوقوف الشمالي السابق في 20 ديسمبر 2029 الساعة 00:22 في ♊ الجوزاء، عندما وصل القمر إلى ميل شمالي قدره ∠23.577°. خلال اليومين المقبلين، يتحرك مدار القمر جنوبًا لمواجهة ميل جنوبي قدره ∠-23.575° في الوقوف الجنوبي التالي في 2 يناير 2030 الساعة 08:17 في ♐ القوس.
+AFTER  FR: Ba3d 10 ayam men el-w2of el-shamaly el-saba2 fe 20 December 2029 el-sa3a 00:22 fe Eljowayza, lamma wsal el-2amar le meel shamaly qodro ∠23.577°. Khlal el-yomayn el-ga2eden, byt7arak madar el-2amar ganoban le-mowa7'aht meel janouby qodro ∠-23.575° fe el-w2of el-janouby el-gayed fe 2 January 2030 el-s ...
+AFTER  AR: بعد 10 أيام من الوقوف الشمالي السابق في 20 ديسمبر 2029 الساعة 00:22 في الجوزاء، عندما وصل القمر إلى ميل شمالي قدره ∠23.577°. خلال اليومين المقبلين، يتحرك مدار القمر جنوبًا لمواجهة ميل جنوبي قدره ∠-23.575° في الوقوف الجنوبي التالي في 2 يناير 2030 الساعة 08:17 في القوس.
+
+[train  doc 2539  line 16]
+BEFORE FR: Ba3d 4 ayam fe 4 January 2030 el-sa3a 02:49 fe ♑ Elgedy, haykoon el-2amar fe ma7'alet jadeda ma3a el-shams we el-2ard, we dah byshakkel el-ma7'alet el-ga2eda lel-shams we el-2amar we el-2ard.
+BEFORE AR: بعد 4 أيام في 4 يناير 2030 الساعة 02:49 في ♑ الجدي، سيكون القمر في محاذاة جديدة مع الشمس والأرض، وهذا يشكل المحاذاة القادمة للشمس والقمر والأرض.
+AFTER  FR: Ba3d 4 ayam fe 4 January 2030 el-sa3a 02:49 fe Elgedy, haykoon el-2amar fe ma7'alet jadeda ma3a el-shams we el-2ard, we dah byshakkel el-ma7'alet el-ga2eda lel-shams we el-2amar we el-2ard.
+AFTER  AR: بعد 4 أيام في 4 يناير 2030 الساعة 02:49 في الجدي، سيكون القمر في محاذاة جديدة مع الشمس والأرض، وهذا يشكل المحاذاة القادمة للشمس والقمر والأرض.
+
+[train  doc 2636  line 12]
+BEFORE FR: Salam ya gama3a! 😊
+BEFORE AR: سلام يا جماعة! 😊
+AFTER  FR: Salam ya gama3a!
+AFTER  AR: سلام يا جماعة!
+
+[train  doc 2758  line 6]
+BEFORE FR: Ta7ya masr! 🇪🇬💪
+BEFORE AR: تحيا مصر! 🇪🇬💪
+AFTER  FR: Ta7ya masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 2934  line 8]
+BEFORE FR: Salamy lakom gam3an, w matnsosh dayman en elfn bygma3na w by5leena n3eesh la7zat gameela. 😊🎨🎬
+BEFORE AR: سلامي لكم جميعاً، ومتنسوش دايماً إن الفن بيجمعنا وبيخلينا نعيش لحظات جميلة. 😊🎨🎬
+AFTER  FR: Salamy lakom gam3an, w matnsosh dayman en elfn bygma3na w by5leena n3eesh la7zat gameela.
+AFTER  AR: سلامي لكم جميعاً، ومتنسوش دايماً إن الفن بيجمعنا وبيخلينا نعيش لحظات جميلة.
+
+[train  doc 3055  line 8]
+BEFORE FR: t7ya masr! 😊
+BEFORE AR: تحيا مصر! 😊
+AFTER  FR: t7ya masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 3142  line 11]
+BEFORE FR: ➤ fatra awela - gary b sara3a 12.0 km/sa3a le modet da2e2a;
+BEFORE AR: ➤ فترة أولى - جري بسرعة 12.0 كم/ساعة لمدة دقيقة؛
+AFTER  FR: fatra awela - gary b sara3a 12.0 km/sa3a le modet da2e2a;
+AFTER  AR: فترة أولى - جري بسرعة 12.0 كم/ساعة لمدة دقيقة؛
+
+[train  doc 3142  line 12]
+BEFORE FR: ➤ fatra tanya - meshy b sara3a 6.0 km/sa3a le modet da2e2a w nos;
+BEFORE AR: ➤ فترة تانية - مشي بسرعة 6.0 كم/ساعة لمدة دقيقة ونص؛
+AFTER  FR: fatra tanya - meshy b sara3a 6.0 km/sa3a le modet da2e2a w nos;
+AFTER  AR: فترة تانية - مشي بسرعة 6.0 كم/ساعة لمدة دقيقة ونص؛
+
+[train  doc 3142  line 13]
+BEFORE FR: ➤ fatra talta - gary b sara3a 16.0 km/sa3a le modet da2e2a;
+BEFORE AR: ➤ فترة تالتة - جري بسرعة 16.0 كم/ساعة لمدة دقيقة؛
+AFTER  FR: fatra talta - gary b sara3a 16.0 km/sa3a le modet da2e2a;
+AFTER  AR: فترة تالتة - جري بسرعة 16.0 كم/ساعة لمدة دقيقة؛
+
+[train  doc 3142  line 14]
+BEFORE FR: ➤ fatra raba3a - meshy b sara3a 6.0 km/sa3a le modet da2e2a w nos;
+BEFORE AR: ➤ فترة رابعة - مشي بسرعة 6.0 كم/ساعة لمدة دقيقة ونص؛
+AFTER  FR: fatra raba3a - meshy b sara3a 6.0 km/sa3a le modet da2e2a w nos;
+AFTER  AR: فترة رابعة - مشي بسرعة 6.0 كم/ساعة لمدة دقيقة ونص؛
+
+[train  doc 3212  line 6]
+BEFORE FR: ana ba2a 7abet asharekkom el5abar da 3ashan n3raf en lesa fe ehtemam belthaqafa w elt3leem, w rabena yebarek fe baladna w balad elmoslemeen kolha. salam ya 7abayby. 😊🌟🤲🏼
+BEFORE AR: أنا بقى حبيت أشارككم الخبر ده عشان نعرف إن لسه في اهتمام بالثقافة والتعليم، وربنا يبارك في بلدنا وبلاد المسلمين كلها. سلام يا حبايبي. 😊🌟🤲🏼
+AFTER  FR: ana ba2a 7abet asharekkom el5abar da 3ashan n3raf en lesa fe ehtemam belthaqafa w elt3leem, w rabena yebarek fe baladna w balad elmoslemeen kolha. salam ya 7abayby.
+AFTER  AR: أنا بقى حبيت أشارككم الخبر ده عشان نعرف إن لسه في اهتمام بالثقافة والتعليم، وربنا يبارك في بلدنا وبلاد المسلمين كلها. سلام يا حبايبي.
+
+[train  doc 3296  line 8]
+BEFORE FR: Fe Oncolink, 7na bn2ml nsa3d el-nas y7sno m7o 2meythom el-se7ya el-m5tasa b-raya2t el-sertan beta3thom. 7na bnshof dwrna 3la enoh el-tawasol ma3 el-nas el-m2thra bel-sertan, msa3dthom yt3rfou 2ktar 3n mradhom w 3elajhom, w b3den, t7sen tgrobthom ma3 el-sertan. Fa kol sana wenta tayeb fe shahr el-taw ...
+BEFORE AR: في أونكولينك، إحنا بنأمل نساعد الناس يحسنوا محو أميتهم الصحية المتعلقة برعاية السرطان بتاعتهم. إحنا بنشوف دورنا على إنه التواصل مع الناس المتأثرة بالسرطان، مساعدتهم يتعرفوا أكتر على مرضهم وعلاجهم، وبالتالي، تحسين تجربتهم مع السرطان. فـ كل سنة وأنت طيب في شهر التوعية بمحو الأمية الصحية، إحنا هنحتفل ب ...
+AFTER  FR: Fe Oncolink, 7na bn2ml nsa3d el-nas y7sno m7o 2meythom el-se7ya el-m5tasa b-raya2t el-sertan beta3thom. 7na bnshof dwrna 3la enoh el-tawasol ma3 el-nas el-m2thra bel-sertan, msa3dthom yt3rfou 2ktar 3n mradhom w 3elajhom, w b3den, t7sen tgrobthom ma3 el-sertan. Fa kol sana wenta tayeb fe shahr el-taw ...
+AFTER  AR: في أونكولينك، إحنا بنأمل نساعد الناس يحسنوا محو أميتهم الصحية المتعلقة برعاية السرطان بتاعتهم. إحنا بنشوف دورنا على إنه التواصل مع الناس المتأثرة بالسرطان، مساعدتهم يتعرفوا أكتر على مرضهم وعلاجهم، وبالتالي، تحسين تجربتهم مع السرطان. فـ كل سنة وأنت طيب في شهر التوعية بمحو الأمية الصحية، إحنا هنحتفل ب ...
+
+[train  doc 3517  line 7]
+BEFORE FR: tahya masr!
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: tahya masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 3719  line 6]
+BEFORE FR: Qam teflee eli 3ando talat sanawat be3mel 7adika men el zohoor el soghayara el gameela. W gam3at ebneti eli balaght lel sa3a el sades men 3omrha be3mel 7adika leya beha zohoor w qaws qozah w doda kanat betakol taf7a. Enaha men 3oshag ketab el yirqa el jaa3a 😉
+BEFORE AR: قام طفلي ذو الثلاث سنوات تقريبا بعمل حديقة من الزهور الصغيرة الجميلة. وقامت ابنتي التي بلغت للتو السادسة من عمرها بعمل حديقة لي بها زهور وقوس قزح ودودة كانت تأكل تفاحة. إنها من عشاق كتاب اليرقة الجائعة 😉
+AFTER  FR: Qam teflee eli 3ando talat sanawat be3mel 7adika men el zohoor el soghayara el gameela. W gam3at ebneti eli balaght lel sa3a el sades men 3omrha be3mel 7adika leya beha zohoor w qaws qozah w doda kanat betakol taf7a. Enaha men 3oshag ketab el yirqa el jaa3a
+AFTER  AR: قام طفلي ذو الثلاث سنوات تقريبا بعمل حديقة من الزهور الصغيرة الجميلة. وقامت ابنتي التي بلغت للتو السادسة من عمرها بعمل حديقة لي بها زهور وقوس قزح ودودة كانت تأكل تفاحة. إنها من عشاق كتاب اليرقة الجائعة
+
+[train  doc 3934  line 5]
+BEFORE FR: Salam ya gama3a, hro7 ashof el 3yal 3shan my3mlosh do'sha fel beet 😅.
+BEFORE AR: سلام يا جماعة، هروح أشوف العيال عشان ميعملوش دوشة في البيت 😅.
+AFTER  FR: Salam ya gama3a, hro7 ashof el 3yal 3shan my3mlosh do'sha fel beet .
+AFTER  AR: سلام يا جماعة، هروح أشوف العيال عشان ميعملوش دوشة في البيت .
+
+[train  doc 3985  line 4]
+BEFORE FR: Ana ba7eb asharak ra2yi fe el modawana beta3ty, w bta3b kora 3shan atsala w aghyar gaw shwaya mn d’gt el shogl w el 3ela. Bas bgad, el kora de b2et 7aga tday2, mesh btry7 el a3sab zy zaman! Yalla, rabena ysl7 el 7al, w ya rab el ahly yrga3 zy zaman, w yfoko b2a! 😅
+BEFORE AR: أنا بحب أشارك رأيي في المدونة بتاعتي، وبتابع كورة عشان أتسلى وأغير جو شوية من ضغط الشغل والعيلة. بس بجد، الكورة دي بقت حاجة تضايق، مش بتريح الأعصاب زي زمان! يلا، ربنا يصلح الحال، ويا رب الأهلي يرجع زي زمان، ويفوقوا بقى! 😅
+AFTER  FR: Ana ba7eb asharak ra2yi fe el modawana beta3ty, w bta3b kora 3shan atsala w aghyar gaw shwaya mn d’gt el shogl w el 3ela. Bas bgad, el kora de b2et 7aga tday2, mesh btry7 el a3sab zy zaman! Yalla, rabena ysl7 el 7al, w ya rab el ahly yrga3 zy zaman, w yfoko b2a!
+AFTER  AR: أنا بحب أشارك رأيي في المدونة بتاعتي، وبتابع كورة عشان أتسلى وأغير جو شوية من ضغط الشغل والعيلة. بس بجد، الكورة دي بقت حاجة تضايق، مش بتريح الأعصاب زي زمان! يلا، ربنا يصلح الحال، ويا رب الأهلي يرجع زي زمان، ويفوقوا بقى!
+
+[train  doc 4054  line 7]
+BEFORE FR: Rabena y7'fez Masr w shababha, w yebarek fe wladna w banatna. W elly 3ando kelma 7elwa y2oolha, w elly mesh 3agbo y5aleeh fe nafso! 😊🙏🏻
+BEFORE AR: ربنا يحفظ مصر وشبابها، ويبارك في ولادنا وبناتنا. واللي عنده كلمة حلوة يقولها، واللي مش عاجبه يخليه في نفسه! 😊🙏🏻
+AFTER  FR: Rabena y7'fez Masr w shababha, w yebarek fe wladna w banatna. W elly 3ando kelma 7elwa y2oolha, w elly mesh 3agbo y5aleeh fe nafso!
+AFTER  AR: ربنا يحفظ مصر وشبابها، ويبارك في ولادنا وبناتنا. واللي عنده كلمة حلوة يقولها، واللي مش عاجبه يخليه في نفسه!
+
+[train  doc 4325  line 6]
+BEFORE FR: Ha, eh raykom fe rayye el motawade3 dah? Ana ba7eb asharek afkary ma3akom, w rabena yedeem el mahabba bena. 😊🙏🏼
+BEFORE AR: ها، إيه رأيكم في رأيي المتواضع ده؟ أنا بحب أشارك أفكاري معاكم، وربنا يديم المحبة بينا. 😊🙏🏼
+AFTER  FR: Ha, eh raykom fe rayye el motawade3 dah? Ana ba7eb asharek afkary ma3akom, w rabena yedeem el mahabba bena.
+AFTER  AR: ها، إيه رأيكم في رأيي المتواضع ده؟ أنا بحب أشارك أفكاري معاكم، وربنا يديم المحبة بينا.
+
+[train  doc 4478  line 0]
+BEFORE FR: Enta sakart abl keda fe 7afla w sa7eet tany yom m5mwr? Fe 7agat fe el 7ayah malhash mafr... 3shan keda mohem gedan ennak t3raf el ta3beer dah bel eetaly! 😆
+BEFORE AR: أنت سكرت قبل كده في حفلة وصحيت تاني يوم مخمور؟ في حاجات في الحياة مالهاش مفر... عشان كده مهم جداً إنك تعرف التعبير ده بالإيطالي! 😆
+AFTER  FR: Enta sakart abl keda fe 7afla w sa7eet tany yom m5mwr? Fe 7agat fe el 7ayah malhash mafr... 3shan keda mohem gedan ennak t3raf el ta3beer dah bel eetaly!
+AFTER  AR: أنت سكرت قبل كده في حفلة وصحيت تاني يوم مخمور؟ في حاجات في الحياة مالهاش مفر... عشان كده مهم جداً إنك تعرف التعبير ده بالإيطالي!
+
+[train  doc 4501  line 4]
+BEFORE FR: ana mota2keda en elmatch hykoon 7masy gedan w mlyan ethara, w rabna ywafe2 elfare2een w ykoon match mmt3 llgamehor. ana htfrg 3ala elmatch m3 el3ayla, w ya rab elahly yeksab! 😍⚽️
+BEFORE AR: أنا متأكدة ان الماتش هيكون حماسي جداً ومليان إثارة، وربنا يوفق الفريقين ويكون ماتش ممتع للجمهور. أنا هتفرج على الماتش مع العيلة، ويا رب الأهلي يكسب! 😍⚽️
+AFTER  FR: ana mota2keda en elmatch hykoon 7masy gedan w mlyan ethara, w rabna ywafe2 elfare2een w ykoon match mmt3 llgamehor. ana htfrg 3ala elmatch m3 el3ayla, w ya rab elahly yeksab!
+AFTER  AR: أنا متأكدة ان الماتش هيكون حماسي جداً ومليان إثارة، وربنا يوفق الفريقين ويكون ماتش ممتع للجمهور. أنا هتفرج على الماتش مع العيلة، ويا رب الأهلي يكسب!
+
+[train  doc 4789  line 2]
+BEFORE FR: من كتاب "عامك الالهي" لسكاي الكسندر 📖
+BEFORE AR: من كتاب "عامك الإلهي" لسكاي ألكسندر 📖
+AFTER  FR: من كتاب "عامك الالهي" لسكاي الكسندر
+AFTER  AR: من كتاب "عامك الإلهي" لسكاي ألكسندر
+
+[train  doc 4879  line 5]
+BEFORE FR: ta7ya masr! 🇪🇬💪
+BEFORE AR: تحيا مصر! 🇪🇬💪
+AFTER  FR: ta7ya masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 5035  line 6]
+BEFORE FR: Yalla ya shbab, lw lsa mfrgtosh 3la "3aysh 7yatak", ans7km ttfarjo 3leh, msh htnadmw. W hts7so enko 3ayshyn 7yatko bgd! 😎😍🎥
+BEFORE AR: يلا يا شباب، لو لسه مفرجتوش على "عيش حياتك"، أنصحكم تتفرجوا عليه، مش هتندموا. وهتحسوا إنكم عايشين حياتكم بجد! 😎😍🎥
+AFTER  FR: Yalla ya shbab, lw lsa mfrgtosh 3la "3aysh 7yatak", ans7km ttfarjo 3leh, msh htnadmw. W hts7so enko 3ayshyn 7yatko bgd!
+AFTER  AR: يلا يا شباب، لو لسه مفرجتوش على "عيش حياتك"، أنصحكم تتفرجوا عليه، مش هتندموا. وهتحسوا إنكم عايشين حياتكم بجد!
+
+[train  doc 5216  line 0]
+BEFORE FR: ya nhar abyad! ya g3dan, ana elnaharda msdoom! ana hany, 3amel baset mn elsa3eed, 3omry 46 sana, w3andy set 3yal rabena y5alhomly. ba2aly fatra mtaba3 akhbar eltelefazon, wbshof akhbar elmosalsalat ally htnzl fe ramadan elgay. tsada2o elnaharda shoft 5abar 3n mosalsal gded esmoh "mlf sry" btolat han ...
+BEFORE AR: يا نهار أبيض! يا جدعان، أنا النهاردة مصدوم! أنا هاني، عامل بسيط من الصعيد، عمري 46 سنة، وعندي ست عيال ربنا يخليهملي. بقالي فترة متابع أخبار التليفزيون، وبشوف أخبار المسلسلات اللي هتنزل في رمضان الجاي. تصدقوا النهاردة شفت خبر عن مسلسل جديد اسمه "ملف سري" بطولة هاني سلامة، اللي هو أنا، بس مش أنا طبعاً ...
+AFTER  FR: ya nhar abyad! ya g3dan, ana elnaharda msdoom! ana hany, 3amel baset mn elsa3eed, 3omry 46 sana, w3andy set 3yal rabena y5alhomly. ba2aly fatra mtaba3 akhbar eltelefazon, wbshof akhbar elmosalsalat ally htnzl fe ramadan elgay. tsada2o elnaharda shoft 5abar 3n mosalsal gded esmoh "mlf sry" btolat han ...
+AFTER  AR: يا نهار أبيض! يا جدعان، أنا النهاردة مصدوم! أنا هاني، عامل بسيط من الصعيد، عمري 46 سنة، وعندي ست عيال ربنا يخليهملي. بقالي فترة متابع أخبار التليفزيون، وبشوف أخبار المسلسلات اللي هتنزل في رمضان الجاي. تصدقوا النهاردة شفت خبر عن مسلسل جديد اسمه "ملف سري" بطولة هاني سلامة، اللي هو أنا، بس مش أنا طبعاً ...
+
+[train  doc 5325  line 5]
+BEFORE FR: Ta7ya Masr! 🇪🇬❤️
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 5688  line 4]
+BEFORE FR: Yalla ya gama3a, sharekony ara2'kom fel mawdoo3 dah, we ya reet kolna ned3am el maghoodat di wenashg3'ha 3ashan naddamen 7aya a7san lekol elnas. Walla elmosta3an! 😊🤲🏼
+BEFORE AR: يلا يا جماعة، شاركوني آرائكم في الموضوع ده، ويا ريت كلنا ندعم المجهودات دي ونشجعها عشان نضمن حياة أفضل لكل الناس. والله المستعان! 😊🤲🏼
+AFTER  FR: Yalla ya gama3a, sharekony ara2'kom fel mawdoo3 dah, we ya reet kolna ned3am el maghoodat di wenashg3'ha 3ashan naddamen 7aya a7san lekol elnas. Walla elmosta3an!
+AFTER  AR: يلا يا جماعة، شاركوني آرائكم في الموضوع ده، ويا ريت كلنا ندعم المجهودات دي ونشجعها عشان نضمن حياة أفضل لكل الناس. والله المستعان!
+
+[train  doc 5819  line 7]
+BEFORE FR: W akheeran, matnsosh testamte3o belgo elgameel dah, w matnsosh ted3o rabena enno yerz2na bel5eer w elbaraka, w yb3ad 3anna ay shar. W elly 3ando 3arabyet, yeb2a y5od balo w howa say2 3ashan eltareeq byb2a zahma felmatar. Salam ba2a, ana hamshi agib mazlty w albis jackety, 3ashan elmatar momken y2ale ...
+BEFORE AR: وأخيراً، متنسوش تستمتعوا بالجو الجميل ده، ومتنسوش تدعوا ربنا إنه يرزقنا بالخير والبركة، ويبعد عننا أي شر. واللي عنده عربية، يبقى ياخد باله وهو سايق عشان الطريق بيبقى زحمة في المطر. سلام بقى، أنا همشي أجيب مظلتي وألبس جاكيتي، عشان المطر ممكن يقلب في أي لحظة! 😅😉
+AFTER  FR: W akheeran, matnsosh testamte3o belgo elgameel dah, w matnsosh ted3o rabena enno yerz2na bel5eer w elbaraka, w yb3ad 3anna ay shar. W elly 3ando 3arabyet, yeb2a y5od balo w howa say2 3ashan eltareeq byb2a zahma felmatar. Salam ba2a, ana hamshi agib mazlty w albis jackety, 3ashan elmatar momken y2ale ...
+AFTER  AR: وأخيراً، متنسوش تستمتعوا بالجو الجميل ده، ومتنسوش تدعوا ربنا إنه يرزقنا بالخير والبركة، ويبعد عننا أي شر. واللي عنده عربية، يبقى ياخد باله وهو سايق عشان الطريق بيبقى زحمة في المطر. سلام بقى، أنا همشي أجيب مظلتي وألبس جاكيتي، عشان المطر ممكن يقلب في أي لحظة!
+
+[train  doc 5834  line 6]
+BEFORE FR: Ta7ya masr! 🇪🇬
+BEFORE AR: تحيا مصر! 🇪🇬
+AFTER  FR: Ta7ya masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 5994  line 11]
+BEFORE FR: Ya rab ykoon eldrs dah sa3'd'k trsm Knuckles El-Echidna mn Sonic El-Qunfod w en'k estm't'a b'yh gdn 🙂
+BEFORE AR: يارب يكون الدرس ده ساعدك ترسم ناكلز الإيكيدنا من سونيك القنفذ وانك استمتعت بيه جدا 🙂
+AFTER  FR: Ya rab ykoon eldrs dah sa3'd'k trsm Knuckles El-Echidna mn Sonic El-Qunfod w en'k estm't'a b'yh gdn
+AFTER  AR: يارب يكون الدرس ده ساعدك ترسم ناكلز الإيكيدنا من سونيك القنفذ وانك استمتعت بيه جدا
+
+[train  doc 6037  line 8]
+BEFORE FR: Fe el-nehayya, el-7afla de kanat tajarob 7elwa awy, w forsa 3ashan nestamte3 w ne7tfel ma3 ba3d. Ba7eb awy lama netgama3 kolna fe agw2a zy de, w bet3aberah men el-lahazat elly bet5aleeny a7es en el-7ayah 7elwa. Yalla, mestanya el-7afla el-gayya! 😍🎉🎶
+BEFORE AR: في النهاية، الحفلة دي كانت تجربة حلوة أوي، وفرصة عشان نستمتع ونحتفل مع بعض. بحب أوي لما نتجمع كلنا في أجواء زي دي، وبعتبرها من اللحظات اللي بتخليني أحس إن الحياة حلوة. يلا، مستنية الحفلة الجاية! 😍🎉🎶
+AFTER  FR: Fe el-nehayya, el-7afla de kanat tajarob 7elwa awy, w forsa 3ashan nestamte3 w ne7tfel ma3 ba3d. Ba7eb awy lama netgama3 kolna fe agw2a zy de, w bet3aberah men el-lahazat elly bet5aleeny a7es en el-7ayah 7elwa. Yalla, mestanya el-7afla el-gayya!
+AFTER  AR: في النهاية، الحفلة دي كانت تجربة حلوة أوي، وفرصة عشان نستمتع ونحتفل مع بعض. بحب أوي لما نتجمع كلنا في أجواء زي دي، وبعتبرها من اللحظات اللي بتخليني أحس إن الحياة حلوة. يلا، مستنية الحفلة الجاية!
+
+[train  doc 6039  line 9]
+BEFORE FR: Ta7ya Masr! 🇪🇬
+BEFORE AR: تحيا مصر! 🇪🇬
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 6143  line 6]
+BEFORE FR: t7yaty leekom, w ya reet tshar'ony 2'ray'kom fe elfilm dah aw ay af'lam tanya bet7ebo'ha. w rabena ydeena elsa7a w tool el3'omr 3'shan nstam3' belfn elgameel dah. salaam! 😊🎥🎬
+BEFORE AR: تحياتي ليكم، ويا ريت تشاركوني آرائكم في الفيلم ده أو أي أفلام تانية بتحبوها. وربنا يدينا الصحة وطول العمر عشان نستمتع بالفن الجميل ده. سلام! 😊🎥🎬
+AFTER  FR: t7yaty leekom, w ya reet tshar'ony 2'ray'kom fe elfilm dah aw ay af'lam tanya bet7ebo'ha. w rabena ydeena elsa7a w tool el3'omr 3'shan nstam3' belfn elgameel dah. salaam!
+AFTER  AR: تحياتي ليكم، ويا ريت تشاركوني آرائكم في الفيلم ده أو أي أفلام تانية بتحبوها. وربنا يدينا الصحة وطول العمر عشان نستمتع بالفن الجميل ده. سلام!
+
+[train  doc 6158  line 17]
+BEFORE FR: ntmnalak wa2t 7lo, w lw fe 7ad t3rfh momkn yrfd eno ygy el-7afla bt3tk, momkn tst5'adm el-maqal dah 3shan t7mshoh 😉
+BEFORE AR: نتمنالك وقت حلو، ولو في حد تعرفه ممكن يرفض إنه ييجي الحفلة بتاعتك، ممكن تستخدم المقال ده عشان تحمسه 😉
+AFTER  FR: ntmnalak wa2t 7lo, w lw fe 7ad t3rfh momkn yrfd eno ygy el-7afla bt3tk, momkn tst5'adm el-maqal dah 3shan t7mshoh
+AFTER  AR: نتمنالك وقت حلو، ولو في حد تعرفه ممكن يرفض إنه ييجي الحفلة بتاعتك، ممكن تستخدم المقال ده عشان تحمسه
+
+[train  doc 6375  line 3]
+BEFORE FR: F law 3ayzeen ter7o nafskom men el e7rag dah, garbo elmeza elgededa de. Sahla gedan we betdeekom ta7'am aktar fe meen yeb2a ma3akom fel magmo3at. Kefaia ba2a e7rag we ez3ag men elmagmo3at deh! 😅
+BEFORE AR: فلو عايزين تريحوا نفسكو من الإحراج ده، جربوا الميزة الجديدة دي. سهلة جداً وبتديكم تحكم أكتر في مين يبقى معاكم في المجموعات. كفاية بقى إحراج وإزعاج من المجموعات دي! 😅
+AFTER  FR: F law 3ayzeen ter7o nafskom men el e7rag dah, garbo elmeza elgededa de. Sahla gedan we betdeekom ta7'am aktar fe meen yeb2a ma3akom fel magmo3at. Kefaia ba2a e7rag we ez3ag men elmagmo3at deh!
+AFTER  AR: فلو عايزين تريحوا نفسكو من الإحراج ده، جربوا الميزة الجديدة دي. سهلة جداً وبتديكم تحكم أكتر في مين يبقى معاكم في المجموعات. كفاية بقى إحراج وإزعاج من المجموعات دي!
+
+[train  doc 6430  line 5]
+BEFORE FR: Rachel Weaver w Ken Gelder 2ammo be tamshyet arsheef elgara2ed elest3maria elostralia 3ashan ye3eedoh nashr mqalat w 2es2a w qasa2ed w mqalat eftetahia betwetheq bedayat elthaqafa eladabia elostralia... ay 7ad bey2ra eladab elostrali elmo3aser - aw 7atta akter men keda, bey2ra elgara2ed eladabia elm ...
+BEFORE AR: راشيل ويفر وكين جيلدر قاموا بتمشيط أرشيف الجرائد الاستعمارية الأسترالية عشان يعيدوا نشر مقالات وقصص وقصائد ومقالات افتتاحية بتوثق بداية الثقافة الأدبية الأسترالية... أي حد بيقرا الأدب الأسترالي المعاصر - أو حتى أكثر من كده، بيقرا الجرائد الأدبية المحلية - أو عنده اهتمام بالتاريخ، هيلاقي الكتاب ده مُ ...
+AFTER  FR: Rachel Weaver w Ken Gelder 2ammo be tamshyet arsheef elgara2ed elest3maria elostralia 3ashan ye3eedoh nashr mqalat w 2es2a w qasa2ed w mqalat eftetahia betwetheq bedayat elthaqafa eladabia elostralia... ay 7ad bey2ra eladab elostrali elmo3aser - aw 7atta akter men keda, bey2ra elgara2ed eladabia elm ...
+AFTER  AR: راشيل ويفر وكين جيلدر قاموا بتمشيط أرشيف الجرائد الاستعمارية الأسترالية عشان يعيدوا نشر مقالات وقصص وقصائد ومقالات افتتاحية بتوثق بداية الثقافة الأدبية الأسترالية... أي حد بيقرا الأدب الأسترالي المعاصر - أو حتى أكثر من كده، بيقرا الجرائد الأدبية المحلية - أو عنده اهتمام بالتاريخ، هيلاقي الكتاب ده مُ ...
+
+[train  doc 6993  line 5]
+BEFORE FR: slam ya gama3a, w rbna yb3d 3anna elamrad welblawy. 😊
+BEFORE AR: سلام يا جماعة، وربنا يبعد عننا الأمراض والبلاوي. 😊
+AFTER  FR: slam ya gama3a, w rbna yb3d 3anna elamrad welblawy.
+AFTER  AR: سلام يا جماعة، وربنا يبعد عننا الأمراض والبلاوي.
+
+[train  doc 7012  line 0]
+BEFORE FR: Ya gama3a, 3ayza asharik ma3akom 5abar 7elw walla blas, "el-maya tekdeb el-ghattas" zy ma bey2olou! 😅
+BEFORE AR: يا جماعة، عايزة أشارك معاكم خبر حلو ولّا بلاش، "المية تكدّب الغطاس" زي ما بيقولوا! 😅
+AFTER  FR: Ya gama3a, 3ayza asharik ma3akom 5abar 7elw walla blas, "el-maya tekdeb el-ghattas" zy ma bey2olou!
+AFTER  AR: يا جماعة، عايزة أشارك معاكم خبر حلو ولّا بلاش، "المية تكدّب الغطاس" زي ما بيقولوا!
+
+[train  doc 7012  line 8]
+BEFORE FR: Yalla ya gama3a, elly 3ando forsa yestafeed minha, y2addem w rabena yewaf2ena gamee3an. W matensawesh, el-3elm nour w el-luga kamen! 😉🤓
+BEFORE AR: يلا يا جماعة، اللي عنده فرصة يستفيد منها، يقدم وربنا يوفقنا جميعًا. ومتنسوش، العلم نور واللغة كمان! 😉🤓
+AFTER  FR: Yalla ya gama3a, elly 3ando forsa yestafeed minha, y2addem w rabena yewaf2ena gamee3an. W matensawesh, el-3elm nour w el-luga kamen!
+AFTER  AR: يلا يا جماعة، اللي عنده فرصة يستفيد منها، يقدم وربنا يوفقنا جميعًا. ومتنسوش، العلم نور واللغة كمان!
+
+[train  doc 7027  line 4]
+BEFORE FR: soot el 7alag betetwasaf 3adaan ennoh meshreq aw ma3deny aw sa7er. lma benfarad 3ala el soot tabee3a sa7ara we benest5'adam foneemat zy /ne/ aw /nae/, el mughneya el sett bet3eesh tajaroba soot gawy w motarabet sootyan men E♭3 ela A♭5. soot el ragel momken ye5od el tabee3a de men a2al note le7ad E♭5 ...
+BEFORE AR: صوت الحلق بيتوصف عادة بأنه مشرق أو معدني أو ساحر. لما بنفرض على الصوت طبيعة ساحرة وبنستخدم فونيمات زي /ne/ أو /nae/، المغنية الست بتعيش تجربة صوت قوي ومترابط صوتياً من E♭3 إلى A♭5. صوت الراجل ممكن يأخد الطبيعة دي من أقل نوتة لحد E♭5 أو أعلى. طبيعة صوت الحلق بتشجع على ترابط فريد في مجرى الصوت عن طريق ...
+AFTER  FR: soot el 7alag betetwasaf 3adaan ennoh meshreq aw ma3deny aw sa7er. lma benfarad 3ala el soot tabee3a sa7ara we benest5'adam foneemat zy aw el mughneya el sett bet3eesh tajaroba soot gawy w motarabet sootyan men ela soot el ragel momken ye5od el tabee3a de men a2al note le7ad aw a3la. tabee3a soot el ...
+AFTER  AR: صوت الحلق بيتوصف عادة بأنه مشرق أو معدني أو ساحر. لما بنفرض على الصوت طبيعة ساحرة وبنستخدم فونيمات زي أو المغنية الست بتعيش تجربة صوت قوي ومترابط صوتياً من إلى صوت الراجل ممكن يأخد الطبيعة دي من أقل نوتة لحد أو أعلى. طبيعة صوت الحلق بتشجع على ترابط فريد في مجرى الصوت عن طريق تشجيع جدار الحلق على الم ...
+
+[train  doc 7056  line 5]
+BEFORE FR: Tahya Masr! 🇪🇬❤️
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: Tahya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 7168  line 10]
+BEFORE FR: w akheeran, ba7eb a2ol l Marwa Nagy, rabna ywf2k ya bnt balady, w ykremna kolna w ybarek fe mawahbna. w ya rab dayman Masr btetla3 mawahb gededa tshrfna. w elsalm 5tam! 😊🎤🎶
+BEFORE AR: وأخيراً، بحب أقول لمروة ناجي، ربنا يوفقك يا بنت بلدي، ويكرمنا كلنا ويبارك في مواهبنا. ويا رب دايماً مصر بتطلع مواهب جديدة تشرفنا. والسلام ختام! 😊🎤🎶
+AFTER  FR: w akheeran, ba7eb a2ol l Marwa Nagy, rabna ywf2k ya bnt balady, w ykremna kolna w ybarek fe mawahbna. w ya rab dayman Masr btetla3 mawahb gededa tshrfna. w elsalm 5tam!
+AFTER  AR: وأخيراً، بحب أقول لمروة ناجي، ربنا يوفقك يا بنت بلدي، ويكرمنا كلنا ويبارك في مواهبنا. ويا رب دايماً مصر بتطلع مواهب جديدة تشرفنا. والسلام ختام!
+
+[train  doc 7274  line 0]
+BEFORE FR: ya nhar abyad! how ana ba2et shakhsia mashhora wala eh? 😅 bas ana mabsoot ennak mhtam t3raf aktar 3an 7ayaty w tfikry kmasry aseel mn m7afzet ed2ahleya.
+BEFORE AR: يا نهار أبيض! هو أنا بقيت شخصية مشهورة ولا إيه؟ 😅 بس أنا مبسوط إنك مهتم تعرف أكتر عن حياتي وتفكيري كمصري أصيل من محافظة الدقهلية.
+AFTER  FR: ya nhar abyad! how ana ba2et shakhsia mashhora wala eh? bas ana mabsoot ennak mhtam t3raf aktar 3an 7ayaty w tfikry kmasry aseel mn m7afzet ed2ahleya.
+AFTER  AR: يا نهار أبيض! هو أنا بقيت شخصية مشهورة ولا إيه؟ بس أنا مبسوط إنك مهتم تعرف أكتر عن حياتي وتفكيري كمصري أصيل من محافظة الدقهلية.
+
+[train  doc 7274  line 6]
+BEFORE FR: rbna ywf2hm gamiaan, w ramadan kareem 3leina kolna! 🌙🤲
+BEFORE AR: ربنا يوفقهم جميعًا، ورمضان كريم علينا كلنا! 🌙🤲
+AFTER  FR: rbna ywf2hm gamiaan, w ramadan kareem 3leina kolna!
+AFTER  AR: ربنا يوفقهم جميعًا، ورمضان كريم علينا كلنا!
+
+[train  doc 7292  line 7]
+BEFORE FR: T7ya Masr! 🇪🇬💪
+BEFORE AR: تحيا مصر! 🇪🇬💪
+AFTER  FR: T7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 7306  line 4]
+BEFORE FR: Ya3ny ya gam3a khale balkom mn nafsiko, w matensawsh takhod ma3ako el-shamasy law nazleen, welly 3ando 7asasiya mn el-gow yekhod balo mn nafso. Wel-a7am mn dah kollo, ed3o rabena en el-gow yib2a a7san 3ashan na3raf nakhrog w nestamte3 bel-gow badal el-23'da fel-beet di! 😅🌧️🌪️
+BEFORE AR: يعني يا جماعة خلي بالكم من نفسكوا، ومتنسوش تاخدوا معاكوا الشماسي لو نازلين، واللي عنده حساسية من الجو ياخد باله من نفسه. والأهم من ده كله، ادعوا ربنا إن الجو يبقى أحسن عشان نعرف نخرج ونستمتع بالجو بدل القعدة في البيت دي! 😅🌧️🌪️
+AFTER  FR: Ya3ny ya gam3a khale balkom mn nafsiko, w matensawsh takhod ma3ako el-shamasy law nazleen, welly 3ando 7asasiya mn el-gow yekhod balo mn nafso. Wel-a7am mn dah kollo, ed3o rabena en el-gow yib2a a7san 3ashan na3raf nakhrog w nestamte3 bel-gow badal el-23'da fel-beet di!
+AFTER  AR: يعني يا جماعة خلي بالكم من نفسكوا، ومتنسوش تاخدوا معاكوا الشماسي لو نازلين، واللي عنده حساسية من الجو ياخد باله من نفسه. والأهم من ده كله، ادعوا ربنا إن الجو يبقى أحسن عشان نعرف نخرج ونستمتع بالجو بدل القعدة في البيت دي!
+
+[train  doc 7434  line 5]
+BEFORE FR: Ta7ya Masr! 🇪🇬💪
+BEFORE AR: تحيا مصر! 🇪🇬💪
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 7495  line 0]
+BEFORE FR: ya nhar abyad! elgo nar w el7ar la yutak! elnaharda el-arba3a2, w dah tany yom fe el-mawga el-7ara ally 7azerna menha khobara2 el-ardsad. bey2olou en darajat el-7arat hatwasel l7ad 42 daraga, ya3ny elwa7ed momken yetrater men el7ar! 😅
+BEFORE AR: يا نهار أبيض! الجو نار والحر لا يُطاق! النهاردة الأربعاء، وده تاني يوم في الموجة الحارة اللي حذرنا منها خبراء الأرصاد. بيقولوا إن درجات الحرارة هتوصل لحد 42 درجة، يعني الواحد ممكن يترتر من الحر! 😅
+AFTER  FR: ya nhar abyad! elgo nar w el7ar la yutak! elnaharda el-arba3a2, w dah tany yom fe el-mawga el-7ara ally 7azerna menha khobara2 el-ardsad. bey2olou en darajat el-7arat hatwasel l7ad 42 daraga, ya3ny elwa7ed momken yetrater men el7ar!
+AFTER  AR: يا نهار أبيض! الجو نار والحر لا يُطاق! النهاردة الأربعاء، وده تاني يوم في الموجة الحارة اللي حذرنا منها خبراء الأرصاد. بيقولوا إن درجات الحرارة هتوصل لحد 42 درجة، يعني الواحد ممكن يترتر من الحر!
+
+[train  doc 7495  line 2]
+BEFORE FR: el-ta2s elnaharda beyfakerny belseif, bas elseif lesa baderry 3aleh. bey2olou en el7arara hatbada2 tenzel yom el-gom3a, w nestanna ba2y nesma3 5abar e3dam el7ar dah! 😆
+BEFORE AR: الطقس النهاردة بيفكرني بالصيف، بس الصيف لسه بدري عليه. بيقولوا إن الحرارة هتبدأ تنزل يوم الجمعة، ونستنى بقى نسمع خبر إعدام الحر ده! 😆
+AFTER  FR: el-ta2s elnaharda beyfakerny belseif, bas elseif lesa baderry 3aleh. bey2olou en el7arara hatbada2 tenzel yom el-gom3a, w nestanna ba2y nesma3 5abar e3dam el7ar dah!
+AFTER  AR: الطقس النهاردة بيفكرني بالصيف، بس الصيف لسه بدري عليه. بيقولوا إن الحرارة هتبدأ تنزل يوم الجمعة، ونستنى بقى نسمع خبر إعدام الحر ده!
+
+[train  doc 7495  line 3]
+BEFORE FR: elly left nazry fe eltaqreer beta3 el-ardsad enhom bey2olou en fe se7ab madarya 3alya 3ala aglaban an7a2 el-balad, ya3ny momken nshof ghazala wala 7aga! 😂 bas tab3an de se7ab malhash 3alaga bel7ayawanat, de bets3ed 3ala 7agb ash3a elshams, w dah shy2 kways 3ashan nest7mel elgo dah.
+BEFORE AR: اللي لفت نظري في التقرير بتاع الأرصاد إنهم بيقولوا إن فيه سحب مدارية عالية على أغلب أنحاء البلد، يعني ممكن نشوف غزالة ولا حاجة! 😂 بس طبعاً دي سحب مالهاش علاقة بالحيوانات، دي بتساعد على حجب أشعة الشمس، وده شيء كويس علشان نستحمل الجو ده.
+AFTER  FR: elly left nazry fe eltaqreer beta3 el-ardsad enhom bey2olou en fe se7ab madarya 3alya 3ala aglaban an7a2 el-balad, ya3ny momken nshof ghazala wala 7aga! bas tab3an de se7ab malhash 3alaga bel7ayawanat, de bets3ed 3ala 7agb ash3a elshams, w dah shy2 kways 3ashan nest7mel elgo dah.
+AFTER  AR: اللي لفت نظري في التقرير بتاع الأرصاد إنهم بيقولوا إن فيه سحب مدارية عالية على أغلب أنحاء البلد، يعني ممكن نشوف غزالة ولا حاجة! بس طبعاً دي سحب مالهاش علاقة بالحيوانات، دي بتساعد على حجب أشعة الشمس، وده شيء كويس علشان نستحمل الجو ده.
+
+[train  doc 7790  line 5]
+BEFORE FR: Ta7ya Masr! We ta7ya el-Zamalek! Welly ye7ebna ma ydarbesh nar! 😂😎
+BEFORE AR: تحيا مصر! وتحيا الزمالك! واللي يحبنا ما يضربش نار! 😂😎
+AFTER  FR: Ta7ya Masr! We ta7ya el-Zamalek! Welly ye7ebna ma ydarbesh nar!
+AFTER  AR: تحيا مصر! وتحيا الزمالك! واللي يحبنا ما يضربش نار!
+
+[train  doc 7949  line 6]
+BEFORE FR: Mosh 7elw enak tefham aktar 3an 7aga enta bet7ebha? 😎
+BEFORE AR: مصدر الصورة: ميشيل هامور سميث
+AFTER  FR: Mosh 7elw enak tefham aktar 3an 7aga enta bet7ebha?
+AFTER  AR: مصدر الصورة: ميشيل هامور سميث
+
+[train  doc 8051  line 7]
+BEFORE FR: Salam ya gama3a, w rabena yesa3edkom game3an w y7a2e2 kol amaneekom. 😊💕
+BEFORE AR: سلام يا جماعة، وربنا يسعدكم جميعاً ويحقق كل أمانيكم. 😊💕
+AFTER  FR: Salam ya gama3a, w rabena yesa3edkom game3an w y7a2e2 kol amaneekom.
+AFTER  AR: سلام يا جماعة، وربنا يسعدكم جميعاً ويحقق كل أمانيكم.
+
+[train  doc 8142  line 8]
+BEFORE FR: ☆ Lel-ro2asa2 el-7okoma: moftara9at el-2omma.
+BEFORE AR: ☆ لرؤساء الحكومات: محادثات القمة
+AFTER  FR: Lel-ro2asa2 el-7okoma: moftara9at el-2omma.
+AFTER  AR: لرؤساء الحكومات: محادثات القمة
+
+[train  doc 8270  line 3]
+BEFORE FR: Rabena yebarkelna fe elshahr elgdeed w yeg3alo shahr kheir 3alena kolna. W kol sana wentom tayebeen, w rabena yet2abal mena w menkom sale7 el23mal. Ah sa7ee7, matensawesh ahmeeya sala elrahm fe elayam de, w rabena yesehelha 3alena kolna. Salaam! 😊🌙🤲
+BEFORE AR: ربنا يباركلنا في الشهر الجديد ويجعله شهر خير علينا كلنا. وكل سنة وأنتم طيبين، وربنا يتقبل منا ومنكم صالح الأعمال. آه صحيح، متنسوش أهمية صلة الرحم في الأيام دي، وربنا يسهلها علينا كلنا. سلام! 😊🌙🤲
+AFTER  FR: Rabena yebarkelna fe elshahr elgdeed w yeg3alo shahr kheir 3alena kolna. W kol sana wentom tayebeen, w rabena yet2abal mena w menkom sale7 el23mal. Ah sa7ee7, matensawesh ahmeeya sala elrahm fe elayam de, w rabena yesehelha 3alena kolna. Salaam!
+AFTER  AR: ربنا يباركلنا في الشهر الجديد ويجعله شهر خير علينا كلنا. وكل سنة وأنتم طيبين، وربنا يتقبل منا ومنكم صالح الأعمال. آه صحيح، متنسوش أهمية صلة الرحم في الأيام دي، وربنا يسهلها علينا كلنا. سلام!
+
+[train  doc 8343  line 7]
+BEFORE FR: Te7ya Colombia, w te7ya el-3adala el-ejtema3ya! W Allah el-most3an 3ala ma t5taroon! 😊🙏
+BEFORE AR: تحيا كولومبيا، وتحيا العدالة الاجتماعية! والله المستعان على ما تصفون! 😊🙏
+AFTER  FR: Te7ya Colombia, w te7ya el-3adala el-ejtema3ya! W Allah el-most3an 3ala ma t5taroon!
+AFTER  AR: تحيا كولومبيا، وتحيا العدالة الاجتماعية! والله المستعان على ما تصفون!
+
+[train  doc 8433  line 20]
+BEFORE FR: ♦ sahola altrkyb, tshghyl mostaqr
+BEFORE AR: ♦ سهولة التركيب، تشغيل مستقر
+AFTER  FR: sahola altrkyb, tshghyl mostaqr
+AFTER  AR: سهولة التركيب، تشغيل مستقر
+
+[train  doc 8433  line 21]
+BEFORE FR: ♦ t7km awtomatye, dawa2' mnkhsfa, tsryb mnkhsf
+BEFORE AR: ♦ تحكم أوتوماتيكي، ضوضاء منخفضة، تسريب منخفض
+AFTER  FR: t7km awtomatye, dawa2' mnkhsfa, tsryb mnkhsf
+AFTER  AR: تحكم أوتوماتيكي، ضوضاء منخفضة، تسريب منخفض
+
+[train  doc 8433  line 22]
+BEFORE FR: ♦ tm alt5als mn al7amlat alda5lya, sayana mnkhsfa
+BEFORE AR: ♦ تم التخلص من المحامل الداخلية، صيانة منخفضة
+AFTER  FR: tm alt5als mn al7amlat alda5lya, sayana mnkhsfa
+AFTER  AR: تم التخلص من المحامل الداخلية، صيانة منخفضة
+
+[train  doc 8433  line 23]
+BEFORE FR: ♦ 3mr khdma twel, taklfa 2amt mnkhsfa lllmleka
+BEFORE AR: ♦ عمر خدمة طويل، تكلفة إجمالية منخفضة للملكية
+AFTER  FR: 3mr khdma twel, taklfa 2amt mnkhsfa lllmleka
+AFTER  AR: عمر خدمة طويل، تكلفة إجمالية منخفضة للملكية
+
+[train  doc 8433  line 24]
+BEFORE FR: ♦ kfa2a nql m7sn mqaran b2naw3 5ra mn alna2lat
+BEFORE AR: ♦ كفاءة نقل محسنة مقارنة بأنواع أخرى من الناقلات
+AFTER  FR: kfa2a nql m7sn mqaran b2naw3 5ra mn alna2lat
+AFTER  AR: كفاءة نقل محسنة مقارنة بأنواع أخرى من الناقلات
+
+[train  doc 8433  line 25]
+BEFORE FR: ♦ ysm7 bmrwn akbr ltkhyte alm3mel bsb altwkyfat almt7a
+BEFORE AR: ♦ يسمح بمرونة أكبر لتخطيط المصنع بسبب التكوينات المتاحة
+AFTER  FR: ysm7 bmrwn akbr ltkhyte alm3mel bsb altwkyfat almt7a
+AFTER  AR: يسمح بمرونة أكبر لتخطيط المصنع بسبب التكوينات المتاحة
+
+[train  doc 8560  line 6]
+BEFORE FR: Ta7ya Masr! W ta7ya kora el 2dam el gamela! 😍⚽️
+BEFORE AR: تحيا مصر! وتحيا كرة القدم الجميلة! 😍⚽️
+AFTER  FR: Ta7ya Masr! W ta7ya kora el 2dam el gamela!
+AFTER  AR: تحيا مصر! وتحيا كرة القدم الجميلة!
+
+[train  doc 9057  line 13]
+BEFORE FR: Salam ya gama3a, w 5lko fe elbet, w mtnsosh td7ko shyya, eld7k bydawy kl 7aga! 😊
+BEFORE AR: سلام يا جماعة، وخليكم في البيت، ومتنسوش تضحكوا شوية، الضحك بيداوي كل حاجة! 😊
+AFTER  FR: Salam ya gama3a, w 5lko fe elbet, w mtnsosh td7ko shyya, eld7k bydawy kl 7aga!
+AFTER  AR: سلام يا جماعة، وخليكم في البيت، ومتنسوش تضحكوا شوية، الضحك بيداوي كل حاجة!
+
+[train  doc 9162  line 7]
+BEFORE FR: Eh ra2ykom fel film dah? Sharcony tjarabkom w ara2kom! 😊
+BEFORE AR: إيه رأيكم في الفيلم ده؟ شاركوني تجاربكم وآرائكم! 😊
+AFTER  FR: Eh ra2ykom fel film dah? Sharcony tjarabkom w ara2kom!
+AFTER  AR: إيه رأيكم في الفيلم ده؟ شاركوني تجاربكم وآرائكم!
+
+[train  doc 9287  line 6]
+BEFORE FR: Felo enta zah'an w 3ayez tetfarag 3ala 7aga 7elwa, ans7ak tataba3 "elganeb elakher men elshate2". Mosalsal masry aseel, hay3gbak akeed! 😎🎥
+BEFORE AR: فلو أنت زهقان وعايز تتفرج على حاجة حلوة، أنصحك تتابع "الجانب الآخر من الشاطئ". مسلسل مصري أصيل، هيعجبك أكيد! 😎🎥
+AFTER  FR: Felo enta zah'an w 3ayez tetfarag 3ala 7aga 7elwa, ans7ak tataba3 "elganeb elakher men elshate2". Mosalsal masry aseel, hay3gbak akeed!
+AFTER  AR: فلو أنت زهقان وعايز تتفرج على حاجة حلوة، أنصحك تتابع "الجانب الآخر من الشاطئ". مسلسل مصري أصيل، هيعجبك أكيد!
+
+[train  doc 9536  line 5]
+BEFORE FR: Ta7ya Masr! W kora el2adem heya l3btna elmfadala! 😎⚽️
+BEFORE AR: تحيا مصر! وكرة القدم هي لعبتنا المفضلة! 😎⚽️
+AFTER  FR: Ta7ya Masr! W kora el2adem heya l3btna elmfadala!
+AFTER  AR: تحيا مصر! وكرة القدم هي لعبتنا المفضلة!
+
+[train  doc 9793  line 6]
+BEFORE FR: Elly 3ando ay estefsar aw ta3leek 3al mawdoo3, yaret ysharkna w nna2ash elmawdoo3 sawa. W rabena ysehel elomoor lelgamee3! 🌷🙏
+BEFORE AR: اللي عنده أي استفسار أو تعليق على الموضوع، ياريت يشاركنا ونناقش الموضوع سوا. وربنا يسهل الأمور للجميع! 🌷🙏
+AFTER  FR: Elly 3ando ay estefsar aw ta3leek 3al mawdoo3, yaret ysharkna w nna2ash elmawdoo3 sawa. W rabena ysehel elomoor lelgamee3!
+AFTER  AR: اللي عنده أي استفسار أو تعليق على الموضوع، ياريت يشاركنا ونناقش الموضوع سوا. وربنا يسهل الأمور للجميع!
+
+[train  doc 9967  line 5]
+BEFORE FR: 3moman, de kant ghtra sry3a lmbarat engltera w almanya ally enthet blta3adel alslfy. yla 5erha fe ghyrha, w en sha2 allah elmatshat elgayda tb2a a7sn mn kda. salam ya s7aby! 😊⚽️
+BEFORE AR: عموماً، دي كانت تغطية سريعة لمباراة إنجلترا وألمانيا اللي انتهت بالتعادل السلبي. يلا خيرها في غيرها، وإن شاء الله الماتشات الجاية تبقى أحسن من كده. سلام يا صحابي! 😊⚽️
+AFTER  FR: 3moman, de kant ghtra sry3a lmbarat engltera w almanya ally enthet blta3adel alslfy. yla 5erha fe ghyrha, w en sha2 allah elmatshat elgayda tb2a a7sn mn kda. salam ya s7aby!
+AFTER  AR: عموماً، دي كانت تغطية سريعة لمباراة إنجلترا وألمانيا اللي انتهت بالتعادل السلبي. يلا خيرها في غيرها، وإن شاء الله الماتشات الجاية تبقى أحسن من كده. سلام يا صحابي!
+
+[train  doc 10079  line 14]
+BEFORE FR: Ansha6a 7arf el X lel atfal fe mar7let ma qabl el madrasa lazema te5tam kam saf7a talween 🙂 Eh el gamal dah! El argaam de ma3aha 3eyon! Ba7es enny 3ayza a3melha posters w a3al2aha 3al 7eeta.
+BEFORE AR: أنشطة حرف الإكس للأطفال في مرحلة ما قبل المدرسة لازم تشمل كام صفحة تلوين 🙂 إيه الجمال ده! الأرقام دي معاها عيون! بحس إني عايزة أعملها بوسترات وأعلقها على الحيطة.
+AFTER  FR: Ansha6a 7arf el X lel atfal fe mar7let ma qabl el madrasa lazema te5tam kam saf7a talween Eh el gamal dah! El argaam de ma3aha 3eyon! Ba7es enny 3ayza a3melha posters w a3al2aha 3al 7eeta.
+AFTER  AR: أنشطة حرف الإكس للأطفال في مرحلة ما قبل المدرسة لازم تشمل كام صفحة تلوين إيه الجمال ده! الأرقام دي معاها عيون! بحس إني عايزة أعملها بوسترات وأعلقها على الحيطة.
+
+[train  doc 10079  line 16]
+BEFORE FR: El ashgal el yadeya le 7arf el X mesh motawafra zy ba3d el 7orouf el tanya, bas ehna estamt3na beha el osboo3 dah 🙂
+BEFORE AR: الأشغال اليدوية لحرف الإكس مش متوفرة زي بعض الحروف التانية، بس إحنا استمتعنا بيها الأسبوع ده 🙂
+AFTER  FR: El ashgal el yadeya le 7arf el X mesh motawafra zy ba3d el 7orouf el tanya, bas ehna estamt3na beha el osboo3 dah
+AFTER  AR: الأشغال اليدوية لحرف الإكس مش متوفرة زي بعض الحروف التانية، بس إحنا استمتعنا بيها الأسبوع ده
+
+[train  doc 10079  line 19]
+BEFORE FR: W el 7arf X el taqlidi beta3 Ash3a' X bel warak el aswad, w el tabashir el abyad, w 3eedan el ozn 🙂
+BEFORE AR: والحرف إكس التقليدي بتاع أشعة إكس بالورق الأسود، والطباشير الأبيض، وعيدان الأذن 🙂
+AFTER  FR: W el 7arf X el taqlidi beta3 Ash3a' X bel warak el aswad, w el tabashir el abyad, w 3eedan el ozn
+AFTER  AR: والحرف إكس التقليدي بتاع أشعة إكس بالورق الأسود، والطباشير الأبيض، وعيدان الأذن
+
+[train  doc 10386  line 7]
+BEFORE FR: ana hb2a atabe3' elmatshat di w a2olkum ra2ye feha, w en sha2 allah elzamalek yeksb! 😁⚽️🥳
+BEFORE AR: أنا هبقى أتابع الماتشات دي وأقولكم رأيي فيها، وإن شاء الله الزمالك يكسب! 😁⚽️🥳
+AFTER  FR: ana hb2a atabe3' elmatshat di w a2olkum ra2ye feha, w en sha2 allah elzamalek yeksb!
+AFTER  AR: أنا هبقى أتابع الماتشات دي وأقولكم رأيي فيها، وإن شاء الله الزمالك يكسب!
+
+[train  doc 10404  line 7]
+BEFORE FR: Ah sa7ee7, w bey2olok el 3rood de l7ad youm 22 septembr, ya3ny lsa fe w2t. yalla ya gam3a elly y3raf 7ad fe el sa3udia y2olo yestaghel el 3rood de, w ya reet lw 7ad gab 7aga 7elwa yeb3tly shwaya 😅.
+BEFORE AR: آه صحيح، وبيقولك العروض دي لحد يوم 22 سبتمبر، يعني لسه فيه وقت. يلا يا جماعة اللي يعرف حد في السعودية يقوله يستغل العروض دي، ويا ريت لو حد جاب حاجة حلوة يبعتلي شوية 😅.
+AFTER  FR: Ah sa7ee7, w bey2olok el 3rood de l7ad youm 22 septembr, ya3ny lsa fe w2t. yalla ya gam3a elly y3raf 7ad fe el sa3udia y2olo yestaghel el 3rood de, w ya reet lw 7ad gab 7aga 7elwa yeb3tly shwaya .
+AFTER  AR: آه صحيح، وبيقولك العروض دي لحد يوم 22 سبتمبر، يعني لسه فيه وقت. يلا يا جماعة اللي يعرف حد في السعودية يقوله يستغل العروض دي، ويا ريت لو حد جاب حاجة حلوة يبعتلي شوية .
+
+[train  doc 10476  line 32]
+BEFORE FR: Famatghyrish tari2a takzeen el-akl 3ashan khaifa men el-samom. Ghyriha 3ashan testamte3y. El-7aya 2aseera awy 3ashan matstamte3esh beha lama tel2y forsa. 😉
+BEFORE AR: فمتغيريش طريقة تخزين الأكل عشان خايفة من السموم. غيريها عشان تستمتعي. الحياة قصيرة أوي عشان متستمتعيش بيها لما تلاقي فرصة. 😉
+AFTER  FR: Famatghyrish tari2a takzeen el-akl 3ashan khaifa men el-samom. Ghyriha 3ashan testamte3y. El-7aya 2aseera awy 3ashan matstamte3esh beha lama tel2y forsa.
+AFTER  AR: فمتغيريش طريقة تخزين الأكل عشان خايفة من السموم. غيريها عشان تستمتعي. الحياة قصيرة أوي عشان متستمتعيش بيها لما تلاقي فرصة.
+
+[train  doc 10494  line 6]
+BEFORE FR: Ana 7abet asharekko ra2ye fel mawdoo3 dah, w ya reet kolna nekon eyjabyeen w ne7awl ne3mel 7aga 3ashan masr teb2a a7san. W rabena y7'afez baladna w yeg3alha dayman balad el amn wel amaan wel mahabba. Salam! 😊🤲
+BEFORE AR: أنا حبيت أشارككم رأيي في الموضوع ده، ويا ريت كلنا نكون إيجابيين ونحاول نعمل حاجة عشان مصر تبقى أحسن. وربنا يحفظ بلدنا ويجعلها دايماً بلد الأمن والأمان والمحبة. سلام! 😊🤲
+AFTER  FR: Ana 7abet asharekko ra2ye fel mawdoo3 dah, w ya reet kolna nekon eyjabyeen w ne7awl ne3mel 7aga 3ashan masr teb2a a7san. W rabena y7'afez baladna w yeg3alha dayman balad el amn wel amaan wel mahabba. Salam!
+AFTER  AR: أنا حبيت أشارككم رأيي في الموضوع ده، ويا ريت كلنا نكون إيجابيين ونحاول نعمل حاجة عشان مصر تبقى أحسن. وربنا يحفظ بلدنا ويجعلها دايماً بلد الأمن والأمان والمحبة. سلام!
+
+[train  doc 10514  line 5]
+BEFORE FR: Eh ra2yko fel afkar de? sharkony tjarabkom fel fard elsha3r bel tare2 eltab3eya! esmok eh ya elly bt2ra elpost, sharkna tjarbtak! 😊
+BEFORE AR: إيه رأيكم في الأفكار دي؟ شاركوني تجاربكم في فرد الشعر بالطرق الطبيعية! إسمك إيه يا اللي بتقرا البوست، شاركنا تجربتك! 😊
+AFTER  FR: Eh ra2yko fel afkar de? sharkony tjarabkom fel fard elsha3r bel tare2 eltab3eya! esmok eh ya elly bt2ra elpost, sharkna tjarbtak!
+AFTER  AR: إيه رأيكم في الأفكار دي؟ شاركوني تجاربكم في فرد الشعر بالطرق الطبيعية! إسمك إيه يا اللي بتقرا البوست، شاركنا تجربتك!
+
+[train  doc 10591  line 7]
+BEFORE FR: te7ya masr! 🇪🇬❤️
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: te7ya masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 10617  line 6]
+BEFORE FR: Eeh ra2ykom? 7ad garrab el tatebeeq dah abl keda? Sharkony tjarabkom, w law 7ad ma7tag msa3da fel ta7meel, ana taht amrakom. Yalla nentala2 fe 3alam el akhbar w el technology! 😊📰📱
+BEFORE AR: إيه رأيكم؟ حد جرب التطبيق ده قبل كده؟ شاركوني تجاربكم، ولو حد محتاج مساعدة في التحميل، أنا تحت أمركم. يلا ننطلق في عالم الأخبار والتكنولوجيا! 😊📰📱
+AFTER  FR: Eeh ra2ykom? 7ad garrab el tatebeeq dah abl keda? Sharkony tjarabkom, w law 7ad ma7tag msa3da fel ta7meel, ana taht amrakom. Yalla nentala2 fe 3alam el akhbar w el technology!
+AFTER  AR: إيه رأيكم؟ حد جرب التطبيق ده قبل كده؟ شاركوني تجاربكم، ولو حد محتاج مساعدة في التحميل، أنا تحت أمركم. يلا ننطلق في عالم الأخبار والتكنولوجيا!
+
+[train  doc 10729  line 6]
+BEFORE FR: - Law estakhdemty ay mn el-afkar de fe el-beet aw el-fesl beta3ek, seeby ta3leek ta7t w 2oleely eh ra2yek! 🙂 W law sharekti ay la3ba mn la3ab yom el-7ad beta3 Susan, men fadlek 7ateely tag 3al Instagram @susanjonesteaching 3ashan ashoof!! Momken kaman testakhdemy el-hashtag: #susanssundayspotlight
+BEFORE AR: لو استخدمت أي من الأفكار دي في البيت أو الفصل بتاعك، سيبي تعليق تحت وقوليلي إيه رأيك! 🙂 ولو شاركتي أي لعبة من ألعاب يوم الأحد بتاع سوزان، من فضلك حطيلي تاغ على إنستجرام @susanjonesteaching عشان أشوف!! ممكن كمان تستخدمي الهاشتاج: #susanssundayspotlight
+AFTER  FR: - Law estakhdemty ay mn el-afkar de fe el-beet aw el-fesl beta3ek, seeby ta3leek ta7t w 2oleely eh ra2yek! W law sharekti ay la3ba mn la3ab yom el-7ad beta3 Susan, men fadlek 7ateely tag 3al Instagram 3ashan ashoof!! Momken kaman testakhdemy el-hashtag:
+AFTER  AR: لو استخدمت أي من الأفكار دي في البيت أو الفصل بتاعك، سيبي تعليق تحت وقوليلي إيه رأيك! ولو شاركتي أي لعبة من ألعاب يوم الأحد بتاع سوزان، من فضلك حطيلي تاغ على إنستجرام عشان أشوف!! ممكن كمان تستخدمي الهاشتاج:
+
+[train  doc 10729  line 13]
+BEFORE FR: - Khabartek ra2e3a. Rab6ek bein el-manhagya el-mokhtalafa ra2e3. Mestanya kol vodeo7atak be fodool kbeer. 👍🤗
+BEFORE AR: خبرتك رائعة. ربطك بين المنهجيات المختلفة رائع. مستنية كل فيديوهاتك بفضول كبير. 👍🤗
+AFTER  FR: - Khabartek ra2e3a. Rab6ek bein el-manhagya el-mokhtalafa ra2e3. Mestanya kol vodeo7atak be fodool kbeer.
+AFTER  AR: خبرتك رائعة. ربطك بين المنهجيات المختلفة رائع. مستنية كل فيديوهاتك بفضول كبير.
+
+[train  doc 10729  line 15]
+BEFORE FR: - Momken toreeny ezay n6abe2 kalemat CVC de 3al talabetak? Ba7eb vodeo7atak ☺️
+BEFORE AR: ممكن توريّني إزاي نطبق كلمات CVC دي على طلبتك؟ بحب فيديوهاتك ☺️
+AFTER  FR: - Momken toreeny ezay n6abe2 kalemat de 3al talabetak? Ba7eb vodeo7atak
+AFTER  AR: ممكن توريّني إزاي نطبق كلمات دي على طلبتك؟ بحب فيديوهاتك
+
+[train  doc 10729  line 20]
+BEFORE FR: - Enty zakerte "Nadi me7w el-2ameya" beta3ek. Momken tsharky ma3lomat 3an ezay momken nenda leeh? Shokran 3al kol el-vodeo7at beta3tek! 🙏🏼💛🙏🏼
+BEFORE AR: إنتي ذكرتي "نادي محو الأمية" بتاعك. ممكن تشاركي معلومات عن إزاي ممكن ننضم له؟ شكراً على كل الفيديوهات بتاعتك! 🙏🏼💛🙏🏼
+AFTER  FR: - Enty zakerte "Nadi me7w el-2ameya" beta3ek. Momken tsharky ma3lomat 3an ezay momken nenda leeh? Shokran 3al kol el-vodeo7at beta3tek!
+AFTER  AR: إنتي ذكرتي "نادي محو الأمية" بتاعك. ممكن تشاركي معلومات عن إزاي ممكن ننضم له؟ شكراً على كل الفيديوهات بتاعتك!
+
+[train  doc 10729  line 22]
+BEFORE FR: - Shokran 3al da! El-hdeya el-magania hatkoon mofeda lena, 3ashan bada2na bel-rasoom el-bayanea el-3amodya 👍
+BEFORE AR: شكراً على ده! الهدية المجانية هتكون مفيدة لينا، لأننا بدأنا بالرسوم البيانية العمودية 👍
+AFTER  FR: - Shokran 3al da! El-hdeya el-magania hatkoon mofeda lena, 3ashan bada2na bel-rasoom el-bayanea el-3amodya
+AFTER  AR: شكراً على ده! الهدية المجانية هتكون مفيدة لينا، لأننا بدأنا بالرسوم البيانية العمودية
+
+[train  doc 10729  line 35]
+BEFORE FR: - Shokran 🙏🏻 3al mosharaka el-vodeo da. Da ra2e3 👍. Rabena yebarek feek, w y7ameek, w y5aleek sa3eed.
+BEFORE AR: شكراً 🙏🏻 على مشاركة الفيديو ده. ده رائع 👍. ربنا يبارك فيك، ويحميك، ويخليك سعيد.
+AFTER  FR: - Shokran 3al mosharaka el-vodeo da. Da ra2e3 . Rabena yebarek feek, w y7ameek, w y5aleek sa3eed.
+AFTER  AR: شكراً على مشاركة الفيديو ده. ده رائع . ربنا يبارك فيك، ويحميك، ويخليك سعيد.
+
+[train  doc 10789  line 4]
+BEFORE FR: 7ader ya papi, ana bas 7abet asharak ma3akom akher el akhbar 3an nady Enppi, w rabena yowaf2ohm dayman! 😊
+BEFORE AR: حاضر يا بابي، أنا بس حبيت أشارك معاكم آخر الأخبار عن نادي إنبي، وربنا يوفقهم دايماً! 😊
+AFTER  FR: 7ader ya papi, ana bas 7abet asharak ma3akom akher el akhbar 3an nady Enppi, w rabena yowaf2ohm dayman!
+AFTER  AR: حاضر يا بابي، أنا بس حبيت أشارك معاكم آخر الأخبار عن نادي إنبي، وربنا يوفقهم دايماً!
+
+[train  doc 10821  line 9]
+BEFORE FR: hnkmel shglna ma3 elshrk2 3shan nwsel llt2mo7 elmatlob lmwajha azma elmanakh wn7add tary5 gdyd 🌍
+BEFORE AR: هنكمل شغلنا مع الشركاء عشان نوصل للطموح المطلوب لمواجهة أزمة المناخ ونحدد تاريخ جديد 🌍
+AFTER  FR: hnkmel shglna ma3 elshrk2 3shan nwsel llt2mo7 elmatlob lmwajha azma elmanakh wn7add tary5 gdyd
+AFTER  AR: هنكمل شغلنا مع الشركاء عشان نوصل للطموح المطلوب لمواجهة أزمة المناخ ونحدد تاريخ جديد
+
+[train  doc 10837  line 7]
+BEFORE FR: Bs fe jmla fe elflem 5latny ad7k awy, "tankeret eh enta alkher dol mrabten t7t 3nd almalem Smaha." ya3ny eh alklam algareb da? 😂 bs bgad elflem da lazmm kl alnas tshofoh, by7ky 2syt 3ayla btry2a fnya gamela, w by3ks wa23 3aylat ketr fe alzamn da.
+BEFORE AR: بس في جملة في الفيلم ضحكتني أوي، "تنكرية إيه إنتَ الآخر دول مرابطين تحت عند المعلم سماحة." يعني إيه الكلام الغريب ده؟ 😂 بس بجد الفيلم ده لازم كل الناس تشوفه، بيحكي قصة عيلة بطريقة فنية جميلة، وبيعكس واقع عائلات كتير في الزمن ده.
+AFTER  FR: Bs fe jmla fe elflem 5latny ad7k awy, "tankeret eh enta alkher dol mrabten t7t 3nd almalem Smaha." ya3ny eh alklam algareb da? bs bgad elflem da lazmm kl alnas tshofoh, by7ky 2syt 3ayla btry2a fnya gamela, w by3ks wa23 3aylat ketr fe alzamn da.
+AFTER  AR: بس في جملة في الفيلم ضحكتني أوي، "تنكرية إيه إنتَ الآخر دول مرابطين تحت عند المعلم سماحة." يعني إيه الكلام الغريب ده؟ بس بجد الفيلم ده لازم كل الناس تشوفه، بيحكي قصة عيلة بطريقة فنية جميلة، وبيعكس واقع عائلات كتير في الزمن ده.
+
+[train  doc 10922  line 1]
+BEFORE FR: Tekhayelou ba2a, w ana 2a3ed betfarag 3ala el match, la2eet Amr Adeeb bey3mel 7aga gamda awy 3ala el hawaa! El ragel dah 3asal, wallah. 2am rafe3 3alam Masr w bey2aress 3ala aghneya "Ya 7abebty ya Masr" ba3d el goal beta3na. Basara7a, far7any aktar men el goal nafso! 😂
+BEFORE AR: تخيلوا بقى، وأنا قاعد بتفرج على الماتش، لقيت عمرو أديب بيعمل حاجة جامدة أوي على الهواء! الراجل ده عسل، والله. قام رافع علم مصر وبيرقص على أغنية "يا حببتي يا مصر" بعد الجون بتاعنا. بصراحة، فرحني أكتر من الجون نفسه! 😂
+AFTER  FR: Tekhayelou ba2a, w ana 2a3ed betfarag 3ala el match, la2eet Amr Adeeb bey3mel 7aga gamda awy 3ala el hawaa! El ragel dah 3asal, wallah. 2am rafe3 3alam Masr w bey2aress 3ala aghneya "Ya 7abebty ya Masr" ba3d el goal beta3na. Basara7a, far7any aktar men el goal nafso!
+AFTER  AR: تخيلوا بقى، وأنا قاعد بتفرج على الماتش، لقيت عمرو أديب بيعمل حاجة جامدة أوي على الهواء! الراجل ده عسل، والله. قام رافع علم مصر وبيرقص على أغنية "يا حببتي يا مصر" بعد الجون بتاعنا. بصراحة، فرحني أكتر من الجون نفسه!
+
+[train  doc 10922  line 2]
+BEFORE FR: Ana ba2a 2olt lazem asharekkom el video dah 3ashan tshofou el far7a elly kanet 3andena kolna. Ya tara ento kaman far7to bel goal? Wella ento men elly bey2oolo "walla 7aga" 3ala el kora? 😅
+BEFORE AR: أنا بقى قلت لازم أشارككم الفيديو ده عشان تشوفوا الفرحة اللي كانت عندنا كلنا. يا ترى انتوا كمان فرحتوا بالجون؟ ولا انتوا من اللي بيقولوا "ولا حاجة" على الكورة؟ 😅
+AFTER  FR: Ana ba2a 2olt lazem asharekkom el video dah 3ashan tshofou el far7a elly kanet 3andena kolna. Ya tara ento kaman far7to bel goal? Wella ento men elly bey2oolo "walla 7aga" 3ala el kora?
+AFTER  AR: أنا بقى قلت لازم أشارككم الفيديو ده عشان تشوفوا الفرحة اللي كانت عندنا كلنا. يا ترى انتوا كمان فرحتوا بالجون؟ ولا انتوا من اللي بيقولوا "ولا حاجة" على الكورة؟
+
+[train  doc 10922  line 6]
+BEFORE FR: Yalla, kolna n2ool mabrook le Masr, w rabena yewaf2ena fel matshat el gayya w nekamel far7etna. W akid Amr Adeeb hayefra7na tani be rag3sa gededa! 😂🎉
+BEFORE AR: يلا، كلنا نقول مبروك لمصر، وربنا يوفقنا في الماتشات الجاية ونكمل فرحتنا. وأكيد عمرو أديب هيفرحنا تاني برقصة جديدة! 😂🎉
+AFTER  FR: Yalla, kolna n2ool mabrook le Masr, w rabena yewaf2ena fel matshat el gayya w nekamel far7etna. W akid Amr Adeeb hayefra7na tani be rag3sa gededa!
+AFTER  AR: يلا، كلنا نقول مبروك لمصر، وربنا يوفقنا في الماتشات الجاية ونكمل فرحتنا. وأكيد عمرو أديب هيفرحنا تاني برقصة جديدة!
+
+[train  doc 10922  line 7]
+BEFORE FR: Tahya Masr! 🇪🇬⚽️
+BEFORE AR: تحيا مصر! 🇪🇬⚽️
+AFTER  FR: Tahya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 11059  line 5]
+BEFORE FR: faker bara sandooq elzabala... a3mel recycle ♻
+BEFORE AR: فكر برا صندوق الزبالة... اعمل ريسايكل ♻
+AFTER  FR: faker bara sandooq elzabala... a3mel recycle
+AFTER  AR: فكر برا صندوق الزبالة... اعمل ريسايكل
+
+[train  doc 11059  line 6]
+BEFORE FR: shokran lmororak! 🙂 3agebak elpost? la2eto mofeed aw molahem? law keda, 5od thaneya mn w2tak wsand madonata 3ashan n2dar nekmel elly ben7ebo.
+BEFORE AR: شكراً لمرورك! 🙂 عجبك البوست؟ لقيته مفيد أو ملهم؟ لو كده، خد ثانية من وقتك وساند مدونتنا عشان نقدر نكمل اللي بنحبه.
+AFTER  FR: shokran lmororak! 3agebak elpost? la2eto mofeed aw molahem? law keda, 5od thaneya mn w2tak wsand madonata 3ashan n2dar nekmel elly ben7ebo.
+AFTER  AR: شكراً لمرورك! عجبك البوست؟ لقيته مفيد أو ملهم؟ لو كده، خد ثانية من وقتك وساند مدونتنا عشان نقدر نكمل اللي بنحبه.
+
+[train  doc 11335  line 0]
+BEFORE FR: خلال مسيرتي المسرحية القصيرة بس اللي كانت مميزة في المدرسة الثانوية كـ "دراما كوين" (طالبة دراما يعني 😅)، كان زمايلي الممثلين بيقولوا لبعض "كسر و عظم" بدل "حظ سعيد". بسبب شهرتي الجبارة كـ "شجرة رقم 1" أو "صخرة رقم 4" (أيوة كنت ممثلة محدش يقدر ينكر 😎)، معترفتش اني مكنتش فاهمة معنى الجملة دي. بس بعدين ...
+BEFORE AR: خلال مسيرتي المسرحية القصيرة لكن المميزة في المدرسة الثانوية كـ "دراما كوين" - أقصد طالبة دراما - كان زملائي الممثلين بيقولوا لبعض "كسر و عظم" بدل "حظ سعيد". بسبب شهرتي الطاغية كـ "شجرة رقم 1" أو "صخرة رقم 4"، ما فكرتش كتير في معنى الجملة دي. لكن بعد فترة قررت أستفسر أكتر ولقيت إن في نظريات مختلفة ع ...
+AFTER  FR: خلال مسيرتي المسرحية القصيرة بس اللي كانت مميزة في المدرسة الثانوية كـ "دراما كوين" (طالبة دراما يعني )، كان زمايلي الممثلين بيقولوا لبعض "كسر و عظم" بدل "حظ سعيد". بسبب شهرتي الجبارة كـ "شجرة رقم 1" أو "صخرة رقم 4" (أيوة كنت ممثلة محدش يقدر ينكر )، معترفتش اني مكنتش فاهمة معنى الجملة دي. بس بعدين ق ...
+AFTER  AR: خلال مسيرتي المسرحية القصيرة لكن المميزة في المدرسة الثانوية كـ "دراما كوين" - أقصد طالبة دراما - كان زملائي الممثلين بيقولوا لبعض "كسر و عظم" بدل "حظ سعيد". بسبب شهرتي الطاغية كـ "شجرة رقم 1" أو "صخرة رقم 4"، ما فكرتش كتير في معنى الجملة دي. لكن بعد فترة قررت أستفسر أكتر ولقيت إن في نظريات مختلفة ع ...
+
+[train  doc 11342  line 0]
+BEFORE FR: ya nhar abyad! ana ray7 feen kda? howa ana faker nafsi e3lamee wla 7aga? bs yala, hkteb mrاجعa 3n el maqal dah zy ma talabto, bs 3la mas2olyatkom b2a 😅
+BEFORE AR: يا نهار أبيض! أنا رايح فين كده؟ هو أنا فاكر نفسي إعلامي ولا حاجة؟ بس يلا، هكتب مراجعة عن المقال ده زي ما طلبتوا، بس على مسئوليتكم بقى 😅
+AFTER  FR: ya nhar abyad! ana ray7 feen kda? howa ana faker nafsi e3lamee wla 7aga? bs yala, hkteb mrاجعa 3n el maqal dah zy ma talabto, bs 3la mas2olyatkom b2a
+AFTER  AR: يا نهار أبيض! أنا رايح فين كده؟ هو أنا فاكر نفسي إعلامي ولا حاجة؟ بس يلا، هكتب مراجعة عن المقال ده زي ما طلبتوا، بس على مسئوليتكم بقى
+
+[train  doc 11419  line 5]
+BEFORE FR: W ba3deen ya3ny, eh el-kalalyest de? De aked akla gededa wla eh? 😅 el-mohem, ana ba2ol ay 7ad 3ando 3yal mhtmmen bel-rasm, y5od-hom w yro7o el-worsha de. Htb2a tjarob mofeda leehom, w far2a 7elwa 3shan yt3arfo 3ala fananen mo7tarfeen w yt3almo mn-hom.
+BEFORE AR: وبعدين يعني، إيه الكالاليست دي؟ دي أكيد أكلة جديدة ولا إيه؟ 😅 المهم، أنا بقول أي حد عنده عيال مهتمين بالرسم، ياخدهم ويروحوا الورشة دي. هتبقى تجربة مفيدة ليهم، وفرصة حلوة عشان يتعرفوا على فنانين محترفين ويطلعوا طاقاتهم الفنية.
+AFTER  FR: W ba3deen ya3ny, eh el-kalalyest de? De aked akla gededa wla eh? el-mohem, ana ba2ol ay 7ad 3ando 3yal mhtmmen bel-rasm, y5od-hom w yro7o el-worsha de. Htb2a tjarob mofeda leehom, w far2a 7elwa 3shan yt3arfo 3ala fananen mo7tarfeen w yt3almo mn-hom.
+AFTER  AR: وبعدين يعني، إيه الكالاليست دي؟ دي أكيد أكلة جديدة ولا إيه؟ المهم، أنا بقول أي حد عنده عيال مهتمين بالرسم، ياخدهم ويروحوا الورشة دي. هتبقى تجربة مفيدة ليهم، وفرصة حلوة عشان يتعرفوا على فنانين محترفين ويطلعوا طاقاتهم الفنية.
+
+[train  doc 11592  line 5]
+BEFORE FR: Rabena yewaf2hom w yekhlaso el shogh'l 3ala kheir, w nshof mazeed men el tataweer fe mant2etna. Welly 3ando 7aga ya3melha, ya3melha, mesh ya3mel el ta2eela w yemshi! 😅
+BEFORE AR: ربنا يوفقهم ويخلصوا الشغل على خير، ونشوف مزيد من التطوير في منطقتنا. واللي عنده حاجة يعملها، يعملها، مش يعمل التقيلة ويمشي! 😅
+AFTER  FR: Rabena yewaf2hom w yekhlaso el shogh'l 3ala kheir, w nshof mazeed men el tataweer fe mant2etna. Welly 3ando 7aga ya3melha, ya3melha, mesh ya3mel el ta2eela w yemshi!
+AFTER  AR: ربنا يوفقهم ويخلصوا الشغل على خير، ونشوف مزيد من التطوير في منطقتنا. واللي عنده حاجة يعملها، يعملها، مش يعمل التقيلة ويمشي!
+
+[train  doc 11680  line 0]
+BEFORE FR: ya nhar abyad! ya3ny eh 4 meelion gar3a men l27' sinovak etsana3'o fe masr?! de 7aga tfr7 bgad, akheeran b2a 3andna l27' masry 100%. bs ya reet ya 7okoma ma te2olosh "l27' ma7aly" tany, kelmet "ma7aly" de betfkrny bel5adar elly beyboz bsr3a. 😅
+BEFORE AR: يا نهار أبيض! يعني إيه 4 مليون جرعة من لقاح سينوفاك اتصنعوا في مصر؟! دي حاجة تفرح بجد، أخيراً بقى عندنا لقاح مصري 100%. بس يا ريت يا حكومة ما تقولوش "لقاح محلي" تاني، كلمة "محلي" دي بتفكرني بالخضار اللي بيبوظ بسرعة. 😅
+AFTER  FR: ya nhar abyad! ya3ny eh 4 meelion gar3a men l27' sinovak etsana3'o fe masr?! de 7aga tfr7 bgad, akheeran b2a 3andna l27' masry 100%. bs ya reet ya 7okoma ma te2olosh "l27' ma7aly" tany, kelmet "ma7aly" de betfkrny bel5adar elly beyboz bsr3a.
+AFTER  AR: يا نهار أبيض! يعني إيه 4 مليون جرعة من لقاح سينوفاك اتصنعوا في مصر؟! دي حاجة تفرح بجد، أخيراً بقى عندنا لقاح مصري 100%. بس يا ريت يا حكومة ما تقولوش "لقاح محلي" تاني، كلمة "محلي" دي بتفكرني بالخضار اللي بيبوظ بسرعة.
+
+[train  doc 11681  line 0]
+BEFORE FR: +977 9803 021 501 ✉email@example.com
+BEFORE AR: ✆ +977 9803 021 501 ✉email@example.com
+AFTER  FR: +977 9803 021 501
+AFTER  AR: +977 9803 021 501
+
+[train  doc 11784  line 5]
+BEFORE FR: Salamy leko gam3an, w rabna ystrha ma3ana w ma3a kl el masreyeen. 😊🙏🏼
+BEFORE AR: سلامي ليكم جميعًا، وربنا يسترها معانا ومع كل المصريين. 😊🙏🏼
+AFTER  FR: Salamy leko gam3an, w rabna ystrha ma3ana w ma3a kl el masreyeen.
+AFTER  AR: سلامي ليكم جميعًا، وربنا يسترها معانا ومع كل المصريين.
+
+[train  doc 11815  line 2]
+BEFORE FR: We bey2olak kaman en elsandook betawasol ma3a elmo7afezeen elgedad 3ashan yebarkellhom we yekallemhom 3an el3ashwa2eyat fe mo7afazathom. Ana ba2a 3ayez a2ool lilmo7afezeen dol, bosoo ba2a, law mesh hathtemmo belmawdoo3 dah, ana momken az3al menko! La bas ba2oolak eh, law kont mestatwel nafsek ana mo ...
+BEFORE AR: وبيقولك كمان إن الصندوق بتواصل مع المحافظين الجداد عشان يباركلهم ويكلمهم عن العشوائيات في محافظاتهم. أنا بقى عايز أقول للمحافظين دول، بصوا بقى، لو مش هتهتموا بالموضوع ده، أنا ممكن أزعل منكو! لأ بص بقولك إيه، إذا كنت مستطول نفسك أنا ممكن استتخن نفسي وأذيك. 😂😂😂 بهزر معاكو طبعاً، بس بجد الموضوع ده محتا ...
+AFTER  FR: We bey2olak kaman en elsandook betawasol ma3a elmo7afezeen elgedad 3ashan yebarkellhom we yekallemhom 3an el3ashwa2eyat fe mo7afazathom. Ana ba2a 3ayez a2ool lilmo7afezeen dol, bosoo ba2a, law mesh hathtemmo belmawdoo3 dah, ana momken az3al menko! La bas ba2oolak eh, law kont mestatwel nafsek ana mo ...
+AFTER  AR: وبيقولك كمان إن الصندوق بتواصل مع المحافظين الجداد عشان يباركلهم ويكلمهم عن العشوائيات في محافظاتهم. أنا بقى عايز أقول للمحافظين دول، بصوا بقى، لو مش هتهتموا بالموضوع ده، أنا ممكن أزعل منكو! لأ بص بقولك إيه، إذا كنت مستطول نفسك أنا ممكن استتخن نفسي وأذيك. بهزر معاكو طبعاً، بس بجد الموضوع ده محتاج جد ...
+
+[train  doc 11815  line 6]
+BEFORE FR: Salamoz! 😎🤲🏼
+BEFORE AR: سلاموز! 😎🤲🏼
+AFTER  FR: Salamoz!
+AFTER  AR: سلاموز!
+
+[train  doc 11824  line 0]
+BEFORE FR: y3ny msh 3arfeen el7al b elzabt bs elly fe el sora da mofeed lelmoshkela elly btdawar 3aleha
+BEFORE AR: ⚠️مرشدينا لقوا الحل اللي في الصورة مفيد للمشكلة اللي بتدور عليها. لسة مش عندنا الحل بالظبط.
+AFTER  FR: y3ny msh 3arfeen el7al b elzabt bs elly fe el sora da mofeed lelmoshkela elly btdawar 3aleha
+AFTER  AR: مرشدينا لقوا الحل اللي في الصورة مفيد للمشكلة اللي بتدور عليها. لسة مش عندنا الحل بالظبط.
+
+[train  doc 11923  line 8]
+BEFORE FR: legamay3 el wlad w el regala elly by2ro dah, masha3erkom mohema w ezharahom w el ta3beer 3anha mesh 7aga w7sha w mesh hat5alekom da3afe2. ento ma7boobeen w ento 2aweya gedan. nensa kol el regola el samma w n5ata lel amam lel thawra le2enno ento w masha3erkom mohemmen gedan lelna ❤️
+BEFORE AR: لجميع الولاد والرجالة اللي بيقرأوا ده، مشاعركم مهمة وإظهارها والتعبير عنها مش حاجة وحشة ومش هتخليكم ضعفاء. إنتوا محبوبين وإنتوا أقوياء جداً. ننسى كل الرجولة السامة ونخطي للأمام للثورة لأن إنتوا ومشاعركم مهمين جداً بالنسبة لينا ❤️
+AFTER  FR: legamay3 el wlad w el regala elly by2ro dah, masha3erkom mohema w ezharahom w el ta3beer 3anha mesh 7aga w7sha w mesh hat5alekom da3afe2. ento ma7boobeen w ento 2aweya gedan. nensa kol el regola el samma w n5ata lel amam lel thawra le2enno ento w masha3erkom mohemmen gedan lelna
+AFTER  AR: لجميع الولاد والرجالة اللي بيقرأوا ده، مشاعركم مهمة وإظهارها والتعبير عنها مش حاجة وحشة ومش هتخليكم ضعفاء. إنتوا محبوبين وإنتوا أقوياء جداً. ننسى كل الرجولة السامة ونخطي للأمام للثورة لأن إنتوا ومشاعركم مهمين جداً بالنسبة لينا
+
+[train  doc 11995  line 0]
+BEFORE FR: ya nhar abyad! how ana ba2et shakhsia mashhora wla eh? 😅 bas ana msh fahema eh eli gab serti fi mawdoo3 zy dah.
+BEFORE AR: يا نهار أبيض! هو أنا بقيت شخصية مشهورة ولا إيه؟ 😅 بس أنا مش فاهمة إيه اللي جاب سيرتي في موضوع زي ده.
+AFTER  FR: ya nhar abyad! how ana ba2et shakhsia mashhora wla eh? bas ana msh fahema eh eli gab serti fi mawdoo3 zy dah.
+AFTER  AR: يا نهار أبيض! هو أنا بقيت شخصية مشهورة ولا إيه؟ بس أنا مش فاهمة إيه اللي جاب سيرتي في موضوع زي ده.
+
+[train  doc 11995  line 5]
+BEFORE FR: bas ana msh fahema eh eli gab serti fi el mawdoo3 dah, bas akid rabena by7ebny 3shan y5ally esmy yetrbet bmwdoo3 mohim zy dah. ana ba2a keda shakhsia mohima! 😅 bas t3ban ana msh htklm fi el syasa wala 7aga, ana bs ba7eb atabe3 el akhbar eli t5os baladna el 7abeeba masr.
+BEFORE AR: بس أنا مش فاهمة إيه اللي جاب سيرتي في الموضوع ده، بس أكيد ربنا بيحبني عشان يخلي اسمي يتربط بموضوع مهم زي ده. أنا بقى كده شخصية مهمة! 😅 بس طبعاً أنا مش هتكلم في السياسة ولا حاجة، أنا بس بحب أتابع الأخبار اللي تخص بلدنا الحبيبة مصر.
+AFTER  FR: bas ana msh fahema eh eli gab serti fi el mawdoo3 dah, bas akid rabena by7ebny 3shan y5ally esmy yetrbet bmwdoo3 mohim zy dah. ana ba2a keda shakhsia mohima! bas t3ban ana msh htklm fi el syasa wala 7aga, ana bs ba7eb atabe3 el akhbar eli t5os baladna el 7abeeba masr.
+AFTER  AR: بس أنا مش فاهمة إيه اللي جاب سيرتي في الموضوع ده، بس أكيد ربنا بيحبني عشان يخلي اسمي يتربط بموضوع مهم زي ده. أنا بقى كده شخصية مهمة! بس طبعاً أنا مش هتكلم في السياسة ولا حاجة، أنا بس بحب أتابع الأخبار اللي تخص بلدنا الحبيبة مصر.
+
+[train  doc 12151  line 6]
+BEFORE FR: Salaam! 😊
+BEFORE AR: سلام! 😊
+AFTER  FR: Salaam!
+AFTER  AR: سلام!
+
+[train  doc 12201  line 11]
+BEFORE FR: — 3mr bloto🍁 (@blue blood child) 27 nwfmbr 2017
+BEFORE AR: — عمر بلوتو🍁 (@بلو بلود تشايلد) 27 نوفمبر 2017
+AFTER  FR: — 3mr bloto (@blue blood child) 27 nwfmbr 2017
+AFTER  AR: — عمر بلوتو (@بلو بلود تشايلد) 27 نوفمبر 2017
+
+[train  doc 12201  line 12]
+BEFORE FR: taib, msh httool ketir l7ad ma yeb2a 2zkya kfaya enhom ydarboona... ana has7eb 5tboot, bye.👋🏻👋🏻🐙🌊
+BEFORE AR: طيب، مش هتطول كتير لحد ما يبقوا أذكياء كفاية إنهم يضربونا... أنا هصاحب أخطبوط، باي.👋🏻👋🏻🐙🌊
+AFTER  FR: taib, msh httool ketir l7ad ma yeb2a 2zkya kfaya enhom ydarboona... ana has7eb 5tboot, bye.
+AFTER  AR: طيب، مش هتطول كتير لحد ما يبقوا أذكياء كفاية إنهم يضربونا... أنا هصاحب أخطبوط، باي.
+
+[train  doc 12216  line 7]
+BEFORE FR: 3omoman, ana mestany ashof el film dah, w bashage3 el nas tetabe3oh, bas blash te2ledoh 7araka kristen bell de, 3ashan momken tewag3kom fe mashaakel! 😅
+BEFORE AR: عموما، أنا مستني أشوف الفيلم ده، وبشجع الناس تتابعه، بس بلاش تقلدوا حركة كريستين بيل دي، عشان ممكن توقعكم في مشاكل! 😅
+AFTER  FR: 3omoman, ana mestany ashof el film dah, w bashage3 el nas tetabe3oh, bas blash te2ledoh 7araka kristen bell de, 3ashan momken tewag3kom fe mashaakel!
+AFTER  AR: عموما، أنا مستني أشوف الفيلم ده، وبشجع الناس تتابعه، بس بلاش تقلدوا حركة كريستين بيل دي، عشان ممكن توقعكم في مشاكل!
+
+[train  doc 12463  line 8]
+BEFORE FR: Tahya Masr! 🇪🇬❤️
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: Tahya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 12748  line 5]
+BEFORE FR: rabna ywfe2 kol ella3eba wkol elfor2, wyg3l elryada de sabab fe nshr elkheer welmahaba ben elnas. wya rab dayman nshof ahdaaf 7elwa zy hadaf 3abdelrazak 7amdallah, ally far7na kolna. kfaya keda elnaharda, salam b2a! 😊⚽️
+BEFORE AR: ربنا يوفق كل اللاعيبة وكل الفرق، ويجعل الرياضة دي سبب في نشر الخير والمحبة بين الناس. ويا رب دايماً نشوف أهداف حلوة زي هدف عبد الرزاق حمدالله، اللي فرحنا كلنا. كفاية كدة النهاردة، سلام بقى! 😊⚽️
+AFTER  FR: rabna ywfe2 kol ella3eba wkol elfor2, wyg3l elryada de sabab fe nshr elkheer welmahaba ben elnas. wya rab dayman nshof ahdaaf 7elwa zy hadaf 3abdelrazak 7amdallah, ally far7na kolna. kfaya keda elnaharda, salam b2a!
+AFTER  AR: ربنا يوفق كل اللاعيبة وكل الفرق، ويجعل الرياضة دي سبب في نشر الخير والمحبة بين الناس. ويا رب دايماً نشوف أهداف حلوة زي هدف عبد الرزاق حمدالله، اللي فرحنا كلنا. كفاية كدة النهاردة، سلام بقى!
+
+[train  doc 12905  line 7]
+BEFORE FR: Salam ya s7aby, w lw 7ad feeko shaf el masra7eya yaret y2olna ra2yoh, w lw lsa ma shafhash, yalla bena nro7 sawa! 😊🎭🎬
+BEFORE AR: سلام يا صحابي، ولو حد فيكم شاف المسرحية ياريت يقولنا رأيه، ولو لسه ما شفتهاش، يلا بينا نروح سوا! 😊🎭🎬
+AFTER  FR: Salam ya s7aby, w lw 7ad feeko shaf el masra7eya yaret y2olna ra2yoh, w lw lsa ma shafhash, yalla bena nro7 sawa!
+AFTER  AR: سلام يا صحابي، ولو حد فيكم شاف المسرحية ياريت يقولنا رأيه، ولو لسه ما شفتهاش، يلا بينا نروح سوا!
+
+[train  doc 12940  line 5]
+BEFORE FR: Tahya Masr! 🌞🤲
+BEFORE AR: تحيا مصر! 🌞🤲
+AFTER  FR: Tahya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 12959  line 4]
+BEFORE FR: rbna ywf2hm w ykter mn m7'oodat-hom 3shan n3esh 7yaa ashl w afdl. walah 7aga tfr7 el alb! 😊🙏🏻
+BEFORE AR: ربنا يوفقهم ويكتر من مجهوداتهم عشان نعيش حياة أسهل وأفضل. والله حاجة تفرح القلب! 😊🙏🏻
+AFTER  FR: rbna ywf2hm w ykter mn m7'oodat-hom 3shan n3esh 7yaa ashl w afdl. walah 7aga tfr7 el alb!
+AFTER  AR: ربنا يوفقهم ويكتر من مجهوداتهم عشان نعيش حياة أسهل وأفضل. والله حاجة تفرح القلب!
+
+[train  doc 13008  line 0]
+BEFORE FR: Ya nhar abyad! El gaw da 3amel zy el foran, 7arara 3alya gedan! Ana ba2et zy corn flakes men kter el 3era2, a7mad da wala eh? 😅
+BEFORE AR: يا نهار أبيض! الجو ده عامل زي الفرن، حرارة عالية جداً! أنا بقيت زي كورن فلكس من كتر العرق، أحمق ده ولا إيه؟ 😅
+AFTER  FR: Ya nhar abyad! El gaw da 3amel zy el foran, 7arara 3alya gedan! Ana ba2et zy corn flakes men kter el 3era2, a7mad da wala eh?
+AFTER  AR: يا نهار أبيض! الجو ده عامل زي الفرن، حرارة عالية جداً! أنا بقيت زي كورن فلكس من كتر العرق، أحمق ده ولا إيه؟
+
+[train  doc 13008  line 1]
+BEFORE FR: El hay2a el ersad el gawya bet2ol en bokra el khamees 25-5-2022 haykoon yom 7ar gedan fe el qahera wel wajh el bahry, ya3ny ana wenta kamen hante7awy zy el fara5! Bas 3al a2al hayb2a mo3tadel 3al el sawafel el shamalya, ya3ny law 3ayzeen ne7reb men el 7ar, nakhed ba3d wenro7 hnak, na3mel qetal 3al e ...
+BEFORE AR: هيئة الأرصاد الجوية بتقول إن بكرة الخميس 25-5-2022 هيكون يوم حار جداً في القاهرة والوجه البحري، يعني أنا وأنت كمان هنتشوي زي الفراخ! بس على الأقل هيبقى معتدل على السواحل الشمالية، يعني لو عايزين نهرب من الحر، ناخد بعض ونروح هناك، نعمل قتال على البحر، إيه رأيك؟ 😎
+AFTER  FR: El hay2a el ersad el gawya bet2ol en bokra el khamees 25-5-2022 haykoon yom 7ar gedan fe el qahera wel wajh el bahry, ya3ny ana wenta kamen hante7awy zy el fara5! Bas 3al a2al hayb2a mo3tadel 3al el sawafel el shamalya, ya3ny law 3ayzeen ne7reb men el 7ar, nakhed ba3d wenro7 hnak, na3mel qetal 3al e ...
+AFTER  AR: هيئة الأرصاد الجوية بتقول إن بكرة الخميس 25-5-2022 هيكون يوم حار جداً في القاهرة والوجه البحري، يعني أنا وأنت كمان هنتشوي زي الفراخ! بس على الأقل هيبقى معتدل على السواحل الشمالية، يعني لو عايزين نهرب من الحر، ناخد بعض ونروح هناك، نعمل قتال على البحر، إيه رأيك؟
+
+[train  doc 13008  line 2]
+BEFORE FR: Bas khally balk, el ersad bet2ol en fe reyah m7amla bel aterba w momken tesab masha3'el lly 3andhom 7asasya aw masha3'el fel tanfas, yeb2a khally balk men nafsak w matensash takhod balk meny kaman! 😷
+BEFORE AR: بس خلي بالك، الأرصاد بتقول إن في رياح محملة بالأتربة وممكن تسبب مشاكل للي عندهم حساسية أو مشاكل في التنفس، يبقى خلي بالك من نفسك ومتنساش تاخد بالك مني كمان! 😷
+AFTER  FR: Bas khally balk, el ersad bet2ol en fe reyah m7amla bel aterba w momken tesab masha3'el lly 3andhom 7asasya aw masha3'el fel tanfas, yeb2a khally balk men nafsak w matensash takhod balk meny kaman!
+AFTER  AR: بس خلي بالك، الأرصاد بتقول إن في رياح محملة بالأتربة وممكن تسبب مشاكل للي عندهم حساسية أو مشاكل في التنفس، يبقى خلي بالك من نفسك ومتنساش تاخد بالك مني كمان!
+
+[train  doc 13008  line 6]
+BEFORE FR: Amma ba2a elly 3ayez yehreb men el 7ar khales, yerou7 el garda2a aw Sharm el Sheikh, hayb2a el gaw hnak shadeed el 7arara fel nahar, bas bel layl hayb2a lateef, ya3ny hate3raf tetkharraj w tetfase7 bel layl, bas matensash takhod ma3ak corn flakes 3ashan el 3era2! 😅
+BEFORE AR: أما بقى اللي عايز يهرب من الحر خالص، يروح الغردقة أو شرم الشيخ، هيبقى الجو هناك شديد الحرارة في النهار، بس بالليل هيبقى لطيف، يعني هتعرف تخرج وتتفسح بالليل، بس متنساش تاخد معاك كورن فلكس عشان العرق! 😅
+AFTER  FR: Amma ba2a elly 3ayez yehreb men el 7ar khales, yerou7 el garda2a aw Sharm el Sheikh, hayb2a el gaw hnak shadeed el 7arara fel nahar, bas bel layl hayb2a lateef, ya3ny hate3raf tetkharraj w tetfase7 bel layl, bas matensash takhod ma3ak corn flakes 3ashan el 3era2!
+AFTER  AR: أما بقى اللي عايز يهرب من الحر خالص، يروح الغردقة أو شرم الشيخ، هيبقى الجو هناك شديد الحرارة في النهار، بس بالليل هيبقى لطيف، يعني هتعرف تخرج وتتفسح بالليل، بس متنساش تاخد معاك كورن فلكس عشان العرق!
+
+[train  doc 13008  line 7]
+BEFORE FR: Ana ba2a ha23od fel beet w ashghal el takyeef, w atfarag 3ala film action 3ashan a7es enny fe qetal bgd! 😂
+BEFORE AR: أنا بقى هقعد في البيت وأشغل التكييف، وأتفرج على فيلم أكشن عشان أحس إني في قتال بجد! 😂
+AFTER  FR: Ana ba2a ha23od fel beet w ashghal el takyeef, w atfarag 3ala film action 3ashan a7es enny fe qetal bgd!
+AFTER  AR: أنا بقى هقعد في البيت وأشغل التكييف، وأتفرج على فيلم أكشن عشان أحس إني في قتال بجد!
+
+[train  doc 13008  line 9]
+BEFORE FR: Ana ha2om ashofly corn flakes aklha 3ashan ast3'ed l el 7ar da, wenta kaman khod balk men nafsak! 😎🌡️
+BEFORE AR: أنا هقوم أشوفلي كورن فلكس أكلها عشان أستعد للحر ده، وأنت كمان خد بالك من نفسك! 😎🌡️
+AFTER  FR: Ana ha2om ashofly corn flakes aklha 3ashan ast3'ed l el 7ar da, wenta kaman khod balk men nafsak!
+AFTER  AR: أنا هقوم أشوفلي كورن فلكس أكلها عشان أستعد للحر ده، وأنت كمان خد بالك من نفسك!
+
+[train  doc 13108  line 9]
+BEFORE FR: Ana kedda khalast kalamy, w elly 3ayz ay 7aga ysa2lny, w ana hgaobooh benfs elro7 elreyadeya! 😊
+BEFORE AR: أنا كده خلصت كلامي، واللي عايز ايه يسألني، وأنا هجاوبه بنفس الروح الرياضية! 😊
+AFTER  FR: Ana kedda khalast kalamy, w elly 3ayz ay 7aga ysa2lny, w ana hgaobooh benfs elro7 elreyadeya!
+AFTER  AR: أنا كده خلصت كلامي، واللي عايز ايه يسألني، وأنا هجاوبه بنفس الروح الرياضية!
+
+[train  doc 13328  line 10]
+BEFORE FR: Belahna w shefa! 😋🍽️
+BEFORE AR: بالهنا والشفا! 😋🍽️
+AFTER  FR: Belahna w shefa!
+AFTER  AR: بالهنا والشفا!
+
+[train  doc 13454  line 2]
+BEFORE FR: W ba3deen bey2ol en mn el 7agat el 7elwa fel ma3rad fe el snin el-2khera di en dor el nshr bthtm enha tnzil esdarat gdeda m5sos lma3rad. Ya3ny msh ay kalam, by3mlo kotob gdeda 3shan el ma3rad, 7aga kda zy el gebna el say7a fel atobis, bs tb3an mn gher sekta damagya! 😂
+BEFORE AR: وبعدين بيقول إن من الحاجات الحلوة في المعرض في السنين الأخيرة دي إن دور النشر بتهتم إنها تنزل إصدارات جديدة مخصوص للمعرض. يعني مش أي كلام، بيعملوا كتب جديدة عشان المعرض، حاجة كده زي الجبنة السايحة في الأتوبيس، بس طبعًا من غير سكتة دماغية! 😂
+AFTER  FR: W ba3deen bey2ol en mn el 7agat el 7elwa fel ma3rad fe el snin el-2khera di en dor el nshr bthtm enha tnzil esdarat gdeda m5sos lma3rad. Ya3ny msh ay kalam, by3mlo kotob gdeda 3shan el ma3rad, 7aga kda zy el gebna el say7a fel atobis, bs tb3an mn gher sekta damagya!
+AFTER  AR: وبعدين بيقول إن من الحاجات الحلوة في المعرض في السنين الأخيرة دي إن دور النشر بتهتم إنها تنزل إصدارات جديدة مخصوص للمعرض. يعني مش أي كلام، بيعملوا كتب جديدة عشان المعرض، حاجة كده زي الجبنة السايحة في الأتوبيس، بس طبعًا من غير سكتة دماغية!
+
+[train  doc 13482  line 4]
+BEFORE FR: Te7ya Masr! W te7ya Qebros! W elly y7ebna yegi ma3ana! 😊
+BEFORE AR: تحيا مصر! وتحيا قبرص! واللي يحبنا ييجي معانا! 😊
+AFTER  FR: Te7ya Masr! W te7ya Qebros! W elly y7ebna yegi ma3ana!
+AFTER  AR: تحيا مصر! وتحيا قبرص! واللي يحبنا ييجي معانا!
+
+[train  doc 13515  line 7]
+BEFORE FR: W elly lsa mshafsh el film, ans7oh yr7 yshofoh, ht7'alo w tstamt3o, w matnsosh tda3oly! 😁😁
+BEFORE AR: واللي لسه مشافش الفيلم، أنصحه يروح يشوفه، هتضحكوا وتستمتعوا، ومتنسوش تدعولي! 😁😁
+AFTER  FR: W elly lsa mshafsh el film, ans7oh yr7 yshofoh, ht7'alo w tstamt3o, w matnsosh tda3oly!
+AFTER  AR: واللي لسه مشافش الفيلم، أنصحه يروح يشوفه، هتضحكوا وتستمتعوا، ومتنسوش تدعولي!
+
+[train  doc 13579  line 7]
+BEFORE FR: Yalla ya gama3a, sharakony rayko fe el aghneya el gededa w mtaba3tko le akhbar el fen. Ana ba7eb atabadal el ara2 ma3akom w a3raf eh elly byshdkom fe 3alam el fen w el ghena2. W dayman el fen el aseel howa elly by3eesh w by5aly 7ayateena a7la! 😊🎶🎤
+BEFORE AR: يلا يا جماعة، شاركوني رأيكم في الأغنية الجديدة ومتابعتكم لأخبار الفن. أنا بحب أتبادل الآراء معاكم وأعرف إيه اللي بيشدكم في عالم الفن والغناء. ودايماً الفن الأصيل هو اللي بيعيش وبيخلي حياتنا أحلى! 😊🎶🎤
+AFTER  FR: Yalla ya gama3a, sharakony rayko fe el aghneya el gededa w mtaba3tko le akhbar el fen. Ana ba7eb atabadal el ara2 ma3akom w a3raf eh elly byshdkom fe 3alam el fen w el ghena2. W dayman el fen el aseel howa elly by3eesh w by5aly 7ayateena a7la!
+AFTER  AR: يلا يا جماعة، شاركوني رأيكم في الأغنية الجديدة ومتابعتكم لأخبار الفن. أنا بحب أتبادل الآراء معاكم وأعرف إيه اللي بيشدكم في عالم الفن والغناء. ودايماً الفن الأصيل هو اللي بيعيش وبيخلي حياتنا أحلى!
+
+[train  doc 13666  line 25]
+BEFORE FR: |التنزيل:||هنا 🔗 (الحصول على عضويه مميزه) | دورات الفيديو | تحديثات التنزيل|
+BEFORE AR: |التنزيل:||هنا 🔗 (الحصول على عضوية مميزة) | دورات الفيديو | تحديثات التنزيل|
+AFTER  FR: |التنزيل:||هنا (الحصول على عضويه مميزه) | دورات الفيديو | تحديثات التنزيل|
+AFTER  AR: |التنزيل:||هنا (الحصول على عضوية مميزة) | دورات الفيديو | تحديثات التنزيل|
+
+[train  doc 13688  line 4]
+BEFORE FR: 3omoman, ana mabsota en el azma de et7alat, w rabna ywaf2 waleed azarou fe mseerto el korya, w yb3d 3ano el masha2l. w ya rab el ahly yeksab el dawry el sana de! 😅😅
+BEFORE AR: عموماً، أنا مبسوطة إن الأزمة دي اتحلت، وربنا يوفق وليد أزارو في مسيرته الكروية، ويبعد عنه المشاكل. ويا رب الأهلي يكسب الدوري السنة دي! 😅😅
+AFTER  FR: 3omoman, ana mabsota en el azma de et7alat, w rabna ywaf2 waleed azarou fe mseerto el korya, w yb3d 3ano el masha2l. w ya rab el ahly yeksab el dawry el sana de!
+AFTER  AR: عموماً، أنا مبسوطة إن الأزمة دي اتحلت، وربنا يوفق وليد أزارو في مسيرته الكروية، ويبعد عنه المشاكل. ويا رب الأهلي يكسب الدوري السنة دي!
+
+[train  doc 13702  line 8]
+BEFORE FR: Yomak 7elw, w-matensash telbes te2eel! 😊
+BEFORE AR: يومك حلو، ومتنساش تلبس تقيل! 😊
+AFTER  FR: Yomak 7elw, w-matensash telbes te2eel!
+AFTER  AR: يومك حلو، ومتنساش تلبس تقيل!
+
+[train  doc 13747  line 8]
+BEFORE FR: slamoz! 😊
+BEFORE AR: سلاموز! 😊
+AFTER  FR: slamoz!
+AFTER  AR: سلاموز!
+
+[train  doc 13783  line 4]
+BEFORE FR: Ana mesh 3arfa asadd2 el kalam da walla la2, bas bsar7a fekra 3'areeba gedan! Ya3ny ana 3omry ma 7a3mel keda, bas momken ykoon fe nas shaayfa enha fekra kwayesa. Ana 3an nafsi hafdal 3ala el zeyoot w el kareemaat el tabee3eya, a7san brdo 😅.
+BEFORE AR: أنا مش عارفة أصدق الكلام ده ولا لأ، بس بصراحة فكرة غريبة جداً! يعني أنا عمري ما هعمل كده، بس ممكن يكون في ناس شايفة إنها فكرة كويسة. أنا عن نفسي هفضل على الزيوت والكريمات الطبيعية، أحسن برضو 😅.
+AFTER  FR: Ana mesh 3arfa asadd2 el kalam da walla la2, bas bsar7a fekra 3'areeba gedan! Ya3ny ana 3omry ma 7a3mel keda, bas momken ykoon fe nas shaayfa enha fekra kwayesa. Ana 3an nafsi hafdal 3ala el zeyoot w el kareemaat el tabee3eya, a7san brdo .
+AFTER  AR: أنا مش عارفة أصدق الكلام ده ولا لأ، بس بصراحة فكرة غريبة جداً! يعني أنا عمري ما هعمل كده، بس ممكن يكون في ناس شايفة إنها فكرة كويسة. أنا عن نفسي هفضل على الزيوت والكريمات الطبيعية، أحسن برضو .
+
+[train  doc 13783  line 5]
+BEFORE FR: Eih ra2ykoo fel mawdoo3 da? Hel momken tejarbo 7aga zay keda 3ashan twalo sha3'koom? Walla di 7aga m2arfa w mesh mant2eya? Sharekoony ara2'koom! 😊
+BEFORE AR: إيه رأيكوا في الموضوع ده؟ هل ممكن تجربوا حاجة زي كده عشان تطولوا شعركم؟ ولا دي حاجة مقرفة ومش منطقية؟ شاركوني آرائكم! 😊
+AFTER  FR: Eih ra2ykoo fel mawdoo3 da? Hel momken tejarbo 7aga zay keda 3ashan twalo sha3'koom? Walla di 7aga m2arfa w mesh mant2eya? Sharekoony ara2'koom!
+AFTER  AR: إيه رأيكوا في الموضوع ده؟ هل ممكن تجربوا حاجة زي كده عشان تطولوا شعركم؟ ولا دي حاجة مقرفة ومش منطقية؟ شاركوني آرائكم!
+
+[train  doc 13830  line 5]
+BEFORE FR: We belnesba lly mehtem bel-mawdoo3, momken yetaba3 Bawaba el-gomhoriya on line 3ala Google News aw tatbeeq Nabd 3ashan yefham kol gedeed 3an el-mawdoo3 dah. Welly 3ayez yeshage3ny we yed3ely, Rabena yebarek feekom! 😊
+BEFORE AR: وبالنسبة للي مهتم بالموضوع، ممكن يتابع بوابة الجمهورية أون لاين على جوجل نيوز أو تطبيق نبض عشان يعرف كل جديد عن الموضوع ده. واللي عايز يشجعني ويدعيلي، ربنا يبارك فيكم! 😊
+AFTER  FR: We belnesba lly mehtem bel-mawdoo3, momken yetaba3 Bawaba el-gomhoriya on line 3ala Google News aw tatbeeq Nabd 3ashan yefham kol gedeed 3an el-mawdoo3 dah. Welly 3ayez yeshage3ny we yed3ely, Rabena yebarek feekom!
+AFTER  AR: وبالنسبة للي مهتم بالموضوع، ممكن يتابع بوابة الجمهورية أون لاين على جوجل نيوز أو تطبيق نبض عشان يعرف كل جديد عن الموضوع ده. واللي عايز يشجعني ويدعيلي، ربنا يبارك فيكم!
+
+[train  doc 13835  line 8]
+BEFORE FR: Ama bnasba l mawdoo3 el wosool ll safara, f dah sahel en sha2 allah, momken testakhdmy program movit elly bysa3dak twasly b sa3ola. Bas aham 7aga telmesy el khashab abl ma tesafry, 3ashan el omor temshi zy el fol! 😅
+BEFORE AR: أما بالنسبة لموضوع الوصول للسفارة، فده سهل إن شاء الله، ممكن تستخدمي برنامج موفيت اللي بيساعدك توصلي بسهولة. بس أهم حاجة تلمسي الخشب قبل ما تسافري، عشان الأمور تمشي زي الفل! 😅
+AFTER  FR: Ama bnasba l mawdoo3 el wosool ll safara, f dah sahel en sha2 allah, momken testakhdmy program movit elly bysa3dak twasly b sa3ola. Bas aham 7aga telmesy el khashab abl ma tesafry, 3ashan el omor temshi zy el fol!
+AFTER  AR: أما بالنسبة لموضوع الوصول للسفارة، فده سهل إن شاء الله، ممكن تستخدمي برنامج موفيت اللي بيساعدك توصلي بسهولة. بس أهم حاجة تلمسي الخشب قبل ما تسافري، عشان الأمور تمشي زي الفل!
+
+[train  doc 13859  line 12]
+BEFORE FR: 3'abid el telifon 3n gesmak. Nas keteer bte7'od telifonatha fi geebha! 7'ales tet3'awed t7'od telifonak fi shanta aw 7aga. W a7san mn kda, 7'od telifonak fi ay 7etta w er7' shwaya mn ennak tekoon dayman mas'ouh 🙂
+BEFORE AR: ابعد التليفونات عن جسمك. ناس كتير بتحط تليفوناتها في جيوبها! حاول تتعود تحط تليفونك في شنطة أو حاجة. وأحسن من كده، حط تليفونك في أي حتة وريح شوية من إنك تكون دايماً ماسكه 🙂
+AFTER  FR: 3'abid el telifon 3n gesmak. Nas keteer bte7'od telifonatha fi geebha! 7'ales tet3'awed t7'od telifonak fi shanta aw 7aga. W a7san mn kda, 7'od telifonak fi ay 7etta w er7' shwaya mn ennak tekoon dayman mas'ouh
+AFTER  AR: ابعد التليفونات عن جسمك. ناس كتير بتحط تليفوناتها في جيوبها! حاول تتعود تحط تليفونك في شنطة أو حاجة. وأحسن من كده، حط تليفونك في أي حتة وريح شوية من إنك تكون دايماً ماسكه
+
+[train  doc 14092  line 5]
+BEFORE FR: Te7ya Masr! Wel-lah el-mosta3an. 😊🙏🏻
+BEFORE AR: تحيا مصر! والله المستعان. 😊🙏🏻
+AFTER  FR: Te7ya Masr! Wel-lah el-mosta3an.
+AFTER  AR: تحيا مصر! والله المستعان.
+
+[train  doc 14119  line 3]
+BEFORE FR: Te7'ya Masr w el-Emarat! 🇪🇬🇦🇪
+BEFORE AR: تحيا مصر والإمارات! 🇪🇬🇦🇪
+AFTER  FR: Te7'ya Masr w el-Emarat!
+AFTER  AR: تحيا مصر والإمارات!
+
+[train  doc 14137  line 7]
+BEFORE FR: Ta7ya Masr! 🇪🇬❤️
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 14149  line 28]
+BEFORE FR: "mo3'am elnmo da yerja3 llshor6a elra23a beta3tna, wel2tfa2, welknas, welmadares, welmawqe." ⬛
+BEFORE AR: "معظم النمو ده يرجع للشرطة الرائعة بتاعتنا، والإطفاء، والكنائس، والمدارس، والموقع." ⬛
+AFTER  FR: "mo3'am elnmo da yerja3 llshor6a elra23a beta3tna, wel2tfa2, welknas, welmadares, welmawqe."
+AFTER  AR: "معظم النمو ده يرجع للشرطة الرائعة بتاعتنا، والإطفاء، والكنائس، والمدارس، والموقع."
+
+[train  doc 14182  line 6]
+BEFORE FR: ana bsara7a mstamt3 gedan bel maslsl dah, w bnsa7 ay 7ad 3ayz yghyr moodoh w ybtsm shywa, ytfarag 3aleh. welly lesa mshafoh, yl7a2 ytfarag 3ala el 7alaqat elly fatet abl ma yetfatoh nass el maslsl! 😂😂😂
+BEFORE AR: أنا بصراحة مستمتع جداً بالمسلسل ده، وبنصح أي حد عايز يغير موده ويبتسم شوية، يتفرج عليه. واللي لسه مشافوش، يلحق يتفرج على الحلقات اللي فاتت قبل ما يتفوته نص المسلسل! 😂😂😂
+AFTER  FR: ana bsara7a mstamt3 gedan bel maslsl dah, w bnsa7 ay 7ad 3ayz yghyr moodoh w ybtsm shywa, ytfarag 3aleh. welly lesa mshafoh, yl7a2 ytfarag 3ala el 7alaqat elly fatet abl ma yetfatoh nass el maslsl!
+AFTER  AR: أنا بصراحة مستمتع جداً بالمسلسل ده، وبنصح أي حد عايز يغير موده ويبتسم شوية، يتفرج عليه. واللي لسه مشافوش، يلحق يتفرج على الحلقات اللي فاتت قبل ما يتفوته نص المسلسل!
+
+[train  doc 14209  line 6]
+BEFORE FR: W aham nsa7a b2a, blash 5ales 5an2at fe el 7ar da, 3shan ana 3aref en el gaw da by5ally el nas t3bana w momken ttnarfaz b sara3a. La deh bynk w bynk Radwa, blash b2a n3ly sotna w n5ally el gaw har aktar! 😅
+BEFORE AR: وأهم نصيحة بقى، بلاش خالص خناقات في الحر ده، عشان أنا عارف إن الجو ده بيخلي الناس تعبانة وممكن تتنرفز بسرعة. لأ دي بينك وبين رضوى، بلاش بقى نعلي صوتنا ونخلي الجو حر أكتر! 😅
+AFTER  FR: W aham nsa7a b2a, blash 5ales 5an2at fe el 7ar da, 3shan ana 3aref en el gaw da by5ally el nas t3bana w momken ttnarfaz b sara3a. La deh bynk w bynk Radwa, blash b2a n3ly sotna w n5ally el gaw har aktar!
+AFTER  AR: وأهم نصيحة بقى، بلاش خالص خناقات في الحر ده، عشان أنا عارف إن الجو ده بيخلي الناس تعبانة وممكن تتنرفز بسرعة. لأ دي بينك وبين رضوى، بلاش بقى نعلي صوتنا ونخلي الجو حر أكتر!
+
+[train  doc 14429  line 5]
+BEFORE FR: Te7ya Masr! W elly 3ando 7aga 3ala el-arda ylmha! 😊
+BEFORE AR: تحيا مصر! واللي عنده حاجة على الأرض يلمها! 😊
+AFTER  FR: Te7ya Masr! W elly 3ando 7aga 3ala el-arda ylmha!
+AFTER  AR: تحيا مصر! واللي عنده حاجة على الأرض يلمها!
+
+[train  doc 14568  line 6]
+BEFORE FR: Yalla ya shabab, elly 3ayz y3lb Dream League 2022, ygehz mobaelo w y7ml el l3ba w ystmet3 bel3b m3ana! 😎⚽️🎮
+BEFORE AR: يلا يا شباب، اللي عايز يلعب دريم ليج 2022، يجهز موبايله ويحمل اللعبة ويستمتع باللعب معانا! 😎⚽️🎮
+AFTER  FR: Yalla ya shabab, elly 3ayz y3lb Dream League 2022, ygehz mobaelo w y7ml el l3ba w ystmet3 bel3b m3ana!
+AFTER  AR: يلا يا شباب، اللي عايز يلعب دريم ليج 2022، يجهز موبايله ويحمل اللعبة ويستمتع باللعب معانا!
+
+[train  doc 14847  line 2]
+BEFORE FR: bs brdo, lama sam3t 3n 3eed meelad Amr Diab w Mounir, 2olt lazma aktb 3n elmawdoo dah fe modwenty elmotwada3a. ya3ny elwa7ed lazma ya3terf belnaga7 w eltameez, 7atta law mesh mn elmo3gbeen belshakhs dah. 7ad 7as be 7aga? 😅
+BEFORE AR: بس برضو، لما سمعت عن عيد ميلاد عمرو دياب ومنير، قلت لازم أكتب عن الموضوع ده في مدونتي المتواضعة. يعني الواحد لازم يعترف بالنجاح والتميز، حتى لو مش من المعجبين بالشخص ده. حد حس بحاجة؟ 😅
+AFTER  FR: bs brdo, lama sam3t 3n 3eed meelad Amr Diab w Mounir, 2olt lazma aktb 3n elmawdoo dah fe modwenty elmotwada3a. ya3ny elwa7ed lazma ya3terf belnaga7 w eltameez, 7atta law mesh mn elmo3gbeen belshakhs dah. 7ad 7as be 7aga?
+AFTER  AR: بس برضو، لما سمعت عن عيد ميلاد عمرو دياب ومنير، قلت لازم أكتب عن الموضوع ده في مدونتي المتواضعة. يعني الواحد لازم يعترف بالنجاح والتميز، حتى لو مش من المعجبين بالشخص ده. حد حس بحاجة؟
+
+[train  doc 14847  line 6]
+BEFORE FR: w bs keda, de mgrad khawater 3al mashy, yemken 7ad 7as beha. w rabna yhdy elgme3. salam! 🌷
+BEFORE AR: وبس كده، دي مجرد خواطر على الماشي، يمكن حد يحس بيها. وربنا يهدي الجميع. سلام! 🌷
+AFTER  FR: w bs keda, de mgrad khawater 3al mashy, yemken 7ad 7as beha. w rabna yhdy elgme3. salam!
+AFTER  AR: وبس كده، دي مجرد خواطر على الماشي، يمكن حد يحس بيها. وربنا يهدي الجميع. سلام!
+
+[train  doc 14877  line 22]
+BEFORE FR: © 2017 جامعة كارل فون أوسيتزكي أولدنبرج – أميرلاندر هيرشتراسه 114-118، 26129 أولدنبرج – ☎ +49-(0)441-798-0
+BEFORE AR: © 2017 جامعة كارل فون أوسيتزكي أولدنبرج – أميرلاندر هيرشتراسه 114-118، 26129 أولدنبرج – ☎ +49-(0)441-798-0
+AFTER  FR: © 2017 جامعة كارل فون أوسيتزكي أولدنبرج – أميرلاندر هيرشتراسه 114-118، 26129 أولدنبرج – +49-(0)441-798-0
+AFTER  AR: © 2017 جامعة كارل فون أوسيتزكي أولدنبرج – أميرلاندر هيرشتراسه 114-118، 26129 أولدنبرج – +49-(0)441-798-0
+
+[train  doc 15028  line 2]
+BEFORE FR: 🖊️ مستعد للكتابه؟
+BEFORE AR: 🖊️ مستعد للكتابة؟
+AFTER  FR: مستعد للكتابه؟
+AFTER  AR: مستعد للكتابة؟
+
+[train  doc 15028  line 4]
+BEFORE FR: استخدم الاداه التفاعليه اللي تحت او حمل الـPDF 👉🏼.
+BEFORE AR: استخدم الأداة التفاعلية اللي تحت أو حمل الـPDF 👉🏼.
+AFTER  FR: استخدم الاداه التفاعليه اللي تحت او حمل .
+AFTER  AR: استخدم الأداة التفاعلية اللي تحت أو حمل .
+
+[train  doc 15107  line 4]
+BEFORE FR: Ma2 etyab el-tahyat leko gamee3an, we kol sana wento taybeen, we Ramadan Kareem 3alena kolna en sha2 allah. We yarab el-setat kolha tefra7 bentesaratna de we ted3y ma3ana le Masr el-7abeeba. Wel-rabee3 ye7el 3alena bel-5eer we el-baraka, we rabena yeb3ed 3anna ay shar. Salam ba2a! 😊🌙
+BEFORE AR: مع أطيب التحيات ليكم جميعاً، وكل سنة وانتوا طيبين، ورمضان كريم علينا كلنا إن شاء الله. ويارب الستات كلها تفرح بانتصاراتنا دي وتدعي معانا لمصر الحبيبة. والربيع يحل علينا بالخير والبركة، وربنا يبعد عننا أي شر. سلام بقى! 😊🌙
+AFTER  FR: Ma2 etyab el-tahyat leko gamee3an, we kol sana wento taybeen, we Ramadan Kareem 3alena kolna en sha2 allah. We yarab el-setat kolha tefra7 bentesaratna de we ted3y ma3ana le Masr el-7abeeba. Wel-rabee3 ye7el 3alena bel-5eer we el-baraka, we rabena yeb3ed 3anna ay shar. Salam ba2a!
+AFTER  AR: مع أطيب التحيات ليكم جميعاً، وكل سنة وانتوا طيبين، ورمضان كريم علينا كلنا إن شاء الله. ويارب الستات كلها تفرح بانتصاراتنا دي وتدعي معانا لمصر الحبيبة. والربيع يحل علينا بالخير والبركة، وربنا يبعد عننا أي شر. سلام بقى!
+
+[train  doc 15472  line 0]
+BEFORE FR: ya nhar abyad! elnaharda elsabt 30 April 2022, elsa3a 3addet 6 belil bekteer, w ana lesa saame3 khabar fe montaha elgharaba! elliwa2 Mahmoud Sha3rawy, wazeer eltanmiyya elmahallya, ba3t barqeyya tahne2a lelra2ees elSisi be monasbet 3eed el3omala. ya3ny eh el kalam el gharib dah? howa el 3omala labsi ...
+BEFORE AR: يا نهار أبيض! النهاردة السبت 30 أبريل 2022، الساعة عدّت 6 بليل بكتير، وأنا لسة سامع خبر في منتهى الغرابة! اللواء محمود شعراوي، وزير التنمية المحلية، بعت برقية تهنئة للرئيس السيسي بمناسبة عيد العمال. يعني إيه الكلام الغريب ده؟ هو العمال لابسين جزمة وبيطفوا في المية ولا إيه؟ 😅
+AFTER  FR: ya nhar abyad! elnaharda elsabt 30 April 2022, elsa3a 3addet 6 belil bekteer, w ana lesa saame3 khabar fe montaha elgharaba! elliwa2 Mahmoud Sha3rawy, wazeer eltanmiyya elmahallya, ba3t barqeyya tahne2a lelra2ees elSisi be monasbet 3eed el3omala. ya3ny eh el kalam el gharib dah? howa el 3omala labsi ...
+AFTER  AR: يا نهار أبيض! النهاردة السبت 30 أبريل 2022، الساعة عدّت 6 بليل بكتير، وأنا لسة سامع خبر في منتهى الغرابة! اللواء محمود شعراوي، وزير التنمية المحلية، بعت برقية تهنئة للرئيس السيسي بمناسبة عيد العمال. يعني إيه الكلام الغريب ده؟ هو العمال لابسين جزمة وبيطفوا في المية ولا إيه؟
+
+[train  doc 15634  line 41]
+BEFORE FR: °*”˜˜”*°•.¸☆*”˜˜”*°•.¸☆ ★ ☆¸.•°*”˜˜”*°•.¸☆*”˜˜”*°
+BEFORE AR: °*”˜˜”*°•.¸☆*”˜˜”*°•.¸☆ ★ ☆¸.•°*”˜˜”*°•.¸☆*”˜˜”*°
+AFTER  FR: °*” ̃ ̃”*°•. ̧*” ̃ ̃”*°•. ̧ ̧.•°*” ̃ ̃”*°•. ̧*” ̃ ̃”*°
+AFTER  AR: °*”˜˜”*°•.¸*”˜˜”*°•.¸ ¸.•°*”˜˜”*°•.¸*”˜˜”*°
+
+[train  doc 15789  line 6]
+BEFORE FR: Salamoz! 😊🙏🏻
+BEFORE AR: سلاموز! 😊🙏🏻
+AFTER  FR: Salamoz!
+AFTER  AR: سلاموز!
+
+[train  doc 15972  line 5]
+BEFORE FR: Te7ya Masr! 🇪🇬 W rabena yewaf2ena kolena w nshof baladna fe a7san 7al.
+BEFORE AR: تحيا مصر! 🇪🇬 وربنا يوفقنا كلنا ونشوف بلدنا في أحسن حال.
+AFTER  FR: Te7ya Masr! W rabena yewaf2ena kolena w nshof baladna fe a7san 7al.
+AFTER  AR: تحيا مصر! وربنا يوفقنا كلنا ونشوف بلدنا في أحسن حال.
+
+[train  doc 16099  line 9]
+BEFORE FR: W bekeda akon khalast kalami, w rabena yehdy el-gamie3, wy7faz baladna men kol kharegy 3ayez yebwezha. Salam ba2a! 😊
+BEFORE AR: وبكده أكون خلصت كلامي، وربنا يهدي الجميع، ويحفظ بلدنا من كل خارجي عايز يبوظها. سلام بقى! 😊
+AFTER  FR: W bekeda akon khalast kalami, w rabena yehdy el-gamie3, wy7faz baladna men kol kharegy 3ayez yebwezha. Salam ba2a!
+AFTER  AR: وبكده أكون خلصت كلامي، وربنا يهدي الجميع، ويحفظ بلدنا من كل خارجي عايز يبوظها. سلام بقى!
+
+[train  doc 16169  line 9]
+BEFORE FR: Salam ya s7aby! 😎🤩
+BEFORE AR: سلام يا صحابي! 😎🤩
+AFTER  FR: Salam ya s7aby!
+AFTER  AR: سلام يا صحابي!
+
+[train  doc 16223  line 6]
+BEFORE FR: Fel nehayat, ana bshkorakom 3ala etahat el fursa de, w rabena ywafakakom fe moshro3akom dah. Ana mt2aked en fe nas keteer htstafeed mn el selselat de, w rabena yg3alo fe meezan 7asanatakom. Salam b2a, waraya salat el 3esha! 😊🙏
+BEFORE AR: في النهاية، أنا بشكركم على إتاحة الفرصة دي، وربنا يوفقكم في مشروعكم ده. أنا متأكد إن فيه ناس كتير هتستفيد من السلسلة دي، وربنا يجعله في ميزان حسناتكم. سلام بقى، ورايا صلاة العشا! 😊🙏
+AFTER  FR: Fel nehayat, ana bshkorakom 3ala etahat el fursa de, w rabena ywafakakom fe moshro3akom dah. Ana mt2aked en fe nas keteer htstafeed mn el selselat de, w rabena yg3alo fe meezan 7asanatakom. Salam b2a, waraya salat el 3esha!
+AFTER  AR: في النهاية، أنا بشكركم على إتاحة الفرصة دي، وربنا يوفقكم في مشروعكم ده. أنا متأكد إن فيه ناس كتير هتستفيد من السلسلة دي، وربنا يجعله في ميزان حسناتكم. سلام بقى، ورايا صلاة العشا!
+
+[train  doc 16532  line 8]
+BEFORE FR: Ta7ya Masr! 🇪🇬❤️
+BEFORE AR: تحيا مصر! 🇪🇬❤️
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 16665  line 7]
+BEFORE FR: Salam ya a7la mota3abeen! 😊
+BEFORE AR: سلام يا أحلى متابعين! 😊
+AFTER  FR: Salam ya a7la mota3abeen!
+AFTER  AR: سلام يا أحلى متابعين!
+
+[train  doc 17043  line 6]
+BEFORE FR: Ta7ya Masr! 🇪🇬
+BEFORE AR: تحيا مصر! 🇪🇬
+AFTER  FR: Ta7ya Masr!
+AFTER  AR: تحيا مصر!
+
+[train  doc 17156  line 2]
+BEFORE FR: Bas ta3rafo, ana ba7eb asma3 akhbar elta2s di, ba7ess enha zy 7ekawy zaman beta3et Shawky we Esma3eel we Fathyia. Ah Ah Shawky we Esma3eel we Fathyia, went Meen b2a 3arouset elbe7ar? 😅
+BEFORE AR: بس تعرفوا، أنا بحب أسمع أخبار الطقس دي، بحس إنها زي حكاوي زمان بتاعة شوقي وإسماعيل وفتحية. آه آه شوقي وإسماعيل وفتحية، وإنت مين بقى عروسة البحار؟ 😅
+AFTER  FR: Bas ta3rafo, ana ba7eb asma3 akhbar elta2s di, ba7ess enha zy 7ekawy zaman beta3et Shawky we Esma3eel we Fathyia. Ah Ah Shawky we Esma3eel we Fathyia, went Meen b2a 3arouset elbe7ar?
+AFTER  AR: بس تعرفوا، أنا بحب أسمع أخبار الطقس دي، بحس إنها زي حكاوي زمان بتاعة شوقي وإسماعيل وفتحية. آه آه شوقي وإسماعيل وفتحية، وإنت مين بقى عروسة البحار؟
+
+[train  doc 17433  line 2]
+BEFORE FR: 1595 👉🏼 Awel katalooh matboo3 lemaktaba mo2assasya beyzahr, we howa katalooh maktabet game3t Leyden 📚
+BEFORE AR: 1595 👉🏼 أول كتالوج مطبوع لمكتبة مؤسسية يظهر، وهو كتالوج مكتبة جامعة لايدن 📚
+AFTER  FR: 1595 Awel katalooh matboo3 lemaktaba mo2assasya beyzahr, we howa katalooh maktabet game3t Leyden
+AFTER  AR: 1595 أول كتالوج مطبوع لمكتبة مؤسسية يظهر، وهو كتالوج مكتبة جامعة لايدن
+
+[train  doc 17433  line 3]
+BEFORE FR: 1738 👉🏼 John Wesley, wa7ed men mo'asseesee el7araka elmethodya, bet3amadd, we da kan bdayet el7araka elmethodya nafsha. Elmethodyeen bey7telfo belyoum da kol sana we bey3tabrooh Yom Aldersgate.
+BEFORE AR: 1738 👉🏼 جون ويسلي، أحد مؤسسي الحركة الميثودية، يتعمد، وده كان بداية الحركة الميثودية نفسها. الميثوديين بيحتفلوا باليوم ده كل سنة وبيعتبروه يوم ألدرسجيت.
+AFTER  FR: 1738 John Wesley, wa7ed men mo'asseesee el7araka elmethodya, bet3amadd, we da kan bdayet el7araka elmethodya nafsha. Elmethodyeen bey7telfo belyoum da kol sana we bey3tabrooh Yom Aldersgate.
+AFTER  AR: 1738 جون ويسلي، أحد مؤسسي الحركة الميثودية، يتعمد، وده كان بداية الحركة الميثودية نفسها. الميثوديين بيحتفلوا باليوم ده كل سنة وبيعتبروه يوم ألدرسجيت.
+
+[train  doc 17433  line 4]
+BEFORE FR: 1844 👉🏼 Samuel Morse beyeb3at awel resala telegraaf fel3alam, we bey2ool feha: "Eeh ellly 3amalo Rabena".
+BEFORE AR: 1844 👉🏼 صامويل مورس بيبعت أول رسالة تلغراف في العالم، وبيقول فيها: "إيه اللي عمله ربنا".
+AFTER  FR: 1844 Samuel Morse beyeb3at awel resala telegraaf fel3alam, we bey2ool feha: "Eeh ellly 3amalo Rabena".
+AFTER  AR: 1844 صامويل مورس بيبعت أول رسالة تلغراف في العالم، وبيقول فيها: "إيه اللي عمله ربنا".
+
+[train  doc 17433  line 6]
+BEFORE FR: 1847 👉🏼 elmostakshef el2almany Ludwig Leichhardt bey7asal 3ala medalet elra3y men elgame3a el2ogrofee elmalakeyya fee London, teqdeeran lel"ma3refa elmetzaeda bel2a2tara el3azema Ostralya" ellly aktasebaha men ra7lto men khalyeg Morton le Port Essington.
+BEFORE AR: 1847 👉🏼 المستكشف الألماني لودفيج لايشهارت بيحصل على ميدالية الراعي من الجمعية الجغرافية الملكية في لندن، تقديرًا لـ "المعرفة المتزايدة بالقارة العظيمة أستراليا" اللي اكتسبها من رحلته من خليج مورتون إلى بورت إيسينجتون.
+AFTER  FR: 1847 elmostakshef el2almany Ludwig Leichhardt bey7asal 3ala medalet elra3y men elgame3a el2ogrofee elmalakeyya fee London, teqdeeran lel"ma3refa elmetzaeda bel2a2tara el3azema Ostralya" ellly aktasebaha men ra7lto men khalyeg Morton le Port Essington.
+AFTER  AR: 1847 المستكشف الألماني لودفيج لايشهارت بيحصل على ميدالية الراعي من الجمعية الجغرافية الملكية في لندن، تقديرًا لـ "المعرفة المتزايدة بالقارة العظيمة أستراليا" اللي اكتسبها من رحلته من خليج مورتون إلى بورت إيسينجتون.
+
+[train  doc 17433  line 7]
+BEFORE FR: 1881 👉🏼 el3abara elkanadeeya Princess Victoria betghareg 2areb men London, Ontario, we bey7sal 200 7alaat wafah.
+BEFORE AR: 1881 👉🏼 العبارة الكندية برينسيس فيكتوريا بتغرق بالقرب من لندن أونتاريو، وبيحصل 200 حالة وفاة
+AFTER  FR: 1881 el3abara elkanadeeya Princess Victoria betghareg 2areb men London, Ontario, we bey7sal 200 7alaat wafah.
+AFTER  AR: 1881 العبارة الكندية برينسيس فيكتوريا بتغرق بالقرب من لندن أونتاريو، وبيحصل 200 حالة وفاة
+
+[train  doc 17433  line 8]
+BEFORE FR: 1883 👉🏼 ba3d 14 sana, gesr Brooklyn fo2 Nahr East River betetma eftetaho, we da kan awel rab6 been elmadenteen el3azemeen New York we Brooklyn fee eltareekh.
+BEFORE AR: 1883 👉🏼 بعد 14 سنة، جسر بروكلين فوق نهر إيست ريفر بيتم افتتاحه، وده كان أول ربط بين المدينتين العظيمتين نيويورك وبروكلين في التاريخ.
+AFTER  FR: 1883 ba3d 14 sana, gesr Brooklyn fo2 Nahr East River betetma eftetaho, we da kan awel rab6 been elmadenteen el3azemeen New York we Brooklyn fee eltareekh.
+AFTER  AR: 1883 بعد 14 سنة، جسر بروكلين فوق نهر إيست ريفر بيتم افتتاحه، وده كان أول ربط بين المدينتين العظيمتين نيويورك وبروكلين في التاريخ.
+
+[train  doc 17433  line 10]
+BEFORE FR: 1899 👉🏼 awel worsha esla7 seyaarat betefta7 (fee Boston) 🚗
+BEFORE AR: 1899 👉🏼 أول ورشة إصلاح سيارات بتتفتح (في بوسطن) 🚗
+AFTER  FR: 1899 awel worsha esla7 seyaarat betefta7 (fee Boston)
+AFTER  AR: 1899 أول ورشة إصلاح سيارات بتتفتح (في بوسطن)
+
+[train  doc 17433  line 11]
+BEFORE FR: 1930 👉🏼 Amy Johnson betb2a awel sett bet6eer lewa7dha men England le Ostralya 🇦🇺
+BEFORE AR: 1930 👉🏼 إيمي جونسون بتصبح أول ست بتطير لوحدها من إنجلترا لأستراليا 🇦🇺
+AFTER  FR: 1930 Amy Johnson betb2a awel sett bet6eer lewa7dha men England le Ostralya
+AFTER  AR: 1930 إيمي جونسون بتصبح أول ست بتطير لوحدها من إنجلترا لأستراليا
+
+[train  doc 17433  line 12]
+BEFORE FR: 1941 👉🏼 elbargata el2almanya Bismarck betghareg eltaraad elqitaly elbarytany HMS Hood; we bey7sal 1,416 7alaat wafah we 3 nagyeen.
+BEFORE AR: 1941 👉🏼 البارجة الألمانية بسمارك بتغرق الطراد القتالي البريطاني إتش إم إس هود؛ وبيحصل 1,416 حالة وفاة و3 ناجين
+AFTER  FR: 1941 elbargata el2almanya Bismarck betghareg eltaraad elqitaly elbarytany HMS Hood; we bey7sal 1,416 7alaat wafah we 3 nagyeen.
+AFTER  AR: 1941 البارجة الألمانية بسمارك بتغرق الطراد القتالي البريطاني إتش إم إس هود؛ وبيحصل 1,416 حالة وفاة و3 ناجين
+
+[train  doc 17433  line 13]
+BEFORE FR: 1954 👉🏼 shareka el6eyaran el2almanya Lufthansa betet2asem ✈️
+BEFORE AR: 1954 👉🏼 شركة الطيران الألمانية لوفتهانزا بتتأسس ✈️
+AFTER  FR: 1954 shareka el6eyaran el2almanya Lufthansa betet2asem
+AFTER  AR: 1954 شركة الطيران الألمانية لوفتهانزا بتتأسس
+
+[train  doc 17433  line 14]
+BEFORE FR: 1964 👉🏼 elzohoor eltalet lefareeq elBeatles fee barnamag Ed Sullivan.
+BEFORE AR: 1964 👉🏼 الظهور التالت لفريق البيتلز في برنامج إد سوليفان.
+AFTER  FR: 1964 elzohoor eltalet lefareeq elBeatles fee barnamag Ed Sullivan.
+AFTER  AR: 1964 الظهور التالت لفريق البيتلز في برنامج إد سوليفان.
+
+[train  doc 17433  line 17]
+BEFORE FR: 1976 👉🏼 fee mosabaqa 7okm Paris, khobara2 tezo2 elnabeed byeqymo nabeed California a3la men nazeeroh elfaransawy, we da t7ady lefekra en Faransa heya elmontig elra2eesi le a7san anwa3 elnabeed fee el3alam 🍷
+BEFORE AR: 1976 👉🏼 في مسابقة حكم باريس، خبراء تذوق النبيذ بيقيمّوا نبيذ كاليفورنيا أعلى من نظيره الفرنسي، وده تحدي لفكرة إن فرنسا هي المنتج الرئيسي لأفضل أنواع النبيذ في العالم 🍷
+AFTER  FR: 1976 fee mosabaqa 7okm Paris, khobara2 tezo2 elnabeed byeqymo nabeed California a3la men nazeeroh elfaransawy, we da t7ady lefekra en Faransa heya elmontig elra2eesi le a7san anwa3 elnabeed fee el3alam
+AFTER  AR: 1976 في مسابقة حكم باريس، خبراء تذوق النبيذ بيقيمّوا نبيذ كاليفورنيا أعلى من نظيره الفرنسي، وده تحدي لفكرة إن فرنسا هي المنتج الرئيسي لأفضل أنواع النبيذ في العالم
+
+[train  doc 17433  line 18]
+BEFORE FR: 1978 👉🏼 el2ste2sarya el2edareya elamrekeya Marilyn Loden betkoon awel men yeste5dem masdar "elsof elzoga2y" lewasf el7awazeer elmehneyya elkhafeya lelsetat.
+BEFORE AR: 1978 👉🏼 الاستشارية الإدارية الأمريكية ماريلين لودن بتكون أول من تستخدم مصطلح "السقف الزجاجي" لوصف الحواجز المهنية الخفية للستات
+AFTER  FR: 1978 el2ste2sarya el2edareya elamrekeya Marilyn Loden betkoon awel men yeste5dem masdar "elsof elzoga2y" lewasf el7awazeer elmehneyya elkhafeya lelsetat.
+AFTER  AR: 1978 الاستشارية الإدارية الأمريكية ماريلين لودن بتكون أول من تستخدم مصطلح "السقف الزجاجي" لوصف الحواجز المهنية الخفية للستات
+
+[train  doc 17433  line 19]
+BEFORE FR: 1988 👉🏼 elbarleman fee elmamleket elmot7eda beymerr elqesm 28 kazakan, welly beyeman eltarewej lelmothellyat eljensya. Etlaga2 fee 2001/2004
+BEFORE AR: 1988 👉🏼 البرلمان في المملكة المتحدة بيمرر القسم 28 كقانون، واللي بيمنع الترويج للمثلية الجنسية. تم إلغاؤه في 2001/2004
+AFTER  FR: 1988 elbarleman fee elmamleket elmot7eda beymerr elqesm 28 kazakan, welly beyeman eltarewej lelmothellyat eljensya. Etlaga2 fee 2001/2004
+AFTER  AR: 1988 البرلمان في المملكة المتحدة بيمرر القسم 28 كقانون، واللي بيمنع الترويج للمثلية الجنسية. تم إلغاؤه في 2001/2004
+
+[train  doc 17433  line 20]
+BEFORE FR: 2001 👉🏼 tesleq eljebal: Tempa Tsheri, Sherpa 3omro 15 sana, beyb2a asghar sha5s yewsel le2amet Jabal Everest. 🏔
+BEFORE AR: 2001 👉🏼 تسلق الجبال: تيمبا تشرى، شيربا عمره 15 سنة، بيبقى أصغر شخص يوصل لقمة جبل إفرست. 🏔
+AFTER  FR: 2001 tesleq eljebal: Tempa Tsheri, Sherpa 3omro 15 sana, beyb2a asghar sha5s yewsel le2amet Jabal Everest.
+AFTER  AR: 2001 تسلق الجبال: تيمبا تشرى، شيربا عمره 15 سنة، بيبقى أصغر شخص يوصل لقمة جبل إفرست.
