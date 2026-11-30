@@ -14,7 +14,8 @@ Run scripts from the repo root with `python -X utf8 ...` (Windows terminal scram
 | Verify old work (line splitting, leakage) | ✅ Done 2026-11-30 |
 | 4. clean.py | ✅ Done 2026-11-30 (long train lines are split into sentences, not dropped) |
 | 5. Check metrics.py speed | ✅ Done 2026-11-30 (rapidfuzz: 20k lines in 0.4 s instead of 8 min, same scores) |
-| 6. Update baseline_dict.py to use the cleaned files | ⬜ |
+| Share: commit + push, *_clean.csv on the team's private Kaggle Dataset, tell team about metrics.py | ✅ Done 2026-11-30 (clean files made by code commit `c8a7dd0`) |
+| 6. Update baseline_dict.py to use the cleaned files | ✅ Done 2026-11-30: **baseline CER 12.59%** (WER 45.65%, EXACT 6.67%) |
 | 7. evaluate.py (fixed 20k val sample, appends results/experiments.csv) | ⬜ |
 | 8. make_submission.py | ⬜ |
 | 9. error_analysis.py (optional) | ⬜ |
@@ -129,7 +130,27 @@ formal Arabic instead of Egyptian = normal data noise, not a clean.py bug).
 - metrics.py is CORPUS-level (sum of errors / sum of gold chars): long lines weigh more.
   If Kaggle averages per line, short lines matter more -> ask the TA.
 
+## Baseline (step 6, 2026-11-30)
+`python -X utf8 src/baseline_dict.py` (all train) or `--train_lines 200000` (quick test, not logged).
+Fixes vs the starter version: reads train_clean/val_clean (old one read a missing data/dev.csv and
+missing columns); reads train line by line (low RAM); keeps diacritics + tatweel in what it learns;
+scores against the ORIGINAL val Arabic (old one scored against a diacritic-stripped copy = too optimistic);
+uses the fixed 20k val sample; quick tests are not written to experiments.csv.
+
+| Run | Train rows | Dictionary | OOV in val | CER | WER | EXACT | Time / RAM |
+|---|---|---|---|---|---|---|---|
+| quick test | 200,000 | 210,468 | 14.7% | 17.27% | 53.44% | 3.64% | 14 s / 0.7 GB |
+| **full (official)** | 3,912,417 (28.5% usable: same word count) | 1,713,361 | 5.1% | **12.59%** | **45.65%** | **6.67%** | 2.5 min / 1.3 GB |
+
+Main error types seen: "el + word" (`el mosa3da` -> `الـ مساعدة`, gold `المساعدة`: Franco splits
+the article, Arabic joins it); unknown words via weak letter rules (`2` -> ء but often ق; s/ص, k/ق);
+spelling choices of the writer (`متقلقش` vs `متقلقيش`). Predictions: results/dev_preds_baseline_dict.csv.
+
 ## Notes for teammates (B-D can start now)
+- **Number to beat: baseline_dict CER 12.59% / WER 45.65% / EXACT 6.67%** (val_clean 20k sample).
+- **Kaggle:** import `notebooks/kaggle_starter.ipynb` (updated 2026-11-30): clones the repo, installs
+  rapidfuzz, finds the cleaned files in /kaggle/input by itself, runs the baseline as a setup test
+  (must print CER 0.1259).
 - Need: my code pushed + the *_clean.csv files (upload to the team's private Kaggle Dataset, or run
   split.py then clean.py: both are deterministic).
 - Train on train_clean.csv; read with `keep_default_na=False`. Arabic numbers are 0-9; copied English removed.
@@ -140,7 +161,7 @@ formal Arabic instead of Egyptian = normal data noise, not a clean.py bug).
 - README already says pretrained embeddings on other text = external data = zero grade.
 
 ## Next steps
-6. update baseline_dict.py for the *_clean files -> 7. evaluate.py
+7. evaluate.py
 -> 8. make_submission.py -> 9. error_analysis.py (optional)
 
 ## Watch out
