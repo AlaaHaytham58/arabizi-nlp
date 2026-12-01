@@ -669,7 +669,8 @@ def translate_sentences(
     if device is None:
         device = next(model.parameters()).device
     if amp_dtype is None and device.type == "cuda":
-        amp_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        native_bf16 = torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
+        amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
 
     # 1. Clean (optional) and split overly long lines into chunks
     chunks: list[str] = []

@@ -480,7 +480,11 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
 def run_eval_only(args: argparse.Namespace) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     amp_dtype = (
-        (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16)
+        (
+            torch.bfloat16
+            if (torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported())
+            else torch.float16
+        )
         if device.type == "cuda"
         else None
     )
@@ -531,7 +535,9 @@ def train(args: argparse.Namespace) -> None:
     if use_cuda:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
-        amp_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        # Only use bfloat16 on Ampere+ (sm_80+: A100/L4/4090); T4/V100 use native float16
+        native_bf16 = torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
+        amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
         use_scaler = amp_dtype == torch.float16
     else:
         amp_dtype = None
@@ -637,6 +643,8 @@ def train(args: argparse.Namespace) -> None:
 
     def run_validation(tag: str, epoch_idx: int) -> None:
         nonlocal best_cer, no_improve_evals, stop_training
+        if use_cuda:
+            torch.cuda.empty_cache()
         t_val = time.time()
         res, _ = evaluate_model(
             model,
