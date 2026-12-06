@@ -1,5 +1,6 @@
 data/*.csv
 models/
+submissions/
 *.pt
 *.pth
 __pycache__/

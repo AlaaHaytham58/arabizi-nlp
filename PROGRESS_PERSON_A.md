@@ -16,8 +16,9 @@ Run scripts from the repo root with `python -X utf8 ...` (Windows terminal scram
 | 5. Check metrics.py speed | ✅ Done 2026-11-30 (rapidfuzz: 20k lines in 0.4 s instead of 8 min, same scores) |
 | Share: commit + push, *_clean.csv on the team's private Kaggle Dataset, tell team about metrics.py | ✅ Done 2026-11-30 (clean files made by code commit `c8a7dd0`) |
 | 6. Update baseline_dict.py to use the cleaned files | ✅ Done 2026-11-30: **baseline CER 12.59%** (WER 45.65%, EXACT 6.67%) |
-| 7. evaluate.py (fixed 20k val sample, appends results/experiments.csv) | ⬜ |
-| 8. make_submission.py | ⬜ |
+| 7. evaluate.py (fixed 20k val sample, appends results/experiments.csv) | ✅ Done 2026-12-06: baseline **clean CER 12.58% / RAW CER 13.58%** |
+| 7b. KEEP_COPIED_ENGLISH switch in clean.py -> extra *_clean_en.csv files (Mohamed's plan) | ⬜ |
+| 8. make_submission.py | ✅ Done 2026-12-06 (tested on a fake hidden test of 3,000 val docs) |
 | 9. error_analysis.py (optional) | ⬜ |
 
 ## Done
@@ -146,23 +147,73 @@ Main error types seen: "el + word" (`el mosa3da` -> `الـ مساعدة`, gold 
 the article, Arabic joins it); unknown words via weak letter rules (`2` -> ء but often ق; s/ص, k/ق);
 spelling choices of the writer (`متقلقش` vs `متقلقيش`). Predictions: results/dev_preds_baseline_dict.csv.
 
+## evaluate.py (step 7, 2026-12-06)
+`python -X utf8 src/evaluate.py --model baseline_dict --notes "..."` (any src/ file with `predict(list) -> list`)
+`--quick 500` = fast check, writes nothing. `--modes raw` = one set only. In a notebook:
+`from evaluate import evaluate; evaluate(my_predict, "name", "notes", data_dir=DATA)`.
+Two fixed test sets, both `.sample(n=20000, random_state=42)`:
+- **clean** = val_clean.csv -> compare team models (same 20k lines as the baseline).
+- **raw** = val.csv (never changed by clean.py) -> best guess of the REAL test score. Input prepared like
+  test day; gold NOT cleaned. Skipped with a message if val.csv is missing (Kaggle: upload val.csv too).
+Test-day input (`run_model`, make_submission.py must reuse it): a line goes to the model only if it has
+MORE Latin letters than Arabic letters (cleaned with clean_franco_input). Otherwise the ORIGINAL line is
+copied as the answer. Checked on all 608k raw val lines: mostly-Arabic lines (4.55%) copied -> CER 10.7%;
+no-letter lines (0.05%, numbers/phone numbers/`---`) -> 82% exact; copying the original beats copying the
+cleaned text. Lines with only a FEW Arabic letters (1.87%) must go to the model (copying = CER ~100%).
+baseline_dict.py now has the team-standard `predict(list)` (old one renamed `predict_one`); a full run
+saves the dictionary to models/baseline_dict.pkl (45 MB, not in git) so predict() loads it in seconds.
+Verified: evaluate.py uses the same 20k lines in the same order as the old baseline run; only the 32
+copied lines changed (numbers the letter rules used to garble, e.g. `3745072` -> `عح4خ0حء`).
+
+| Baseline on | Copied lines | CER | WER | EXACT |
+|---|---|---|---|---|
+| clean 20k | 67 | **12.58%** | 45.63% | 6.82% |
+| RAW 20k | 930 | **13.58%** | 45.76% | 6.78% |
+
+Raw is ~1 CER point worse: the real test will be harder than our clean number.
+In the raw 20k sample: 8.3% of gold lines have copied English (= 0.8% of gold characters = the most a
+keep-English model can gain); ٠-٩ digits are only 0.09% of gold characters (digit choice barely matters).
+
+## make_submission.py (step 8, 2026-12-06)
+`python -X utf8 src/make_submission.py --model baseline_dict --test data/hidden_test.csv`
+(`--digits eastern` for ٠-٩; `--id_col/--in_col/--out_col` if the TA's column names differ from
+ID / Franco / Egyptian; `--out`, default submissions/submission_<model>.csv, folder not in git).
+One row per DOCUMENT in, one row per document out. Documents are cut into lines like split.py (blank lines
+skipped), ALL lines go through evaluate.run_model in ONE predict() call (same handling as the RAW score),
+answers are joined back with "\n". The written file is read back and checked: same row count, same IDs
+in the same order, no duplicate IDs, no empty answers (exits with an error otherwise).
+Rehearsal: fake hidden test = first 3,000 val docs of dataset.csv with only ID + Franco (including docs
+split.py dropped). Check OK; a deliberately broken file (missing row + empty answer) was caught; the
+digit switch converted all 42k digits.
+- Per-DOCUMENT CER of the baseline: **17.19%**. Docs with matching line counts (89% of docs) -> 13.3%
+  (= our RAW line score); docs split.py dropped (11% of docs but 21% of gold characters) -> 31.9%: their
+  Arabic has text that is not in the Franco (length ratio 0.99 vs 0.84). No model can win those parts,
+  so if Kaggle scores whole docs, all scores go up; our RAW 13.58% is still a bit optimistic.
+- Keeping Franco's blank lines in the answer: CER 17.18% vs 17.19% -> no difference, kept the simple way.
+
 ## Notes for teammates (B-D can start now)
-- **Number to beat: baseline_dict CER 12.59% / WER 45.65% / EXACT 6.67%** (val_clean 20k sample).
+- **Number to beat: baseline_dict clean CER 12.58% (raw 13.58%)** with evaluate.py. (Old number 12.59%
+  = same lines without copying number-only lines.)
 - **Kaggle:** import `notebooks/kaggle_starter.ipynb` (updated 2026-11-30): clones the repo, installs
   rapidfuzz, finds the cleaned files in /kaggle/input by itself, runs the baseline as a setup test
   (must print CER 0.1259).
 - Need: my code pushed + the *_clean.csv files (upload to the team's private Kaggle Dataset, or run
   split.py then clean.py: both are deterministic).
 - Train on train_clean.csv; read with `keep_default_na=False`. Arabic numbers are 0-9; copied English removed.
-- Until evaluate.py exists: score with src/metrics.py on `val_clean.csv`, `sample(n=20000, random_state=42)`.
-- Prediction input must go through `clean_franco_input()` from clean.py (make_submission.py will do it).
+- **Score with evaluate.py** (see above). Your model file needs `predict(list_of_franco) -> list_of_arabic`.
+  evaluate.py already cleans the input with `clean_franco_input()` and copies already-Arabic lines.
 - **Person B / D (word-by-word models):** only ~30% of lines have the same word count on both sides
   (e.g. `el gam3a` -> `الجامعة`). Train on those lines only; expect losses where word counts differ.
 - README already says pretrained embeddings on other text = external data = zero grade.
 
-## Next steps
-7. evaluate.py
--> 8. make_submission.py -> 9. error_analysis.py (optional)
+## Next steps (plan agreed 2026-12-06 from Mohamed's list: build both options now, TA answer picks one)
+7b. KEEP_COPIED_ENGLISH switch in clean.py (default OFF = current files unchanged); ON writes extra
+    data/*_clean_en.csv (copied English kept on both sides; Latin in Arabic that is NOT in Franco still dropped).
+-> 9. error_analysis.py (optional). (8. make_submission.py done.)
+When the hidden test arrives (1 day before delivery): check its column names, then run make_submission.py
+with the winning model (+ `--digits eastern` only if the TA says ٠-٩).
+Last day only: retrain the winning model on train + val + test (+33% data). Choose all settings first
+(val can no longer be scored), and long lines in val/test would need splitting like train.
 
 ## Watch out
 - ✅ SOLVED: franco_too_long used to drop GOOD data. Study of 500k train lines: lines > 600 chars are
@@ -173,10 +224,13 @@ spelling choices of the writer (`متقلقش` vs `متقلقيش`). Predictions
   can use the same sentence cutting on the test input and join the outputs.
 - Some pairs are loose translations or formal Arabic (فصحى) instead of Egyptian. Normal noise; no rule for it.
 - Tip 3 removes copied English words from training, but the test answers still contain them (~7.9% of
-  lines). The model will not learn to copy them -> plan a copy-through step in make_submission.py.
+  lines). The model will not learn to copy them -> plan changed 2026-12-06: step 7b (keep them in extra
+  files so the model learns WHICH words to copy; a rule at prediction time cannot tell English words apart).
 
 ## Open questions for the TA
 - Test format (whole docs with \n?), submission format.
 - **CER calculation: corpus-level (like our metrics.py) or average per line? Any normalization?**
 - **Digits:** do the test answers use 0-9 or ٠-٩? What exactly did tip 5 mean? (Data says 0-9.)
+- **Copied English:** do the test answers keep English words in English letters (`GPS` stays `GPS`)?
+  (Our data says yes: 8.3% of answer lines.) If yes -> use the *_clean_en.csv files (step 7b).
 - (Answered by README: pretrained embeddings trained on other text count as external data -> not allowed.)

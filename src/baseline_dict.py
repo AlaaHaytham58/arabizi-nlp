@@ -17,10 +17,16 @@ because that is what the Kaggle answers look like.
 Writes:
     results/dev_preds_baseline_dict.csv   columns Franco, gold, pred (for error analysis)
     results/experiments.csv               one new row (only for a full run, not a quick test)
+    models/baseline_dict.pkl              the learned dictionary (only for a full run)
+
+Other scripts call   predict(list_of_franco) -> list_of_arabic   (team rule 5), e.g.
+    python -X utf8 src/evaluate.py --model baseline_dict
+It loads models/baseline_dict.pkl (or learns + saves it first if it is missing).
 """
 import argparse
 import csv
 import os
+import pickle
 import time
 from collections import Counter, defaultdict
 
@@ -93,9 +99,39 @@ def fit(path, max_lines=0):
     return table, lines, used
 
 
-def predict(table, sentence):
+def predict_one(table, sentence):
     """One Franco sentence -> one Arabic sentence."""
     return detok(" ".join(table.get(w, rule_translit(w)) for w in franco_tokens(sentence)))
+
+
+# ---------------- team standard: predict(list) -> list (README rule 5) ----------------
+MODEL_FILE = "models/baseline_dict.pkl"   # models/ is not in git (too big)
+_table = None
+
+
+def save_table(table, path=MODEL_FILE):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        pickle.dump(table, f, protocol=pickle.HIGHEST_PROTOCOL)
+
+
+def load_table(path=MODEL_FILE, train="data/train_clean.csv"):
+    """The dictionary saved by a full run; if there is none yet, learn it now and save it."""
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            return pickle.load(f)
+    print("no saved dictionary in %s -> learning it from %s (~2.5 min)" % (path, train))
+    table, _, _ = fit(train)
+    save_table(table, path)
+    return table
+
+
+def predict(sentences):
+    """List of Franco lines -> list of Arabic lines. Used by evaluate.py / make_submission.py."""
+    global _table
+    if _table is None:
+        _table = load_table()
+    return [predict_one(_table, s) for s in sentences]
 
 
 def peak_ram_gb():
@@ -120,11 +156,14 @@ def main():
     table, n_lines, n_used = fit(args.train, args.train_lines)
     print(f"train lines read: {n_lines:,}   used (same word count): {n_used:,} ({n_used / n_lines:.1%})")
     print(f"dictionary size: {len(table):,} Franco words   (learning took {time.time() - t0:.0f} s)")
+    if not args.train_lines:
+        save_table(table)   # so evaluate.py / make_submission.py can use it without relearning
+        print("dictionary saved to", MODEL_FILE)
 
     dev = pd.read_csv(args.dev, keep_default_na=False)
     if args.sample and args.sample < len(dev):
         dev = dev.sample(n=args.sample, random_state=42)  # the SAME lines for everyone
-    preds = [predict(table, s) for s in dev.franco]
+    preds = [predict_one(table, s) for s in dev.franco]
     golds = dev.egyptian.tolist()  # the original Arabic, NOT a cleaned copy
     res = score(preds, golds)
 
