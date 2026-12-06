@@ -1,31 +1,37 @@
 """Training, evaluation, and decoding experiments for the Character Transformer.
 
-Student C deliverable. Designed for Colab Pro (L4/A100), Kaggle, or local CPU sanity tests.
+Student C deliverable. Designed for Colab Pro (A100-80GB / L4 / T4), Kaggle, or local CPU sanity tests.
 
 Examples (run from the `arabizi-nlp/` repo root):
-  # 1) Fast 16-example overfit sanity check (verifies masks, shifts, greedy & beam=5):
-  python -X utf8 src/train_char_transformer.py --overfit-test
+  # 1) Fast 16-example overfit sanity check (vanilla or modern):
+  python -X utf8 src/train_char_transformer.py --overfit-test --arch modern
 
-  # 2) Week 9 v1 on 50k examples:
+  # 2) Fast 50k A/B check of modern (RoPE + SwiGLU + RMSNorm) on A100-80GB (~6 min):
   python -X utf8 src/train_char_transformer.py \
-      --train data/train_clean.csv --val data/val_clean.csv \
-      --max-train-rows 50000 --epochs 15 --d-model 256 --layers 4 --nhead 4 \
-      --run-name char_transformer_50k_v1 --out-dir models
+      --train data/train_clean.csv --val data/val_clean.csv --val-raw data/val.csv \
+      --arch modern --max-train-rows 50000 --epochs 15 \
+      --d-model 256 --layers 4 --nhead 4 --ffn-dim 1024 \
+      --max-tokens 49152 --eval-batch-size 256 --avg-top-k 3 \
+      --run-name char_transformer_50k_modern --out-dir models
 
-  # 3) Week 10 full 3.91M-row training (caches encoded data so tuning runs reload in 2s):
+  # 3) S-tier FULL 3.91M-row Transformer-Base (~45M params, ~2 hrs on A100-80GB):
   python -X utf8 src/train_char_transformer.py \
-      --train data/train_clean.csv --val data/val_clean.csv \
-      --max-train-rows 0 --epochs 4 --d-model 384 --layers 4 --nhead 6 --ffn-dim 1536 \
-      --max-tokens 24576 --eval-every 3000 --cache-dir data/cache_char \
-      --run-name char_transformer_full --out-dir models
+      --train data/train_clean.csv --val data/val_clean.csv --val-raw data/val.csv \
+      --arch modern --max-train-rows 0 --min-freq 20 --epochs 4 \
+      --d-model 512 --layers 6 --nhead 8 --ffn-dim 2048 --dropout 0.1 \
+      --max-tokens 49152 --eval-batch-size 256 --eval-every 2500 --avg-top-k 3 \
+      --cache-dir /content/cache_char_full \
+      --run-name char_transformer_full_modern_512 --out-dir models
 
-  # 4) Week 10 decoding comparison (Task 20: greedy vs beam=5 on 20k team val benchmark):
+  # 4) Week 10 decoding comparison (Task 20: greedy vs beam=5 on 20k clean + raw val):
   python -X utf8 src/train_char_transformer.py --eval-only \
-      --checkpoint models/char_transformer_full_best.pt --val data/val_clean.csv \
-      --beam-size 1 --run-name char_transformer_full_greedy
+      --checkpoint models/char_transformer_full_modern_512_best.pt \
+      --val data/val_clean.csv --val-raw data/val.csv \
+      --beam-size 1 --eval-batch-size 256 --run-name full_modern_greedy
   python -X utf8 src/train_char_transformer.py --eval-only \
-      --checkpoint models/char_transformer_full_best.pt --val data/val_clean.csv \
-      --beam-size 5 --run-name char_transformer_full_beam5
+      --checkpoint models/char_transformer_full_modern_512_best.pt \
+      --val data/val_clean.csv --val-raw data/val.csv \
+      --beam-size 5 --eval-batch-size 128 --run-name full_modern_beam5
 """
 
 from __future__ import annotations
@@ -35,7 +41,6 @@ from contextlib import nullcontext
 import csv
 import json
 import math
-import os
 from pathlib import Path
 import random
 import time
@@ -53,6 +58,7 @@ try:
         PAD_ID,
         CharTransformer,
         CharVocab,
+        average_checkpoints,
         load_checkpoint,
         save_checkpoint,
         translate_sentences,
@@ -65,6 +71,7 @@ except ImportError:
         PAD_ID,
         CharTransformer,
         CharVocab,
+        average_checkpoints,
         load_checkpoint,
         save_checkpoint,
         translate_sentences,
@@ -80,6 +87,15 @@ def set_seed(seed: int) -> None:
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+
+
+def get_amp_dtype(device: torch.device) -> tuple[torch.dtype | None, bool]:
+    """Use native bfloat16 on Ampere+ (A100/L4/4090) and native float16 + GradScaler on T4/V100."""
+    if device.type != "cuda":
+        return None, False
+    native_bf16 = torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
+    amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
+    return amp_dtype, (amp_dtype == torch.float16)
 
 
 def load_val_sample(val_path: Path, sample_size: int = 20000, seed: int = 42) -> tuple[list[str], list[str]]:
@@ -154,7 +170,7 @@ def build_compact_dataset(
     src_vocab: CharVocab | None = None,
     tgt_vocab: CharVocab | None = None,
 ) -> tuple[CompactSeq2SeqDataset, CharVocab, CharVocab]:
-    """Stream CSV once (or twice if building vocab) into compact flat uint16 arrays."""
+    """Stream CSV into compact flat uint16 arrays."""
     t0 = time.time()
 
     if src_vocab is None or tgt_vocab is None:
@@ -163,13 +179,14 @@ def build_compact_dataset(
         src_counts: Counter[str] = Counter()
         tgt_counts: Counter[str] = Counter()
         limit = max_rows if max_rows > 0 else vocab_sample_rows
+        scanned = 0
         with csv_path.open("r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
-            for i, row in enumerate(reader):
-                if limit > 0 and i >= limit:
-                    break
+            for scanned, row in enumerate(reader, 1):
                 src_counts.update(row["franco"])
                 tgt_counts.update(row["egyptian"])
+                if limit > 0 and scanned >= limit:
+                    break
 
         src_chars = sorted(ch for ch, c in src_counts.items() if c >= min_freq)
         tgt_chars = sorted(ch for ch, c in tgt_counts.items() if c >= min_freq)
@@ -177,7 +194,7 @@ def build_compact_dataset(
         tgt_vocab = CharVocab(["<pad>", "<bos>", "<eos>", "<unk>"] + tgt_chars)
         print(
             f"[vocab] src={len(src_vocab)} chars, tgt={len(tgt_vocab)} chars "
-            f"(min_freq={min_freq}, scanned {min(i + 1, limit) if limit else i + 1:,} rows in {time.time() - t0:.1f}s)"
+            f"(min_freq={min_freq}, scanned {scanned:,} rows in {time.time() - t0:.1f}s)"
         )
 
     src_stoi = src_vocab.stoi
@@ -219,7 +236,7 @@ def build_compact_dataset(
                 buf_src.clear()
                 buf_tgt.clear()
                 if row_count % 500000 == 0:
-                    print(f"[data] encoded {row_count:,} rows ({time.time() - t1:.1f}s)...")
+                    print(f"[data] encoded {row_count:,} rows ({time.time() - t1:.1f}s)...", flush=True)
 
     if buf_src:
         src_chunks.append(np.asarray(buf_src, dtype=np.uint16))
@@ -240,18 +257,14 @@ def build_compact_dataset(
 
 
 class TokenBucketBatchSampler(Sampler[list[int]]):
-    """Groups similar-length sequences and fills each batch up to `max_tokens`.
-
-    Eliminates wasted compute on <pad> tokens (2-3x faster on character-level data)
-    and prevents OOMs on 600-character lines.
-    """
+    """Groups similar-length sequences and fills each batch up to `max_tokens`."""
 
     def __init__(
         self,
         lengths: np.ndarray,
         max_tokens: int = 16384,
-        max_batch_size: int = 256,
-        pool_size: int = 16384,
+        max_batch_size: int = 512,
+        pool_size: int = 32768,
         seed: int = 42,
     ):
         self.lengths = lengths
@@ -275,7 +288,6 @@ class TokenBucketBatchSampler(Sampler[list[int]]):
         batches: list[list[int]] = []
         for start in range(0, n, self.pool_size):
             pool = perm[start : start + self.pool_size]
-            # Sort pool by sequence length so adjacent items have almost identical length
             order = pool[np.argsort(self.lengths[pool], kind="mergesort")]
 
             cur_batch: list[int] = []
@@ -312,7 +324,6 @@ def collate_batch(batch: list[tuple[np.ndarray, np.ndarray]]) -> tuple[torch.Ten
     """Pad batch dynamically (rounded to multiple of 8 for Tensor Cores) and shift targets."""
     bsz = len(batch)
     max_src = _round_up_8(max(len(s) for s, _ in batch))
-    # Target arrays include <bos> ... <eos>, so decoder input & target label have length len(t) - 1
     max_tgt = _round_up_8(max(len(t) - 1 for _, t in batch))
 
     src = torch.full((bsz, max_src), PAD_ID, dtype=torch.long)
@@ -324,8 +335,8 @@ def collate_batch(batch: list[tuple[np.ndarray, np.ndarray]]) -> tuple[torch.Ten
         t_len = len(t_arr) - 1
         src[i, :s_len] = torch.from_numpy(s_arr.astype(np.int64))
         t_tensor = torch.from_numpy(t_arr.astype(np.int64))
-        tgt_in[i, :t_len] = t_tensor[:-1]   # [<bos>, c_0, ..., c_{L-1}]
-        tgt_out[i, :t_len] = t_tensor[1:]   # [c_0,   c_1, ..., <eos>]
+        tgt_in[i, :t_len] = t_tensor[:-1]
+        tgt_out[i, :t_len] = t_tensor[1:]
 
     return src, tgt_in, tgt_out
 
@@ -367,9 +378,11 @@ def evaluate_model(
     val_gold: list[str],
     beam_size: int = 1,
     length_penalty: float = 0.6,
-    batch_size: int = 64,
+    batch_size: int = 128,
     amp_dtype: torch.dtype | None = None,
     apply_clean: bool = False,
+    pass_through_arabic: bool = True,
+    show_progress: bool = True,
 ) -> tuple[dict[str, float], list[str]]:
     preds = translate_sentences(
         model,
@@ -380,6 +393,8 @@ def evaluate_model(
         length_penalty=length_penalty,
         batch_size=batch_size,
         apply_clean=apply_clean,
+        pass_through_arabic=pass_through_arabic,
+        show_progress=show_progress,
         amp_dtype=amp_dtype,
     )
     res = score(preds, val_gold)
@@ -387,9 +402,12 @@ def evaluate_model(
 
 
 def run_overfit_sanity_check(args: argparse.Namespace) -> None:
-    """Overfit 16 pairs to prove masking, teacher forcing, greedy, and beam=5 have zero bugs."""
+    """Overfit 16 pairs to prove masking, RoPE/PE, shifting, greedy, and beam=5 have zero bugs."""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"=== Running 16-example overfit sanity check on {device} (metrics: {METRICS_ENGINE}) ===")
+    print(
+        f"=== Running 16-example overfit sanity check (arch={args.arch}) "
+        f"on {device} (metrics: {METRICS_ENGINE}) ==="
+    )
 
     if args.train and Path(args.train).exists():
         pairs = []
@@ -436,6 +454,7 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
         num_decoder_layers=2,
         dim_feedforward=256,
         dropout=0.0,
+        arch=args.arch,
     ).to(device)
 
     batch_items = [
@@ -463,38 +482,49 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
         if step in (1, 50, 100, 200, 300):
             print(f"  step {step:3d} | loss = {loss.item():.4f} ({time.time() - t0:.1f}s)")
 
-    greedy_res, greedy_preds = evaluate_model(
-        model, src_vocab, tgt_vocab, franco_list, arabic_list, beam_size=1, batch_size=16, apply_clean=False
+    greedy_res, _ = evaluate_model(
+        model,
+        src_vocab,
+        tgt_vocab,
+        franco_list,
+        arabic_list,
+        beam_size=1,
+        batch_size=16,
+        apply_clean=False,
+        show_progress=False,
     )
-    beam_res, beam_preds = evaluate_model(
-        model, src_vocab, tgt_vocab, franco_list, arabic_list, beam_size=5, batch_size=16, apply_clean=False
+    beam_res, _ = evaluate_model(
+        model,
+        src_vocab,
+        tgt_vocab,
+        franco_list,
+        arabic_list,
+        beam_size=5,
+        batch_size=16,
+        apply_clean=False,
+        show_progress=False,
     )
     print(f"Greedy result : { {k: round(v, 4) for k, v in greedy_res.items()} }")
     print(f"Beam=5 result : { {k: round(v, 4) for k, v in beam_res.items()} }")
     assert greedy_res["CER"] < 0.02 and beam_res["CER"] < 0.02, (
         f"Sanity check failed! Expected CER < 0.02, got greedy={greedy_res['CER']}, beam={beam_res['CER']}"
     )
-    print("PASS: Overfit sanity check succeeded (masking, shifting, greedy, and beam=5 all verified).")
+    print(f"PASS: Overfit sanity check succeeded for arch={args.arch} (greedy & beam=5 verified).")
 
 
-def run_eval_only(args: argparse.Namespace) -> None:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    amp_dtype = (
-        (
-            torch.bfloat16
-            if (torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported())
-            else torch.float16
-        )
-        if device.type == "cuda"
-        else None
-    )
-    model, src_vocab, tgt_vocab, extra = load_checkpoint(args.checkpoint, device=device)
-    val_franco, val_gold = load_val_sample(Path(args.val), sample_size=args.val_size, seed=args.seed)
-
-    print(
-        f"[eval-only] ckpt={args.checkpoint} | val={len(val_franco):,} | "
-        f"beam={args.beam_size} | len_pen={args.length_penalty} | device={device}"
-    )
+def _evaluate_and_save(
+    model: CharTransformer,
+    src_vocab: CharVocab,
+    tgt_vocab: CharVocab,
+    val_path: Path,
+    run_name: str,
+    notes_prefix: str,
+    args: argparse.Namespace,
+    beam_size: int,
+    amp_dtype: torch.dtype | None,
+    apply_clean: bool,
+) -> dict[str, float]:
+    val_franco, val_gold = load_val_sample(val_path, sample_size=args.val_size, seed=args.seed)
     t0 = time.time()
     res, preds = evaluate_model(
         model,
@@ -502,30 +532,66 @@ def run_eval_only(args: argparse.Namespace) -> None:
         tgt_vocab,
         val_franco,
         val_gold,
-        beam_size=args.beam_size,
+        beam_size=beam_size,
         length_penalty=args.length_penalty,
         batch_size=args.eval_batch_size,
         amp_dtype=amp_dtype,
-        apply_clean=False,
+        apply_clean=apply_clean,
+        pass_through_arabic=True,
+        show_progress=True,
     )
     elapsed = time.time() - t0
     print(
-        f"[eval-only] done in {elapsed:.1f}s | "
-        f"CER={res['CER'] * 100:.2f}% | WER={res['WER'] * 100:.2f}% | EXACT={res['EXACT'] * 100:.2f}%"
+        f"[eval {run_name} | {val_path.name} | beam={beam_size}] ({elapsed:.1f}s) "
+        f"CER={res['CER'] * 100:.2f}% | WER={res['WER'] * 100:.2f}% | EXACT={res['EXACT'] * 100:.2f}%",
+        flush=True,
     )
-
     results_dir = Path(args.results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
-    pred_path = results_dir / f"dev_preds_{args.run_name}.csv"
+    pred_path = results_dir / f"dev_preds_{run_name}.csv"
     pd.DataFrame({"Franco": val_franco, "gold": val_gold, "pred": preds}).to_csv(
         pred_path, index=False, encoding="utf-8"
     )
-    notes = (
-        f"ckpt={Path(args.checkpoint).name}, beam={args.beam_size}, "
-        f"lp={args.length_penalty}, val_n={len(val_franco)}"
+    notes = f"{notes_prefix}, val={val_path.name}({len(val_franco)}), beam={beam_size}"
+    log_experiment(run_name, notes, res, results_dir / "experiments.csv")
+    print(f"[saved] predictions -> {pred_path} | row -> {results_dir / 'experiments.csv'}")
+    return res
+
+
+def run_eval_only(args: argparse.Namespace) -> None:
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    amp_dtype, _ = get_amp_dtype(device)
+    model, src_vocab, tgt_vocab, _ = load_checkpoint(args.checkpoint, device=device)
+    notes_prefix = f"ckpt={Path(args.checkpoint).name}, arch={model.arch}, lp={args.length_penalty}"
+
+    print(f"[eval-only] ckpt={args.checkpoint} (arch={model.arch}) | beam={args.beam_size} | device={device}")
+    _evaluate_and_save(
+        model,
+        src_vocab,
+        tgt_vocab,
+        Path(args.val),
+        run_name=args.run_name,
+        notes_prefix=notes_prefix,
+        args=args,
+        beam_size=args.beam_size,
+        amp_dtype=amp_dtype,
+        apply_clean=args.apply_clean,
     )
-    log_experiment(args.run_name, notes, res, results_dir / "experiments.csv")
-    print(f"[eval-only] saved predictions -> {pred_path} and logged -> {results_dir / 'experiments.csv'}")
+
+    if args.val_raw and Path(args.val_raw).exists():
+        print(f"\n=== Evaluating on raw unmodified val: {args.val_raw} ===")
+        _evaluate_and_save(
+            model,
+            src_vocab,
+            tgt_vocab,
+            Path(args.val_raw),
+            run_name=f"{args.run_name}_raw_val",
+            notes_prefix=notes_prefix,
+            args=args,
+            beam_size=args.beam_size,
+            amp_dtype=amp_dtype,
+            apply_clean=True,
+        )
 
 
 def train(args: argparse.Namespace) -> None:
@@ -535,17 +601,11 @@ def train(args: argparse.Namespace) -> None:
     if use_cuda:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
-        # Only use bfloat16 on Ampere+ (sm_80+: A100/L4/4090); T4/V100 use native float16
-        native_bf16 = torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
-        amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
-        use_scaler = amp_dtype == torch.float16
-    else:
-        amp_dtype = None
-        use_scaler = False
+    amp_dtype, use_scaler = get_amp_dtype(device)
 
     print(
-        f"[setup] device={device} | amp_dtype={amp_dtype} | metrics={METRICS_ENGINE} | "
-        f"run_name={args.run_name}"
+        f"[setup] device={device} | amp_dtype={amp_dtype} | arch={args.arch} | "
+        f"metrics={METRICS_ENGINE} | run_name={args.run_name}"
     )
 
     # 1) Load or build compact training dataset
@@ -572,14 +632,14 @@ def train(args: argparse.Namespace) -> None:
             )
             print(f"[cache] saved encoded dataset -> {cache_dir}")
 
-    # 2) Load validation benchmark (team 20k sample, plus fast subset for mid-training checks)
+    # 2) Load validation benchmark (20k clean benchmark + fast subset for mid-training checks)
     val_franco_full, val_gold_full = load_val_sample(
         Path(args.val), sample_size=args.val_size, seed=args.seed
     )
     fast_n = min(args.fast_val_size, len(val_franco_full))
     val_franco_fast = val_franco_full[:fast_n]
     val_gold_fast = val_gold_full[:fast_n]
-    print(f"[val] official benchmark={len(val_franco_full):,} | fast check subset={fast_n:,}")
+    print(f"[val] official clean benchmark={len(val_franco_full):,} | fast check subset={fast_n:,}")
 
     # 3) Build or resume model
     start_epoch = 1
@@ -591,7 +651,7 @@ def train(args: argparse.Namespace) -> None:
         best_cer = float(extra.get("best_cer", float("inf")))
         global_step = int(extra.get("global_step", 0))
         start_epoch = int(extra.get("epoch", 0)) + 1
-        print(f"[resume] loaded {args.resume} (epoch={start_epoch - 1}, best_cer={best_cer:.4f})")
+        print(f"[resume] loaded {args.resume} (arch={model.arch}, epoch={start_epoch - 1}, best_cer={best_cer:.4f})")
     else:
         model = CharTransformer(
             src_vocab_size=len(src_vocab),
@@ -602,10 +662,11 @@ def train(args: argparse.Namespace) -> None:
             num_decoder_layers=args.layers,
             dim_feedforward=args.ffn_dim,
             dropout=args.dropout,
+            arch=args.arch,
         ).to(device)
 
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"[model] CharTransformer params = {n_params / 1e6:.2f}M | config = {model.config}")
+    print(f"[model] CharTransformer ({model.arch}) params = {n_params / 1e6:.2f}M | config = {model.config}")
 
     sampler = TokenBucketBatchSampler(
         ds.lengths,
@@ -636,6 +697,7 @@ def train(args: argparse.Namespace) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     best_ckpt_path = out_dir / f"{args.run_name}_best.pt"
     last_ckpt_path = out_dir / f"{args.run_name}_last.pt"
+    top_k_records: list[tuple[float, Path]] = []
 
     no_improve_evals = 0
     stop_training = False
@@ -656,13 +718,16 @@ def train(args: argparse.Namespace) -> None:
             batch_size=args.eval_batch_size,
             amp_dtype=amp_dtype,
             apply_clean=False,
+            pass_through_arabic=False,
+            show_progress=False,
         )
         cer = res["CER"]
         improved = cer < best_cer - 1e-4
         flag = " *NEW BEST*" if improved else ""
         print(
             f"[val {tag}] CER={cer * 100:.2f}% | WER={res['WER'] * 100:.2f}% | "
-            f"EXACT={res['EXACT'] * 100:.2f}% ({time.time() - t_val:.1f}s){flag}"
+            f"EXACT={res['EXACT'] * 100:.2f}% ({time.time() - t_val:.1f}s){flag}",
+            flush=True,
         )
         extra = {
             "epoch": epoch_idx,
@@ -681,6 +746,19 @@ def train(args: argparse.Namespace) -> None:
             if args.patience > 0 and no_improve_evals >= args.patience:
                 print(f"[early-stop] No CER improvement for {no_improve_evals} evals. Stopping.")
                 stop_training = True
+
+        # Maintain top-K best checkpoints for weight averaging at the end
+        if args.avg_top_k > 1:
+            if len(top_k_records) < args.avg_top_k or cer < top_k_records[-1][0]:
+                top_path = out_dir / f"{args.run_name}_top_{tag}.pt"
+                save_checkpoint(top_path, model, src_vocab, tgt_vocab, extra=extra)
+                top_k_records.append((cer, top_path))
+                top_k_records.sort(key=lambda item: item[0])
+                while len(top_k_records) > args.avg_top_k:
+                    _, evicted = top_k_records.pop()
+                    if evicted.exists():
+                        evicted.unlink()
+
         model.train()
 
     for epoch in range(start_epoch, args.epochs + 1):
@@ -741,7 +819,8 @@ def train(args: argparse.Namespace) -> None:
                     elapsed = time.time() - t_start
                     print(
                         f"[ep {epoch}/{args.epochs} | step {global_step:,}] "
-                        f"loss={avg_loss:.4f} | lr={lr:.2e} | elapsed={elapsed / 60:.1f}m"
+                        f"loss={avg_loss:.4f} | lr={lr:.2e} | elapsed={elapsed / 60:.1f}m",
+                        flush=True,
                     )
                     running_loss = 0.0
                     running_batches = 0
@@ -752,45 +831,86 @@ def train(args: argparse.Namespace) -> None:
                         break
 
         if not stop_training:
-            print(f"[ep {epoch}] finished in {(time.time() - epoch_t0) / 60:.1f}m")
+            print(f"[ep {epoch}] finished in {(time.time() - epoch_t0) / 60:.1f}m", flush=True)
             run_validation(f"ep{epoch}_end", epoch)
 
-    # 4) Final official evaluation on the team's 20,000-row val sample using best checkpoint
+    # 4) Optional Top-K checkpoint averaging — pick whichever scores better on fast val
     ckpt_to_eval = best_ckpt_path if best_ckpt_path.exists() else last_ckpt_path
-    print(f"\n=== Final evaluation on {len(val_franco_full):,} val rows using {ckpt_to_eval} ===")
+    used_avg = False
+    if args.avg_top_k > 1 and len(top_k_records) >= 2:
+        avg_ckpt_path = out_dir / f"{args.run_name}_avg{len(top_k_records)}.pt"
+        top_paths = [p for _, p in top_k_records]
+        average_checkpoints(top_paths, avg_ckpt_path)
+        print(
+            f"\n[avg] averaged top {len(top_paths)} checkpoints "
+            f"(fast CERs: {[round(c * 100, 2) for c, _ in top_k_records]}) -> {avg_ckpt_path}"
+        )
+        avg_model, sv_a, tv_a, _ = load_checkpoint(avg_ckpt_path, device=device)
+        avg_fast_res, _ = evaluate_model(
+            avg_model,
+            sv_a,
+            tv_a,
+            val_franco_fast,
+            val_gold_fast,
+            beam_size=1,
+            batch_size=args.eval_batch_size,
+            amp_dtype=amp_dtype,
+            apply_clean=False,
+            pass_through_arabic=False,
+            show_progress=False,
+        )
+        print(
+            f"[avg check] single best fast CER={best_cer * 100:.2f}% vs "
+            f"avg{len(top_paths)} fast CER={avg_fast_res['CER'] * 100:.2f}%"
+        )
+        if avg_fast_res["CER"] <= best_cer:
+            ckpt_to_eval = avg_ckpt_path
+            used_avg = True
+            print(f"[avg] -> using averaged checkpoint {avg_ckpt_path} for final evaluation!")
+        else:
+            print(f"[avg] -> keeping single best checkpoint {best_ckpt_path} for final evaluation.")
+
+        # Clean up temporary top_k shard files so Drive stays tidy
+        for p in top_paths:
+            if p.exists():
+                p.unlink()
+
+    # 5) Final official evaluation on the team's 20,000-row val_clean.csv benchmark
+    print(f"\n=== Final evaluation on {len(val_franco_full):,} clean val rows using {ckpt_to_eval} ===")
     best_model, src_vocab, tgt_vocab, _ = load_checkpoint(ckpt_to_eval, device=device)
-    t_eval = time.time()
-    final_res, final_preds = evaluate_model(
+    notes_prefix = (
+        f"arch={best_model.arch}, d={args.d_model}, L={args.layers}, h={args.nhead}, "
+        f"ffn={args.ffn_dim}, drop={args.dropout}, ls={args.label_smoothing}, "
+        f"rows={len(ds)}, avg={used_avg}"
+    )
+    _evaluate_and_save(
         best_model,
         src_vocab,
         tgt_vocab,
-        val_franco_full,
-        val_gold_full,
+        Path(args.val),
+        run_name=args.run_name,
+        notes_prefix=notes_prefix,
+        args=args,
         beam_size=args.final_beam_size,
-        length_penalty=args.length_penalty,
-        batch_size=args.eval_batch_size,
         amp_dtype=amp_dtype,
         apply_clean=False,
     )
-    print(
-        f"[final | beam={args.final_beam_size}] ({time.time() - t_eval:.1f}s) "
-        f"CER={final_res['CER'] * 100:.2f}% | WER={final_res['WER'] * 100:.2f}% | "
-        f"EXACT={final_res['EXACT'] * 100:.2f}%"
-    )
 
-    results_dir = Path(args.results_dir)
-    results_dir.mkdir(parents=True, exist_ok=True)
-    pred_path = results_dir / f"dev_preds_{args.run_name}.csv"
-    pd.DataFrame({"Franco": val_franco_full, "gold": val_gold_full, "pred": final_preds}).to_csv(
-        pred_path, index=False, encoding="utf-8"
-    )
-    notes = (
-        f"d={args.d_model}, L={args.layers}, h={args.nhead}, ffn={args.ffn_dim}, "
-        f"drop={args.dropout}, ls={args.label_smoothing}, rows={len(ds)}, beam={args.final_beam_size}"
-    )
-    log_experiment(args.run_name, notes, final_res, results_dir / "experiments.csv")
-    print(f"[saved] predictions -> {pred_path}")
-    print(f"[saved] experiment row -> {results_dir / 'experiments.csv'}")
+    # 6) Optional realistic evaluation on raw unmodified val.csv (mirrors hidden test day!)
+    if args.val_raw and Path(args.val_raw).exists():
+        print(f"\n=== Final realistic evaluation on raw unmodified {args.val_raw} ===")
+        _evaluate_and_save(
+            best_model,
+            src_vocab,
+            tgt_vocab,
+            Path(args.val_raw),
+            run_name=f"{args.run_name}_raw_val",
+            notes_prefix=notes_prefix,
+            args=args,
+            beam_size=args.final_beam_size,
+            amp_dtype=amp_dtype,
+            apply_clean=True,
+        )
 
 
 def parse_args() -> argparse.Namespace:
@@ -798,9 +918,15 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--overfit-test", action="store_true", help="Run 16-example overfit sanity check.")
     ap.add_argument("--eval-only", action="store_true", help="Evaluate an existing checkpoint on val.")
     ap.add_argument("--checkpoint", type=str, default="models/char_transformer_best.pt")
+    ap.add_argument(
+        "--apply-clean",
+        action="store_true",
+        help="Apply clean_franco_input() on --val in --eval-only (use when --val is raw val.csv).",
+    )
 
     ap.add_argument("--train", type=str, default="data/train_clean.csv")
     ap.add_argument("--val", type=str, default="data/val_clean.csv")
+    ap.add_argument("--val-raw", type=str, default="", help="Optional raw unmodified val.csv for true test-day CER.")
     ap.add_argument("--cache-dir", type=str, default="", help="Optional dir to cache encoded uint16 data.")
     ap.add_argument("--max-train-rows", type=int, default=50000, help="0 = use all 3.91M train rows.")
     ap.add_argument("--min-freq", type=int, default=5, help="Minimum char frequency in vocab.")
@@ -808,6 +934,13 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--fast-val-size", type=int, default=2000, help="Fast val subset during training.")
 
     # Model architecture
+    ap.add_argument(
+        "--arch",
+        type=str,
+        default="modern",
+        choices=["vanilla", "modern"],
+        help="vanilla = Sinusoidal+GELU+LayerNorm; modern = RoPE+SwiGLU+RMSNorm.",
+    )
     ap.add_argument("--d-model", type=int, default=256)
     ap.add_argument("--nhead", type=int, default=4)
     ap.add_argument("--layers", type=int, default=4)
@@ -816,22 +949,23 @@ def parse_args() -> argparse.Namespace:
 
     # Optimization
     ap.add_argument("--epochs", type=int, default=15)
-    ap.add_argument("--max-tokens", type=int, default=16384, help="Token budget per batch (24k-32k on A100).")
-    ap.add_argument("--max-batch-size", type=int, default=256)
+    ap.add_argument("--max-tokens", type=int, default=32768, help="Token budget per batch (49152 on A100-80GB).")
+    ap.add_argument("--max-batch-size", type=int, default=512)
     ap.add_argument("--grad-accum", type=int, default=1)
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--label-smoothing", type=float, default=0.05)
     ap.add_argument("--warmup-steps", type=int, default=0, help="0 = auto 5% of total steps.")
     ap.add_argument("--grad-clip", type=float, default=1.0)
-    ap.add_argument("--patience", type=int, default=5, help="Early stopping eval patience (0 = off).")
+    ap.add_argument("--patience", type=int, default=6, help="Early stopping eval patience (0 = off).")
+    ap.add_argument("--avg-top-k", type=int, default=3, help="Average top-K best checkpoints at end (0/1 = off).")
 
     # Decoding & logging
     ap.add_argument("--beam-size", type=int, default=5, help="Beam size for --eval-only.")
     ap.add_argument("--final-beam-size", type=int, default=1, help="Beam size for end-of-training 20k eval.")
     ap.add_argument("--length-penalty", type=float, default=0.6)
-    ap.add_argument("--eval-batch-size", type=int, default=64)
-    ap.add_argument("--eval-every", type=int, default=0, help="Validate every N steps (e.g. 3000 on full data).")
+    ap.add_argument("--eval-batch-size", type=int, default=128)
+    ap.add_argument("--eval-every", type=int, default=0, help="Validate every N steps (e.g. 2500 on full data).")
     ap.add_argument("--log-every", type=int, default=100)
     ap.add_argument("--num-workers", type=int, default=2)
     ap.add_argument("--seed", type=int, default=42)
