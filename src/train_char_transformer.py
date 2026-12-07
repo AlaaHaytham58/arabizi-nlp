@@ -608,12 +608,34 @@ def train(args: argparse.Namespace) -> None:
         f"metrics={METRICS_ENGINE} | run_name={args.run_name}"
     )
 
-    # 1) Load or build compact training dataset
+    # 1) If resuming, load checkpoint FIRST so dataset encoding uses its exact saved vocab
+    start_epoch = 1
+    global_step = 0
+    best_cer = float("inf")
+    resumed_model = None
+    src_vocab = None
+    tgt_vocab = None
+
+    if args.resume:
+        resumed_model, src_vocab, tgt_vocab, extra = load_checkpoint(args.resume, device=device)
+        best_cer = float(extra.get("best_cer", float("inf")))
+        global_step = int(extra.get("global_step", 0))
+        start_epoch = int(extra.get("epoch", 0)) + 1
+        print(
+            f"[resume] loaded {args.resume} "
+            f"(arch={resumed_model.arch}, completed_epoch={start_epoch - 1}, best_cer={best_cer:.4f})"
+        )
+
+    # 2) Load or build compact training dataset
     cache_dir = Path(args.cache_dir) if args.cache_dir else None
     loaded_from_cache = False
     if cache_dir and (cache_dir / "vocab_meta.json").exists():
-        ds, src_vocab, tgt_vocab, meta = CompactSeq2SeqDataset.load(cache_dir)
-        if meta.get("max_rows") == args.max_train_rows and meta.get("min_freq") == args.min_freq:
+        ds, cached_sv, cached_tv, meta = CompactSeq2SeqDataset.load(cache_dir)
+        vocab_ok = (not args.resume) or (
+            cached_sv.itos == src_vocab.itos and cached_tv.itos == tgt_vocab.itos
+        )
+        if vocab_ok and meta.get("max_rows") == args.max_train_rows and meta.get("min_freq") == args.min_freq:
+            src_vocab, tgt_vocab = cached_sv, cached_tv
             print(f"[cache] loaded {len(ds):,} train pairs from {cache_dir}")
             loaded_from_cache = True
 
@@ -622,6 +644,8 @@ def train(args: argparse.Namespace) -> None:
             Path(args.train),
             max_rows=args.max_train_rows,
             min_freq=args.min_freq,
+            src_vocab=src_vocab,
+            tgt_vocab=tgt_vocab,
         )
         if cache_dir:
             ds.save(
@@ -632,7 +656,7 @@ def train(args: argparse.Namespace) -> None:
             )
             print(f"[cache] saved encoded dataset -> {cache_dir}")
 
-    # 2) Load validation benchmark (20k clean benchmark + fast subset for mid-training checks)
+    # 3) Load validation benchmark (20k clean benchmark + fast subset for mid-training checks)
     val_franco_full, val_gold_full = load_val_sample(
         Path(args.val), sample_size=args.val_size, seed=args.seed
     )
@@ -641,17 +665,9 @@ def train(args: argparse.Namespace) -> None:
     val_gold_fast = val_gold_full[:fast_n]
     print(f"[val] official clean benchmark={len(val_franco_full):,} | fast check subset={fast_n:,}")
 
-    # 3) Build or resume model
-    start_epoch = 1
-    global_step = 0
-    best_cer = float("inf")
-
-    if args.resume:
-        model, src_vocab, tgt_vocab, extra = load_checkpoint(args.resume, device=device)
-        best_cer = float(extra.get("best_cer", float("inf")))
-        global_step = int(extra.get("global_step", 0))
-        start_epoch = int(extra.get("epoch", 0)) + 1
-        print(f"[resume] loaded {args.resume} (arch={model.arch}, epoch={start_epoch - 1}, best_cer={best_cer:.4f})")
+    # 4) Finalize model
+    if resumed_model is not None:
+        model = resumed_model
     else:
         model = CharTransformer(
             src_vocab_size=len(src_vocab),
@@ -675,11 +691,17 @@ def train(args: argparse.Namespace) -> None:
         seed=args.seed,
     )
     steps_per_epoch = max(1, math.ceil(len(sampler) / args.grad_accum))
-    total_steps = steps_per_epoch * args.epochs
-    warmup_steps = args.warmup_steps if args.warmup_steps > 0 else max(100, int(0.05 * total_steps))
+    remaining_epochs = max(1, args.epochs - start_epoch + 1)
+    total_steps = steps_per_epoch * remaining_epochs
+    if args.warmup_steps > 0:
+        warmup_steps = args.warmup_steps
+    elif args.resume:
+        warmup_steps = min(500, max(100, int(0.02 * total_steps)))
+    else:
+        warmup_steps = max(100, int(0.05 * total_steps))
     print(
         f"[schedule] ~{len(sampler):,} microbatches/epoch -> ~{steps_per_epoch:,} optim steps/epoch "
-        f"| total_steps~{total_steps:,} | warmup={warmup_steps:,}"
+        f"| remaining_epochs={remaining_epochs} | total_steps~{total_steps:,} | warmup={warmup_steps:,}"
     )
 
     optimizer = torch.optim.AdamW(
