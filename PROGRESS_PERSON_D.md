@@ -39,7 +39,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ⬜ To do | design in notes/student_d.md |
+| R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | 🟨 Partly done | code written 2026-12-09: src/d_candidates.py (shared candidate list) + src/ngram_knn.py. NOT run yet (waiting for data) |
 | R2 | README: word2vec context reranker trained on our data | ⬜ To do | |
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
@@ -84,5 +84,9 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 - Task sheet owners for #3 (split), #4 (evaluate.py), #5 (repo) differ from who actually did them (Person A).
 
 ## Next step (waiting for the user)
+Tests to run once the data is there (venv python, repo root):
+1. `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (small, fast)
+2. `src/ngram_knn.py --no_knn` on all train, `--quick 20000` -> must equal the baseline (CER 0.1258)
+3. `src/ngram_knn.py` real run -> logged by evaluate.py.
 User is downloading the data (Kaggle Dataset arabizi-clean-v1) -> check the 4 files when they say "data is there".
 Then, agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 -> tagger (task #13).

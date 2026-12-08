@@ -1,0 +1,191 @@
+"""
+d_candidates.py - the SHARED candidate list of Person D.   (used by R1, R2 and the word tagger)
+
+For every Franco word, a short list of Arabic words it could be, with a score:
+    "3ayza" -> [("عايزة", 0.81), ("عايزه", 0.15), ("عاوزة", 0.04)]
+
+How the list is made
+  1. SEEN words: read the train file one line at a time. Only lines where Franco and Arabic have the
+     SAME number of words are used (~30% of lines) -> word i of Franco is paired with word i of Arabic.
+     Count the pairs; keep the TOP_K most common Arabic words per Franco word, score = count / total.
+     (The top-1 of this list is exactly what baseline_dict.py outputs.)
+  2. UNSEEN words (never in the aligned training pairs): compare spellings with TF-IDF character n-grams.
+     Every known Franco word (seen >= INDEX_MIN_COUNT times) is turned into a TF-IDF vector of its
+     2-4 letter pieces ("3ay", "ayz", ...). The unseen word is turned into the same kind of vector and
+     we take its KNN_K nearest known words (cosine similarity). Their Arabic candidates are merged:
+         score(arabic) = sum over neighbours with sim >= MIN_SIM of  sim * score_in_neighbour_list
+     then normalised so the scores add up to 1.
+  3. Still nothing (no neighbour similar enough, or k-NN switched off): the baseline's letter rules
+     (rule_translit). A token with digits but no Latin letters (e.g. "2023", "15:30") is copied as-is.
+  So EVERY word gets at least one candidate -> every line gets an output (rule 11).
+
+Tokens are made with the baseline's franco_tokens() / arabic_tokens() (imported, not changed):
+lower case, 3+ repeated letters squeezed to 2, punctuation as its own token.
+
+This file only builds and stores the list. The models that pick from it are in ngram_knn.py (R1, R2)
+and later word_tagger.py. Runs on CPU only (scikit-learn); no GPU needed, same on Kaggle.
+"""
+import csv
+import os
+import pickle
+import re
+import time
+from collections import Counter, defaultdict
+
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.neighbors import NearestNeighbors
+
+from baseline_dict import arabic_tokens, franco_tokens, rule_translit
+
+csv.field_size_limit(10**9)
+
+# ---------------- settings (all can be changed from the command line of ngram_knn.py) ----------------
+TOP_K = 5               # Arabic candidates kept per seen Franco word
+KNN_K = 5               # nearest known words looked at for an unseen word
+MIN_SIM = 0.5           # neighbours less similar than this are ignored
+INDEX_MIN_COUNT = 2     # only words seen at least this often go into the k-NN index (removes typos/noise)
+NGRAMS = (2, 4)         # character n-gram sizes for TF-IDF
+
+LATIN = re.compile("[a-z]")
+DIGIT = re.compile("[0-9]")
+
+
+def count_pairs(path, max_lines=0):
+    """Read the train file ONE LINE AT A TIME and count (franco word, arabic word) pairs
+    on lines with the same word count. Returns (counts, lines_read, lines_used)."""
+    counts = defaultdict(Counter)
+    lines = used = 0
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):     # csv module: "NA"/"null" stay text (like keep_default_na=False)
+            if max_lines and lines >= max_lines:
+                break
+            lines += 1
+            fw, aw = franco_tokens(row["franco"]), arabic_tokens(row["egyptian"])
+            if len(fw) == len(aw):
+                used += 1
+                for x, y in zip(fw, aw):
+                    counts[x][y] += 1
+            if lines % 500000 == 0:
+                print("  read %s train lines..." % format(lines, ","))
+    return counts, lines, used
+
+
+class CandidateTable:
+    """table: franco word -> [(arabic, score), ...] best first.   freq: franco word -> times seen."""
+
+    def __init__(self, table, freq, meta):
+        self.table, self.freq, self.meta = table, freq, meta
+        self.knn_k, self.min_sim, self.index_min_count, self.ngrams = KNN_K, MIN_SIM, INDEX_MIN_COUNT, NGRAMS
+        self._vec = self._nn = self._index_words = None
+        self._built = False  # is the k-NN index built for the current settings?
+        self._cache = {}     # unseen word -> (candidates, source, neighbours)
+
+    # ---------- learn / save / load ----------
+    @classmethod
+    def fit(cls, path, max_lines=0, top_k=TOP_K):
+        t0 = time.time()
+        counts, lines, used = count_pairs(path, max_lines)
+        table, freq = {}, {}
+        while counts:                         # popitem() frees the big counts as we go (low RAM)
+            w, c = counts.popitem()
+            total = sum(c.values())
+            freq[w] = total
+            table[w] = [(a, n / total) for a, n in c.most_common(top_k)]
+        meta = {"train": path, "lines_read": lines, "lines_used": used, "top_k": top_k,
+                "seconds": round(time.time() - t0)}
+        return cls(table, freq, meta)
+
+    def save(self, path):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "wb") as f:
+            pickle.dump({"table": self.table, "freq": self.freq, "meta": self.meta}, f,
+                        protocol=pickle.HIGHEST_PROTOCOL)
+
+    @classmethod
+    def load(cls, path):
+        with open(path, "rb") as f:
+            d = pickle.load(f)
+        return cls(d["table"], d["freq"], d["meta"])
+
+    def set_options(self, knn_k=None, min_sim=None, index_min_count=None, ngrams=None):
+        """Change the k-NN settings. Clears the cache (and the index if it depends on the change)."""
+        if index_min_count is not None and index_min_count != self.index_min_count:
+            self.index_min_count, self._built = index_min_count, False
+        if ngrams is not None and tuple(ngrams) != tuple(self.ngrams):
+            self.ngrams, self._built = tuple(ngrams), False
+        if knn_k is not None:
+            self.knn_k, self._built = knn_k, False
+        if min_sim is not None:
+            self.min_sim = min_sim
+        self._cache = {}
+
+    # ---------- TF-IDF char n-gram index ----------
+    def build_index(self):
+        t0 = time.time()
+        self._built = True
+        words = [w for w, c in self.freq.items() if c >= self.index_min_count and LATIN.search(w)]
+        self._index_words = words
+        if not words:
+            self._vec = self._nn = None
+            print("k-NN index: EMPTY (no word seen >= %d times)" % self.index_min_count)
+            return
+        # char_wb: n-grams inside word boundaries (" 3a", "ayz", "za "), so the start/end of a word counts
+        self._vec = TfidfVectorizer(analyzer="char_wb", ngram_range=self.ngrams, lowercase=False,
+                                    sublinear_tf=True, dtype=np.float32)
+        X = self._vec.fit_transform(words)
+        self._nn = NearestNeighbors(n_neighbors=min(self.knn_k, len(words)), metric="cosine",
+                                    algorithm="brute").fit(X)
+        print("k-NN index: %s known Franco words (seen >= %d times), %s n-grams, built in %.0f s"
+              % (format(len(words), ","), self.index_min_count, format(X.shape[1], ","), time.time() - t0))
+
+    def neighbours(self, words):
+        """For a list of words: {word: [(known_word, similarity), ...] most similar first}."""
+        if not self._built:
+            self.build_index()
+        if not words or self._nn is None:
+            return {w: [] for w in words}
+        k = min(self.knn_k, len(self._index_words))
+        dist, idx = self._nn.kneighbors(self._vec.transform(words), n_neighbors=k)
+        return {w: [(self._index_words[j], 1.0 - float(d)) for d, j in zip(drow, irow)]
+                for w, drow, irow in zip(words, dist, idx)}
+
+    # ---------- the main function: candidates for many words at once ----------
+    def lookup(self, words, use_knn=True):
+        """{word: (candidates, source, neighbours)} for every word in `words`.
+        source = "seen" | "knn" | "rule" | "copy".  candidates = [(arabic, score), ...] best first."""
+        out, todo = {}, []
+        for w in set(words):
+            if w in self.table:
+                out[w] = (self.table[w], "seen", None)
+            elif not LATIN.search(w):
+                # no Latin letter: numbers are copied, punctuation goes through the rules (? -> ؟)
+                if DIGIT.search(w):
+                    out[w] = ([(w, 1.0)], "copy", None)
+                else:
+                    out[w] = ([(rule_translit(w), 1.0)], "rule", None)
+            elif not use_knn:
+                out[w] = ([(rule_translit(w), 1.0)], "rule", None)
+            elif w in self._cache:
+                out[w] = self._cache[w]
+            else:
+                todo.append(w)
+
+        if todo:
+            # one batched k-NN query, in chunks so memory stays small
+            for start in range(0, len(todo), 2000):
+                chunk = todo[start:start + 2000]
+                for w, neigh in self.neighbours(chunk).items():
+                    scores = Counter()
+                    for n, sim in neigh:
+                        if sim >= self.min_sim:
+                            for a, p in self.table[n]:
+                                scores[a] += sim * p
+                    if scores:
+                        total = sum(scores.values())
+                        res = ([(a, s / total) for a, s in scores.most_common(self.meta["top_k"])], "knn", neigh)
+                    else:
+                        res = ([(rule_translit(w), 1.0)], "rule", neigh)
+                    self._cache[w] = res
+                    out[w] = res
+        return out
