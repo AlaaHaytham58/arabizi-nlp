@@ -1,17 +1,17 @@
 """Character-level Transformer encoder-decoder for Franco -> Egyptian Arabic.
 
-Student C deliverable. Designed to integrate cleanly with the team repo:
-- Trained strictly from scratch on train_clean.csv (no external data/weights).
-- Supports two architectures for clean report ablations:
-    * arch="vanilla": Pre-LN Transformer with Sinusoidal PE + GELU FFN + LayerNorm
-      (100% backward-compatible with earlier checkpoints such as 50k_v1).
-    * arch="modern":  S-tier Transformer with RoPE (Rotary Positional Embeddings)
-      + SwiGLU gated FFN + RMSNorm.
-- Uses PyTorch 2.x scaled_dot_product_attention (FlashAttention on L4/A100)
-  and incremental KV-caching for fast batched greedy and beam-search decoding.
-- Exposes `predict(list_of_franco_sentences) -> list_of_arabic` per README rule 5,
-  applying `clean_franco_input()`, passing through already-Arabic lines verbatim,
-  and splitting long lines (>550 chars) at sentence boundaries.
+Branch `exp-mhc-hyper` adds `--arch mhc`, combining two rare, cutting-edge ideas:
+1. Manifold-Constrained Hyper-Connections / mHC (DeepSeek-AI, 2026):
+   Expands the single residual highway `x + F(x)` into `n=4` parallel streams `(B, L, 4, D)`
+   mixed by Sinkhorn-Knopp doubly-stochastic matrices on the Birkhoff polytope (rows & cols
+   sum to 1, spectral norm <= 1), so parallel streams can specialize in raw Franco chars,
+   phonetics, grammar/gender, and hamza/punctuation with mathematically stable gradients.
+2. Multi-Scale Arabizi Phonetic Stem (custom Franco frontend):
+   Runs parallel 1-char, 3-char, and 5-char depthwise convolutions fused by a learned gate
+   directly on Franco embeddings before Layer 1.
+
+Also retains `--arch vanilla` and `--arch modern`, RoPE + SwiGLU + RMSNorm, R2L support,
+and multi-line `\\n` preservation in `predict()`.
 """
 
 from __future__ import annotations
@@ -99,7 +99,7 @@ class CharVocab:
 
 
 class RMSNorm(nn.Module):
-    """Root Mean Square Layer Normalization (faster & cleaner gradients than LayerNorm)."""
+    """Root Mean Square Layer Normalization."""
 
     def __init__(self, dim: int, eps: float = 1e-6):
         super().__init__()
@@ -113,7 +113,7 @@ class RMSNorm(nn.Module):
 
 
 class SinusoidalPositionalEncoding(nn.Module):
-    """Parameter-free sinusoidal positional encoding (used in arch='vanilla')."""
+    """Parameter-free sinusoidal positional encoding (arch='vanilla')."""
 
     def __init__(self, d_model: int, max_len: int = 2048):
         super().__init__()
@@ -142,7 +142,7 @@ class SinusoidalPositionalEncoding(nn.Module):
 
 
 class RotaryEmbedding(nn.Module):
-    """Rotary Positional Embeddings (RoPE) for relative position attention (arch='modern')."""
+    """Rotary Positional Embeddings (RoPE)."""
 
     def __init__(self, head_dim: int, max_len: int = 2048, base: float = 10000.0):
         super().__init__()
@@ -165,7 +165,7 @@ class RotaryEmbedding(nn.Module):
             base ** (torch.arange(0, head_dim, 2, dtype=torch.float32, device=device) / head_dim)
         )
         positions = torch.arange(max_len, dtype=torch.float32, device=device)
-        freqs = torch.outer(positions, inv_freq)  # (max_len, head_dim // 2)
+        freqs = torch.outer(positions, inv_freq)
         return torch.cos(freqs), torch.sin(freqs)
 
     def _ensure_len(self, needed: int, device: torch.device) -> None:
@@ -176,26 +176,133 @@ class RotaryEmbedding(nn.Module):
             self.sin_cached = sin
 
     def apply(self, x: torch.Tensor, offset: int = 0) -> torch.Tensor:
-        """Apply RoPE to tensor x of shape (B, H, L, head_dim)."""
         seq_len = x.size(2)
         self._ensure_len(offset + seq_len, x.device)
         cos = self.cos_cached[offset : offset + seq_len].to(device=x.device, dtype=x.dtype)
         sin = self.sin_cached[offset : offset + seq_len].to(device=x.device, dtype=x.dtype)
-        cos = cos.unsqueeze(0).unsqueeze(0)  # (1, 1, L, D/2)
+        cos = cos.unsqueeze(0).unsqueeze(0)
         sin = sin.unsqueeze(0).unsqueeze(0)
-
         half = self.head_dim // 2
         x1 = x[..., :half]
         x2 = x[..., half:]
         return torch.cat([x1 * cos - x2 * sin, x2 * cos + x1 * sin], dim=-1)
 
 
+class MultiScalePhoneticStem(nn.Module):
+    """Custom Arabizi phonetic frontend: parallel k=1,3,5 depthwise convs with learned scale gate."""
+
+    def __init__(self, d_model: int, dropout: float = 0.1):
+        super().__init__()
+        self.conv1 = nn.Conv1d(d_model, d_model, kernel_size=1, groups=d_model)
+        self.conv3 = nn.Conv1d(d_model, d_model, kernel_size=3, padding=1, groups=d_model)
+        self.conv5 = nn.Conv1d(d_model, d_model, kernel_size=5, padding=2, groups=d_model)
+        self.scale_gate = nn.Linear(d_model, 3)
+        self.norm = RMSNorm(d_model)
+        self.drop = nn.Dropout(dropout)
+        # Small init so stem starts gently around residual x
+        for c in (self.conv1, self.conv3, self.conv5):
+            nn.init.normal_(c.weight, mean=0.0, std=0.02)
+            nn.init.zeros_(c.bias)
+
+    def forward(self, x: torch.Tensor, pad_mask_1d: torch.Tensor) -> torch.Tensor:
+        mask = pad_mask_1d.unsqueeze(-1).to(dtype=x.dtype)
+        h = x * mask
+        ht = h.transpose(1, 2)
+        c1 = self.conv1(ht).transpose(1, 2)
+        c3 = self.conv3(ht).transpose(1, 2)
+        c5 = self.conv5(ht).transpose(1, 2)
+        weights = F.softmax(self.scale_gate(h), dim=-1)  # (B, L, 3)
+        fused = (
+            weights[..., 0:1] * c1
+            + weights[..., 1:2] * c3
+            + weights[..., 2:3] * c5
+        )
+        return x + self.drop(self.norm(fused)) * mask
+
+
+def sinkhorn_knopp(logits: torch.Tensor, n_iters: int = 8) -> torch.Tensor:
+    """Project (..., n, n) matrices onto the Birkhoff polytope (doubly stochastic)."""
+    x = logits.float()
+    x = x - x.amax(dim=-1, keepdim=True)
+    p = torch.exp(x.clamp(min=-20.0, max=0.0))
+    for _ in range(n_iters):
+        p = p / (p.sum(dim=-1, keepdim=True) + 1e-6)
+        p = p / (p.sum(dim=-2, keepdim=True) + 1e-6)
+    return p
+
+
+class ManifoldHyperConnection(nn.Module):
+    """DeepSeek-AI 2026 mHC (Manifold-Constrained Hyper-Connection) for n parallel residual streams.
+
+    For residual tensor H of shape (B, L, n, D):
+      sub_in = sum_i H_pre[i] * H[:, :, i, :]
+      y      = sublayer(sub_in)
+      H_next = H_res @ H + H_post * y
+    where H_res is projected onto doubly-stochastic matrices via Sinkhorn-Knopp.
+    Strictly token-wise (100% compatible with KV-cached decoding).
+    """
+
+    def __init__(self, d_model: int, n_streams: int = 4, sinkhorn_iters: int = 8):
+        super().__init__()
+        self.d_model = d_model
+        self.n_streams = n_streams
+        self.sinkhorn_iters = sinkhorn_iters
+
+        self.in_norm = RMSNorm(d_model)
+        # Compact router: projects (n * D) -> H_pre (n) + H_post (n) + H_res (n*n)
+        self.router = nn.Linear(n_streams * d_model, n_streams + n_streams + n_streams * n_streams, bias=False)
+        nn.init.normal_(self.router.weight, mean=0.0, std=0.01)
+
+        # Small dynamic gating factors per mHC paper
+        self.alpha_pre = nn.Parameter(torch.tensor(0.01))
+        self.alpha_post = nn.Parameter(torch.tensor(0.01))
+        self.alpha_res = nn.Parameter(torch.tensor(0.01))
+
+        # Static biases initialized near clean identity mapping across streams
+        self.b_pre = nn.Parameter(torch.zeros(n_streams))
+        self.b_post = nn.Parameter(torch.zeros(n_streams))
+        eye = torch.eye(n_streams)
+        self.b_res = nn.Parameter(4.0 * eye - 1.0 * (1.0 - eye))
+
+    def compute_routing(
+        self, h_streams: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Compute (sub_in, H_res, H_post) from h_streams (B, L, n, D)."""
+        bsz, seq_len, n, d = h_streams.shape
+        h_flat = self.in_norm(h_streams).reshape(bsz, seq_len, n * d)
+        dyn = self.router(h_flat).float()
+
+        pre_raw = self.alpha_pre * dyn[..., :n] + self.b_pre
+        post_raw = self.alpha_post * dyn[..., n : 2 * n] + self.b_post
+        res_raw = (self.alpha_res * dyn[..., 2 * n :]).view(bsz, seq_len, n, n) + self.b_res
+
+        # Non-negative convex pre-weights (sum to 1 across streams)
+        h_pre = torch.sigmoid(pre_raw)
+        h_pre = h_pre / (h_pre.sum(dim=-1, keepdim=True) + 1e-6)
+        # Non-negative write weights centered around 1.0
+        h_post = 2.0 * torch.sigmoid(post_raw)
+        # Doubly-stochastic residual mixing matrix on Birkhoff polytope
+        h_res = sinkhorn_knopp(res_raw, n_iters=self.sinkhorn_iters)
+
+        sub_in = torch.einsum("bln,blnd->bld", h_pre.to(h_streams.dtype), h_streams)
+        return sub_in, h_res.to(h_streams.dtype), h_post.to(h_streams.dtype), h_pre
+
+    @staticmethod
+    def merge(
+        h_streams: torch.Tensor,
+        h_res: torch.Tensor,
+        h_post: torch.Tensor,
+        sub_out: torch.Tensor,
+    ) -> torch.Tensor:
+        mixed = torch.einsum("blij,bljd->blid", h_res, h_streams)
+        return mixed + h_post.unsqueeze(-1) * sub_out.unsqueeze(2)
+
+
 class SwiGLUFFN(nn.Module):
-    """Gated SwiGLU feed-forward block (parameter-matched to standard 2-layer FFN)."""
+    """Gated SwiGLU feed-forward block."""
 
     def __init__(self, d_model: int, dim_feedforward: int, dropout: float = 0.1):
         super().__init__()
-        # Scale by 2/3 and round to multiple of 64 for Tensor Cores
         hidden = max(64, int(round((dim_feedforward * 2 / 3) / 64) * 64))
         self.w_gate = nn.Linear(d_model, hidden, bias=False)
         self.w_up = nn.Linear(d_model, hidden, bias=False)
@@ -209,11 +316,11 @@ class SwiGLUFFN(nn.Module):
 
 
 def _make_norm(d_model: int, arch: str) -> nn.Module:
-    return RMSNorm(d_model) if arch == "modern" else nn.LayerNorm(d_model)
+    return RMSNorm(d_model) if arch in ("modern", "mhc") else nn.LayerNorm(d_model)
 
 
 def _make_ffn(d_model: int, dim_feedforward: int, dropout: float, arch: str) -> nn.Module:
-    if arch == "modern":
+    if arch in ("modern", "mhc"):
         return SwiGLUFFN(d_model, dim_feedforward, dropout=dropout)
     return nn.Sequential(
         nn.Linear(d_model, dim_feedforward),
@@ -273,7 +380,6 @@ class MultiHeadAttention(nn.Module):
             src = q_in if kv_in is None else kv_in
             k_new, v_new = self.project_kv(src)
             if rope is not None:
-                # Rotate new Q and K at their exact sequence positions BEFORE concatenating past KV
                 q = rope.apply(q, offset=pos_offset)
                 k_new = rope.apply(k_new, offset=pos_offset)
             if past_kv is not None:
@@ -285,12 +391,7 @@ class MultiHeadAttention(nn.Module):
 
         drop_p = self.dropout if self.training else 0.0
         out = F.scaled_dot_product_attention(
-            q,
-            k,
-            v,
-            attn_mask=attn_mask,
-            dropout_p=drop_p,
-            is_causal=is_causal,
+            q, k, v, attn_mask=attn_mask, dropout_p=drop_p, is_causal=is_causal
         )
         bsz, _, q_len, _ = out.shape
         out = out.transpose(1, 2).contiguous().view(bsz, q_len, self.d_model)
@@ -298,7 +399,7 @@ class MultiHeadAttention(nn.Module):
 
 
 class EncoderLayer(nn.Module):
-    """Pre-Norm Transformer encoder layer (vanilla or modern RoPE+SwiGLU+RMSNorm)."""
+    """Encoder layer supporting standard residual (vanilla/modern) or 4-stream mHC."""
 
     def __init__(
         self,
@@ -307,8 +408,10 @@ class EncoderLayer(nn.Module):
         dim_feedforward: int,
         dropout: float = 0.1,
         arch: str = "vanilla",
+        n_streams: int = 4,
     ):
         super().__init__()
+        self.use_mhc = arch == "mhc"
         self.norm1 = _make_norm(d_model, arch)
         self.self_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
         self.drop1 = nn.Dropout(dropout)
@@ -316,22 +419,42 @@ class EncoderLayer(nn.Module):
         self.norm2 = _make_norm(d_model, arch)
         self.ffn = _make_ffn(d_model, dim_feedforward, dropout, arch)
 
+        if self.use_mhc:
+            self.mhc_attn = ManifoldHyperConnection(d_model, n_streams=n_streams)
+            self.mhc_ffn = ManifoldHyperConnection(d_model, n_streams=n_streams)
+        else:
+            self.mhc_attn = None
+            self.mhc_ffn = None
+
     def forward(
         self,
         x: torch.Tensor,
         src_keep_mask: torch.Tensor | None = None,
         rope: RotaryEmbedding | None = None,
     ) -> torch.Tensor:
+        if not self.use_mhc:
+            h, _ = self.self_attn(
+                self.norm1(x), attn_mask=src_keep_mask, is_causal=False, rope=rope, pos_offset=0
+            )
+            x = x + self.drop1(h)
+            x = x + self.ffn(self.norm2(x))
+            return x
+
+        assert self.mhc_attn is not None and self.mhc_ffn is not None
+        sub_in, h_res, h_post, _ = self.mhc_attn.compute_routing(x)
         h, _ = self.self_attn(
-            self.norm1(x), attn_mask=src_keep_mask, is_causal=False, rope=rope, pos_offset=0
+            self.norm1(sub_in), attn_mask=src_keep_mask, is_causal=False, rope=rope, pos_offset=0
         )
-        x = x + self.drop1(h)
-        x = x + self.ffn(self.norm2(x))
+        x = self.mhc_attn.merge(x, h_res, h_post, self.drop1(h))
+
+        sub_in, h_res, h_post, _ = self.mhc_ffn.compute_routing(x)
+        y = self.ffn(self.norm2(sub_in))
+        x = self.mhc_ffn.merge(x, h_res, h_post, y)
         return x
 
 
 class DecoderLayer(nn.Module):
-    """Pre-Norm Transformer decoder layer with incremental self & cross KV caching."""
+    """Decoder layer supporting standard residual or 4-stream mHC with exact KV caching."""
 
     def __init__(
         self,
@@ -340,8 +463,10 @@ class DecoderLayer(nn.Module):
         dim_feedforward: int,
         dropout: float = 0.1,
         arch: str = "vanilla",
+        n_streams: int = 4,
     ):
         super().__init__()
+        self.use_mhc = arch == "mhc"
         self.norm1 = _make_norm(d_model, arch)
         self.self_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
         self.drop1 = nn.Dropout(dropout)
@@ -352,6 +477,15 @@ class DecoderLayer(nn.Module):
 
         self.norm3 = _make_norm(d_model, arch)
         self.ffn = _make_ffn(d_model, dim_feedforward, dropout, arch)
+
+        if self.use_mhc:
+            self.mhc_self = ManifoldHyperConnection(d_model, n_streams=n_streams)
+            self.mhc_cross = ManifoldHyperConnection(d_model, n_streams=n_streams)
+            self.mhc_ffn = ManifoldHyperConnection(d_model, n_streams=n_streams)
+        else:
+            self.mhc_self = None
+            self.mhc_cross = None
+            self.mhc_ffn = None
 
     def forward(
         self,
@@ -369,8 +503,34 @@ class DecoderLayer(nn.Module):
         tuple[torch.Tensor, torch.Tensor] | None,
         tuple[torch.Tensor, torch.Tensor] | None,
     ]:
+        if not self.use_mhc:
+            h, new_self_kv = self.self_attn(
+                self.norm1(x),
+                is_causal=is_causal,
+                past_kv=past_self_kv,
+                use_cache=use_cache,
+                is_cross_attn=False,
+                rope=rope,
+                pos_offset=pos_offset,
+            )
+            x = x + self.drop1(h)
+            h, new_cross_kv = self.cross_attn(
+                self.norm2(x),
+                kv_in=memory,
+                attn_mask=src_keep_mask,
+                is_causal=False,
+                past_kv=past_cross_kv,
+                use_cache=use_cache,
+                is_cross_attn=True,
+            )
+            x = x + self.drop2(h)
+            x = x + self.ffn(self.norm3(x))
+            return x, new_self_kv, new_cross_kv
+
+        assert self.mhc_self is not None and self.mhc_cross is not None and self.mhc_ffn is not None
+        sub_in, h_res, h_post, _ = self.mhc_self.compute_routing(x)
         h, new_self_kv = self.self_attn(
-            self.norm1(x),
+            self.norm1(sub_in),
             is_causal=is_causal,
             past_kv=past_self_kv,
             use_cache=use_cache,
@@ -378,10 +538,11 @@ class DecoderLayer(nn.Module):
             rope=rope,
             pos_offset=pos_offset,
         )
-        x = x + self.drop1(h)
+        x = self.mhc_self.merge(x, h_res, h_post, self.drop1(h))
 
+        sub_in, h_res, h_post, _ = self.mhc_cross.compute_routing(x)
         h, new_cross_kv = self.cross_attn(
-            self.norm2(x),
+            self.norm2(sub_in),
             kv_in=memory,
             attn_mask=src_keep_mask,
             is_causal=False,
@@ -389,17 +550,16 @@ class DecoderLayer(nn.Module):
             use_cache=use_cache,
             is_cross_attn=True,
         )
-        x = x + self.drop2(h)
-        x = x + self.ffn(self.norm3(x))
+        x = self.mhc_cross.merge(x, h_res, h_post, self.drop2(h))
+
+        sub_in, h_res, h_post, _ = self.mhc_ffn.compute_routing(x)
+        y = self.ffn(self.norm3(sub_in))
+        x = self.mhc_ffn.merge(x, h_res, h_post, y)
         return x, new_self_kv, new_cross_kv
 
 
 class CharTransformer(nn.Module):
-    """Character-level Seq2Seq Transformer (Franco -> Arabic).
-
-    `arch='vanilla'` preserves exact compatibility with earlier checkpoints.
-    `arch='modern'` upgrades to RoPE + SwiGLU + RMSNorm.
-    """
+    """Character-level Seq2Seq Transformer (vanilla, modern, or DeepSeek 2026 mHC)."""
 
     def __init__(
         self,
@@ -413,12 +573,16 @@ class CharTransformer(nn.Module):
         dropout: float = 0.1,
         max_len: int = 2048,
         arch: str = "vanilla",
+        n_streams: int = 4,
+        reverse_target: bool = False,
     ):
         super().__init__()
-        if arch not in ("vanilla", "modern"):
-            raise ValueError(f"Unsupported arch='{arch}'. Choose 'vanilla' or 'modern'.")
+        if arch not in ("vanilla", "modern", "mhc"):
+            raise ValueError(f"Unsupported arch='{arch}'. Choose 'vanilla', 'modern', or 'mhc'.")
 
         self.arch = arch
+        self.n_streams = n_streams
+        self.reverse_target = reverse_target
         self.config = {
             "src_vocab_size": src_vocab_size,
             "tgt_vocab_size": tgt_vocab_size,
@@ -430,6 +594,8 @@ class CharTransformer(nn.Module):
             "dropout": dropout,
             "max_len": max_len,
             "arch": arch,
+            "n_streams": n_streams,
+            "reverse_target": reverse_target,
         }
         self.d_model = d_model
         self.emb_scale = math.sqrt(d_model)
@@ -437,18 +603,19 @@ class CharTransformer(nn.Module):
         self.src_embed = nn.Embedding(src_vocab_size, d_model, padding_idx=PAD_ID)
         self.tgt_embed = nn.Embedding(tgt_vocab_size, d_model, padding_idx=PAD_ID)
 
-        if arch == "modern":
+        if arch in ("modern", "mhc"):
             self.pos_enc = None
             self.rope = RotaryEmbedding(d_model // nhead, max_len=max_len)
         else:
             self.pos_enc = SinusoidalPositionalEncoding(d_model, max_len=max_len)
             self.rope = None
 
+        self.phonetic_stem = MultiScalePhoneticStem(d_model, dropout=dropout) if arch == "mhc" else None
         self.embed_drop = nn.Dropout(dropout)
 
         self.encoder_layers = nn.ModuleList(
             [
-                EncoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch)
+                EncoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch, n_streams=n_streams)
                 for _ in range(num_encoder_layers)
             ]
         )
@@ -456,7 +623,7 @@ class CharTransformer(nn.Module):
 
         self.decoder_layers = nn.ModuleList(
             [
-                DecoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch)
+                DecoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch, n_streams=n_streams)
                 for _ in range(num_decoder_layers)
             ]
         )
@@ -466,19 +633,30 @@ class CharTransformer(nn.Module):
         self._init_parameters()
 
     def _init_parameters(self) -> None:
-        for p in self.parameters():
+        for name, p in self.named_parameters():
+            if "mhc_" in name or "phonetic_stem" in name:
+                continue
             if p.dim() > 1:
                 nn.init.xavier_uniform_(p)
 
     def encode(self, src_ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """Encode Franco character IDs -> (memory, src_keep_mask)."""
-        src_keep_mask = (src_ids != PAD_ID).unsqueeze(1).unsqueeze(2)  # (B, 1, 1, S)
+        src_mask_1d = src_ids != PAD_ID
+        src_keep_mask = src_mask_1d.unsqueeze(1).unsqueeze(2)
         x = self.src_embed(src_ids) * self.emb_scale
         if self.pos_enc is not None:
             x = self.pos_enc(x, offset=0)
+        if self.phonetic_stem is not None:
+            x = self.phonetic_stem(x, src_mask_1d)
         x = self.embed_drop(x)
-        for layer in self.encoder_layers:
-            x = layer(x, src_keep_mask=src_keep_mask, rope=self.rope)
+
+        if self.arch == "mhc":
+            h = x.unsqueeze(2).expand(-1, -1, self.n_streams, -1).contiguous()
+            for layer in self.encoder_layers:
+                h = layer(h, src_keep_mask=src_keep_mask, rope=self.rope)
+            x = h.mean(dim=2)
+        else:
+            for layer in self.encoder_layers:
+                x = layer(x, src_keep_mask=src_keep_mask, rope=self.rope)
         return self.encoder_norm(x), src_keep_mask
 
     def decode(
@@ -486,15 +664,11 @@ class CharTransformer(nn.Module):
         tgt_ids: torch.Tensor,
         memory: torch.Tensor | None,
         src_keep_mask: torch.Tensor | None,
-        past_self_kvs: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
-        past_cross_kvs: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
+        past_self_kvs: list | None = None,
+        past_cross_kvs: list | None = None,
         use_cache: bool = False,
         pos_offset: int = 0,
-    ) -> tuple[
-        torch.Tensor,
-        list[tuple[torch.Tensor, torch.Tensor] | None] | None,
-        list[tuple[torch.Tensor, torch.Tensor] | None] | None,
-    ]:
+    ) -> tuple[torch.Tensor, list | None, list | None]:
         x = self.tgt_embed(tgt_ids) * self.emb_scale
         if self.pos_enc is not None:
             x = self.pos_enc(x, offset=pos_offset)
@@ -504,30 +678,51 @@ class CharTransformer(nn.Module):
         new_self_kvs = [] if use_cache else None
         new_cross_kvs = [] if use_cache else None
 
-        for i, layer in enumerate(self.decoder_layers):
-            p_self = None if past_self_kvs is None else past_self_kvs[i]
-            p_cross = None if past_cross_kvs is None else past_cross_kvs[i]
-            x, ns, nc = layer(
-                x,
-                memory=memory,
-                src_keep_mask=src_keep_mask,
-                is_causal=is_causal,
-                past_self_kv=p_self,
-                past_cross_kv=p_cross,
-                use_cache=use_cache,
-                rope=self.rope,
-                pos_offset=pos_offset,
-            )
-            if use_cache:
-                assert new_self_kvs is not None and new_cross_kvs is not None
-                new_self_kvs.append(ns)
-                new_cross_kvs.append(nc)
+        if self.arch == "mhc":
+            h = x.unsqueeze(2).expand(-1, -1, self.n_streams, -1).contiguous()
+            for i, layer in enumerate(self.decoder_layers):
+                p_self = None if past_self_kvs is None else past_self_kvs[i]
+                p_cross = None if past_cross_kvs is None else past_cross_kvs[i]
+                h, ns, nc = layer(
+                    h,
+                    memory=memory,
+                    src_keep_mask=src_keep_mask,
+                    is_causal=is_causal,
+                    past_self_kv=p_self,
+                    past_cross_kv=p_cross,
+                    use_cache=use_cache,
+                    rope=self.rope,
+                    pos_offset=pos_offset,
+                )
+                if use_cache:
+                    assert new_self_kvs is not None and new_cross_kvs is not None
+                    new_self_kvs.append(ns)
+                    new_cross_kvs.append(nc)
+            x = h.mean(dim=2)
+        else:
+            for i, layer in enumerate(self.decoder_layers):
+                p_self = None if past_self_kvs is None else past_self_kvs[i]
+                p_cross = None if past_cross_kvs is None else past_cross_kvs[i]
+                x, ns, nc = layer(
+                    x,
+                    memory=memory,
+                    src_keep_mask=src_keep_mask,
+                    is_causal=is_causal,
+                    past_self_kv=p_self,
+                    past_cross_kv=p_cross,
+                    use_cache=use_cache,
+                    rope=self.rope,
+                    pos_offset=pos_offset,
+                )
+                if use_cache:
+                    assert new_self_kvs is not None and new_cross_kvs is not None
+                    new_self_kvs.append(ns)
+                    new_cross_kvs.append(nc)
 
         logits = self.lm_head(self.decoder_norm(x))
         return logits, new_self_kvs, new_cross_kvs
 
     def forward(self, src_ids: torch.Tensor, tgt_in_ids: torch.Tensor) -> torch.Tensor:
-        """Training forward pass (teacher forcing). Returns logits (B, T, V_tgt)."""
         memory, src_keep_mask = self.encode(src_ids)
         logits, _, _ = self.decode(tgt_in_ids, memory, src_keep_mask, use_cache=False, pos_offset=0)
         return logits
@@ -542,7 +737,6 @@ def greedy_decode(
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
 ) -> list[list[int]]:
-    """Fast batched greedy decoding with incremental KV-caching."""
     device = src_ids.device
     bsz, src_len = src_ids.shape
     if max_new_tokens is None:
@@ -592,7 +786,6 @@ def beam_search_decode(
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
 ) -> list[list[int]]:
-    """Fast batched beam search with KV-caching and length normalization."""
     if beam_size <= 1:
         return greedy_decode(
             model,
@@ -618,11 +811,11 @@ def beam_search_decode(
         logits0, self_kvs0, cross_kvs0 = model.decode(
             bos, memory=memory, src_keep_mask=src_keep_mask, use_cache=True, pos_offset=0
         )
-        log_probs0 = F.log_softmax(logits0[:, -1, :].float(), dim=-1)  # (B, V)
+        log_probs0 = F.log_softmax(logits0[:, -1, :].float(), dim=-1)
         log_probs0[:, PAD_ID] = -1e9
         log_probs0[:, BOS_ID] = -1e9
 
-        topk_scores, topk_tokens = log_probs0.topk(beam_size, dim=-1)  # (B, K)
+        topk_scores, topk_tokens = log_probs0.topk(beam_size, dim=-1)
 
         def _expand_kv(kv_list):
             expanded = []
@@ -711,15 +904,10 @@ def beam_search_decode(
 
 
 def is_already_arabic(text: str) -> bool:
-    """Return True if an input line is already Arabic script (contains Arabic, no Latin)."""
     return bool(ARABIC_LETTER.search(text)) and not bool(LATIN_LETTER.search(text))
 
 
 def split_long_franco(text: str, max_chars: int = 550) -> list[str]:
-    """Split a long Franco line into <= max_chars chunks at sentence (or word) boundaries.
-
-    Val/test lines are unsplit and can reach 3,700+ chars, while training lines are <= 600 chars.
-    """
     if len(text) <= max_chars:
         return [text]
 
@@ -796,7 +984,6 @@ def load_checkpoint(
 
 
 def average_checkpoints(ckpt_paths: Sequence[str | Path], out_path: str | Path) -> Path:
-    """Average model weights element-wise across multiple checkpoints (zero extra inference cost)."""
     if not ckpt_paths:
         raise ValueError("Need at least one checkpoint to average.")
     base = torch.load(ckpt_paths[0], map_location="cpu", weights_only=False)
@@ -837,11 +1024,11 @@ def translate_sentences(
     max_chunk_chars: int = 550,
     apply_clean: bool = True,
     pass_through_arabic: bool = True,
+    preserve_newlines: bool = True,
     show_progress: bool = True,
     device: torch.device | None = None,
     amp_dtype: torch.dtype | None = None,
 ) -> list[str]:
-    """Translate a list of Franco sentences into Arabic using length-sorted batching."""
     if not franco_sentences:
         return []
 
@@ -852,32 +1039,38 @@ def translate_sentences(
         native_bf16 = torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
         amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
 
-    # 1. Clean (optional), pass through already-Arabic lines, and split overly long Franco lines
     chunks: list[str] = []
-    sent_plan: list[tuple[str, int, int] | tuple[str, str]] = []
+    doc_plans: list[list[tuple[str, int, int] | tuple[str, str]]] = []
     passthrough_count = 0
 
     for raw in franco_sentences:
         raw_str = "" if raw is None else str(raw)
-        if pass_through_arabic and is_already_arabic(raw_str):
-            sent_plan.append(("passthrough", fix_spaces(raw_str)))
-            passthrough_count += 1
-            continue
-
-        text = clean_franco_input(raw_str) if apply_clean else raw_str
-        if not text:
-            sent_plan.append(("empty", ""))
-            continue
-
-        pieces = split_long_franco(text, max_chars=max_chunk_chars)
-        start = len(chunks)
-        chunks.extend(pieces)
-        sent_plan.append(("chunks", start, len(chunks)))
+        lines = raw_str.split("\n") if (preserve_newlines and "\n" in raw_str) else [raw_str]
+        line_plan: list[tuple[str, int, int] | tuple[str, str]] = []
+        for line in lines:
+            if not line.strip():
+                line_plan.append(("empty", ""))
+                continue
+            if pass_through_arabic and is_already_arabic(line):
+                line_plan.append(("passthrough", fix_spaces(line)))
+                passthrough_count += 1
+                continue
+            text = clean_franco_input(line) if apply_clean else line
+            if not text:
+                line_plan.append(("empty", ""))
+                continue
+            pieces = split_long_franco(text, max_chars=max_chunk_chars)
+            start = len(chunks)
+            chunks.extend(pieces)
+            line_plan.append(("chunks", start, len(chunks)))
+        doc_plans.append(line_plan)
 
     if not chunks:
-        return [item[1] if item[0] == "passthrough" else "" for item in sent_plan]
+        return [
+            "\n".join(item[1] if item[0] == "passthrough" else "" for item in lp)
+            for lp in doc_plans
+        ]
 
-    # 2. Sort chunks by length so batches have minimal padding overhead
     order = sorted(range(len(chunks)), key=lambda i: len(chunks[i]))
     chunk_preds = [""] * len(chunks)
     total_chunks = len(order)
@@ -895,17 +1088,16 @@ def translate_sentences(
 
         if beam_size > 1:
             pred_ids = beam_search_decode(
-                model,
-                src_tensor,
-                beam_size=beam_size,
-                length_penalty=length_penalty,
-                amp_dtype=amp_dtype,
+                model, src_tensor, beam_size=beam_size, length_penalty=length_penalty, amp_dtype=amp_dtype
             )
         else:
             pred_ids = greedy_decode(model, src_tensor, amp_dtype=amp_dtype)
 
         for idx, token_ids in zip(batch_indices, pred_ids):
-            chunk_preds[idx] = tgt_vocab.decode(token_ids)
+            text_out = tgt_vocab.decode(token_ids)
+            if getattr(model, "reverse_target", False):
+                text_out = text_out[::-1]
+            chunk_preds[idx] = text_out
 
         done = min(start + batch_size, total_chunks)
         if report_step and done >= next_report:
@@ -920,17 +1112,18 @@ def translate_sentences(
     if show_progress and passthrough_count > 0 and total_chunks >= 1000:
         print(f"  [decode] passed through {passthrough_count:,} already-Arabic line(s) verbatim", flush=True)
 
-    # 3. Reassemble split chunks back into full lines
     outputs: list[str] = []
-    for item in sent_plan:
-        kind = item[0]
-        if kind == "passthrough":
-            outputs.append(item[1])
-        elif kind == "empty":
-            outputs.append("")
-        else:
-            _, s, e = item
-            outputs.append(" ".join(chunk_preds[s:e]).strip())
+    for lp in doc_plans:
+        out_lines = []
+        for item in lp:
+            if item[0] == "passthrough":
+                out_lines.append(item[1])
+            elif item[0] == "empty":
+                out_lines.append("")
+            else:
+                _, s, e = item
+                out_lines.append(" ".join(chunk_preds[s:e]).strip())
+        outputs.append("\n".join(out_lines))
     return outputs
 
 
@@ -943,9 +1136,6 @@ def predict(
     beam_size: int = 5,
     batch_size: int = 128,
 ) -> list[str]:
-    """Team-standard inference entry point (README rule 5):
-    predict(list_of_franco_sentences) -> list_of_arabic.
-    """
     key = str(Path(checkpoint_path).resolve())
     if key not in _CACHED_MODEL:
         model, src_vocab, tgt_vocab, _ = load_checkpoint(checkpoint_path)
@@ -960,5 +1150,6 @@ def predict(
         batch_size=batch_size,
         apply_clean=True,
         pass_through_arabic=True,
+        preserve_newlines=True,
         show_progress=False,
     )

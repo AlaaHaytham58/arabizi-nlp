@@ -169,6 +169,7 @@ def build_compact_dataset(
     vocab_sample_rows: int = 500000,
     src_vocab: CharVocab | None = None,
     tgt_vocab: CharVocab | None = None,
+    reverse_target: bool = False,
 ) -> tuple[CompactSeq2SeqDataset, CharVocab, CharVocab]:
     """Stream CSV into compact flat uint16 arrays."""
     t0 = time.time()
@@ -219,6 +220,8 @@ def build_compact_dataset(
             ar = row["egyptian"]
             if not fr or not ar:
                 continue
+            if reverse_target:
+                ar = ar[::-1]
 
             s_ids = [src_stoi.get(ch, 3) for ch in fr]
             s_ids.append(EOS_ID)
@@ -455,12 +458,17 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
         dim_feedforward=256,
         dropout=0.0,
         arch=args.arch,
+        n_streams=args.n_streams,
+        reverse_target=args.reverse_target,
     ).to(device)
 
     batch_items = [
         (
             np.asarray(src_vocab.encode(fr, add_eos=True), dtype=np.uint16),
-            np.asarray(tgt_vocab.encode(ar, add_bos=True, add_eos=True), dtype=np.uint16),
+            np.asarray(
+                tgt_vocab.encode(ar[::-1] if args.reverse_target else ar, add_bos=True, add_eos=True),
+                dtype=np.uint16,
+            ),
         )
         for fr, ar in pairs
     ]
@@ -634,7 +642,12 @@ def train(args: argparse.Namespace) -> None:
         vocab_ok = (not args.resume) or (
             cached_sv.itos == src_vocab.itos and cached_tv.itos == tgt_vocab.itos
         )
-        if vocab_ok and meta.get("max_rows") == args.max_train_rows and meta.get("min_freq") == args.min_freq:
+        if (
+            vocab_ok
+            and meta.get("max_rows") == args.max_train_rows
+            and meta.get("min_freq") == args.min_freq
+            and bool(meta.get("reverse_target", False)) == bool(args.reverse_target)
+        ):
             src_vocab, tgt_vocab = cached_sv, cached_tv
             print(f"[cache] loaded {len(ds):,} train pairs from {cache_dir}")
             loaded_from_cache = True
@@ -646,13 +659,18 @@ def train(args: argparse.Namespace) -> None:
             min_freq=args.min_freq,
             src_vocab=src_vocab,
             tgt_vocab=tgt_vocab,
+            reverse_target=args.reverse_target,
         )
         if cache_dir:
             ds.save(
                 cache_dir,
                 src_vocab,
                 tgt_vocab,
-                meta={"max_rows": args.max_train_rows, "min_freq": args.min_freq},
+                meta={
+                    "max_rows": args.max_train_rows,
+                    "min_freq": args.min_freq,
+                    "reverse_target": args.reverse_target,
+                },
             )
             print(f"[cache] saved encoded dataset -> {cache_dir}")
 
@@ -669,16 +687,20 @@ def train(args: argparse.Namespace) -> None:
     if resumed_model is not None:
         model = resumed_model
     else:
+        enc_layers = args.enc_layers if args.enc_layers > 0 else args.layers
+        dec_layers = args.dec_layers if args.dec_layers > 0 else args.layers
         model = CharTransformer(
             src_vocab_size=len(src_vocab),
             tgt_vocab_size=len(tgt_vocab),
             d_model=args.d_model,
             nhead=args.nhead,
-            num_encoder_layers=args.layers,
-            num_decoder_layers=args.layers,
+            num_encoder_layers=enc_layers,
+            num_decoder_layers=dec_layers,
             dim_feedforward=args.ffn_dim,
             dropout=args.dropout,
             arch=args.arch,
+            n_streams=args.n_streams,
+            reverse_target=args.reverse_target,
         ).to(device)
 
     n_params = sum(p.numel() for p in model.parameters())
@@ -959,15 +981,19 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument(
         "--arch",
         type=str,
-        default="modern",
-        choices=["vanilla", "modern"],
-        help="vanilla = Sinusoidal+GELU+LayerNorm; modern = RoPE+SwiGLU+RMSNorm.",
+        default="mhc",
+        choices=["vanilla", "modern", "mhc"],
+        help="mhc = DeepSeek 2026 Manifold-Constrained Hyper-Connections (4-stream Birkhoff) + Multi-Scale Phonetic Stem.",
     )
     ap.add_argument("--d-model", type=int, default=256)
     ap.add_argument("--nhead", type=int, default=4)
     ap.add_argument("--layers", type=int, default=4)
+    ap.add_argument("--enc-layers", type=int, default=0, help="Override encoder layers (0 = use --layers).")
+    ap.add_argument("--dec-layers", type=int, default=0, help="Override decoder layers (0 = use --layers).")
+    ap.add_argument("--n-streams", type=int, default=4, help="Number of parallel mHC residual streams.")
     ap.add_argument("--ffn-dim", type=int, default=1024)
     ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--reverse-target", action="store_true", help="Train Right-to-Left (R2L) reversed target.")
 
     # Optimization
     ap.add_argument("--epochs", type=int, default=15)
