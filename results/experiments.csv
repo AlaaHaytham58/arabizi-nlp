@@ -1,0 +1,6 @@
+model,notes,CER,WER,EXACT
+char_transformer_50k_modern,"arch=modern, d=256, L=4+4, h=4, ffn=1024, drop=0.1, ls=0.05, rows=50000, avg=False, val=val_clean.csv(20000), beam=1",0.0775,0.2027,0.1252
+bakeoff_50k_frontier,"arch=frontier (Canon1D+GatedAttn+VRes), d=256, L=4+4, h=4, ffn=1024, drop=0.1, ls=0.05, rows=50000, avg=False, val=val_clean.csv(20000), beam=1",0.0732,0.1854,0.1469
+bakeoff_50k_diff_conformer_ctc,"arch=diff_conformer (DiffAttn+RoPE-Conformer+AuxCTC), d=256, L=4+4, h=4, ffn=1024, drop=0.1, ls=0.05, rows=50000, avg=False, val=val_clean.csv(20000), beam=1",0.0717,0.1868,0.1429
+bakeoff_50k_mhc,"arch=mhc (DeepSeek 4-stream Birkhoff mHC + PhoneticStem), d=256, L=4+4, h=4, ffn=1024, drop=0.1, ls=0.05, rows=50000, avg=True, val=val_clean.csv(20000), beam=1",0.0709,0.1857,0.1456
+char_transformer_full_modern_512_ep4_step40k,"arch=modern, d=512, L=6+6, h=8, ffn=2048, drop=0.1, ls=0.05, rows=3912417, val=val_clean.csv(2000 fast), beam=1",0.0387,0.0973,0.3190
