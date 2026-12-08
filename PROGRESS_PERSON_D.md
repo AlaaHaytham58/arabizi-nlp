@@ -21,8 +21,11 @@ I must finish BOTH the README's Student D work (R1-R3) AND the task-sheet Studen
    `results/dev_preds_<model>.csv` (columns Franco, gold, pred). (evaluate.py does both.)
 6. Never commit data CSVs, checkpoints, `*.pkl`, `*.pt`, or `models/`.
    (Note: .gitignore covers data/*.csv, models/, *.pt, *.pth but NOT *.pkl -> always save .pkl inside models/.)
-7. `pd.read_csv(..., keep_default_na=False)`; run with `py -X utf8 ...` from the repo root (Windows, `py`
-   launcher; plain `python` is not on PATH here). Arabic output goes to UTF-8 files, not the terminal.
+7. `pd.read_csv(..., keep_default_na=False)`. Run every script from the repo root with the **Python 3.12 venv**
+   (outside the repo):
+   `C:\Users\Asma\Desktop\nlp\venv312\Scripts\python.exe -X utf8 src/<script>.py ...`
+   Do NOT use `py` / Python 3.14 (gensim cannot install there) and do not change the 3.14 install.
+   Arabic output goes to UTF-8 files, not the terminal.
 8. Keep Arabizi digits (2,3,5,6,7,8,9) in the Franco input. Arabic-side digits are 0-9.
 9. Libraries from requirements.txt only (pandas, numpy, torch, scikit-learn, gensim, gradio, rapidfuzz);
    ask before adding any.
@@ -37,8 +40,8 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | # | Task | Status | Notes |
 |---|---|---|---|
 | R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ⬜ To do | design in notes/student_d.md |
-| R2 | README: word2vec context reranker trained on our data | ⬜ To do | gensim not installed locally yet |
-| R3 | README: Gradio demo | ⬜ To do | gradio not installed locally yet |
+| R2 | README: word2vec context reranker trained on our data | ⬜ To do | |
+| R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
 | 13 | v1 word-level model on 50k lines | ⬜ To do | |
@@ -57,8 +60,11 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 - **Missing data (all of it):** data/ has only .gitkeep. Need `train_clean.csv`, `val_clean.csv`,
   `test_clean.csv` and `val.csv` (val.csv = raw set for evaluate.py's second score). Get them from the
   team's private Kaggle Dataset (Person A), or get dataset.csv and run split.py then clean.py (both deterministic).
-- **Missing libraries locally:** gensim, gradio, rapidfuzz (all ARE in requirements.txt). Present: pandas,
-  numpy, scikit-learn, torch. Python 3.14 via `py`. rapidfuzz matters: without it metrics.py is ~1000x slower.
+- **Libraries: ✅ solved 2026-12-09.** On Python 3.14 gensim failed to install (no ready-made wheel; building it
+  needs MS C++ Build Tools), so pip installed nothing. Fix: venv `C:\Users\Asma\Desktop\nlp\venv312`
+  (Python 3.12.10) with `pip install -r requirements.txt`. All import: pandas 3.1.2, numpy 2.5.5,
+  torch 2.15.0+cpu (no GPU locally), scikit-learn 1.9.1, gensim 4.4.0 (Word2Vec test ok), gradio 6.33.0,
+  rapidfuzz 3.14.7 (metrics.py reports the fast engine).
 - Numbers to know (val_clean 20k unless said): baseline_dict **CER 12.58%** (raw 13.58%);
   Person B char BiLSTM 50k **11.25%** (branch Mazen); Person C char Transformer full data **3.87%**
   (2k fast val, branch arabizinet-2026). My word-level model answers "is char-level better than word-level?".
@@ -78,4 +84,5 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 - Task sheet owners for #3 (split), #4 (evaluate.py), #5 (repo) differ from who actually did them (Person A).
 
 ## Next step (waiting for the user)
-Get the data + install gensim/gradio/rapidfuzz, then task #13 / R1 (see the plan at the end of notes/student_d.md).
+User is downloading the data (Kaggle Dataset arabizi-clean-v1) -> check the 4 files when they say "data is there".
+Then, agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 -> tagger (task #13).
