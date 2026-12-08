@@ -49,6 +49,7 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset, Sampler
 
 try:
@@ -162,6 +163,31 @@ class CompactSeq2SeqDataset(Dataset):
         return ds, CharVocab.from_dict(blob["src_vocab"]), CharVocab.from_dict(blob["tgt_vocab"]), blob["meta"]
 
 
+def compute_aux_ctc_loss(
+    ctc_logits: torch.Tensor,
+    src_ids: torch.Tensor,
+    tgt_out: torch.Tensor,
+) -> torch.Tensor | None:
+    """Compute monotonic auxiliary CTC loss on encoder outputs (blank=PAD_ID)."""
+    src_lens = (src_ids != PAD_ID).sum(dim=1)
+    tgt_valid_mask = (tgt_out != PAD_ID) & (tgt_out != EOS_ID)
+    tgt_lens = tgt_valid_mask.sum(dim=1)
+    keep = (src_lens >= tgt_lens) & (tgt_lens > 0)
+    if not bool(keep.any()):
+        return None
+    log_probs = F.log_softmax(ctc_logits[keep].float(), dim=-1).transpose(0, 1)  # (S, B_v, V)
+    flat_targets = tgt_out[keep][tgt_valid_mask[keep]]
+    return F.ctc_loss(
+        log_probs,
+        flat_targets,
+        src_lens[keep],
+        tgt_lens[keep],
+        blank=PAD_ID,
+        reduction="mean",
+        zero_infinity=True,
+    )
+
+
 def build_compact_dataset(
     csv_path: Path,
     max_rows: int = 0,
@@ -169,6 +195,7 @@ def build_compact_dataset(
     vocab_sample_rows: int = 500000,
     src_vocab: CharVocab | None = None,
     tgt_vocab: CharVocab | None = None,
+    reverse_target: bool = False,
 ) -> tuple[CompactSeq2SeqDataset, CharVocab, CharVocab]:
     """Stream CSV into compact flat uint16 arrays."""
     t0 = time.time()
@@ -219,6 +246,8 @@ def build_compact_dataset(
             ar = row["egyptian"]
             if not fr or not ar:
                 continue
+            if reverse_target:
+                ar = ar[::-1]
 
             s_ids = [src_stoi.get(ch, 3) for ch in fr]
             s_ids.append(EOS_ID)
@@ -455,12 +484,16 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
         dim_feedforward=256,
         dropout=0.0,
         arch=args.arch,
+        reverse_target=args.reverse_target,
     ).to(device)
 
     batch_items = [
         (
             np.asarray(src_vocab.encode(fr, add_eos=True), dtype=np.uint16),
-            np.asarray(tgt_vocab.encode(ar, add_bos=True, add_eos=True), dtype=np.uint16),
+            np.asarray(
+                tgt_vocab.encode(ar[::-1] if args.reverse_target else ar, add_bos=True, add_eos=True),
+                dtype=np.uint16,
+            ),
         )
         for fr, ar in pairs
     ]
@@ -470,12 +503,19 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3)
     criterion = nn.CrossEntropyLoss(ignore_index=PAD_ID)
 
+    use_ctc = args.ctc_weight > 0.0 and model.ctc_head is not None and not args.reverse_target
     t0 = time.time()
     model.train()
     for step in range(1, 301):
         optimizer.zero_grad(set_to_none=True)
-        logits = model(src, tgt_in)
-        loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+        if use_ctc:
+            logits, ctc_logits = model.forward_with_ctc(src, tgt_in)
+            ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+            ctc_loss = compute_aux_ctc_loss(ctc_logits, src, tgt_out)
+            loss = (1.0 - args.ctc_weight) * ce_loss + args.ctc_weight * ctc_loss if ctc_loss is not None else ce_loss
+        else:
+            logits = model(src, tgt_in)
+            loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
@@ -634,7 +674,12 @@ def train(args: argparse.Namespace) -> None:
         vocab_ok = (not args.resume) or (
             cached_sv.itos == src_vocab.itos and cached_tv.itos == tgt_vocab.itos
         )
-        if vocab_ok and meta.get("max_rows") == args.max_train_rows and meta.get("min_freq") == args.min_freq:
+        if (
+            vocab_ok
+            and meta.get("max_rows") == args.max_train_rows
+            and meta.get("min_freq") == args.min_freq
+            and bool(meta.get("reverse_target", False)) == bool(args.reverse_target)
+        ):
             src_vocab, tgt_vocab = cached_sv, cached_tv
             print(f"[cache] loaded {len(ds):,} train pairs from {cache_dir}")
             loaded_from_cache = True
@@ -646,13 +691,18 @@ def train(args: argparse.Namespace) -> None:
             min_freq=args.min_freq,
             src_vocab=src_vocab,
             tgt_vocab=tgt_vocab,
+            reverse_target=args.reverse_target,
         )
         if cache_dir:
             ds.save(
                 cache_dir,
                 src_vocab,
                 tgt_vocab,
-                meta={"max_rows": args.max_train_rows, "min_freq": args.min_freq},
+                meta={
+                    "max_rows": args.max_train_rows,
+                    "min_freq": args.min_freq,
+                    "reverse_target": args.reverse_target,
+                },
             )
             print(f"[cache] saved encoded dataset -> {cache_dir}")
 
@@ -669,16 +719,19 @@ def train(args: argparse.Namespace) -> None:
     if resumed_model is not None:
         model = resumed_model
     else:
+        enc_layers = args.enc_layers if args.enc_layers > 0 else args.layers
+        dec_layers = args.dec_layers if args.dec_layers > 0 else args.layers
         model = CharTransformer(
             src_vocab_size=len(src_vocab),
             tgt_vocab_size=len(tgt_vocab),
             d_model=args.d_model,
             nhead=args.nhead,
-            num_encoder_layers=args.layers,
-            num_decoder_layers=args.layers,
+            num_encoder_layers=enc_layers,
+            num_decoder_layers=dec_layers,
             dim_feedforward=args.ffn_dim,
             dropout=args.dropout,
             arch=args.arch,
+            reverse_target=args.reverse_target,
         ).to(device)
 
     n_params = sum(p.numel() for p in model.parameters())
@@ -808,9 +861,20 @@ def train(args: argparse.Namespace) -> None:
             tgt_out = tgt_out.to(device, non_blocking=use_cuda)
 
             amp_ctx = torch.amp.autocast(device_type="cuda", dtype=amp_dtype) if use_cuda else nullcontext()
+            use_ctc = args.ctc_weight > 0.0 and model.ctc_head is not None and not model.reverse_target
             with amp_ctx:
-                logits = model(src, tgt_in)
-                loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+                if use_ctc:
+                    logits, ctc_logits = model.forward_with_ctc(src, tgt_in)
+                    ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+                    ctc_loss = compute_aux_ctc_loss(ctc_logits, src, tgt_out)
+                    loss = (
+                        (1.0 - args.ctc_weight) * ce_loss + args.ctc_weight * ctc_loss
+                        if ctc_loss is not None
+                        else ce_loss
+                    )
+                else:
+                    logits = model(src, tgt_in)
+                    loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
                 loss_scaled = loss / args.grad_accum
 
             if use_scaler:
@@ -959,15 +1023,19 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument(
         "--arch",
         type=str,
-        default="modern",
-        choices=["vanilla", "modern"],
-        help="vanilla = Sinusoidal+GELU+LayerNorm; modern = RoPE+SwiGLU+RMSNorm.",
+        default="diff_conformer",
+        choices=["vanilla", "modern", "diff_conformer"],
+        help="diff_conformer = ICLR 2025 Differential Attention + RoPE-Conformer Macaron Encoder + Aux CTC.",
     )
     ap.add_argument("--d-model", type=int, default=256)
     ap.add_argument("--nhead", type=int, default=4)
     ap.add_argument("--layers", type=int, default=4)
+    ap.add_argument("--enc-layers", type=int, default=0, help="Override encoder layers (0 = use --layers).")
+    ap.add_argument("--dec-layers", type=int, default=0, help="Override decoder layers (0 = use --layers).")
     ap.add_argument("--ffn-dim", type=int, default=1024)
     ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--ctc-weight", type=float, default=0.15, help="Auxiliary encoder CTC loss weight (0 = off).")
+    ap.add_argument("--reverse-target", action="store_true", help="Train Right-to-Left (R2L) reversed target.")
 
     # Optimization
     ap.add_argument("--epochs", type=int, default=15)

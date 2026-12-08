@@ -1,17 +1,17 @@
 """Character-level Transformer encoder-decoder for Franco -> Egyptian Arabic.
 
-Student C deliverable. Designed to integrate cleanly with the team repo:
-- Trained strictly from scratch on train_clean.csv (no external data/weights).
-- Supports two architectures for clean report ablations:
-    * arch="vanilla": Pre-LN Transformer with Sinusoidal PE + GELU FFN + LayerNorm
-      (100% backward-compatible with earlier checkpoints such as 50k_v1).
-    * arch="modern":  S-tier Transformer with RoPE (Rotary Positional Embeddings)
-      + SwiGLU gated FFN + RMSNorm.
-- Uses PyTorch 2.x scaled_dot_product_attention (FlashAttention on L4/A100)
-  and incremental KV-caching for fast batched greedy and beam-search decoding.
-- Exposes `predict(list_of_franco_sentences) -> list_of_arabic` per README rule 5,
-  applying `clean_franco_input()`, passing through already-Arabic lines verbatim,
-  and splitting long lines (>550 chars) at sentence boundaries.
+Branch `exp-diff-conformer-ctc` adds `--arch diff_conformer`, combining 3 strong papers:
+1. Differential Attention (Ye et al., Microsoft Research, ICLR 2025, arXiv:2410.05258):
+   Computes two separate softmax attention maps and subtracts them:
+     DiffAttn = (softmax(Q1 K1^T / sqrt(d/2)) - lambda * softmax(Q2 K2^T / sqrt(d/2))) V
+   followed by per-head RMSNorm, canceling background attention noise across 500-char lines.
+2. RoPE-Conformer Macaron Encoder (Gulati et al., Google, arXiv:2005.08100):
+   1/2 SwiGLU -> RoPE Differential Self-Attention -> GLU + Masked Depthwise Conv (k=7) -> 1/2 SwiGLU.
+3. Hybrid Auxiliary Encoder CTC Head:
+   Optional auxiliary CTC loss on the encoder (`--ctc-weight 0.15`) forces strict monotonic
+   left-to-right alignment on long Franco paragraphs with zero extra inference latency.
+
+Also retains `--arch vanilla` and `--arch modern`, R2L support, and multi-line `\\n` preservation.
 """
 
 from __future__ import annotations
@@ -99,7 +99,7 @@ class CharVocab:
 
 
 class RMSNorm(nn.Module):
-    """Root Mean Square Layer Normalization (faster & cleaner gradients than LayerNorm)."""
+    """Root Mean Square Layer Normalization."""
 
     def __init__(self, dim: int, eps: float = 1e-6):
         super().__init__()
@@ -113,7 +113,7 @@ class RMSNorm(nn.Module):
 
 
 class SinusoidalPositionalEncoding(nn.Module):
-    """Parameter-free sinusoidal positional encoding (used in arch='vanilla')."""
+    """Parameter-free sinusoidal positional encoding (arch='vanilla')."""
 
     def __init__(self, d_model: int, max_len: int = 2048):
         super().__init__()
@@ -142,7 +142,7 @@ class SinusoidalPositionalEncoding(nn.Module):
 
 
 class RotaryEmbedding(nn.Module):
-    """Rotary Positional Embeddings (RoPE) for relative position attention (arch='modern')."""
+    """Rotary Positional Embeddings (RoPE)."""
 
     def __init__(self, head_dim: int, max_len: int = 2048, base: float = 10000.0):
         super().__init__()
@@ -165,7 +165,7 @@ class RotaryEmbedding(nn.Module):
             base ** (torch.arange(0, head_dim, 2, dtype=torch.float32, device=device) / head_dim)
         )
         positions = torch.arange(max_len, dtype=torch.float32, device=device)
-        freqs = torch.outer(positions, inv_freq)  # (max_len, head_dim // 2)
+        freqs = torch.outer(positions, inv_freq)
         return torch.cos(freqs), torch.sin(freqs)
 
     def _ensure_len(self, needed: int, device: torch.device) -> None:
@@ -176,14 +176,12 @@ class RotaryEmbedding(nn.Module):
             self.sin_cached = sin
 
     def apply(self, x: torch.Tensor, offset: int = 0) -> torch.Tensor:
-        """Apply RoPE to tensor x of shape (B, H, L, head_dim)."""
         seq_len = x.size(2)
         self._ensure_len(offset + seq_len, x.device)
         cos = self.cos_cached[offset : offset + seq_len].to(device=x.device, dtype=x.dtype)
         sin = self.sin_cached[offset : offset + seq_len].to(device=x.device, dtype=x.dtype)
-        cos = cos.unsqueeze(0).unsqueeze(0)  # (1, 1, L, D/2)
+        cos = cos.unsqueeze(0).unsqueeze(0)
         sin = sin.unsqueeze(0).unsqueeze(0)
-
         half = self.head_dim // 2
         x1 = x[..., :half]
         x2 = x[..., half:]
@@ -191,11 +189,10 @@ class RotaryEmbedding(nn.Module):
 
 
 class SwiGLUFFN(nn.Module):
-    """Gated SwiGLU feed-forward block (parameter-matched to standard 2-layer FFN)."""
+    """Gated SwiGLU feed-forward block."""
 
     def __init__(self, d_model: int, dim_feedforward: int, dropout: float = 0.1):
         super().__init__()
-        # Scale by 2/3 and round to multiple of 64 for Tensor Cores
         hidden = max(64, int(round((dim_feedforward * 2 / 3) / 64) * 64))
         self.w_gate = nn.Linear(d_model, hidden, bias=False)
         self.w_up = nn.Linear(d_model, hidden, bias=False)
@@ -208,12 +205,42 @@ class SwiGLUFFN(nn.Module):
         return self.drop2(self.w_down(self.drop1(h)))
 
 
+class ConformerConvModule(nn.Module):
+    """Conformer local convolution block (Gulati et al., upgraded with RMSNorm + pad masking)."""
+
+    def __init__(self, d_model: int, kernel_size: int = 7, dropout: float = 0.1):
+        super().__init__()
+        self.norm = RMSNorm(d_model)
+        self.pw1 = nn.Linear(d_model, 2 * d_model)
+        self.dw = nn.Conv1d(
+            d_model,
+            d_model,
+            kernel_size=kernel_size,
+            padding=kernel_size // 2,
+            groups=d_model,
+        )
+        self.post_norm = RMSNorm(d_model)
+        self.pw2 = nn.Linear(d_model, d_model)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, pad_mask_1d: torch.Tensor | None = None) -> torch.Tensor:
+        h = F.glu(self.pw1(self.norm(x)), dim=-1)
+        if pad_mask_1d is not None:
+            mask = pad_mask_1d.unsqueeze(-1).to(dtype=h.dtype)
+            h = h * mask
+        h = self.dw(h.transpose(1, 2)).transpose(1, 2)
+        if pad_mask_1d is not None:
+            h = h * mask
+        h = F.silu(self.post_norm(h))
+        return self.drop(self.pw2(h))
+
+
 def _make_norm(d_model: int, arch: str) -> nn.Module:
-    return RMSNorm(d_model) if arch == "modern" else nn.LayerNorm(d_model)
+    return RMSNorm(d_model) if arch in ("modern", "diff_conformer") else nn.LayerNorm(d_model)
 
 
 def _make_ffn(d_model: int, dim_feedforward: int, dropout: float, arch: str) -> nn.Module:
-    if arch == "modern":
+    if arch in ("modern", "diff_conformer"):
         return SwiGLUFFN(d_model, dim_feedforward, dropout=dropout)
     return nn.Sequential(
         nn.Linear(d_model, dim_feedforward),
@@ -225,7 +252,7 @@ def _make_ffn(d_model: int, dim_feedforward: int, dropout: float, arch: str) -> 
 
 
 class MultiHeadAttention(nn.Module):
-    """Multi-head attention backed by PyTorch 2.x SDPA with optional RoPE & KV caching."""
+    """Standard SDPA Multi-Head Attention (used by arch='vanilla' and arch='modern')."""
 
     def __init__(self, d_model: int, nhead: int, dropout: float = 0.1):
         super().__init__()
@@ -273,7 +300,6 @@ class MultiHeadAttention(nn.Module):
             src = q_in if kv_in is None else kv_in
             k_new, v_new = self.project_kv(src)
             if rope is not None:
-                # Rotate new Q and K at their exact sequence positions BEFORE concatenating past KV
                 q = rope.apply(q, offset=pos_offset)
                 k_new = rope.apply(k_new, offset=pos_offset)
             if past_kv is not None:
@@ -285,20 +311,117 @@ class MultiHeadAttention(nn.Module):
 
         drop_p = self.dropout if self.training else 0.0
         out = F.scaled_dot_product_attention(
-            q,
-            k,
-            v,
-            attn_mask=attn_mask,
-            dropout_p=drop_p,
-            is_causal=is_causal,
+            q, k, v, attn_mask=attn_mask, dropout_p=drop_p, is_causal=is_causal
         )
         bsz, _, q_len, _ = out.shape
         out = out.transpose(1, 2).contiguous().view(bsz, q_len, self.d_model)
         return self.out_proj(out), new_kv
 
 
+class DiffMultiHeadAttention(nn.Module):
+    """Microsoft Research Differential Attention (ICLR 2025, arXiv:2410.05258).
+
+    Splits Q and K into (Q1, Q2) and (K1, K2) of dim head_dim // 2, computes two SDPA
+    attention outputs against V (full head_dim), subtracts them with learnable lambda,
+    and applies per-head RMSNorm scaled by (1 - lambda_init).
+    """
+
+    def __init__(self, d_model: int, nhead: int, dropout: float = 0.1, layer_idx: int = 0):
+        super().__init__()
+        if d_model % nhead != 0:
+            raise ValueError(f"d_model ({d_model}) must be divisible by nhead ({nhead})")
+        head_dim = d_model // nhead
+        if head_dim % 4 != 0:
+            raise ValueError(f"DiffAttention requires head_dim divisible by 4 (for RoPE on half_dim), got {head_dim}")
+        self.d_model = d_model
+        self.nhead = nhead
+        self.head_dim = head_dim
+        self.half_dim = head_dim // 2
+        self.dropout = dropout
+
+        self.q_proj = nn.Linear(d_model, d_model, bias=False)
+        self.k_proj = nn.Linear(d_model, d_model, bias=False)
+        self.v_proj = nn.Linear(d_model, d_model, bias=False)
+        self.out_proj = nn.Linear(d_model, d_model, bias=False)
+
+        # Exact lambda_init schedule from Section 2.1 of arXiv:2410.05258
+        self.lambda_init = 0.8 - 0.6 * math.exp(-0.3 * float(layer_idx))
+        self.lambda_q1 = nn.Parameter(torch.zeros(self.half_dim).normal_(mean=0.0, std=0.1))
+        self.lambda_k1 = nn.Parameter(torch.zeros(self.half_dim).normal_(mean=0.0, std=0.1))
+        self.lambda_q2 = nn.Parameter(torch.zeros(self.half_dim).normal_(mean=0.0, std=0.1))
+        self.lambda_k2 = nn.Parameter(torch.zeros(self.half_dim).normal_(mean=0.0, std=0.1))
+        self.subln = RMSNorm(head_dim, eps=1e-5)
+
+    def _split_heads(self, x: torch.Tensor) -> torch.Tensor:
+        bsz, seq_len, _ = x.shape
+        return x.view(bsz, seq_len, self.nhead, self.head_dim).transpose(1, 2)
+
+    def _compute_lambda(self, dtype: torch.dtype) -> torch.Tensor:
+        lam1 = torch.exp(torch.sum(self.lambda_q1.float() * self.lambda_k1.float()))
+        lam2 = torch.exp(torch.sum(self.lambda_q2.float() * self.lambda_k2.float()))
+        return (lam1 - lam2 + self.lambda_init).to(dtype=dtype)
+
+    def forward(
+        self,
+        q_in: torch.Tensor,
+        kv_in: torch.Tensor | None = None,
+        attn_mask: torch.Tensor | None = None,
+        is_causal: bool = False,
+        past_kv: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+        is_cross_attn: bool = False,
+        rope: RotaryEmbedding | None = None,
+        pos_offset: int = 0,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
+        q_full = self._split_heads(self.q_proj(q_in))  # (B, H, Q, head_dim)
+        q1, q2 = q_full[..., : self.half_dim], q_full[..., self.half_dim :]
+
+        if is_cross_attn:
+            if past_kv is not None:
+                k_full, v = past_kv
+            else:
+                assert kv_in is not None
+                k_full = self._split_heads(self.k_proj(kv_in))
+                v = self._split_heads(self.v_proj(kv_in))
+            k1, k2 = k_full[..., : self.half_dim], k_full[..., self.half_dim :]
+            new_kv = (k_full, v) if use_cache else None
+        else:
+            src = q_in if kv_in is None else kv_in
+            k_new_full = self._split_heads(self.k_proj(src))
+            v_new = self._split_heads(self.v_proj(src))
+            k1_new, k2_new = k_new_full[..., : self.half_dim], k_new_full[..., self.half_dim :]
+            if rope is not None:
+                q1 = rope.apply(q1, offset=pos_offset)
+                q2 = rope.apply(q2, offset=pos_offset)
+                k1_new = rope.apply(k1_new, offset=pos_offset)
+                k2_new = rope.apply(k2_new, offset=pos_offset)
+            k_new_packed = torch.cat([k1_new, k2_new], dim=-1)
+            if past_kv is not None:
+                k_full = torch.cat([past_kv[0], k_new_packed], dim=2)
+                v = torch.cat([past_kv[1], v_new], dim=2)
+            else:
+                k_full, v = k_new_packed, v_new
+            k1, k2 = k_full[..., : self.half_dim], k_full[..., self.half_dim :]
+            new_kv = (k_full, v) if use_cache else None
+
+        drop_p = self.dropout if self.training else 0.0
+        attn1 = F.scaled_dot_product_attention(
+            q1, k1, v, attn_mask=attn_mask, dropout_p=drop_p, is_causal=is_causal
+        )
+        attn2 = F.scaled_dot_product_attention(
+            q2, k2, v, attn_mask=attn_mask, dropout_p=drop_p, is_causal=is_causal
+        )
+
+        lam = self._compute_lambda(attn1.dtype)
+        out = attn1 - lam * attn2
+        out = self.subln(out) * (1.0 - self.lambda_init)
+        bsz, _, q_len, _ = out.shape
+        out = out.transpose(1, 2).contiguous().view(bsz, q_len, self.d_model)
+        return self.out_proj(out), new_kv
+
+
 class EncoderLayer(nn.Module):
-    """Pre-Norm Transformer encoder layer (vanilla or modern RoPE+SwiGLU+RMSNorm)."""
+    """Encoder layer: standard (vanilla/modern) or RoPE-Conformer + Differential Attention."""
 
     def __init__(
         self,
@@ -307,21 +430,48 @@ class EncoderLayer(nn.Module):
         dim_feedforward: int,
         dropout: float = 0.1,
         arch: str = "vanilla",
+        layer_idx: int = 0,
     ):
         super().__init__()
-        self.norm1 = _make_norm(d_model, arch)
-        self.self_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
-        self.drop1 = nn.Dropout(dropout)
+        self.is_conformer = arch == "diff_conformer"
+        if self.is_conformer:
+            half_ffn = max(128, dim_feedforward // 2)
+            self.norm_ffn1 = RMSNorm(d_model)
+            self.ffn1 = SwiGLUFFN(d_model, half_ffn, dropout=dropout)
 
-        self.norm2 = _make_norm(d_model, arch)
-        self.ffn = _make_ffn(d_model, dim_feedforward, dropout, arch)
+            self.norm1 = RMSNorm(d_model)
+            self.self_attn = DiffMultiHeadAttention(d_model, nhead, dropout=dropout, layer_idx=layer_idx)
+            self.drop1 = nn.Dropout(dropout)
+
+            self.conv_module = ConformerConvModule(d_model, kernel_size=7, dropout=dropout)
+
+            self.norm2 = RMSNorm(d_model)
+            self.ffn = SwiGLUFFN(d_model, half_ffn, dropout=dropout)
+            self.final_norm = RMSNorm(d_model)
+        else:
+            self.norm1 = _make_norm(d_model, arch)
+            self.self_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
+            self.drop1 = nn.Dropout(dropout)
+            self.norm2 = _make_norm(d_model, arch)
+            self.ffn = _make_ffn(d_model, dim_feedforward, dropout, arch)
 
     def forward(
         self,
         x: torch.Tensor,
         src_keep_mask: torch.Tensor | None = None,
+        src_mask_1d: torch.Tensor | None = None,
         rope: RotaryEmbedding | None = None,
     ) -> torch.Tensor:
+        if self.is_conformer:
+            x = x + 0.5 * self.ffn1(self.norm_ffn1(x))
+            h, _ = self.self_attn(
+                self.norm1(x), attn_mask=src_keep_mask, is_causal=False, rope=rope, pos_offset=0
+            )
+            x = x + self.drop1(h)
+            x = x + self.conv_module(x, pad_mask_1d=src_mask_1d)
+            x = x + 0.5 * self.ffn(self.norm2(x))
+            return self.final_norm(x)
+
         h, _ = self.self_attn(
             self.norm1(x), attn_mask=src_keep_mask, is_causal=False, rope=rope, pos_offset=0
         )
@@ -331,7 +481,7 @@ class EncoderLayer(nn.Module):
 
 
 class DecoderLayer(nn.Module):
-    """Pre-Norm Transformer decoder layer with incremental self & cross KV caching."""
+    """Decoder layer: standard (vanilla/modern) or Differential Self & Cross Attention."""
 
     def __init__(
         self,
@@ -340,16 +490,19 @@ class DecoderLayer(nn.Module):
         dim_feedforward: int,
         dropout: float = 0.1,
         arch: str = "vanilla",
+        layer_idx: int = 0,
     ):
         super().__init__()
         self.norm1 = _make_norm(d_model, arch)
-        self.self_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
+        if arch == "diff_conformer":
+            self.self_attn = DiffMultiHeadAttention(d_model, nhead, dropout=dropout, layer_idx=layer_idx)
+            self.cross_attn = DiffMultiHeadAttention(d_model, nhead, dropout=dropout, layer_idx=layer_idx)
+        else:
+            self.self_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
+            self.cross_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
         self.drop1 = nn.Dropout(dropout)
-
         self.norm2 = _make_norm(d_model, arch)
-        self.cross_attn = MultiHeadAttention(d_model, nhead, dropout=dropout)
         self.drop2 = nn.Dropout(dropout)
-
         self.norm3 = _make_norm(d_model, arch)
         self.ffn = _make_ffn(d_model, dim_feedforward, dropout, arch)
 
@@ -395,11 +548,7 @@ class DecoderLayer(nn.Module):
 
 
 class CharTransformer(nn.Module):
-    """Character-level Seq2Seq Transformer (Franco -> Arabic).
-
-    `arch='vanilla'` preserves exact compatibility with earlier checkpoints.
-    `arch='modern'` upgrades to RoPE + SwiGLU + RMSNorm.
-    """
+    """Character-level Seq2Seq (vanilla, modern, or Differential RoPE-Conformer + Aux CTC)."""
 
     def __init__(
         self,
@@ -413,12 +562,14 @@ class CharTransformer(nn.Module):
         dropout: float = 0.1,
         max_len: int = 2048,
         arch: str = "vanilla",
+        reverse_target: bool = False,
     ):
         super().__init__()
-        if arch not in ("vanilla", "modern"):
-            raise ValueError(f"Unsupported arch='{arch}'. Choose 'vanilla' or 'modern'.")
+        if arch not in ("vanilla", "modern", "diff_conformer"):
+            raise ValueError(f"Unsupported arch='{arch}'. Choose 'vanilla', 'modern', or 'diff_conformer'.")
 
         self.arch = arch
+        self.reverse_target = reverse_target
         self.config = {
             "src_vocab_size": src_vocab_size,
             "tgt_vocab_size": tgt_vocab_size,
@@ -430,6 +581,7 @@ class CharTransformer(nn.Module):
             "dropout": dropout,
             "max_len": max_len,
             "arch": arch,
+            "reverse_target": reverse_target,
         }
         self.d_model = d_model
         self.emb_scale = math.sqrt(d_model)
@@ -437,7 +589,11 @@ class CharTransformer(nn.Module):
         self.src_embed = nn.Embedding(src_vocab_size, d_model, padding_idx=PAD_ID)
         self.tgt_embed = nn.Embedding(tgt_vocab_size, d_model, padding_idx=PAD_ID)
 
-        if arch == "modern":
+        if arch == "diff_conformer":
+            self.pos_enc = None
+            # DiffAttention splits each head into two half_dim slices for Q1/Q2 and K1/K2
+            self.rope = RotaryEmbedding((d_model // nhead) // 2, max_len=max_len)
+        elif arch == "modern":
             self.pos_enc = None
             self.rope = RotaryEmbedding(d_model // nhead, max_len=max_len)
         else:
@@ -448,16 +604,17 @@ class CharTransformer(nn.Module):
 
         self.encoder_layers = nn.ModuleList(
             [
-                EncoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch)
-                for _ in range(num_encoder_layers)
+                EncoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch, layer_idx=i)
+                for i in range(num_encoder_layers)
             ]
         )
         self.encoder_norm = _make_norm(d_model, arch)
+        self.ctc_head = nn.Linear(d_model, tgt_vocab_size) if arch == "diff_conformer" else None
 
         self.decoder_layers = nn.ModuleList(
             [
-                DecoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch)
-                for _ in range(num_decoder_layers)
+                DecoderLayer(d_model, nhead, dim_feedforward, dropout, arch=arch, layer_idx=i)
+                for i in range(num_decoder_layers)
             ]
         )
         self.decoder_norm = _make_norm(d_model, arch)
@@ -466,19 +623,21 @@ class CharTransformer(nn.Module):
         self._init_parameters()
 
     def _init_parameters(self) -> None:
-        for p in self.parameters():
+        for name, p in self.named_parameters():
+            if "lambda_" in name:
+                continue
             if p.dim() > 1:
                 nn.init.xavier_uniform_(p)
 
     def encode(self, src_ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """Encode Franco character IDs -> (memory, src_keep_mask)."""
-        src_keep_mask = (src_ids != PAD_ID).unsqueeze(1).unsqueeze(2)  # (B, 1, 1, S)
+        src_mask_1d = src_ids != PAD_ID
+        src_keep_mask = src_mask_1d.unsqueeze(1).unsqueeze(2)
         x = self.src_embed(src_ids) * self.emb_scale
         if self.pos_enc is not None:
             x = self.pos_enc(x, offset=0)
         x = self.embed_drop(x)
         for layer in self.encoder_layers:
-            x = layer(x, src_keep_mask=src_keep_mask, rope=self.rope)
+            x = layer(x, src_keep_mask=src_keep_mask, src_mask_1d=src_mask_1d, rope=self.rope)
         return self.encoder_norm(x), src_keep_mask
 
     def decode(
@@ -486,15 +645,11 @@ class CharTransformer(nn.Module):
         tgt_ids: torch.Tensor,
         memory: torch.Tensor | None,
         src_keep_mask: torch.Tensor | None,
-        past_self_kvs: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
-        past_cross_kvs: list[tuple[torch.Tensor, torch.Tensor] | None] | None = None,
+        past_self_kvs: list | None = None,
+        past_cross_kvs: list | None = None,
         use_cache: bool = False,
         pos_offset: int = 0,
-    ) -> tuple[
-        torch.Tensor,
-        list[tuple[torch.Tensor, torch.Tensor] | None] | None,
-        list[tuple[torch.Tensor, torch.Tensor] | None] | None,
-    ]:
+    ) -> tuple[torch.Tensor, list | None, list | None]:
         x = self.tgt_embed(tgt_ids) * self.emb_scale
         if self.pos_enc is not None:
             x = self.pos_enc(x, offset=pos_offset)
@@ -527,10 +682,17 @@ class CharTransformer(nn.Module):
         return logits, new_self_kvs, new_cross_kvs
 
     def forward(self, src_ids: torch.Tensor, tgt_in_ids: torch.Tensor) -> torch.Tensor:
-        """Training forward pass (teacher forcing). Returns logits (B, T, V_tgt)."""
         memory, src_keep_mask = self.encode(src_ids)
         logits, _, _ = self.decode(tgt_in_ids, memory, src_keep_mask, use_cache=False, pos_offset=0)
         return logits
+
+    def forward_with_ctc(
+        self, src_ids: torch.Tensor, tgt_in_ids: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        memory, src_keep_mask = self.encode(src_ids)
+        logits, _, _ = self.decode(tgt_in_ids, memory, src_keep_mask, use_cache=False, pos_offset=0)
+        ctc_logits = self.ctc_head(memory) if self.ctc_head is not None else None
+        return logits, ctc_logits
 
 
 @torch.inference_mode()
@@ -542,7 +704,6 @@ def greedy_decode(
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
 ) -> list[list[int]]:
-    """Fast batched greedy decoding with incremental KV-caching."""
     device = src_ids.device
     bsz, src_len = src_ids.shape
     if max_new_tokens is None:
@@ -592,7 +753,6 @@ def beam_search_decode(
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
 ) -> list[list[int]]:
-    """Fast batched beam search with KV-caching and length normalization."""
     if beam_size <= 1:
         return greedy_decode(
             model,
@@ -618,11 +778,11 @@ def beam_search_decode(
         logits0, self_kvs0, cross_kvs0 = model.decode(
             bos, memory=memory, src_keep_mask=src_keep_mask, use_cache=True, pos_offset=0
         )
-        log_probs0 = F.log_softmax(logits0[:, -1, :].float(), dim=-1)  # (B, V)
+        log_probs0 = F.log_softmax(logits0[:, -1, :].float(), dim=-1)
         log_probs0[:, PAD_ID] = -1e9
         log_probs0[:, BOS_ID] = -1e9
 
-        topk_scores, topk_tokens = log_probs0.topk(beam_size, dim=-1)  # (B, K)
+        topk_scores, topk_tokens = log_probs0.topk(beam_size, dim=-1)
 
         def _expand_kv(kv_list):
             expanded = []
@@ -711,15 +871,10 @@ def beam_search_decode(
 
 
 def is_already_arabic(text: str) -> bool:
-    """Return True if an input line is already Arabic script (contains Arabic, no Latin)."""
     return bool(ARABIC_LETTER.search(text)) and not bool(LATIN_LETTER.search(text))
 
 
 def split_long_franco(text: str, max_chars: int = 550) -> list[str]:
-    """Split a long Franco line into <= max_chars chunks at sentence (or word) boundaries.
-
-    Val/test lines are unsplit and can reach 3,700+ chars, while training lines are <= 600 chars.
-    """
     if len(text) <= max_chars:
         return [text]
 
@@ -796,7 +951,6 @@ def load_checkpoint(
 
 
 def average_checkpoints(ckpt_paths: Sequence[str | Path], out_path: str | Path) -> Path:
-    """Average model weights element-wise across multiple checkpoints (zero extra inference cost)."""
     if not ckpt_paths:
         raise ValueError("Need at least one checkpoint to average.")
     base = torch.load(ckpt_paths[0], map_location="cpu", weights_only=False)
@@ -837,11 +991,11 @@ def translate_sentences(
     max_chunk_chars: int = 550,
     apply_clean: bool = True,
     pass_through_arabic: bool = True,
+    preserve_newlines: bool = True,
     show_progress: bool = True,
     device: torch.device | None = None,
     amp_dtype: torch.dtype | None = None,
 ) -> list[str]:
-    """Translate a list of Franco sentences into Arabic using length-sorted batching."""
     if not franco_sentences:
         return []
 
@@ -852,32 +1006,38 @@ def translate_sentences(
         native_bf16 = torch.cuda.get_device_capability(device)[0] >= 8 and torch.cuda.is_bf16_supported()
         amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
 
-    # 1. Clean (optional), pass through already-Arabic lines, and split overly long Franco lines
     chunks: list[str] = []
-    sent_plan: list[tuple[str, int, int] | tuple[str, str]] = []
+    doc_plans: list[list[tuple[str, int, int] | tuple[str, str]]] = []
     passthrough_count = 0
 
     for raw in franco_sentences:
         raw_str = "" if raw is None else str(raw)
-        if pass_through_arabic and is_already_arabic(raw_str):
-            sent_plan.append(("passthrough", fix_spaces(raw_str)))
-            passthrough_count += 1
-            continue
-
-        text = clean_franco_input(raw_str) if apply_clean else raw_str
-        if not text:
-            sent_plan.append(("empty", ""))
-            continue
-
-        pieces = split_long_franco(text, max_chars=max_chunk_chars)
-        start = len(chunks)
-        chunks.extend(pieces)
-        sent_plan.append(("chunks", start, len(chunks)))
+        lines = raw_str.split("\n") if (preserve_newlines and "\n" in raw_str) else [raw_str]
+        line_plan: list[tuple[str, int, int] | tuple[str, str]] = []
+        for line in lines:
+            if not line.strip():
+                line_plan.append(("empty", ""))
+                continue
+            if pass_through_arabic and is_already_arabic(line):
+                line_plan.append(("passthrough", fix_spaces(line)))
+                passthrough_count += 1
+                continue
+            text = clean_franco_input(line) if apply_clean else line
+            if not text:
+                line_plan.append(("empty", ""))
+                continue
+            pieces = split_long_franco(text, max_chars=max_chunk_chars)
+            start = len(chunks)
+            chunks.extend(pieces)
+            line_plan.append(("chunks", start, len(chunks)))
+        doc_plans.append(line_plan)
 
     if not chunks:
-        return [item[1] if item[0] == "passthrough" else "" for item in sent_plan]
+        return [
+            "\n".join(item[1] if item[0] == "passthrough" else "" for item in lp)
+            for lp in doc_plans
+        ]
 
-    # 2. Sort chunks by length so batches have minimal padding overhead
     order = sorted(range(len(chunks)), key=lambda i: len(chunks[i]))
     chunk_preds = [""] * len(chunks)
     total_chunks = len(order)
@@ -895,17 +1055,16 @@ def translate_sentences(
 
         if beam_size > 1:
             pred_ids = beam_search_decode(
-                model,
-                src_tensor,
-                beam_size=beam_size,
-                length_penalty=length_penalty,
-                amp_dtype=amp_dtype,
+                model, src_tensor, beam_size=beam_size, length_penalty=length_penalty, amp_dtype=amp_dtype
             )
         else:
             pred_ids = greedy_decode(model, src_tensor, amp_dtype=amp_dtype)
 
         for idx, token_ids in zip(batch_indices, pred_ids):
-            chunk_preds[idx] = tgt_vocab.decode(token_ids)
+            text_out = tgt_vocab.decode(token_ids)
+            if getattr(model, "reverse_target", False):
+                text_out = text_out[::-1]
+            chunk_preds[idx] = text_out
 
         done = min(start + batch_size, total_chunks)
         if report_step and done >= next_report:
@@ -920,17 +1079,18 @@ def translate_sentences(
     if show_progress and passthrough_count > 0 and total_chunks >= 1000:
         print(f"  [decode] passed through {passthrough_count:,} already-Arabic line(s) verbatim", flush=True)
 
-    # 3. Reassemble split chunks back into full lines
     outputs: list[str] = []
-    for item in sent_plan:
-        kind = item[0]
-        if kind == "passthrough":
-            outputs.append(item[1])
-        elif kind == "empty":
-            outputs.append("")
-        else:
-            _, s, e = item
-            outputs.append(" ".join(chunk_preds[s:e]).strip())
+    for lp in doc_plans:
+        out_lines = []
+        for item in lp:
+            if item[0] == "passthrough":
+                out_lines.append(item[1])
+            elif item[0] == "empty":
+                out_lines.append("")
+            else:
+                _, s, e = item
+                out_lines.append(" ".join(chunk_preds[s:e]).strip())
+        outputs.append("\n".join(out_lines))
     return outputs
 
 
@@ -943,9 +1103,6 @@ def predict(
     beam_size: int = 5,
     batch_size: int = 128,
 ) -> list[str]:
-    """Team-standard inference entry point (README rule 5):
-    predict(list_of_franco_sentences) -> list_of_arabic.
-    """
     key = str(Path(checkpoint_path).resolve())
     if key not in _CACHED_MODEL:
         model, src_vocab, tgt_vocab, _ = load_checkpoint(checkpoint_path)
@@ -960,5 +1117,6 @@ def predict(
         batch_size=batch_size,
         apply_clean=True,
         pass_through_arabic=True,
+        preserve_newlines=True,
         show_progress=False,
     )
