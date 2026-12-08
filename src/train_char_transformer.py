@@ -1,37 +1,46 @@
-"""Training, evaluation, and decoding experiments for the Character Transformer.
+"""Training, evaluation, and decoding experiments for ArabiziNet-2026 & Character Seq2Seq baselines.
 
-Student C deliverable. Designed for Colab Pro (A100-80GB / L4 / T4), Kaggle, or local CPU sanity tests.
+Student C deliverable. Unified trainer for all 6 architectures:
+  vanilla | modern | frontier | mhc | diff_conformer | arabizinet (default)
 
 Examples (run from the `arabizi-nlp/` repo root):
-  # 1) Fast 16-example overfit sanity check (vanilla or modern):
-  python -X utf8 src/train_char_transformer.py --overfit-test --arch modern
+  # 1) Fast 16-example overfit sanity check (L2R or R2L):
+  python -X utf8 src/train_char_transformer.py --overfit-test --arch arabizinet
+  python -X utf8 src/train_char_transformer.py --overfit-test --arch arabizinet --reverse-target
 
-  # 2) Fast 50k A/B check of modern (RoPE + SwiGLU + RMSNorm) on A100-80GB (~6 min):
+  # 2) Controlled 50k bake-off of ArabiziNet-2026 (~15 min on A100-80GB):
+  python -X utf8 src/train_char_transformer.py \
+      --train data/train_clean.csv --val data/val_clean.csv \
+      --arch arabizinet --max-train-rows 50000 --epochs 15 \
+      --d-model 256 --layers 4 --nhead 4 --ffn-dim 1024 --ctc-weight 0.15 \
+      --max-tokens 32768 --eval-batch-size 128 --avg-top-k 3 \
+      --cache-dir /content/cache_50k \
+      --run-name bakeoff_50k_arabizinet --out-dir models
+
+  # 3) Full 3.91M-row ArabiziNet-2026 (L2R, asymmetric 8+4 or symmetric 6+6):
   python -X utf8 src/train_char_transformer.py \
       --train data/train_clean.csv --val data/val_clean.csv --val-raw data/val.csv \
-      --arch modern --max-train-rows 50000 --epochs 15 \
-      --d-model 256 --layers 4 --nhead 4 --ffn-dim 1024 \
-      --max-tokens 49152 --eval-batch-size 256 --avg-top-k 3 \
-      --run-name char_transformer_50k_modern --out-dir models
-
-  # 3) S-tier FULL 3.91M-row Transformer-Base (~45M params, ~2 hrs on A100-80GB):
-  python -X utf8 src/train_char_transformer.py \
-      --train data/train_clean.csv --val data/val_clean.csv --val-raw data/val.csv \
-      --arch modern --max-train-rows 0 --min-freq 20 --epochs 4 \
-      --d-model 512 --layers 6 --nhead 8 --ffn-dim 2048 --dropout 0.1 \
-      --max-tokens 49152 --eval-batch-size 256 --eval-every 2500 --avg-top-k 3 \
+      --arch arabizinet --max-train-rows 0 --min-freq 20 --epochs 4 \
+      --d-model 512 --enc-layers 6 --dec-layers 6 --nhead 8 --ffn-dim 2048 \
+      --dropout 0.1 --ctc-weight 0.15 \
+      --max-tokens 32768 --grad-accum 2 --eval-batch-size 128 --eval-every 2500 --avg-top-k 5 \
       --cache-dir /content/cache_char_full \
-      --run-name char_transformer_full_modern_512 --out-dir models
+      --run-name arabizinet_full_512_l2r --out-dir models
 
-  # 4) Week 10 decoding comparison (Task 20: greedy vs beam=5 on 20k clean + raw val):
+  # 4) Full 3.91M-row R2L companion model (for L2R+R2L bidirectional reranking & MBR):
+  python -X utf8 src/train_char_transformer.py \
+      --train data/train_clean.csv --val data/val_clean.csv \
+      --arch arabizinet --reverse-target --max-train-rows 0 --min-freq 20 --epochs 4 \
+      --d-model 512 --enc-layers 6 --dec-layers 6 --nhead 8 --ffn-dim 2048 \
+      --max-tokens 32768 --grad-accum 2 --eval-batch-size 128 --eval-every 2500 --avg-top-k 3 \
+      --cache-dir /content/cache_char_full_r2l \
+      --run-name arabizinet_full_512_r2l --out-dir models
+
+  # 5) Decoding comparison (greedy vs beam=5 on 20k clean + raw val):
   python -X utf8 src/train_char_transformer.py --eval-only \
-      --checkpoint models/char_transformer_full_modern_512_best.pt \
+      --checkpoint models/arabizinet_full_512_l2r_best.pt \
       --val data/val_clean.csv --val-raw data/val.csv \
-      --beam-size 1 --eval-batch-size 256 --run-name full_modern_greedy
-  python -X utf8 src/train_char_transformer.py --eval-only \
-      --checkpoint models/char_transformer_full_modern_512_best.pt \
-      --val data/val_clean.csv --val-raw data/val.csv \
-      --beam-size 5 --eval-batch-size 128 --run-name full_modern_beam5
+      --beam-size 5 --eval-batch-size 128 --run-name arabizinet_full_beam5
 """
 
 from __future__ import annotations
@@ -49,6 +58,7 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset, Sampler
 
 try:
@@ -56,6 +66,7 @@ try:
         BOS_ID,
         EOS_ID,
         PAD_ID,
+        VALID_ARCHS,
         CharTransformer,
         CharVocab,
         average_checkpoints,
@@ -69,6 +80,7 @@ except ImportError:
         BOS_ID,
         EOS_ID,
         PAD_ID,
+        VALID_ARCHS,
         CharTransformer,
         CharVocab,
         average_checkpoints,
@@ -162,6 +174,31 @@ class CompactSeq2SeqDataset(Dataset):
         return ds, CharVocab.from_dict(blob["src_vocab"]), CharVocab.from_dict(blob["tgt_vocab"]), blob["meta"]
 
 
+def compute_aux_ctc_loss(
+    ctc_logits: torch.Tensor,
+    src_ids: torch.Tensor,
+    tgt_out: torch.Tensor,
+) -> torch.Tensor | None:
+    """Compute monotonic auxiliary CTC loss on encoder outputs (blank=PAD_ID)."""
+    src_lens = (src_ids != PAD_ID).sum(dim=1)
+    tgt_valid_mask = (tgt_out != PAD_ID) & (tgt_out != EOS_ID)
+    tgt_lens = tgt_valid_mask.sum(dim=1)
+    keep = (src_lens >= tgt_lens) & (tgt_lens > 0)
+    if not bool(keep.any()):
+        return None
+    log_probs = F.log_softmax(ctc_logits[keep].float(), dim=-1).transpose(0, 1)  # (S, B_v, V)
+    flat_targets = tgt_out[keep][tgt_valid_mask[keep]]
+    return F.ctc_loss(
+        log_probs,
+        flat_targets,
+        src_lens[keep],
+        tgt_lens[keep],
+        blank=PAD_ID,
+        reduction="mean",
+        zero_infinity=True,
+    )
+
+
 def build_compact_dataset(
     csv_path: Path,
     max_rows: int = 0,
@@ -169,6 +206,7 @@ def build_compact_dataset(
     vocab_sample_rows: int = 500000,
     src_vocab: CharVocab | None = None,
     tgt_vocab: CharVocab | None = None,
+    reverse_target: bool = False,
 ) -> tuple[CompactSeq2SeqDataset, CharVocab, CharVocab]:
     """Stream CSV into compact flat uint16 arrays."""
     t0 = time.time()
@@ -219,6 +257,8 @@ def build_compact_dataset(
             ar = row["egyptian"]
             if not fr or not ar:
                 continue
+            if reverse_target:
+                ar = ar[::-1]
 
             s_ids = [src_stoi.get(ch, 3) for ch in fr]
             s_ids.append(EOS_ID)
@@ -402,10 +442,10 @@ def evaluate_model(
 
 
 def run_overfit_sanity_check(args: argparse.Namespace) -> None:
-    """Overfit 16 pairs to prove masking, RoPE/PE, shifting, greedy, and beam=5 have zero bugs."""
+    """Overfit 16 pairs to prove masking, RoPE/Canon/mHC/DiffAttn, CTC, greedy, and beam=5 have zero bugs."""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(
-        f"=== Running 16-example overfit sanity check (arch={args.arch}) "
+        f"=== Running 16-example overfit sanity check (arch={args.arch}, rev={args.reverse_target}) "
         f"on {device} (metrics: {METRICS_ENGINE}) ==="
     )
 
@@ -455,12 +495,19 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
         dim_feedforward=256,
         dropout=0.0,
         arch=args.arch,
+        n_streams=args.n_streams,
+        sinkhorn_iters=args.sinkhorn_iters,
+        reverse_target=args.reverse_target,
+        src_itos=src_vocab.itos,
     ).to(device)
 
     batch_items = [
         (
             np.asarray(src_vocab.encode(fr, add_eos=True), dtype=np.uint16),
-            np.asarray(tgt_vocab.encode(ar, add_bos=True, add_eos=True), dtype=np.uint16),
+            np.asarray(
+                tgt_vocab.encode(ar[::-1] if args.reverse_target else ar, add_bos=True, add_eos=True),
+                dtype=np.uint16,
+            ),
         )
         for fr, ar in pairs
     ]
@@ -469,13 +516,20 @@ def run_overfit_sanity_check(args: argparse.Namespace) -> None:
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-3)
     criterion = nn.CrossEntropyLoss(ignore_index=PAD_ID)
+    use_ctc = (model.ctc_head is not None) and (args.ctc_weight > 0) and (not args.reverse_target)
 
     t0 = time.time()
     model.train()
     for step in range(1, 301):
         optimizer.zero_grad(set_to_none=True)
-        logits = model(src, tgt_in)
-        loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+        if use_ctc:
+            logits, ctc_logits = model.forward_with_ctc(src, tgt_in)
+            ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+            ctc_loss = compute_aux_ctc_loss(ctc_logits, src, tgt_out)
+            loss = ce_loss + (args.ctc_weight * ctc_loss if ctc_loss is not None else 0.0)
+        else:
+            logits = model(src, tgt_in)
+            loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
@@ -621,9 +675,11 @@ def train(args: argparse.Namespace) -> None:
         best_cer = float(extra.get("best_cer", float("inf")))
         global_step = int(extra.get("global_step", 0))
         start_epoch = int(extra.get("epoch", 0)) + 1
+        args.reverse_target = bool(getattr(resumed_model, "reverse_target", False))
         print(
             f"[resume] loaded {args.resume} "
-            f"(arch={resumed_model.arch}, completed_epoch={start_epoch - 1}, best_cer={best_cer:.4f})"
+            f"(arch={resumed_model.arch}, rev={args.reverse_target}, "
+            f"completed_epoch={start_epoch - 1}, best_cer={best_cer:.4f})"
         )
 
     # 2) Load or build compact training dataset
@@ -634,7 +690,12 @@ def train(args: argparse.Namespace) -> None:
         vocab_ok = (not args.resume) or (
             cached_sv.itos == src_vocab.itos and cached_tv.itos == tgt_vocab.itos
         )
-        if vocab_ok and meta.get("max_rows") == args.max_train_rows and meta.get("min_freq") == args.min_freq:
+        if (
+            vocab_ok
+            and meta.get("max_rows") == args.max_train_rows
+            and meta.get("min_freq") == args.min_freq
+            and bool(meta.get("reverse_target", False)) == bool(args.reverse_target)
+        ):
             src_vocab, tgt_vocab = cached_sv, cached_tv
             print(f"[cache] loaded {len(ds):,} train pairs from {cache_dir}")
             loaded_from_cache = True
@@ -646,13 +707,18 @@ def train(args: argparse.Namespace) -> None:
             min_freq=args.min_freq,
             src_vocab=src_vocab,
             tgt_vocab=tgt_vocab,
+            reverse_target=args.reverse_target,
         )
         if cache_dir:
             ds.save(
                 cache_dir,
                 src_vocab,
                 tgt_vocab,
-                meta={"max_rows": args.max_train_rows, "min_freq": args.min_freq},
+                meta={
+                    "max_rows": args.max_train_rows,
+                    "min_freq": args.min_freq,
+                    "reverse_target": bool(args.reverse_target),
+                },
             )
             print(f"[cache] saved encoded dataset -> {cache_dir}")
 
@@ -666,23 +732,35 @@ def train(args: argparse.Namespace) -> None:
     print(f"[val] official clean benchmark={len(val_franco_full):,} | fast check subset={fast_n:,}")
 
     # 4) Finalize model
+    enc_layers = args.enc_layers if args.enc_layers > 0 else args.layers
+    dec_layers = args.dec_layers if args.dec_layers > 0 else args.layers
     if resumed_model is not None:
         model = resumed_model
+        enc_layers = int(model.config.get("num_encoder_layers", enc_layers))
+        dec_layers = int(model.config.get("num_decoder_layers", dec_layers))
     else:
         model = CharTransformer(
             src_vocab_size=len(src_vocab),
             tgt_vocab_size=len(tgt_vocab),
             d_model=args.d_model,
             nhead=args.nhead,
-            num_encoder_layers=args.layers,
-            num_decoder_layers=args.layers,
+            num_encoder_layers=enc_layers,
+            num_decoder_layers=dec_layers,
             dim_feedforward=args.ffn_dim,
             dropout=args.dropout,
             arch=args.arch,
+            n_streams=args.n_streams,
+            sinkhorn_iters=args.sinkhorn_iters,
+            reverse_target=args.reverse_target,
+            src_itos=src_vocab.itos,
         ).to(device)
 
+    use_ctc = (model.ctc_head is not None) and (args.ctc_weight > 0) and (not model.reverse_target)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"[model] CharTransformer ({model.arch}) params = {n_params / 1e6:.2f}M | config = {model.config}")
+    print(
+        f"[model] CharTransformer ({model.arch}) params = {n_params / 1e6:.2f}M | "
+        f"use_ctc={use_ctc} (w={args.ctc_weight if use_ctc else 0.0}) | config = {model.config}"
+    )
 
     sampler = TokenBucketBatchSampler(
         ds.lengths,
@@ -799,6 +877,8 @@ def train(args: argparse.Namespace) -> None:
         model.train()
         optimizer.zero_grad(set_to_none=True)
         running_loss = 0.0
+        running_ce = 0.0
+        running_ctc = 0.0
         running_batches = 0
         epoch_t0 = time.time()
 
@@ -809,8 +889,16 @@ def train(args: argparse.Namespace) -> None:
 
             amp_ctx = torch.amp.autocast(device_type="cuda", dtype=amp_dtype) if use_cuda else nullcontext()
             with amp_ctx:
-                logits = model(src, tgt_in)
-                loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+                if use_ctc:
+                    logits, ctc_logits = model.forward_with_ctc(src, tgt_in)
+                    ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+                    ctc_loss = compute_aux_ctc_loss(ctc_logits, src, tgt_out)
+                    loss = ce_loss + (args.ctc_weight * ctc_loss if ctc_loss is not None else 0.0)
+                else:
+                    logits = model(src, tgt_in)
+                    ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+                    ctc_loss = None
+                    loss = ce_loss
                 loss_scaled = loss / args.grad_accum
 
             if use_scaler:
@@ -819,6 +907,9 @@ def train(args: argparse.Namespace) -> None:
                 loss_scaled.backward()
 
             running_loss += float(loss.item())
+            running_ce += float(ce_loss.item())
+            if ctc_loss is not None:
+                running_ctc += float(ctc_loss.item())
             running_batches += 1
 
             is_update_step = (step_in_epoch % args.grad_accum == 0) or (step_in_epoch == len(loader))
@@ -836,15 +927,25 @@ def train(args: argparse.Namespace) -> None:
                 global_step += 1
 
                 if args.log_every > 0 and global_step % args.log_every == 0:
-                    avg_loss = running_loss / max(running_batches, 1)
+                    denom = max(running_batches, 1)
+                    avg_loss = running_loss / denom
                     lr = scheduler.get_last_lr()[0]
                     elapsed = time.time() - t_start
-                    print(
-                        f"[ep {epoch}/{args.epochs} | step {global_step:,}] "
-                        f"loss={avg_loss:.4f} | lr={lr:.2e} | elapsed={elapsed / 60:.1f}m",
-                        flush=True,
-                    )
+                    if use_ctc:
+                        msg = (
+                            f"[ep {epoch}/{args.epochs} | step {global_step:,}] "
+                            f"loss={avg_loss:.4f} (ce={running_ce / denom:.4f}, ctc={running_ctc / denom:.4f}) "
+                            f"| lr={lr:.2e} | elapsed={elapsed / 60:.1f}m"
+                        )
+                    else:
+                        msg = (
+                            f"[ep {epoch}/{args.epochs} | step {global_step:,}] "
+                            f"loss={avg_loss:.4f} | lr={lr:.2e} | elapsed={elapsed / 60:.1f}m"
+                        )
+                    print(msg, flush=True)
                     running_loss = 0.0
+                    running_ce = 0.0
+                    running_ctc = 0.0
                     running_batches = 0
 
                 if args.eval_every > 0 and global_step % args.eval_every == 0:
@@ -901,9 +1002,11 @@ def train(args: argparse.Namespace) -> None:
     print(f"\n=== Final evaluation on {len(val_franco_full):,} clean val rows using {ckpt_to_eval} ===")
     best_model, src_vocab, tgt_vocab, _ = load_checkpoint(ckpt_to_eval, device=device)
     notes_prefix = (
-        f"arch={best_model.arch}, d={args.d_model}, L={args.layers}, h={args.nhead}, "
-        f"ffn={args.ffn_dim}, drop={args.dropout}, ls={args.label_smoothing}, "
-        f"rows={len(ds)}, avg={used_avg}"
+        f"arch={best_model.arch}, d={best_model.config['d_model']}, "
+        f"L={best_model.config['num_encoder_layers']}+{best_model.config['num_decoder_layers']}, "
+        f"h={best_model.config['nhead']}, ffn={best_model.config['dim_feedforward']}, "
+        f"ctc={args.ctc_weight if use_ctc else 0.0}, rev={best_model.reverse_target}, "
+        f"drop={args.dropout}, ls={args.label_smoothing}, rows={len(ds)}, avg={used_avg}"
     )
     _evaluate_and_save(
         best_model,
@@ -959,15 +1062,33 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument(
         "--arch",
         type=str,
-        default="modern",
-        choices=["vanilla", "modern"],
-        help="vanilla = Sinusoidal+GELU+LayerNorm; modern = RoPE+SwiGLU+RMSNorm.",
+        default="arabizinet",
+        choices=list(VALID_ARCHS),
+        help=(
+            "vanilla | modern | frontier | mhc | diff_conformer | "
+            "arabizinet (default: custom fused ArabiziNet-2026)."
+        ),
     )
     ap.add_argument("--d-model", type=int, default=256)
     ap.add_argument("--nhead", type=int, default=4)
-    ap.add_argument("--layers", type=int, default=4)
+    ap.add_argument("--layers", type=int, default=4, help="Default encoder & decoder layer count.")
+    ap.add_argument("--enc-layers", type=int, default=0, help="Optional encoder layer override (0 = --layers).")
+    ap.add_argument("--dec-layers", type=int, default=0, help="Optional decoder layer override (0 = --layers).")
     ap.add_argument("--ffn-dim", type=int, default=1024)
     ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--n-streams", type=int, default=4, help="Parallel residual streams for mhc / arabizinet.")
+    ap.add_argument("--sinkhorn-iters", type=int, default=4, help="Sinkhorn-Knopp iterations for arabizinet mHC.")
+    ap.add_argument(
+        "--ctc-weight",
+        type=float,
+        default=0.15,
+        help="Auxiliary encoder CTC loss weight for diff_conformer / arabizinet (auto-disabled for R2L).",
+    )
+    ap.add_argument(
+        "--reverse-target",
+        action="store_true",
+        help="Train a Right-to-Left (R2L) Arabic decoder for L2R+R2L bidirectional reranking.",
+    )
 
     # Optimization
     ap.add_argument("--epochs", type=int, default=15)
