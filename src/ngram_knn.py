@@ -32,7 +32,6 @@ import random
 import time
 from collections import Counter
 
-from baseline_dict import franco_tokens
 from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, TOP_K, CandidateTable
 from preprocess import detok
 
@@ -42,9 +41,9 @@ USE_KNN = True
 LAST_STATS = []       # one entry per predict() call: how many tokens came from seen / knn / rule / copy
 
 
-def table_path(models_dir, train_lines):
-    name = "d_candidates.pkl" if not train_lines else "d_candidates_%d.pkl" % train_lines
-    return os.path.join(models_dir, name)
+def table_path(models_dir, train_lines, join_article=False):
+    name = "d_candidates" + ("_%d" % train_lines if train_lines else "") + ("_join" if join_article else "")
+    return os.path.join(models_dir, name + ".pkl")
 
 
 def load_or_build(path, train="data/train_clean.csv"):
@@ -52,14 +51,14 @@ def load_or_build(path, train="data/train_clean.csv"):
         print("loading candidate table", path)
         return CandidateTable.load(path)
     print("no candidate table in %s -> learning it from %s (all lines, a few minutes)" % (path, train))
-    cand = CandidateTable.fit(train)
+    cand = CandidateTable.fit(train, join_article=path.endswith("_join.pkl"))
     cand.save(path)
     return cand
 
 
 def predict_with(cand, sentences, use_knn=True):
     """Franco lines -> Arabic lines, picking the top candidate of every word."""
-    toks = [franco_tokens(s) for s in sentences]
+    toks = [cand.franco_tokens(s) for s in sentences]
     found = cand.lookup([w for t in toks for w in t], use_knn=use_knn)
     sources = Counter(found[w][1] for t in toks for w in t)
     LAST_STATS.append({"lines": len(sentences), "sources": sources,
@@ -116,6 +115,7 @@ def main():
     ap.add_argument("--quick", type=int, default=0, help="score only N val lines, write nothing to experiments.csv")
     ap.add_argument("--rebuild", action="store_true", help="learn the table again even if the .pkl exists")
     ap.add_argument("--no_knn", action="store_true", help="unseen words -> letter rules only (= baseline)")
+    ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word (el gam3a -> elgam3a)')
     ap.add_argument("--top_k", type=int, default=TOP_K)
     ap.add_argument("--knn_k", type=int, default=KNN_K)
     ap.add_argument("--min_sim", type=float, default=MIN_SIM)
@@ -127,13 +127,14 @@ def main():
     from evaluate import evaluate          # here, so that importing this file stays light
 
     # 1. the candidate table
-    path = table_path(args.models, args.train_lines)
+    path = table_path(args.models, args.train_lines, args.join_article)
     t0 = time.time()
     if os.path.exists(path) and not args.rebuild:
         cand = CandidateTable.load(path)
         print("loaded candidate table %s" % path)
     else:
-        cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines, args.top_k)
+        cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines, args.top_k,
+                                  args.join_article)
         cand.save(path)
         print("saved candidate table %s" % path)
     m = cand.meta
@@ -146,11 +147,12 @@ def main():
 
     # 2. score with evaluate.py (the team's only scorer)
     _cand, USE_KNN = cand, not args.no_knn
-    name = args.name or ("ngram_knn_noknn" if args.no_knn else "ngram_knn")
+    name = args.name or ("ngram_knn_noknn" if args.no_knn else "ngram_knn") + ("_join" if args.join_article else "")
     knn_txt = "k-NN off (letter rules)" if args.no_knn else \
         "k-NN char %d-%d TF-IDF k=%d min_sim=%.2f index>=%d" % (cand.ngrams + (cand.knn_k, cand.min_sim, cand.index_min_count))
-    notes = "R1 top-1 candidate; %s; top_k=%d; train_clean %s lines (%s aligned)" % (
-        knn_txt, m["top_k"], format(m["lines_read"], ","), format(m["lines_used"], ","))
+    notes = "R1 top-1 candidate; %s; top_k=%d;%s train_clean %s lines (%s aligned)" % (
+        knn_txt, m["top_k"], " el+word joined;" if cand.join_article else "",
+        format(m["lines_read"], ","), format(m["lines_used"], ","))
     if args.notes:
         notes += "; " + args.notes
     # a small-train run is a test: score the full sample but write nothing (evaluate's quick mode)

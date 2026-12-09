@@ -21,6 +21,11 @@ How the list is made
 
 Tokens are made with the baseline's franco_tokens() / arabic_tokens() (imported, not changed):
 lower case, 3+ repeated letters squeezed to 2, punctuation as its own token.
+Option join_article (stored in the table, so training and predicting always tokenise the SAME way):
+the Franco article is glued to the next word, "el gam3a" -> "elgam3a", "el- gam3a" -> "el-gam3a",
+because Arabic writes it as ONE word (الجامعة). Without it, a separate "el" makes the word counts differ, and
+the few lines that still have equal counts pair "el" with the wrong Arabic word.
+Always tokenise Franco with  table.franco_tokens(text)  (not baseline_dict.franco_tokens directly).
 
 This file only builds and stores the list. The models that pick from it are in ngram_knn.py (R1, R2)
 and later word_tagger.py. Runs on CPU only (scikit-learn); no GPU needed, same on Kaggle.
@@ -48,10 +53,31 @@ INDEX_MIN_COUNT = 2     # only words seen at least this often go into the k-NN i
 NGRAMS = (2, 4)         # character n-gram sizes for TF-IDF
 
 LATIN = re.compile("[a-z]")
+ARTICLES = {"el", "al", "il", "el-", "al-", "il-"}
+
+
+def join_articles(tokens):
+    """["fel", "el", "gam3a", "el", "?"] -> ["fel", "elgam3a", "el", "?"]: an article is glued to the NEXT
+    token only if that token has a Latin letter (not before punctuation / numbers / end of line)."""
+    out, i = [], 0
+    while i < len(tokens):
+        t = tokens[i]
+        if t in ARTICLES and i + 1 < len(tokens) and LATIN.search(tokens[i + 1]):
+            out.append(t + tokens[i + 1])
+            i += 2
+        else:
+            out.append(t)
+            i += 1
+    return out
+
+
+def d_franco_tokens(text, join_article=False):
+    t = franco_tokens(text)
+    return join_articles(t) if join_article else t
 DIGIT = re.compile("[0-9]")
 
 
-def count_pairs(path, max_lines=0):
+def count_pairs(path, max_lines=0, join_article=False):
     """Read the train file ONE LINE AT A TIME and count (franco word, arabic word) pairs
     on lines with the same word count. Returns (counts, lines_read, lines_used)."""
     counts = defaultdict(Counter)
@@ -61,7 +87,7 @@ def count_pairs(path, max_lines=0):
             if max_lines and lines >= max_lines:
                 break
             lines += 1
-            fw, aw = franco_tokens(row["franco"]), arabic_tokens(row["egyptian"])
+            fw, aw = d_franco_tokens(row["franco"], join_article), arabic_tokens(row["egyptian"])
             if len(fw) == len(aw):
                 used += 1
                 for x, y in zip(fw, aw):
@@ -83,18 +109,26 @@ class CandidateTable:
 
     # ---------- learn / save / load ----------
     @classmethod
-    def fit(cls, path, max_lines=0, top_k=TOP_K):
+    def fit(cls, path, max_lines=0, top_k=TOP_K, join_article=False):
         t0 = time.time()
-        counts, lines, used = count_pairs(path, max_lines)
+        counts, lines, used = count_pairs(path, max_lines, join_article)
         table, freq = {}, {}
         while counts:                         # popitem() frees the big counts as we go (low RAM)
             w, c = counts.popitem()
             total = sum(c.values())
             freq[w] = total
             table[w] = [(a, n / total) for a, n in c.most_common(top_k)]
-        meta = {"train": path, "lines_read": lines, "lines_used": used, "top_k": top_k,
+        meta = {"train": path, "lines_read": lines, "lines_used": used, "top_k": top_k, "join_article": join_article,
                 "seconds": round(time.time() - t0)}
         return cls(table, freq, meta)
+
+    @property
+    def join_article(self):
+        return self.meta.get("join_article", False)      # tables saved before the option existed: False
+
+    def franco_tokens(self, text):
+        """Tokenise a Franco line exactly like the training pairs of THIS table."""
+        return d_franco_tokens(text, self.join_article)
 
     def save(self, path):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)

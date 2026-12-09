@@ -35,7 +35,7 @@ from collections import Counter
 import numpy as np
 
 import ngram_knn
-from baseline_dict import arabic_tokens, franco_tokens
+from baseline_dict import arabic_tokens
 from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable
 from preprocess import detok
 
@@ -133,7 +133,7 @@ def rerank_line(cands, vec, lam, ctx, stats):
 
 
 def predict_with(cand, wv, sentences, lam=LAMBDA, ctx=CTX, use_knn=True):
-    toks = [franco_tokens(s) for s in sentences]
+    toks = [cand.franco_tokens(s) for s in sentences]
     found = cand.lookup([w for t in toks for w in t], use_knn=use_knn)
     vec = UnitVectors(wv)
     stats = Counter(lines=len(sentences), tokens=sum(len(t) for t in toks))
@@ -167,6 +167,7 @@ def main():
     ap.add_argument("--quick", type=int, default=0, help="score only N val lines, write nothing")
     ap.add_argument("--retrain_w2v", action="store_true")
     ap.add_argument("--no_knn", action="store_true")
+    ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word')
     ap.add_argument("--lam", type=float, default=LAMBDA)
     ap.add_argument("--ctx", type=int, default=CTX)
     ap.add_argument("--vector_size", type=int, default=None)
@@ -181,12 +182,13 @@ def main():
     from evaluate import evaluate
 
     # 1. candidate table (same as R1)
-    cpath = ngram_knn.table_path(args.models, args.train_lines)
+    cpath = ngram_knn.table_path(args.models, args.train_lines, args.join_article)
     if os.path.exists(cpath):
         cand = CandidateTable.load(cpath)
         print("loaded candidate table", cpath)
     else:
-        cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines)
+        cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines,
+                                  join_article=args.join_article)
         cand.save(cpath)
         print("saved candidate table", cpath)
     cand.set_options(knn_k=KNN_K, min_sim=MIN_SIM, index_min_count=INDEX_MIN_COUNT)
