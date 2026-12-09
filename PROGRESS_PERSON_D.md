@@ -42,7 +42,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | # | Task | Status | Notes |
 |---|---|---|---|
 | R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ✅ Done 2026-12-09 | src/d_candidates.py (shared candidate list) + src/ngram_knn.py. **clean CER 12.22%** (baseline 12.58%), raw 13.25%. Not tuned yet (#25) |
-| R2 | README: word2vec context reranker trained on our data | ⬜ To do | |
+| R2 | README: word2vec context reranker trained on our data | 🟨 Partly done | src/w2v_rerank.py written + small test OK 2026-12-09; full word2vec run waiting for the user's OK |
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
@@ -164,6 +164,21 @@ Scored by evaluate.py on the fixed 20k samples. Rows in experiments.csv; results
 - **Slow:** the k-NN search took ~400 s per 20k lines (brute-force cosine over 673k words), the rest takes seconds.
   Matters for the demo and for R2 test runs. Possible fixes later: smaller index (min count 3+), a saved
   cache of k-NN answers.
+
+### R2 small test (2026-12-09): word2vec context reranker (src/w2v_rerank.py)
+score(candidate) = log P(candidate | franco word) + λ · cosine(candidate, context); context = mean word2vec
+vector of the top candidates of 2 words left + 2 right. word2vec (gensim CBOW, 100 dims, window 5,
+min_count 5, 5 epochs) trained on the Arabic column of the first 50k train lines (1.44M tokens, 26,067 words,
+8 s). Candidates = the 50k R1 table. 2,000 val lines, quick test (not logged).
+
+| Run | clean CER | WER | EXACT | raw CER | words changed vs R1 |
+|---|---|---|---|---|---|
+| R1 (50k, step 1) | 20.30% | 58.13% | 2.25% | 20.79% | - |
+| R2 λ = 0 (check: must equal R1) | 20.30% | 58.13% | 2.25% | 20.79% | 0 ✅ |
+| R2 λ = 1 | **20.09%** | **58.00%** | **2.30%** | **20.57%** | 2.68% of words |
+
+74.7% of words have more than one candidate and some context; λ = 1 changes the choice for 2.7% of words
+and CER drops 0.21 points. λ = 1 is a first guess, not tuned (#25).
 
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
