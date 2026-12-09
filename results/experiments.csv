@@ -2,3 +2,5 @@ model,notes,CER,WER,EXACT
 baseline_dict,"word lookup + letter rules; train_clean 3,912,417 lines; val_clean 20k sample",0.1259,0.4565,0.0667
 baseline_dict,"val_clean 20k | word lookup + letter rules; train_clean 3,912,417 lines",0.1258,0.4563,0.0682
 baseline_dict,"val RAW 20k | word lookup + letter rules; train_clean 3,912,417 lines",0.1358,0.4576,0.0678
+ngram_knn,"val_clean 20k | R1 top-1 candidate; k-NN char 2-4 TF-IDF k=5 min_sim=0.50 index>=2; top_k=5; train_clean 3,912,417 lines (1,114,875 aligned)",0.1222,0.4514,0.0697
+ngram_knn,"val RAW 20k | R1 top-1 candidate; k-NN char 2-4 TF-IDF k=5 min_sim=0.50 index>=2; top_k=5; train_clean 3,912,417 lines (1,114,875 aligned)",0.1325,0.453,0.0691

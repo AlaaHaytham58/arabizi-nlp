@@ -41,7 +41,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | 🟨 Partly done | code written 2026-12-09: src/d_candidates.py (shared candidate list) + src/ngram_knn.py. NOT run yet (waiting for data) |
+| R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ✅ Done 2026-12-09 | src/d_candidates.py (shared candidate list) + src/ngram_knn.py. **clean CER 12.22%** (baseline 12.58%), raw 13.25%. Not tuned yet (#25) |
 | R2 | README: word2vec context reranker trained on our data | ⬜ To do | |
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
@@ -147,6 +147,24 @@ models/d_candidates.pkl = 96 MB. Full fixed 20k samples, quick mode (not logged)
   This "copy numbers" rule alone gives -0.03 CER points (clean), -0.04 (raw).
 - With all train data only 5.0% of val words are unseen (clean; raw 5.3%) -> that is all R1's k-NN can change.
 
+### R1 step 3 (2026-12-09): the REAL run, logged (default settings, not tuned)
+`src/ngram_knn.py` = all train, k-NN index 673,423 known words (seen >= 2), 224,776 char 2-4-grams, k=5, min_sim 0.5.
+Scored by evaluate.py on the fixed 20k samples. Rows in experiments.csv; results/dev_preds_ngram_knn.csv (+ _raw).
+
+| Model | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 k-NN off (step 2, not logged) | 12.55% | 45.60% | 6.87% | 13.54% | 45.73% | 6.82% |
+| **R1 ngram_knn** | **12.22%** | **45.14%** | **6.97%** | **13.25%** | **45.30%** | **6.91%** |
+
+- R1 beats the baseline by 0.36 CER points (clean) / 0.33 (raw); about 0.03 of that is the number copying.
+- Where the words came from (clean): seen 94.93%, k-NN 4.69%, letter rules 0.34%, copied 0.04%.
+  So k-NN now answers 93% of the unseen words (letter rules dropped from 5.03% to 0.34% of words).
+- Gain is small because only ~5% of words are unseen, and many k-NN answers have a wrong prefix/suffix (see above).
+- **Slow:** the k-NN search took ~400 s per 20k lines (brute-force cosine over 673k words), the rest takes seconds.
+  Matters for the demo and for R2 test runs. Possible fixes later: smaller index (min count 3+), a saved
+  cache of k-NN answers.
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -154,5 +172,5 @@ top neighbour instead of summing; let R2 (word2vec context) choose between the c
 Test steps for R1 (venv python, repo root):
 1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
-3. `src/ngram_knn.py` real run -> logged by evaluate.py.
+3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
 Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 -> tagger (task #13).

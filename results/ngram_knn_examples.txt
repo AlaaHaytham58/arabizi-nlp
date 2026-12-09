@@ -1,0 +1,97 @@
+Unseen Franco words that got their answer from k-NN (random 60 of 32037)
+word -> chosen Arabic | candidates | nearest known words (similarity)
+
+m5aleef -> مخليك | مخليك 0.21, مخليه 0.20, مخلص 0.19 | m5alef 0.76, m5aleek 0.73, m5aleeh 0.73
+astaw3eb -> الشعوب | الشعوب 0.31, تستوعب 0.24, لشعوب 0.16 | testaw3eb 0.78, yestaw3eb 0.78, elshaw3eb 0.58
+2etdafat -> اضطر | اضطر 0.21, اتضافت 0.20, اعتداء 0.20 | etdafat 0.75, 2etdar 0.65, 2etda2 0.62
+nebnena -> نبني | نبني 0.40, نينا 0.32, طريق 0.20 | nebnee 0.66, nena 0.52, nebny 0.52
+el'amni -> الأمنية | الأمنية 0.32, الأمني 0.22, الأمن 0.17 | el'amnia 0.76, el'amniya 0.71, amni 0.66
+byswwr -> تصور | تصور 0.21, مصور 0.20, بيصوتوا 0.20 | tswwr 0.57, mswwr 0.56, byswr 0.55
+bte7meey -> تحمي | تحمي 0.31, تحمينا 0.17, يومين 0.12 | te7meey 0.83, bte7mel 0.71, te7mee 0.62
+be2osamhom -> بسبب | بسبب 0.24, بواسطة 0.21, جسمهم 0.21 | be2osat 0.62, gosamhom 0.61, be2osab 0.60
+naqdetohom -> نقدية | نقدية 0.31, وناقدين 0.23, ناقدين 0.11 | naqdeen 0.56, naqdeya 0.55, betohom 0.51
+alyadeeya -> اليدين | اليدين 0.20, اليدوية 0.20, وضعية 0.16 | alyad 0.63, madeeya 0.56, elyadeen 0.56
+mel7edeen -> الملحدين | الملحدين 0.27, ملحد 0.15, الاتحاد 0.11 | elmel7edeen 0.86, mel7ed 0.71, wa7edeen 0.54
+ne3'taked -> بنعتقد | بنعتقد 0.25, تأكد 0.22, بيعتقد 0.17 | a3'taked 0.68, bey3'taked 0.62, ben3'taked 0.60
+wbetlooth -> تلوث | تلوث 0.24, تتلوث 0.23, لتلوث 0.19 | tetlooth 0.75, tlooth 0.67, eltlooth 0.63
+khayesh -> الخيش | الخيش 0.24, خير 0.19, خيام 0.19 | el-khayesh 0.75, khayer 0.60, khayen 0.59
+alamazat -> نماذج | نماذج 0.22, النماذج 0.21, الألماظة 0.19 | namazat 0.66, alnamazat 0.63, el-alamaza 0.59
+lel-omour -> الأمور | الأمور 0.28, للأمور 0.19, للأم 0.15 | el-omour 0.94, lel-omom 0.65, lel-omoor 0.62
+englezeeyya -> الإنجليزية | الإنجليزية 0.45, إنجليز 0.18, إنجليزية 0.17 | elenglezeeyya 0.88, el-englezeeyya 0.87, englezeeya 0.86
+2steyrad -> استيراد | استيراد 0.64, باستيراد 0.19, لاستيراد 0.11 | esteyrad 0.78, '2steyrad 0.78, asteyrad 0.75
+2ostada -> استضافة | استضافة 0.17, مستضافة 0.17, القصة 0.16 | 2osta 0.72, mostada 0.65, ostada 0.63
+almanii -> الألماني | الألماني 0.26, ألمانيا 0.21, الزمني 0.19 | el-almanii 0.81, almaniia 0.71, zamanii 0.69
+bshrt'k -> بشرتهم | بشرتهم 0.62, بشرط 0.24, بشرتنا 0.07 | bshrt'hom 0.61, bshrt'hm 0.60, bshrt 0.56
+by3'aradoh -> مرضاه | مرضاه 0.20, عروضه 0.17, برضه 0.15 | 3'aradoh 0.75, by3'ar 0.64, baradoh 0.61
+hetetadarar -> تتضرر | تتضرر 0.31, يتضرر 0.20, متضرر 0.20 | tetadarar 0.78, yetadarar 0.68, metadarar 0.67
+lemo7akamet -> لمحاكمة | لمحاكمة 0.26, المحاكمات 0.19, محاكمة 0.16 | lemo7akama 0.80, mo7akama 0.58, mo7akamat 0.57
+2inosent -> إنوسينتي | إنوسينتي 0.38, إنه 0.25, أن 0.25 | inosenti 0.56, 2inoh 0.55, 2in 0.43
+l-tuna -> التونة | التونة 0.52, تونة 0.43, البلوفين 0.03 | tuna 0.61, eltuna 0.54, el-tundra 0.50
+beygbarha -> هيجبرهم | هيجبرهم 0.51, برهة 0.49 | haygbarhom 0.54, barha 0.52, beygbrna 0.45
+motasafe7at -> متصفحات | متصفحات 0.38, صفيحة 0.26, صفحة 0.26 | safe7a 0.60, motasaf7at 0.56, motasaf7 0.49
+maft7een -> مفتوحين | مفتوحين 0.27, تخين 0.23, المنفتحين 0.23 | mft7een 0.63, maft7 0.62, t7een 0.54
+mohtewaaha -> المحتوى | المحتوى 0.57, محتويات 0.21, محتوى 0.20 | mohtewa 0.72, mohtewayat 0.64, elmohtewa 0.62
+khata2ha -> خطاة | خطاة 0.20, خلقها 0.19, خطأ 0.18 | nata2ha 0.71, khata2 0.64, khata2a 0.61
+emeylek -> إيمي | إيمي 0.22, إيميل 0.20, عيلك 0.19 | emeyl 0.66, 3eylek 0.60, emeylat 0.59
+bt3laq -> يتعلق | يتعلق 0.29, بتعلم 0.21, فيما 0.19 | yt3laq 0.67, bt3lm 0.52, bt3lem 0.49
+fakerteen -> فاكهة | فاكهة 0.22, فاكرين 0.19, فكرت 0.15 | faker 0.61, fakerat 0.54, fakeren 0.54
+lel-mo3arak -> المعارك | المعارك 0.58, المعركة 0.17, معارك 0.13 | el-mo3arak 0.93, el-mo3araka 0.77, mo3arak 0.77
+el-2a6ab -> بتتطلب | بتتطلب 0.49, تتطلب 0.26, تكتب 0.26 | tet2a6ab 0.62, betet2a6ab 0.58, el-2a6b 0.50
+t3amlhom -> اتعملهم | اتعملهم 0.22, يتعملهم 0.21, عملهم 0.21 | et3amlhom 0.85, yet3amlhom 0.81, 3amlhom 0.80
+virginia-america -> فيرجينيا | فيرجينيا 0.35, فيرجينيا| 0.16, فيرجن 0.16 | virginia 0.67, virginian 0.63, virginia| 0.58
+2'a5ar -> آخر | آخر 0.21, أخر 0.14, أشار 0.14 | 'a5ar 0.71, 'a5arat 0.55, a5ar 0.51
+priorat -> بريوري | بريوري 0.34, بريوريتي 0.29, بريور 0.24 | prior 0.78, priory 0.72, priority 0.63
+sw7ya -> السطحية | السطحية 0.40, سطح 0.27, وحياة 0.21 | elsw7ya 0.72, w7ya 0.56, sw7 0.52
+bemonhag -> المنهج | المنهج 0.43, منهج 0.23, منهجية 0.16 | monhag 0.77, elmonhag 0.73, el-monhag 0.72
+mochkletyn -> مشكلتين | مشكلتين 0.40, مشكلة 0.38, نحل 0.11 | mochklet 0.83, mochkleten 0.77, mochkletna 0.75
+enodmo -> انضموا | انضموا 1.00 | enodmoo 0.83, yodmo 0.48, y2odmo 0.44
+el2as5at -> مسطحة | مسطحة 0.31, المسطحة 0.30, أسطح 0.26 | as5at 0.69, mas5ata 0.55, el-mas5ata 0.53
+el-2a'6a -> أيوة | أيوة 0.33, أثناء 0.30, الأقل 0.17 | 2a'6an 0.56, 2a'6al 0.55, a'6a 0.54
+belmnzmat -> المنظمات | المنظمات 0.41, والمنظمات 0.21, للمنظمات 0.15 | elmnzmat 0.92, welmnzmat 0.87, lmnzmat 0.82
+bostna -> بوسطن | بوسطن 0.23, بوستاتنا 0.20, بوستنا 0.19 | bostn 0.75, bostatna 0.61, bost 0.59
+yetd3o -> يتضاعف | يتضاعف 0.23, بتدعو 0.18, وتدعو 0.17 | td3o 0.67, btd3o 0.63, wtd3o 0.61
+ra2sy/2ofy -> رأسي | رأسي 0.98, رَأسِيّة 0.02 | ra2sy 0.50, ra2sya 0.47, 2ofy 0.47
+el-zamam -> الزمني | الزمني 0.20, الزمن 0.18, للزمن 0.17 | el-zaman 0.75, el-zamany 0.69, wel-zaman 0.68
+alwahab -> الوهاب | الوهاب 0.34, ألواح 0.19, الوهابي 0.18 | elwahab 0.78, wahab 0.66, alwah 0.66
+allografya -> جغرافيا | جغرافيا 0.29, الهولوجرافية 0.22, جغرافية 0.21 | elholografya 0.65, gografya 0.60, jografya 0.60
+elmarmosaite -> سايت | سايت 0.52, المارموسيت 0.48 | saite 0.59, elmarmoset 0.54, elmarmo2 0.46
+almtnazr -> المتنازعة | المتنازعة 0.22, متناظرة 0.20, المناظر 0.20 | almtnaza3a 0.62, mtnazra 0.58, nazr 0.58
+elbramejat -> البرمجيات | البرمجيات 0.49, برمجيات 0.22, التدابير 0.10 | bramejat 0.84, el-bramejat 0.77, elbaramejat 0.75
+tetawalay -> يتولى | يتولى 0.18, تتولى 0.17, حوالي 0.13 | tetawala 0.78, 7awalay 0.63, etawala 0.58
+el2qren -> القريبة | القريبة 0.43, القريب 0.18, الأقران 0.14 | el2qreb 0.78, el2qreba 0.74, l2qreb 0.62
+leommetna -> لأمة | لأمة 0.36, لأمتنا 0.30, أمتنا 0.30 | leomma 0.66, ommetna 0.64, le-ommetna 0.56
+e3dadyia -> الإعدادية | الإعدادية 0.62, إعدادية 0.19, إعدادي 0.16 | el-e3dadyia 0.79, el2e3dadyia 0.77, e3dady 0.74
+
+
+Unseen words where NO neighbour was similar enough -> letter rules (random 30 of 2288)
+
+al'2ft7'aya -> ال'ءفتح'ايا | best neighbours: al'2fat 0.47, 7'aya 0.44, al'2frad 0.43
+t3'rret -> تع'ررت | best neighbours: t3'r 0.48, bett3'rrad 0.45, t3'rad 0.42
+yefodoh -> يفودوه | best neighbours: yefo2 0.43, yefot 0.43, yefoz 0.42
+bym8eloh -> بيمقلوه | best neighbours: bym8lwa 0.44, beloh 0.43, leloh 0.41
+miyool -> مييول | best neighbours: yool 0.46, el-peridiyool 0.40, mayool 0.39
+batshildoor -> باتشيلدور | best neighbours: eldoor 0.49, ldoor 0.48, aldoor 0.46
+zazaaw -> زازااو | best neighbours: zazel 0.41, zaawya 0.41, zazen 0.41
+k7’tja2 -> كح’تجاء | best neighbours: elek7’taraafy 0.40, ja2 0.38, raja2 0.30
+masajdhom -> ماساجدهوم | best neighbours: masajed 0.39, jdhor 0.39, sajda 0.39
+el7’meia -> لح’ميا | best neighbours: meia 0.45, m7’met 0.44, te7’me 0.43
+awrsh'leem -> اورش'ليم | best neighbours: awrshlym 0.43, fash'let 0.40, t3'leem 0.36
+al-isaba -> ال-يسابا | best neighbours: al-islami 0.50, al-islamiya 0.47, el-2isaba 0.41
+em-em-ar® -> م-م-ار® | best neighbours: elmo3alem-eltaleb 0.33, meem-alf-ta2 0.31, em-cherry 0.30
+jerimay -> جريماي | best neighbours: jer 0.40, jery 0.36, may 0.35
+bb2kom -> ببءكوم | best neighbours: bb2a 0.50, bb2o 0.46, bb2y 0.46
+entrbrazs -> نتربرازس | best neighbours: 2entrbya 0.37, el2entrbya 0.36, entry 0.35
+beytreage3 -> بيتراجع | best neighbours: beytry 0.40, tage3 0.39, wage3 0.38
+ml7zthha -> ملحزثها | best neighbours: ml7za 0.49, la7ztha 0.42, bethha 0.41
+hoolygans -> هوليجانس | best neighbours: lygan 0.46, gans 0.45, lygana 0.44
+steewkeemetry -> ستيوكيمتري | best neighbours: demetry 0.45, metry 0.45, elmetry 0.41
+matzlasha -> ماتزلاشا | best neighbours: elasha 0.46, tzlal 0.44, ellasha 0.39
+el-azydrakhteen -> ل-ازيدراختين | best neighbours: takhteen 0.49, el-azyya 0.43, el-azya2 0.42
+mckrone -> مككرون | best neighbours: mckrymon 0.49, mckee 0.38, drone 0.37
+mabyeshkreksh -> مابيشكركش | best neighbours: byeshkro 0.46, yeshkr 0.44, mteshkreen 0.43
+elmod'7'ela -> لمود'ح'لا | best neighbours: mod'7at 0.46, 7'ela 0.45, elmosta7'ela 0.43
+hagn-bwys3yl -> هاجن-بويسعيل | best neighbours: bwys 0.31, el-bwyat 0.30, 3yl 0.29
+b-7ethaa -> ب-حثاا | best neighbours: lethaa 0.50, el-7eth 0.49, bel-7eth 0.47
+el-h'jom -> ل-ه'جوم | best neighbours: el-h'daf 0.42, el-hajom 0.42, el-h'a2y 0.41
+y7’2’2o -> يح’ء’ءو | best neighbours: 7’2o2 0.41, 2’2’m 0.37, 2’2’l 0.37
+fanzoileen -> فانزويلين | best neighbours: elbenzoil 0.48, mileen 0.34, elbenzoin 0.31
