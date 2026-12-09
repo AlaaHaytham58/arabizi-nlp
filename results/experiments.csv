@@ -6,3 +6,5 @@ bakeoff_50k_diff_conformer_ctc,"arch=diff_conformer (DiffAttn+RoPE-Conformer+Aux
 bakeoff_50k_mhc,"arch=mhc (DeepSeek 4-stream Birkhoff mHC + PhoneticStem), d=256, L=4+4, h=4, ffn=1024, drop=0.1, ls=0.05, rows=50000, avg=True, val=val_clean.csv(20000), beam=1",0.0709,0.1857,0.1456
 ensemble_50k_4model_csv_mbr,"csv_mbr files=[mhc, diff_conformer, frontier, arabizinet], w=[1.3, 1.1, 1.0, 0.9], rows=50000, val=val_clean.csv(20000), beam=1",0.0656,0.1785,0.1512
 char_transformer_full_modern_512,"arch=modern, d=512, L=6+6, h=8, ffn=2048, drop=0.1, ls=0.05, rows=3912417, val=val_clean.csv(20000), beam=1",0.0397,0.0996,0.3225
+full_modern_512_beam5_antirep,"ckpt=char_transformer_full_modern_512_best.pt, arch=modern, lp=0.6, antirep=(10,20), val=val_clean.csv(20000), beam=5",0.0381,0.0979,0.3258
+full_modern_512_beam5_antirep_raw_val,"ckpt=char_transformer_full_modern_512_best.pt, arch=modern, lp=0.6, antirep=(10,20), val=val.csv(20000), beam=5",0.0603,0.1278,0.2854
