@@ -120,6 +120,28 @@ class CandidateTable:
             self.min_sim = min_sim
         self._cache = {}
 
+    # ---------- k-NN answers saved on disk (the k-NN search is the slow part: ~400 s per 20k val lines) ----------
+    def _settings(self):
+        return (self.knn_k, self.min_sim, self.index_min_count, tuple(self.ngrams), len(self.table))
+
+    def load_cache(self, path):
+        """Load saved k-NN answers. Ignored if they were made with other settings or another table."""
+        if not os.path.exists(path):
+            return 0
+        with open(path, "rb") as f:
+            d = pickle.load(f)
+        if d.get("settings") != self._settings():
+            print("k-NN cache %s was made with other settings -> not used" % path)
+            return 0
+        self._cache.update(d["cache"])
+        return len(d["cache"])
+
+    def save_cache(self, path):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path + ".tmp", "wb") as f:
+            pickle.dump({"settings": self._settings(), "cache": self._cache}, f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(path + ".tmp", path)
+
     # ---------- TF-IDF char n-gram index ----------
     def build_index(self):
         t0 = time.time()
