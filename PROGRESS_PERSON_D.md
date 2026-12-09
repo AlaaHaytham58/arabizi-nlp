@@ -42,7 +42,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | # | Task | Status | Notes |
 |---|---|---|---|
 | R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ✅ Done 2026-12-09 | src/d_candidates.py (shared candidate list) + src/ngram_knn.py. **clean CER 12.22%** (baseline 12.58%), raw 13.25%. Not tuned yet (#25) |
-| R2 | README: word2vec context reranker trained on our data | 🟨 Partly done | src/w2v_rerank.py written + small test OK 2026-12-09; full word2vec run waiting for the user's OK |
+| R2 | README: word2vec context reranker trained on our data | ✅ Done 2026-12-09 | src/w2v_rerank.py, word2vec on all our Arabic train text. **clean CER 12.19%** (R1 12.22%), raw 13.22%. λ = 1 not tuned yet (#25) |
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
@@ -180,6 +180,26 @@ min_count 5, 5 epochs) trained on the Arabic column of the first 50k train lines
 74.7% of words have more than one candidate and some context; λ = 1 changes the choice for 2.7% of words
 and CER drops 0.21 points. λ = 1 is a first guess, not tuned (#25).
 
+### R2 full run (2026-12-09): logged, λ = 1, ctx = 2 (not tuned)
+word2vec (CBOW, 100 dims, window 5, min_count 5, 5 epochs) on the Arabic column of ALL 3,912,417 train lines
+= 112,826,925 tokens -> 298,481 words. Times: tokenising 151 s, word2vec 511 s, scoring ~420 s per 20k lines
+(almost all of it is R1's k-NN search). Rows in experiments.csv; results/dev_preds_w2v_rerank.csv (+ _raw).
+
+| Model | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 ngram_knn | 12.22% | 45.14% | 6.97% | 13.25% | 45.30% | 6.91% |
+| **R2 w2v_rerank (λ = 1)** | **12.19%** | **44.93%** | **7.11%** | **13.22%** | **45.09%** | **7.01%** |
+
+- R2 vs R1: CER only -0.03 points, but WER -0.21 points and EXACT +0.14 points (clean; same on raw).
+  94.1% of words have >1 candidate + context, R2 changes 1.73% of words.
+- Why CER barely moves: the swaps are mostly between near-identical spellings of the same word
+  (e.g. ة/ه endings, hamza forms, one letter more or less). A right swap fixes a whole word (helps WER and EXACT)
+  but only 1 character (tiny CER effect), and some swaps are wrong.
+- Small test (50k lines) gave -0.21 CER points: with little data the counts are weak, so context helps more.
+  With all data the counts already pick well.
+- To try in #25: λ (0.5, 2, 3), ctx (1, 3), skip-gram instead of CBOW.
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -188,4 +208,5 @@ Test steps for R1 (venv python, repo root):
 1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
-Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 -> tagger (task #13).
+Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger (task #13, next prompt).
+models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.

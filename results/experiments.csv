@@ -4,3 +4,5 @@ baseline_dict,"val_clean 20k | word lookup + letter rules; train_clean 3,912,417
 baseline_dict,"val RAW 20k | word lookup + letter rules; train_clean 3,912,417 lines",0.1358,0.4576,0.0678
 ngram_knn,"val_clean 20k | R1 top-1 candidate; k-NN char 2-4 TF-IDF k=5 min_sim=0.50 index>=2; top_k=5; train_clean 3,912,417 lines (1,114,875 aligned)",0.1222,0.4514,0.0697
 ngram_knn,"val RAW 20k | R1 top-1 candidate; k-NN char 2-4 TF-IDF k=5 min_sim=0.50 index>=2; top_k=5; train_clean 3,912,417 lines (1,114,875 aligned)",0.1325,0.453,0.0691
+w2v_rerank,"val_clean 20k | R2 word2vec rerank lam=1.00 ctx=2; w2v dim=100 (CBOW=yes) on Arabic of all train lines, vocab 298,481; candidates R1 (k-NN k=5 min_sim=0.50, train_clean 3,912,417 lines)",0.1219,0.4493,0.0711
+w2v_rerank,"val RAW 20k | R2 word2vec rerank lam=1.00 ctx=2; w2v dim=100 (CBOW=yes) on Arabic of all train lines, vocab 298,481; candidates R1 (k-NN k=5 min_sim=0.50, train_clean 3,912,417 lines)",0.1322,0.4509,0.0701
