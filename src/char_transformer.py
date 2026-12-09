@@ -1514,7 +1514,16 @@ def score_target_sequences(
 
 
 def is_already_arabic(text: str) -> bool:
-    return bool(ARABIC_LETTER.search(text)) and not bool(LATIN_LETTER.search(text))
+    """Return True if a line is pure Arabic or overwhelmingly Arabic (>=75% Arabic letters).
+
+    Prevents already-Arabic paragraphs containing an embedded acronym (e.g. 'EEAC', 'GPS')
+    from turning into <unk> tokens when passed to a Franco-trained encoder.
+    """
+    ar_n = len(ARABIC_LETTER.findall(text))
+    if ar_n == 0:
+        return False
+    lat_n = len(LATIN_LETTER.findall(text))
+    return lat_n == 0 or ar_n >= 3 * lat_n
 
 
 def split_long_franco(text: str, max_chars: int = 550) -> list[str]:
