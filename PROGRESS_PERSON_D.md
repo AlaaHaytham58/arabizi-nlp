@@ -46,7 +46,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
-| 13 | v1 word-level model on 50k lines | ⬜ To do | |
+| 13 | v1 word-level model on 50k lines | ✅ Done 2026-12-09 (v1 works but is WORSE than R1) | src/word_tagger.py: clean CER 22.83% vs R1-50k 20.57%. Cause found (alignment noise, see findings); fixes go to #17/#25 |
 | 17 | Full-data training, early stopping on dev CER | ⬜ To do | needs Kaggle GPU |
 | 21 | fastText (trained by us on Franco) vs random embeddings | ⬜ To do | |
 | 25 | Tuning (lr, size, dropout, label smoothing), log every try | ⬜ To do | |
@@ -203,6 +203,52 @@ word2vec (CBOW, 100 dims, window 5, min_count 5, 5 epochs) on the Arabic column 
   With all data the counts already pick well.
 - To try in #25: λ (0.5, 2, 3), ctx (1, 3), skip-gram instead of CBOW.
 
+### Task #13 (2026-12-09): word-level BiLSTM tagger v1, 50k lines (src/word_tagger.py), logged
+Design (notes/student_d.md): char-CNN (widths 2/3/4 x 64) + random word embedding (100) -> BiLSTM 256 ->
+score only each word's candidates (R1 list): h·e(a) + b(a) + w_prior·log prior(a); leave-one-out prior in
+training; single-candidate words skip the model. 8.2M parameters. Train: first 50k train lines -> 13,999 aligned
+sentences, 246,068 words; 60.8% of words have >1 candidate, gold among them for 95.1%.
+5 epochs, best epoch picked by CER on the first 2,000 lines of the fixed val sample.
+
+| Model (trained on) | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict (all train) | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 ngram_knn (all train) | 12.22% | 45.14% | 6.97% | 13.25% | 45.30% | 6.91% |
+| R2 w2v_rerank (all train) | 12.19% | 44.93% | 7.11% | 13.22% | 45.09% | 7.01% |
+| R1 (50k, test run, not logged) | 20.57% | 58.43% | 2.48% | 21.05% | 57.79% | 3.19% |
+| R2 (50k, test run, not logged) | **20.32%** | 58.21% | 2.55% | **20.83%** | 57.59% | 3.24% |
+| **word_tagger_50k v1 (logged)** | 22.83% | **56.23%** | 2.50% | 23.15% | **55.67%** | 3.18% |
+
+Fair comparison = the three 50k rows (same 20k lines, same candidate table). The tagger has the best WER but
+the worst CER.
+
+Epochs (dev = 2,000 lines): CER 22.57 -> 26.29 -> 26.00 -> 28.78 -> 29.26%; train loss 0.36 -> 0.18;
+prior weight 0.92 -> 0.62. Best = epoch 1. The model fits the training labels better and better and gets
+WORSE on dev -> it is learning something wrong.
+
+What it learns wrong (compared word by word with R1-50k on the 20k clean lines):
+- It changes 12.6% of words vs R1's top candidate (R2 changes 2.7%). Lines: tagger better 2,900, worse 10,821.
+- Most common swap by far: `الـ` -> `في` **2,416 times** (e.g. `ممكن تتبرع لصندوق الـ موجة` -> `... في موجة`).
+  Next: `ب` -> `باسم` 150, `المدني` -> `و` 114, `رعايتك` -> `بدناء` 97. These are not spelling choices,
+  they are wrong words that sit next to the right one.
+- Why: "same word count" does NOT mean "word i matches word i". `el` is usually glued to the next word in
+  Arabic (`el gam3a` -> `الجامعة`), so a line with a separate `el` only has equal counts when something else
+  is off by one -> `el` is paired with the NEIGHBOUR word (often `في`). The count prior averages this noise
+  away; the BiLSTM sees the context and learns the shifted pattern. Leave-one-out makes it worse: it teaches
+  the model to trust the prior less (prior weight 1.0 -> 0.62).
+- Why WER is still better: not fully understood yet (on lines where word counts match the gold, the tagger
+  fixes 480 R1 words and breaks 588). To check in #30.
+
+Timings (my CPU, 15 threads): preparing data 6 s; 72-75 s per epoch; dev 2,000 lines 16-22 s per epoch;
+training total 466 s; final scoring 192 s (clean) + 181 s (raw), of which k-NN lookup 35 s / 29 s.
+k-NN answers are saved per unique word in models/knn_cache_<N>.pkl and reused: after epoch 1 the dev lookup
+takes 0 s, and predict() loads the saved answers (the full-data table needs the slow k-NN only once per word).
+
+Fixes to try (not done; #17/#25): train only on pairs that look aligned (e.g. drop pairs whose Franco word
+and Arabic word have a very low candidate prior / very different length); keep the prior weight fixed at 1 and
+no leave-one-out; only let the model change a word when the top prior is below a threshold; fewer epochs /
+more dropout.
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -211,5 +257,5 @@ Test steps for R1 (venv python, repo root):
 1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
-Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger (task #13, next prompt).
+Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 (✅ #13, worse than R1) -> #17 on Kaggle (waiting for the user).
 models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.
