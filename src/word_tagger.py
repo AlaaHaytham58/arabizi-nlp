@@ -1,5 +1,5 @@
 """
-word_tagger.py - Person D, task #13: word-level BiLSTM tagger (char-CNN + word embedding).
+word_tagger.py - Person D, task #13: word-level BiLSTM tagger (char-CNN + word embedding).   v2
 
 Each Franco word gets ONE Arabic word, chosen from its candidates (src/d_candidates.py, shared with R1/R2):
 
@@ -11,30 +11,35 @@ Each Franco word gets ONE Arabic word, chosen from its candidates (src/d_candida
                    are scored, so it is fast; mathematically the same as masking a full softmax)
   - words with ONE candidate skip the model (nothing to choose); no candidates -> letter rules
     (d_candidates already guarantees at least one candidate, so every line gets an output)
-  - prior = how often the Franco word was paired with that Arabic word in training. While TRAINING we use a
-    leave-one-out prior (the current word is not counted), otherwise the model would just learn to trust the
-    prior, which already "knows" the answer for training words.
+  - prior = how often the Franco word was paired with that Arabic word in training (smoothed counts).
+    v2 default: prior weight FIXED at 1.0 and no leave-one-out (v1 learned the weight and used leave-one-out;
+    both made it trust the noisy pairs more: flags --learn_prior_weight / --loo bring them back).
   - e(a) and b(a) start at ZERO: an Arabic word the model never trained on is scored by its prior only.
+  - Arabic output vocabulary capped at --max_out words (most frequent); other candidates are scored by
+    their prior only (shared <unk> slot that is always zero).
+  - v2 default: --join_article ("el gam3a" -> "elgam3a" before pairing, like Arabic الجامعة). The setting is
+    stored in the candidate table, so predict() tokenises the same way.
 
-Training data: the first --train_lines lines of train_clean.csv, only lines with the SAME word count on
-both sides (rule 11). The candidate table is built from the SAME lines (fair comparison with R1/R2 small tests).
+Training data: the first --train_lines lines of train_clean.csv, only lines with the SAME word count on both
+sides (rule 11). They are READ AGAIN every epoch and turned into batches on the fly (only --buffer sentences
+in memory at once), so full data fits in RAM. The candidate table is built from the SAME lines.
 After every epoch: CER on the first --dev_lines lines of the fixed val sample (via evaluate.run_model);
-the best epoch is kept.
+the best epoch is kept; stop after --patience epochs without improvement.
 
 Run from the repo root with the venv python ($PY, PROGRESS_PERSON_D.md rule 7), PowerShell:
   & $PY -X utf8 src/word_tagger.py --train_lines 2000 --epochs 1 --dev_lines 200 --quick 500   # smoke test, writes nothing
-  & $PY -X utf8 src/word_tagger.py                              # v1: 50k lines, scored by evaluate.py + logged
-  & $PY -X utf8 src/word_tagger.py --make_fasttext              # same, word embeddings start from fastText (task #21)
-  & $PY -X utf8 src/evaluate.py --model word_tagger             # score the saved checkpoint again
-     (checkpoint: env WORD_TAGGER_CKPT, default models/word_tagger_50000.pt)
+  & $PY -X utf8 src/word_tagger.py --name word_tagger_50k_v2      # 50k lines, scored by evaluate.py + logged
+  & $PY -X utf8 src/word_tagger.py --make_fasttext                # word embeddings start from fastText (task #21)
+  & $PY -X utf8 src/evaluate.py --model word_tagger               # score a saved checkpoint again
+     (checkpoint: env WORD_TAGGER_CKPT, default models/word_tagger_50k_v2.pt)
 On Kaggle (GPU is used automatically):
-  !python src/word_tagger.py --data $DATA --models /kaggle/working/models --out /kaggle/working/results --train_lines 0
+  !python -X utf8 src/word_tagger.py --data $DATA --train_lines 0 --name word_tagger_all
 
 Writes
-  models/word_tagger_<N>.pt          best checkpoint (weights + vocabularies + settings)       [not in git]
-  models/d_candidates_<N>.pkl        candidate table from the same lines (if missing)           [not in git]
-  models/knn_cache_<N>.pkl           saved k-NN answers for unseen words (so k-NN runs once per word)
-  models/fasttext_franco_<N>.model   only with --make_fasttext
+  models/<name>.pt                   best checkpoint (weights + vocabularies + settings)       [not in git]
+  models/d_candidates_<N>[_join].pkl candidate table from the same lines (if missing)           [not in git]
+  models/knn_cache_<N>[_join].pkl    saved k-NN answers for unseen words (k-NN runs once per word)
+  models/fasttext_franco_<N>[_join].model   only with --make_fasttext
   evaluate.py's files for a real run: results/dev_preds_<name>.csv (+ _raw), rows in experiments.csv
 """
 import argparse
@@ -43,6 +48,7 @@ import math
 import os
 import random
 import time
+from collections import Counter
 
 import torch
 import torch.nn as nn
@@ -50,8 +56,8 @@ import torch.nn.functional as F
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 import ngram_knn
-from baseline_dict import arabic_tokens, franco_tokens
-from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable
+from baseline_dict import arabic_tokens
+from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable, d_franco_tokens
 from preprocess import detok
 
 csv.field_size_limit(10**9)
@@ -59,7 +65,7 @@ csv.field_size_limit(10**9)
 PAD, UNK = 0, 1
 MAX_WORD_LEN = 20       # letters per word seen by the char-CNN
 ALPHA = 0.5             # smoothing of the prior: (count + ALPHA) / (total + ALPHA * K)
-CKPT_FILE = os.environ.get("WORD_TAGGER_CKPT", "models/word_tagger_50000.pt")
+CKPT_FILE = os.environ.get("WORD_TAGGER_CKPT", "models/word_tagger_50k_v2.pt")
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -83,10 +89,23 @@ class Vocab:
         return len(self.itos)
 
 
+def build_vocabs(cand, word_min_count, max_out):
+    """All three vocabularies come from the candidate table (no extra pass over the data):
+    Franco words (seen >= word_min_count times), their letters, and the max_out most frequent Arabic words."""
+    wv = Vocab(w for w, c in cand.freq.items() if c >= word_min_count)
+    cv = Vocab(sorted({ch for w in cand.freq for ch in w[:MAX_WORD_LEN]}))
+    acount = Counter()
+    for w, cl in cand.table.items():
+        for a, p in cl:
+            acount[a] += p * cand.freq[w]
+    ov = Vocab(a for a, _ in acount.most_common(max_out or None))
+    return (wv, cv, ov), len(acount)
+
+
 # ---------------- the model ----------------
 class Tagger(nn.Module):
     def __init__(self, n_words, n_chars, n_out, wdim=100, cdim=32, cfilters=64, widths=(2, 3, 4),
-                 hid=256, odim=128, drop=0.3):
+                 hid=256, odim=128, drop=0.3, learn_prior_weight=False):
         super().__init__()
         self.wemb = nn.Embedding(n_words, wdim, padding_idx=PAD)
         self.cemb = nn.Embedding(n_chars, cdim, padding_idx=PAD)
@@ -97,12 +116,12 @@ class Tagger(nn.Module):
         self.obias = nn.Embedding(n_out, 1, padding_idx=PAD)
         nn.init.zeros_(self.oemb.weight)
         nn.init.zeros_(self.obias.weight)
-        self.prior_w = nn.Parameter(torch.tensor(1.0))
+        self.prior_w = nn.Parameter(torch.tensor(1.0), requires_grad=learn_prior_weight)
         self.drop = nn.Dropout(drop)
 
     def forward(self, words, chars, lens, cands, prior):
-        """words [B,T], chars [B,T,L], lens [B], cands [B,T,K] (0 = no candidate), prior [B,T,K]
-        -> scores [B,T,K] (-1e9 where there is no candidate)."""
+        """words [B,T], chars [B,T,L], lens [B], cands [B,T,K] (0 = no candidate, 1 = word outside the
+        output vocabulary), prior [B,T,K]  ->  scores [B,T,K] (-1e9 where there is no candidate)."""
         B, T, L = chars.shape
         c = self.cemb(chars.view(B * T, L)).transpose(1, 2)                     # [BT, cdim, L]
         c = torch.cat([F.relu(conv(c)).max(dim=2).values for conv in self.convs], 1).view(B, T, -1)
@@ -110,8 +129,9 @@ class Tagger(nn.Module):
         packed = pack_padded_sequence(x, lens.cpu(), batch_first=True, enforce_sorted=False)
         h, _ = pad_packed_sequence(self.lstm(packed)[0], batch_first=True, total_length=T)
         q = self.proj(self.drop(h))                                             # [B,T,odim]
-        scores = (self.oemb(cands) * q.unsqueeze(2)).sum(-1) + self.obias(cands).squeeze(-1) \
-            + self.prior_w * prior
+        known = (cands > UNK).unsqueeze(-1).float()      # <unk> output words: model part = 0, prior only
+        scores = ((self.oemb(cands) * known * q.unsqueeze(2)).sum(-1)
+                  + (self.obias(cands) * known).squeeze(-1) + self.prior_w * prior)
         return scores.masked_fill(cands == PAD, -1e9)
 
 
@@ -125,11 +145,11 @@ def log_prior(cand_list, freq, gold=None):
         if gold is not None:
             counts = [c - (a == gold) for c, (a, _) in zip(counts, cand_list)]
             total -= 1
-        return [math.log((c + ALPHA) / (total + ALPHA * K)) for c in counts]
+        return [math.log((max(c, 0) + ALPHA) / (max(total, 0) + ALPHA * K)) for c in counts]
     return [math.log(max(p, 1e-6)) for _, p in cand_list]      # k-NN / rule candidates: their score
 
 
-def encode(fw, cands, vocabs, freqs, golds=None):
+def encode(fw, cands, vocabs, freqs, golds=None, loo=False):
     """One sentence -> a dict of plain lists. golds = Arabic words (training) or None (predict)."""
     wv, cv, ov = vocabs
     item = {"words": [wv.get(w) for w in fw],
@@ -138,7 +158,7 @@ def encode(fw, cands, vocabs, freqs, golds=None):
     for i, (w, cl) in enumerate(zip(fw, cands)):
         gold = golds[i] if golds is not None else None
         item["cands"].append([ov.get(a) for a, _ in cl])
-        item["prior"].append(log_prior(cl, freqs.get(w), gold))
+        item["prior"].append(log_prior(cl, freqs.get(w), gold if loo else None))
         t = -100                                    # -100 = not used in the loss
         if gold is not None and len(cl) > 1:
             for j, (a, _) in enumerate(cl):
@@ -173,13 +193,44 @@ def collate(items):
     return [x.to(DEVICE) for x in (words, chars, lens, cands, prior, target)]
 
 
-def batches(items, size, shuffle):
-    order = sorted(range(len(items)), key=lambda i: len(items[i]["words"]))   # similar lengths together
-    groups = [order[i:i + size] for i in range(0, len(order), size)]
-    if shuffle:
+# ---------------- training data, read on the fly ----------------
+def aligned_pairs(path, max_lines, cand):
+    """Yield (franco tokens, arabic tokens) for lines with the same word count, tokenised like the table."""
+    n = 0
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if max_lines and n >= max_lines:
+                break
+            n += 1
+            fw, aw = cand.franco_tokens(row["franco"]), arabic_tokens(row["egyptian"])
+            if fw and len(fw) == len(aw):
+                yield fw, aw
+
+
+def train_batches(pairs, cand, vocabs, batch_size, buffer, loo, stats):
+    """Read `buffer` sentences, sort them by length (less padding), cut into batches, shuffle the batches,
+    encode each batch only when it is used. Only one buffer is in memory at a time."""
+    def flush(buf):
+        random.shuffle(buf)
+        buf.sort(key=lambda p: len(p[0]))
+        groups = [buf[i:i + batch_size] for i in range(0, len(buf), batch_size)]
         random.shuffle(groups)
-    for g in groups:
-        yield [items[i] for i in g]
+        for g in groups:
+            items = [encode(fw, [cand.table[w] for w in fw], vocabs, cand.freq, aw, loo) for fw, aw in g]
+            for it in items:
+                stats["sentences"] += 1
+                stats["words"] += len(it["words"])
+                stats["multi"] += sum(1 for c in it["cands"] if len(c) > 1)
+                stats["target"] += sum(1 for t in it["target"] if t >= 0)
+            yield items
+    buf = []
+    for p in pairs:
+        buf.append(p)
+        if len(buf) >= buffer:
+            yield from flush(buf)
+            buf = []
+    if buf:
+        yield from flush(buf)
 
 
 # ---------------- predicting ----------------
@@ -193,7 +244,7 @@ class TaggerPredictor:
 
     def __call__(self, sentences, batch_size=128):
         t0 = time.time()
-        toks = [franco_tokens(s) for s in sentences]
+        toks = [self.cand.franco_tokens(s) for s in sentences]
         n_cached = len(self.cand._cache)
         found = self.cand.lookup([w for t in toks for w in t], use_knn=self.use_knn)
         t_lookup = time.time() - t0
@@ -201,13 +252,13 @@ class TaggerPredictor:
             self.cand.save_cache(self.cache_path)
         out_words = [[found[w][0][0][0] for w in t] for t in toks]      # start with the top candidate
         todo = [i for i, t in enumerate(toks) if any(len(found[w][0]) > 1 for w in t)]
-        items = [encode(toks[i], [found[w][0] for w in toks[i]], self.vocabs, self.cand.freq) for i in todo]
         self.model.eval()
         changed = scored = 0
         with torch.no_grad():
             for start in range(0, len(todo), batch_size):
                 idx = todo[start:start + batch_size]
-                words, chars, lens, cands, prior, _ = collate(items[start:start + batch_size])
+                items = [encode(toks[i], [found[w][0] for w in toks[i]], self.vocabs, self.cand.freq) for i in idx]
+                words, chars, lens, cands, prior, _ = collate(items)
                 best = self.model(words, chars, lens, cands, prior).argmax(-1).cpu()
                 for b, i in enumerate(idx):
                     for t, w in enumerate(toks[i]):
@@ -254,41 +305,29 @@ def load_predictor(path):
 
 
 # ---------------- fastText (task #21): trained by US on the Franco side of the same train lines ----------------
-def make_fasttext(train_path, max_lines, out_path, dim):
+def make_fasttext(train_path, max_lines, out_path, dim, join_article):
     from gensim.models import FastText
-    sents, n = [], 0
-    with open(train_path, encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            if max_lines and n >= max_lines:
-                break
-            n += 1
-            t = franco_tokens(row["franco"])
-            if t:
-                sents.append(t)
+
+    class FrancoLines:                     # re-read every gensim epoch: nothing kept in memory
+        def __iter__(self):
+            n = 0
+            with open(train_path, encoding="utf-8", newline="") as f:
+                for row in csv.DictReader(f):
+                    if max_lines and n >= max_lines:
+                        break
+                    n += 1
+                    t = d_franco_tokens(row["franco"], join_article)
+                    if t:
+                        yield t
     t0 = time.time()
-    ft = FastText(sentences=sents, vector_size=dim, window=5, min_count=2, epochs=5,
+    ft = FastText(sentences=FrancoLines(), vector_size=dim, window=5, min_count=2, epochs=5,
                   workers=max(1, (os.cpu_count() or 2) - 1))
     ft.save(out_path)
-    print("fastText on Franco of %s lines: %s words, %.0f s -> %s" % (format(n, ","), format(len(ft.wv), ","),
-                                                                     time.time() - t0, out_path))
+    print("fastText on Franco train lines: %s words, %.0f s -> %s" % (format(len(ft.wv), ","), time.time() - t0, out_path))
     return ft.wv
 
 
 # ---------------- training ----------------
-def read_aligned(path, max_lines):
-    """(franco tokens, arabic tokens) for lines with the same word count."""
-    pairs, n = [], 0
-    with open(path, encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            if max_lines and n >= max_lines:
-                break
-            n += 1
-            fw, aw = franco_tokens(row["franco"]), arabic_tokens(row["egyptian"])
-            if fw and len(fw) == len(aw):
-                pairs.append((fw, aw))
-    return pairs, n
-
-
 def main():
     ap = argparse.ArgumentParser(description="Task #13: word-level BiLSTM tagger over the shared candidates")
     ap.add_argument("--data", default="data")
@@ -296,12 +335,18 @@ def main():
     ap.add_argument("--out", default="results")
     ap.add_argument("--train_lines", type=int, default=50000, help="0 = all train lines")
     ap.add_argument("--epochs", type=int, default=5)
+    ap.add_argument("--patience", type=int, default=2, help="stop after N epochs without a better dev CER")
     ap.add_argument("--batch", type=int, default=32, help="sentences per batch")
+    ap.add_argument("--buffer", type=int, default=50000, help="sentences in memory at once while training")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--dropout", type=float, default=0.3)
     ap.add_argument("--hidden", type=int, default=256)
     ap.add_argument("--wdim", type=int, default=100, help="word embedding size (= fastText size)")
     ap.add_argument("--word_min_count", type=int, default=2, help="rarer Franco words -> <unk> embedding")
+    ap.add_argument("--max_out", type=int, default=200000, help="Arabic output vocabulary cap (0 = no cap)")
+    ap.add_argument("--no_join_article", action="store_true", help='do NOT glue "el" to the next word (v1 behaviour)')
+    ap.add_argument("--loo", action="store_true", help="leave-one-out prior while training (v1 behaviour)")
+    ap.add_argument("--learn_prior_weight", action="store_true", help="learn the prior weight (v1 behaviour)")
     ap.add_argument("--fasttext", default=None, help="path of a gensim FastText model trained by us")
     ap.add_argument("--make_fasttext", action="store_true", help="train fastText on the same Franco lines first")
     ap.add_argument("--dev_lines", type=int, default=2000, help="val lines scored after every epoch")
@@ -319,50 +364,40 @@ def main():
     print("device:", DEVICE)
     os.makedirs(args.models, exist_ok=True)
     train_path = os.path.join(args.data, "train_clean.csv")
-    tag = "all" if not args.train_lines else str(args.train_lines)
+    join = not args.no_join_article
+    tag = ("all" if not args.train_lines else str(args.train_lines)) + ("_join" if join else "")
     T0 = time.time()
 
     # 1. candidate table from the SAME train lines (shared code, d_candidates.py)
-    cpath = ngram_knn.table_path(args.models, args.train_lines)
+    cpath = ngram_knn.table_path(args.models, args.train_lines, join)
     if os.path.exists(cpath):
         cand = CandidateTable.load(cpath)
         print("loaded candidate table", cpath)
     else:
-        cand = CandidateTable.fit(train_path, args.train_lines)
+        cand = CandidateTable.fit(train_path, args.train_lines, join_article=join)
         cand.save(cpath)
         print("saved candidate table", cpath)
     cand.set_options(knn_k=KNN_K, min_sim=MIN_SIM, index_min_count=INDEX_MIN_COUNT)
     cache_path = cpath.replace("d_candidates", "knn_cache")
     print("saved k-NN answers loaded:", format(cand.load_cache(cache_path), ","))
+    m = cand.meta
+    print("train lines %s, aligned %s (%.1f%%), el+word joined: %s" % (
+        format(m["lines_read"], ","), format(m["lines_used"], ","), 100 * m["lines_used"] / max(m["lines_read"], 1), join))
 
-    # 2. training sentences + vocabularies
-    t0 = time.time()
-    pairs, n_read = read_aligned(train_path, args.train_lines)
-    from collections import Counter
-    wcount = Counter(w for fw, _ in pairs for w in fw)
-    wv = Vocab(w for w, c in wcount.items() if c >= args.word_min_count)
-    cv = Vocab(sorted({ch for w in wcount for ch in w[:MAX_WORD_LEN]}))
-    ov = Vocab(sorted({a for cl in cand.table.values() for a, _ in cl}))
-    vocabs = (wv, cv, ov)
-    items = [encode(fw, [cand.table[w] for w in fw], vocabs, cand.freq, aw) for fw, aw in pairs]
-    n_tok = sum(len(fw) for fw, _ in pairs)
-    n_multi = sum(1 for it in items for c in it["cands"] if len(c) > 1)
-    n_target = sum(1 for it in items for t in it["target"] if t >= 0)
-    print("train: %s lines read, %s aligned sentences (%.1f%%), %s words" % (
-        format(n_read, ","), format(len(pairs), ","), 100 * len(pairs) / max(n_read, 1), format(n_tok, ",")))
-    print("  words with >1 candidate: %s (%.1f%%); of those, gold is among the candidates: %s (%.1f%%)" % (
-        format(n_multi, ","), 100 * n_multi / max(n_tok, 1), format(n_target, ","), 100 * n_target / max(n_multi, 1)))
-    print("  vocab: %s Franco words (>= %d times), %s letters, %s Arabic words; prepared in %.0f s" % (
-        format(len(wv), ","), args.word_min_count, format(len(cv), ","), format(len(ov), ","), time.time() - t0))
+    # 2. vocabularies (from the table: no extra pass over the data)
+    vocabs, n_arabic = build_vocabs(cand, args.word_min_count, args.max_out)
+    wv, cv, ov = vocabs
+    print("vocab: %s Franco words (>= %d times), %s letters, %s Arabic output words (of %s; cap %s)" % (
+        format(len(wv), ","), args.word_min_count, format(len(cv), ","), format(len(ov) - 2, ","),
+        format(n_arabic, ","), format(args.max_out, ",") if args.max_out else "none"))
 
     # 3. model (+ optional fastText start for the word embeddings)
-    mcfg = {"wdim": args.wdim, "hid": args.hidden, "drop": args.dropout}
+    mcfg = {"wdim": args.wdim, "hid": args.hidden, "drop": args.dropout, "learn_prior_weight": args.learn_prior_weight}
     model = Tagger(len(wv), len(cv), len(ov), **mcfg).to(DEVICE)
-    ft_txt = "random word emb"
-    ft_path = args.fasttext
+    ft_txt, ft_path = "random word emb", args.fasttext
     if args.make_fasttext:
         ft_path = os.path.join(args.models, "fasttext_franco_%s.model" % tag)
-        make_fasttext(train_path, args.train_lines, ft_path, args.wdim)
+        make_fasttext(train_path, args.train_lines, ft_path, args.wdim, join)
     if ft_path:
         from gensim.models import FastText
         ftv = FastText.load(ft_path).wv
@@ -371,21 +406,25 @@ def main():
                 model.wemb.weight[i] = torch.tensor(ftv[w])
         ft_txt = "fastText (ours) word emb"
         print("word embeddings start from", ft_path)
-    n_params = sum(p.numel() for p in model.parameters())
-    print("model: %s parameters" % format(n_params, ","))
+    print("model: %s parameters" % format(sum(p.numel() for p in model.parameters()), ","))
 
-    # 4. train, CER on dev lines after every epoch, keep the best
+    # 4. train, CER on dev lines after every epoch, keep the best, stop early
     franco_dev, gold_dev = load_sample("clean", args.data)
     franco_dev, gold_dev = franco_dev[:args.dev_lines], gold_dev[:args.dev_lines]
     predictor = TaggerPredictor(model, vocabs, cand, cache_path)
-    opt = torch.optim.Adam(model.parameters(), lr=args.lr)
-    ckpt = os.path.join(args.models, "word_tagger_%s.pt" % tag)
-    config = {"model": mcfg, "train_lines": args.train_lines, "fasttext": ft_path}
-    best_cer, best_ep = None, 0
+    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    name = args.name or "word_tagger_%s%s" % ("all" if not args.train_lines else "%dk" % (args.train_lines // 1000),
+                                              "_ft" if ft_path else "")
+    ckpt = os.path.join(args.models, name + ".pt")
+    config = {"model": mcfg, "train_lines": args.train_lines, "fasttext": ft_path, "join_article": join,
+              "loo": args.loo, "max_out": args.max_out}
+    best_cer, best_ep, bad = None, 0, 0
     for ep in range(1, args.epochs + 1):
         model.train()
         t0, tot, n = time.time(), 0.0, 0
-        for group in batches(items, args.batch, shuffle=True):
+        stats = Counter()
+        for group in train_batches(aligned_pairs(train_path, args.train_lines, cand), cand, vocabs,
+                                   args.batch, args.buffer, args.loo, stats):
             words, chars, lens, cands, prior, target = collate(group)
             if (target >= 0).sum() == 0:
                 continue
@@ -398,26 +437,37 @@ def main():
             tot += loss.item()
             n += 1
         t_train = time.time() - t0
+        if ep == 1:
+            print("train data: %s sentences, %s words; >1 candidate %s (%.1f%%); gold among them %s (%.1f%%)" % (
+                format(stats["sentences"], ","), format(stats["words"], ","), format(stats["multi"], ","),
+                100 * stats["multi"] / max(stats["words"], 1), format(stats["target"], ","),
+                100 * stats["target"] / max(stats["multi"], 1)))
         preds, _ = run_model(predictor, franco_dev)
         res = score(preds, gold_dev)
         st = predictor.stats
-        print("epoch %d: loss %.4f | dev %d lines CER %.4f WER %.4f | train %.0f s, dev %.0f s (k-NN lookup %.0f s) | prior_w %.2f"
-              % (ep, tot / max(n, 1), len(gold_dev), res["CER"], res["WER"], t_train, st["total_s"],
-                 st["lookup_s"], model.prior_w.item()))
+        print("epoch %d: loss %.4f | dev %d lines CER %.4f WER %.4f | train %.0f s, dev %.0f s (k-NN lookup %.0f s) "
+              "| prior_w %.2f | changed vs top-1 %.1f%%" % (
+                  ep, tot / max(n, 1), len(gold_dev), res["CER"], res["WER"], t_train, st["total_s"],
+                  st["lookup_s"], model.prior_w.item(), 100 * st["changed"] / max(st["tokens"], 1)))
         if best_cer is None or res["CER"] < best_cer:
-            best_cer, best_ep = res["CER"], ep
+            best_cer, best_ep, bad = res["CER"], ep, 0
             save_checkpoint(ckpt, model, vocabs, {**config, "best_epoch": ep}, cpath)
+        else:
+            bad += 1
+            if bad >= args.patience:
+                print("early stop: no better dev CER for %d epochs" % bad)
+                break
     print("best epoch %d (dev CER %.4f) -> %s; training total %.0f s" % (best_ep, best_cer, ckpt, time.time() - T0))
 
     # 5. final score with evaluate.py (the best checkpoint)
     global _predictor
     _predictor = load_predictor(ckpt)
-    name = args.name or "word_tagger_%s%s" % ("all" if not args.train_lines else "%dk" % (args.train_lines // 1000),
-                                              "_ft" if ft_path else "")
     notes = ("#13 BiLSTM tagger: char-CNN + %s, BiLSTM %d, masked softmax over R1 candidates (k-NN k=%d min_sim=%.2f); "
-             "train_clean %s lines (%s aligned), %d epochs, best %d (dev %d lines)" % (
-                 ft_txt, args.hidden, cand.knn_k, cand.min_sim, format(n_read, ","), format(len(pairs), ","),
-                 args.epochs, best_ep, args.dev_lines))
+             "%sprior weight %s, %s; out vocab %s; train_clean %s lines (%s aligned), best epoch %d of %d (dev %d lines)" % (
+                 ft_txt, args.hidden, cand.knn_k, cand.min_sim, "el+word joined, " if join else "",
+                 "learned" if args.learn_prior_weight else "fixed 1.0", "leave-one-out" if args.loo else "no LOO",
+                 format(len(ov) - 2, ","), format(m["lines_read"], ","), format(m["lines_used"], ","),
+                 best_ep, ep, args.dev_lines))
     if args.notes:
         notes += "; " + args.notes
     if args.quick:
