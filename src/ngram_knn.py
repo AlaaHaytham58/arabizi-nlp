@@ -32,7 +32,7 @@ import random
 import time
 from collections import Counter
 
-from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, TOP_K, CandidateTable
+from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, TOP_K, CandidateTable, join_groups
 from preprocess import detok
 
 MODEL_FILE = os.environ.get("NGRAM_KNN_MODEL", "models/d_candidates.pkl")
@@ -41,9 +41,24 @@ USE_KNN = True
 LAST_STATS = []       # one entry per predict() call: how many tokens came from seen / knn / rule / copy
 
 
-def table_path(models_dir, train_lines, join_article=False):
-    name = "d_candidates" + ("_%d" % train_lines if train_lines else "") + ("_join" if join_article else "")
+def join_suffix(join):
+    """[] -> "", ["el"] -> "_join" (name used before the other groups existed), ["el", "w"] -> "_join-el-w"."""
+    groups = join_groups(join)
+    if not groups:
+        return ""
+    return "_join" if groups == ["el"] else "_join-" + "-".join(groups)
+
+
+def table_path(models_dir, train_lines, join=False):
+    name = "d_candidates" + ("_%d" % train_lines if train_lines else "") + join_suffix(join)
     return os.path.join(models_dir, name + ".pkl")
+
+
+def join_from_path(path):
+    base = os.path.basename(path)[:-4]
+    if base.endswith("_join"):
+        return ["el"]
+    return base.split("_join-")[1].split("-") if "_join-" in base else []
 
 
 def load_or_build(path, train="data/train_clean.csv"):
@@ -51,7 +66,7 @@ def load_or_build(path, train="data/train_clean.csv"):
         print("loading candidate table", path)
         return CandidateTable.load(path)
     print("no candidate table in %s -> learning it from %s (all lines, a few minutes)" % (path, train))
-    cand = CandidateTable.fit(train, join_article=path.endswith("_join.pkl"))
+    cand = CandidateTable.fit(train, join=join_from_path(path))
     cand.save(path)
     return cand
 
@@ -115,7 +130,8 @@ def main():
     ap.add_argument("--quick", type=int, default=0, help="score only N val lines, write nothing to experiments.csv")
     ap.add_argument("--rebuild", action="store_true", help="learn the table again even if the .pkl exists")
     ap.add_argument("--no_knn", action="store_true", help="unseen words -> letter rules only (= baseline)")
-    ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word (el gam3a -> elgam3a)')
+    ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word (= --join el)')
+    ap.add_argument("--join", default="", help='prefix groups glued to the next word, e.g. "el,b,l,w" (el b l w f)')
     ap.add_argument("--top_k", type=int, default=TOP_K)
     ap.add_argument("--knn_k", type=int, default=KNN_K)
     ap.add_argument("--min_sim", type=float, default=MIN_SIM)
@@ -127,14 +143,15 @@ def main():
     from evaluate import evaluate          # here, so that importing this file stays light
 
     # 1. the candidate table
-    path = table_path(args.models, args.train_lines, args.join_article)
+    join = join_groups(args.join or args.join_article)
+    path = table_path(args.models, args.train_lines, join)
     t0 = time.time()
     if os.path.exists(path) and not args.rebuild:
         cand = CandidateTable.load(path)
         print("loaded candidate table %s" % path)
     else:
         cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines, args.top_k,
-                                  args.join_article)
+                                  join=join)
         cand.save(path)
         print("saved candidate table %s" % path)
     m = cand.meta
@@ -142,16 +159,18 @@ def main():
           % (format(m["lines_read"], ","), format(m["lines_used"], ","),
              100 * m["lines_used"] / max(m["lines_read"], 1), format(len(cand.table), ","), time.time() - t0))
     cand.set_options(knn_k=args.knn_k, min_sim=args.min_sim, index_min_count=args.index_min_count)
+    cache_path = path.replace("d_candidates", "knn_cache")     # saved k-NN answers (shared with R2 / tagger)
+    print("saved k-NN answers loaded:", format(cand.load_cache(cache_path), ","))
     if not args.no_knn:
         cand.build_index()
 
     # 2. score with evaluate.py (the team's only scorer)
     _cand, USE_KNN = cand, not args.no_knn
-    name = args.name or ("ngram_knn_noknn" if args.no_knn else "ngram_knn") + ("_join" if args.join_article else "")
+    name = args.name or ("ngram_knn_noknn" if args.no_knn else "ngram_knn") + join_suffix(join)
     knn_txt = "k-NN off (letter rules)" if args.no_knn else \
         "k-NN char %d-%d TF-IDF k=%d min_sim=%.2f index>=%d" % (cand.ngrams + (cand.knn_k, cand.min_sim, cand.index_min_count))
     notes = "R1 top-1 candidate; %s; top_k=%d;%s train_clean %s lines (%s aligned)" % (
-        knn_txt, m["top_k"], " el+word joined;" if cand.join_article else "",
+        knn_txt, m["top_k"], " joined %s+word;" % "/".join(cand.join) if cand.join else "",
         format(m["lines_read"], ","), format(m["lines_used"], ","))
     if args.notes:
         notes += "; " + args.notes
@@ -161,6 +180,8 @@ def main():
         print("TEST RUN -> nothing written to experiments.csv")
     LAST_STATS.clear()
     evaluate(predict, name, notes, args.modes.split(","), args.data, args.out, quick)
+    if not args.no_knn:
+        cand.save_cache(cache_path)
 
     # 3. where did the words come from?
     print("where the output words came from (seen = in training, knn = n-gram neighbours, rule = letter rules):")

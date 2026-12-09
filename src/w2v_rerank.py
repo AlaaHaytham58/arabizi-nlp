@@ -36,7 +36,7 @@ import numpy as np
 
 import ngram_knn
 from baseline_dict import arabic_tokens
-from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable
+from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable, join_groups
 from preprocess import detok
 
 csv.field_size_limit(10**9)
@@ -167,7 +167,8 @@ def main():
     ap.add_argument("--quick", type=int, default=0, help="score only N val lines, write nothing")
     ap.add_argument("--retrain_w2v", action="store_true")
     ap.add_argument("--no_knn", action="store_true")
-    ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word')
+    ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word (= --join el)')
+    ap.add_argument("--join", default="", help='prefix groups glued to the next word, e.g. "el,b,l,w"')
     ap.add_argument("--lam", type=float, default=LAMBDA)
     ap.add_argument("--ctx", type=int, default=CTX)
     ap.add_argument("--vector_size", type=int, default=None)
@@ -182,16 +183,18 @@ def main():
     from evaluate import evaluate
 
     # 1. candidate table (same as R1)
-    cpath = ngram_knn.table_path(args.models, args.train_lines, args.join_article)
+    join = join_groups(args.join or args.join_article)
+    cpath = ngram_knn.table_path(args.models, args.train_lines, join)
     if os.path.exists(cpath):
         cand = CandidateTable.load(cpath)
         print("loaded candidate table", cpath)
     else:
-        cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines,
-                                  join_article=args.join_article)
+        cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines, join=join)
         cand.save(cpath)
         print("saved candidate table", cpath)
     cand.set_options(knn_k=KNN_K, min_sim=MIN_SIM, index_min_count=INDEX_MIN_COUNT)
+    cache_path = cpath.replace("d_candidates", "knn_cache")     # saved k-NN answers (made by R1 / tagger)
+    print("saved k-NN answers loaded:", format(cand.load_cache(cache_path), ","))
     if not args.no_knn:
         cand.build_index()
 
@@ -211,7 +214,7 @@ def main():
     # 3. score with evaluate.py
     _state.update(cand=cand, wv=wv, lam=args.lam, ctx=args.ctx, use_knn=not args.no_knn)
     m = cand.meta
-    notes = ("R2 word2vec rerank lam=%.2f ctx=%d; w2v %s (CBOW=%s) on Arabic of %s train lines, vocab %s; "
+    notes = (("joined %s+word; " % "/".join(cand.join) if cand.join else "") + "R2 word2vec rerank lam=%.2f ctx=%d; w2v %s (CBOW=%s) on Arabic of %s train lines, vocab %s; "
              "candidates R1 (%s, train_clean %s lines)" % (
                  args.lam, args.ctx, "dim=%d" % wv.vector_size, "yes" if (args.sg or 0) == 0 else "no",
                  "all" if not args.w2v_lines else format(args.w2v_lines, ","), format(len(wv), ","),
@@ -224,6 +227,8 @@ def main():
         print("TEST RUN -> nothing written to experiments.csv")
     LAST_STATS.clear()
     evaluate(predict, args.name, notes, args.modes.split(","), args.data, args.out, quick)
+    if not args.no_knn:
+        cand.save_cache(cache_path)
     for st, label in zip(LAST_STATS, args.modes.split(",")):
         print("  [%s] %s tokens; with >1 candidate + context: %s (%.1f%%); changed vs R1: %s (%.2f%% of tokens)"
               % (label, format(st["tokens"], ","), format(st["reranked"], ","),

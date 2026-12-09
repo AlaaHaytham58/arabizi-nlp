@@ -57,7 +57,7 @@ from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 import ngram_knn
 from baseline_dict import arabic_tokens
-from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable, d_franco_tokens
+from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable, d_franco_tokens, join_groups
 from preprocess import detok
 
 csv.field_size_limit(10**9)
@@ -344,7 +344,8 @@ def main():
     ap.add_argument("--wdim", type=int, default=100, help="word embedding size (= fastText size)")
     ap.add_argument("--word_min_count", type=int, default=2, help="rarer Franco words -> <unk> embedding")
     ap.add_argument("--max_out", type=int, default=200000, help="Arabic output vocabulary cap (0 = no cap)")
-    ap.add_argument("--no_join_article", action="store_true", help='do NOT glue "el" to the next word (v1 behaviour)')
+    ap.add_argument("--no_join_article", action="store_true", help='do NOT glue prefixes to the next word (v1 behaviour)')
+    ap.add_argument("--join", default="el", help='prefix groups glued to the next word, e.g. "el,b,l,w"')
     ap.add_argument("--loo", action="store_true", help="leave-one-out prior while training (v1 behaviour)")
     ap.add_argument("--learn_prior_weight", action="store_true", help="learn the prior weight (v1 behaviour)")
     ap.add_argument("--fasttext", default=None, help="path of a gensim FastText model trained by us")
@@ -364,8 +365,8 @@ def main():
     print("device:", DEVICE)
     os.makedirs(args.models, exist_ok=True)
     train_path = os.path.join(args.data, "train_clean.csv")
-    join = not args.no_join_article
-    tag = ("all" if not args.train_lines else str(args.train_lines)) + ("_join" if join else "")
+    join = [] if args.no_join_article else join_groups(args.join)
+    tag = ("all" if not args.train_lines else str(args.train_lines)) + ngram_knn.join_suffix(join)
     T0 = time.time()
 
     # 1. candidate table from the SAME train lines (shared code, d_candidates.py)
@@ -374,15 +375,16 @@ def main():
         cand = CandidateTable.load(cpath)
         print("loaded candidate table", cpath)
     else:
-        cand = CandidateTable.fit(train_path, args.train_lines, join_article=join)
+        cand = CandidateTable.fit(train_path, args.train_lines, join=join)
         cand.save(cpath)
         print("saved candidate table", cpath)
     cand.set_options(knn_k=KNN_K, min_sim=MIN_SIM, index_min_count=INDEX_MIN_COUNT)
     cache_path = cpath.replace("d_candidates", "knn_cache")
     print("saved k-NN answers loaded:", format(cand.load_cache(cache_path), ","))
     m = cand.meta
-    print("train lines %s, aligned %s (%.1f%%), el+word joined: %s" % (
-        format(m["lines_read"], ","), format(m["lines_used"], ","), 100 * m["lines_used"] / max(m["lines_read"], 1), join))
+    print("train lines %s, aligned %s (%.1f%%), joined prefixes: %s" % (
+        format(m["lines_read"], ","), format(m["lines_used"], ","), 100 * m["lines_used"] / max(m["lines_read"], 1),
+        "/".join(cand.join) or "none"))
 
     # 2. vocabularies (from the table: no extra pass over the data)
     vocabs, n_arabic = build_vocabs(cand, args.word_min_count, args.max_out)
@@ -464,7 +466,7 @@ def main():
     _predictor = load_predictor(ckpt)
     notes = ("#13 BiLSTM tagger: char-CNN + %s, BiLSTM %d, masked softmax over R1 candidates (k-NN k=%d min_sim=%.2f); "
              "%sprior weight %s, %s; out vocab %s; train_clean %s lines (%s aligned), best epoch %d of %d (dev %d lines)" % (
-                 ft_txt, args.hidden, cand.knn_k, cand.min_sim, "el+word joined, " if join else "",
+                 ft_txt, args.hidden, cand.knn_k, cand.min_sim, "joined %s+word, " % "/".join(cand.join) if cand.join else "",
                  "learned" if args.learn_prior_weight else "fixed 1.0", "leave-one-out" if args.loo else "no LOO",
                  format(len(ov) - 2, ","), format(m["lines_read"], ","), format(m["lines_used"], ","),
                  best_ep, ep, args.dev_lines))
