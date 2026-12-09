@@ -61,6 +61,8 @@ def predict_batch(
     apply_clean: bool = True,
     device: str | torch.device | None = None,
     show_progress: bool = True,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> list[str]:
     """Programmatic inference helper for demos and submission generation."""
     if not checkpoints and not r2l_checkpoints:
@@ -89,6 +91,8 @@ def predict_batch(
             show_progress=show_progress,
             device=dev,
             amp_dtype=amp_dtype,
+            max_repeat_char=max_repeat_char,
+            no_repeat_ngram=no_repeat_ngram,
         )
 
     l2r_w = [1.0] * len(checkpoints) if weights is None else [float(w) for w in weights]
@@ -122,6 +126,8 @@ def predict_batch(
         show_progress=show_progress,
         device=dev,
         amp_dtype=amp_dtype,
+        max_repeat_char=max_repeat_char,
+        no_repeat_ngram=no_repeat_ngram,
     )
 
 
@@ -158,6 +164,8 @@ def run_submission_cli(args: argparse.Namespace) -> None:
         batch_size=args.batch_size,
         apply_clean=not args.no_clean,
         show_progress=True,
+        max_repeat_char=args.max_repeat_char,
+        no_repeat_ngram=args.no_repeat_ngram,
     )
     elapsed = time.time() - t0
 
@@ -219,6 +227,8 @@ def parse_args() -> argparse.Namespace:
 
     ap.add_argument("--beam-size", type=int, default=5)
     ap.add_argument("--length-penalty", type=float, default=0.6)
+    ap.add_argument("--max-repeat-char", type=int, default=10, help="Cap identical consecutive chars (0 = off).")
+    ap.add_argument("--no-repeat-ngram", type=int, default=20, help="Block 3rd repeat of N-char phrase (0 = off).")
     ap.add_argument("--mbr", action="store_true", help="Use CER-MBR selection.")
     ap.add_argument("--mbr-temp", type=float, default=1.0)
     ap.add_argument("--batch-size", type=int, default=128)

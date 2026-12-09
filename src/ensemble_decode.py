@@ -65,6 +65,7 @@ try:
         PAD_ID,
         CharTransformer,
         CharVocab,
+        apply_repetition_guard,
         beam_search_nbest,
         is_already_arabic,
         load_checkpoint,
@@ -80,6 +81,7 @@ except ImportError:
         PAD_ID,
         CharTransformer,
         CharVocab,
+        apply_repetition_guard,
         beam_search_nbest,
         is_already_arabic,
         load_checkpoint,
@@ -242,6 +244,8 @@ def ensemble_beam_search_nbest(
     length_ratio_cap: float = 1.6,
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> tuple[list[list[list[int]]], list[list[float]]]:
     """True step-by-step log-prob averaged ensemble beam search across any mix of our 6 archs.
 
@@ -260,6 +264,8 @@ def ensemble_beam_search_nbest(
             length_ratio_cap=length_ratio_cap,
             min_extra_tokens=min_extra_tokens,
             amp_dtype=amp_dtype,
+            max_repeat_char=max_repeat_char,
+            no_repeat_ngram=no_repeat_ngram,
         )
 
     w_raw = [1.0] * n_models if weights is None else [float(w) for w in weights]
@@ -344,6 +350,13 @@ def ensemble_beam_search_nbest(
             log_probs = avg_log_probs.view(bsz, beam_size, vocab_size)
             log_probs[:, :, PAD_ID] = -1e9
             log_probs[:, :, BOS_ID] = -1e9
+            if max_repeat_char > 0 or no_repeat_ngram > 1:
+                log_probs = apply_repetition_guard(
+                    log_probs,
+                    sequences,
+                    max_repeat_char=max_repeat_char,
+                    no_repeat_ngram=no_repeat_ngram,
+                )
 
             if bool(finished.any()):
                 fin_mask = finished.unsqueeze(-1)
@@ -412,6 +425,8 @@ def translate_ensemble(
     show_progress: bool = True,
     device: torch.device | None = None,
     amp_dtype: torch.dtype | None = None,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> list[str]:
     """Full end-to-end ensemble translation with multi-line preservation, L2R+R2L reranking, and CER-MBR."""
     if not franco_sentences:
@@ -496,6 +511,8 @@ def translate_ensemble(
                     beam_size=beam_size,
                     length_penalty=length_penalty,
                     amp_dtype=amp_dtype,
+                    max_repeat_char=max_repeat_char,
+                    no_repeat_ngram=no_repeat_ngram,
                 )
                 for idx, beams, scs in zip(batch_indices, nbest_ids, nbest_sc):
                     for seq, sc in zip(beams, scs):
@@ -505,7 +522,13 @@ def translate_ensemble(
                 for m, sv, tv, _ in l2r_bundle:
                     st = _encode_batch(sv, batch_texts, device)
                     nbest_ids, nbest_sc = beam_search_nbest(
-                        m, st, beam_size=beam_size, length_penalty=length_penalty, amp_dtype=amp_dtype
+                        m,
+                        st,
+                        beam_size=beam_size,
+                        length_penalty=length_penalty,
+                        amp_dtype=amp_dtype,
+                        max_repeat_char=max_repeat_char,
+                        no_repeat_ngram=no_repeat_ngram,
                     )
                     for idx, beams, scs in zip(batch_indices, nbest_ids, nbest_sc):
                         for seq, sc in zip(beams, scs):
@@ -525,6 +548,8 @@ def translate_ensemble(
                     beam_size=beam_size,
                     length_penalty=length_penalty,
                     amp_dtype=amp_dtype,
+                    max_repeat_char=max_repeat_char,
+                    no_repeat_ngram=no_repeat_ngram,
                 )
                 for idx, beams, scs in zip(batch_indices, nbest_ids, nbest_sc):
                     for seq, sc in zip(beams, scs):
@@ -534,7 +559,13 @@ def translate_ensemble(
                 for m, sv, tv, _ in r2l_bundle:
                     st = _encode_batch(sv, batch_texts, device)
                     nbest_ids, nbest_sc = beam_search_nbest(
-                        m, st, beam_size=beam_size, length_penalty=length_penalty, amp_dtype=amp_dtype
+                        m,
+                        st,
+                        beam_size=beam_size,
+                        length_penalty=length_penalty,
+                        amp_dtype=amp_dtype,
+                        max_repeat_char=max_repeat_char,
+                        no_repeat_ngram=no_repeat_ngram,
                     )
                     for idx, beams, scs in zip(batch_indices, nbest_ids, nbest_sc):
                         for seq, sc in zip(beams, scs):
@@ -699,6 +730,8 @@ def parse_args() -> argparse.Namespace:
 
     ap.add_argument("--beam-size", type=int, default=5)
     ap.add_argument("--length-penalty", type=float, default=0.6)
+    ap.add_argument("--max-repeat-char", type=int, default=10, help="Cap identical consecutive chars (0 = off).")
+    ap.add_argument("--no-repeat-ngram", type=int, default=20, help="Block 3rd repeat of N-char phrase (0 = off).")
     ap.add_argument("--mbr", action="store_true", help="Enable CER-Utility Minimum Bayes Risk selection.")
     ap.add_argument("--mbr-temp", type=float, default=1.0, help="Softmax temperature for MBR candidate posterior.")
     ap.add_argument("--batch-size", type=int, default=128)
@@ -780,6 +813,8 @@ def main() -> None:
             show_progress=True,
             device=device,
             amp_dtype=amp_dtype,
+            max_repeat_char=args.max_repeat_char,
+            no_repeat_ngram=args.no_repeat_ngram,
         )
         res = score(preds, val_gold)
         elapsed = time.time() - t0

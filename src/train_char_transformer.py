@@ -47,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import nullcontext
+import copy
 import csv
 import json
 import math
@@ -381,19 +382,75 @@ def collate_batch(batch: list[tuple[np.ndarray, np.ndarray]]) -> tuple[torch.Ten
     return src, tgt_in, tgt_out
 
 
-def build_lr_scheduler(optimizer: torch.optim.Optimizer, warmup_steps: int, total_steps: int):
-    """Linear warmup followed by cosine decay down to 10% of peak LR."""
+def build_lr_scheduler(
+    optimizer: torch.optim.Optimizer,
+    warmup_steps: int,
+    total_steps: int,
+    min_lr_ratio: float = 0.02,
+):
+    """Linear warmup followed by cosine decay down to `min_lr_ratio` of peak LR."""
     warmup_steps = max(1, warmup_steps)
     total_steps = max(warmup_steps + 1, total_steps)
+    min_lr_ratio = max(0.0, min(1.0, float(min_lr_ratio)))
 
     def lr_lambda(step: int) -> float:
         if step < warmup_steps:
             return float(step + 1) / float(warmup_steps)
         progress = float(step - warmup_steps) / float(max(1, total_steps - warmup_steps))
         progress = min(1.0, max(0.0, progress))
-        return 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress))
+        return min_lr_ratio + (1.0 - min_lr_ratio) * 0.5 * (1.0 + math.cos(math.pi * progress))
 
     return torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+
+
+class ModelEMA:
+    """Exponential Moving Average of model weights with warmup-adjusted decay."""
+
+    def __init__(self, model: nn.Module, decay: float = 0.999):
+        self.decay = float(decay)
+        self.updates = 0
+        self.model = copy.deepcopy(model).eval()
+        for p in self.model.parameters():
+            p.requires_grad_(False)
+        self._ema_params = [p for p in self.model.parameters() if p.is_floating_point()]
+
+    @torch.no_grad()
+    def update(self, model: nn.Module) -> None:
+        self.updates += 1
+        d = min(self.decay, (1.0 + self.updates) / (10.0 + self.updates))
+        src_params = [p for p in model.parameters() if p.is_floating_point()]
+        torch._foreach_lerp_(self._ema_params, src_params, 1.0 - d)
+
+
+class _TrainForwardWrapper(nn.Module):
+    """Unified forward wrapper so torch.compile accelerates both CE-only and CE+CTC paths."""
+
+    def __init__(self, core: CharTransformer, with_ctc: bool):
+        super().__init__()
+        self.core = core
+        self.with_ctc = with_ctc
+
+    def forward(
+        self, src_ids: torch.Tensor, tgt_in_ids: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        if self.with_ctc:
+            return self.core.forward_with_ctc(src_ids, tgt_in_ids)
+        return self.core(src_ids, tgt_in_ids), None
+
+
+def compute_rdrop_kl(
+    logits1: torch.Tensor, logits2: torch.Tensor, tgt_out: torch.Tensor
+) -> torch.Tensor:
+    """Symmetric KL divergence between two dropout passes (R-Drop, NeurIPS 2021)."""
+    mask = (tgt_out != PAD_ID).float()
+    denom = mask.sum().clamp(min=1.0)
+    lp1 = F.log_softmax(logits1.float(), dim=-1)
+    lp2 = F.log_softmax(logits2.float(), dim=-1)
+    p1 = lp1.exp()
+    p2 = lp2.exp()
+    kl12 = (p1 * (lp1 - lp2)).sum(dim=-1)
+    kl21 = (p2 * (lp2 - lp1)).sum(dim=-1)
+    return 0.5 * ((kl12 + kl21) * mask).sum() / denom
 
 
 def log_experiment(
@@ -423,6 +480,8 @@ def evaluate_model(
     apply_clean: bool = False,
     pass_through_arabic: bool = True,
     show_progress: bool = True,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> tuple[dict[str, float], list[str]]:
     preds = translate_sentences(
         model,
@@ -436,6 +495,8 @@ def evaluate_model(
         pass_through_arabic=pass_through_arabic,
         show_progress=show_progress,
         amp_dtype=amp_dtype,
+        max_repeat_char=max_repeat_char,
+        no_repeat_ngram=no_repeat_ngram,
     )
     res = score(preds, val_gold)
     return res, preds
@@ -593,6 +654,8 @@ def _evaluate_and_save(
         apply_clean=apply_clean,
         pass_through_arabic=True,
         show_progress=True,
+        max_repeat_char=args.max_repeat_char,
+        no_repeat_ngram=args.no_repeat_ngram,
     )
     elapsed = time.time() - t0
     print(
@@ -756,11 +819,20 @@ def train(args: argparse.Namespace) -> None:
         ).to(device)
 
     use_ctc = (model.ctc_head is not None) and (args.ctc_weight > 0) and (not model.reverse_target)
+    use_rdrop = (args.rdrop_alpha > 0.0) and (args.dropout > 0.0)
     n_params = sum(p.numel() for p in model.parameters())
     print(
         f"[model] CharTransformer ({model.arch}) params = {n_params / 1e6:.2f}M | "
-        f"use_ctc={use_ctc} (w={args.ctc_weight if use_ctc else 0.0}) | config = {model.config}"
+        f"use_ctc={use_ctc} (w={args.ctc_weight if use_ctc else 0.0}) | "
+        f"ema={args.ema_decay} | rdrop={args.rdrop_alpha if use_rdrop else 0.0} | "
+        f"compile={args.compile and use_cuda} | config = {model.config}"
     )
+
+    ema = ModelEMA(model, decay=args.ema_decay) if args.ema_decay > 0.0 else None
+    train_runner: nn.Module = _TrainForwardWrapper(model, with_ctc=use_ctc)
+    if args.compile and use_cuda:
+        print("[compile] wrapping training forward with torch.compile(dynamic=True)...")
+        train_runner = torch.compile(train_runner, dynamic=True)
 
     sampler = TokenBucketBatchSampler(
         ds.lengths,
@@ -779,7 +851,8 @@ def train(args: argparse.Namespace) -> None:
         warmup_steps = max(100, int(0.05 * total_steps))
     print(
         f"[schedule] ~{len(sampler):,} microbatches/epoch -> ~{steps_per_epoch:,} optim steps/epoch "
-        f"| remaining_epochs={remaining_epochs} | total_steps~{total_steps:,} | warmup={warmup_steps:,}"
+        f"| remaining_epochs={remaining_epochs} | total_steps~{total_steps:,} "
+        f"| warmup={warmup_steps:,} | min_lr_ratio={args.min_lr_ratio}"
     )
 
     optimizer = torch.optim.AdamW(
@@ -789,7 +862,12 @@ def train(args: argparse.Namespace) -> None:
         eps=1e-9,
         weight_decay=args.weight_decay,
     )
-    scheduler = build_lr_scheduler(optimizer, warmup_steps=warmup_steps, total_steps=total_steps)
+    scheduler = build_lr_scheduler(
+        optimizer,
+        warmup_steps=warmup_steps,
+        total_steps=total_steps,
+        min_lr_ratio=args.min_lr_ratio,
+    )
     criterion = nn.CrossEntropyLoss(ignore_index=PAD_ID, label_smoothing=args.label_smoothing)
     scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
 
@@ -807,9 +885,10 @@ def train(args: argparse.Namespace) -> None:
         nonlocal best_cer, no_improve_evals, stop_training
         if use_cuda:
             torch.cuda.empty_cache()
+        eval_target = ema.model if ema is not None else model
         t_val = time.time()
         res, _ = evaluate_model(
-            model,
+            eval_target,
             src_vocab,
             tgt_vocab,
             val_franco_fast,
@@ -820,12 +899,15 @@ def train(args: argparse.Namespace) -> None:
             apply_clean=False,
             pass_through_arabic=False,
             show_progress=False,
+            max_repeat_char=args.max_repeat_char,
+            no_repeat_ngram=args.no_repeat_ngram,
         )
         cer = res["CER"]
         improved = cer < best_cer - 1e-4
         flag = " *NEW BEST*" if improved else ""
+        ema_tag = " [EMA]" if ema is not None else ""
         print(
-            f"[val {tag}] CER={cer * 100:.2f}% | WER={res['WER'] * 100:.2f}% | "
+            f"[val {tag}{ema_tag}] CER={cer * 100:.2f}% | WER={res['WER'] * 100:.2f}% | "
             f"EXACT={res['EXACT'] * 100:.2f}% ({time.time() - t_val:.1f}s){flag}",
             flush=True,
         )
@@ -840,7 +922,7 @@ def train(args: argparse.Namespace) -> None:
         if improved:
             best_cer = cer
             no_improve_evals = 0
-            save_checkpoint(best_ckpt_path, model, src_vocab, tgt_vocab, extra=extra)
+            save_checkpoint(best_ckpt_path, eval_target, src_vocab, tgt_vocab, extra=extra)
         else:
             no_improve_evals += 1
             if args.patience > 0 and no_improve_evals >= args.patience:
@@ -851,7 +933,7 @@ def train(args: argparse.Namespace) -> None:
         if args.avg_top_k > 1:
             if len(top_k_records) < args.avg_top_k or cer < top_k_records[-1][0]:
                 top_path = out_dir / f"{args.run_name}_top_{tag}.pt"
-                save_checkpoint(top_path, model, src_vocab, tgt_vocab, extra=extra)
+                save_checkpoint(top_path, eval_target, src_vocab, tgt_vocab, extra=extra)
                 top_k_records.append((cer, top_path))
                 top_k_records.sort(key=lambda item: item[0])
                 while len(top_k_records) > args.avg_top_k:
@@ -889,16 +971,21 @@ def train(args: argparse.Namespace) -> None:
 
             amp_ctx = torch.amp.autocast(device_type="cuda", dtype=amp_dtype) if use_cuda else nullcontext()
             with amp_ctx:
-                if use_ctc:
-                    logits, ctc_logits = model.forward_with_ctc(src, tgt_in)
-                    ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
-                    ctc_loss = compute_aux_ctc_loss(ctc_logits, src, tgt_out)
-                    loss = ce_loss + (args.ctc_weight * ctc_loss if ctc_loss is not None else 0.0)
+                logits, ctc_logits = train_runner(src, tgt_in)
+                ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
+                ctc_loss = compute_aux_ctc_loss(ctc_logits, src, tgt_out) if ctc_logits is not None else None
+                if use_rdrop:
+                    logits2, ctc_logits2 = train_runner(src, tgt_in)
+                    ce_loss2 = criterion(logits2.reshape(-1, logits2.size(-1)), tgt_out.reshape(-1))
+                    ce_loss = 0.5 * (ce_loss + ce_loss2)
+                    if ctc_logits2 is not None:
+                        ctc_loss2 = compute_aux_ctc_loss(ctc_logits2, src, tgt_out)
+                        if ctc_loss is not None and ctc_loss2 is not None:
+                            ctc_loss = 0.5 * (ctc_loss + ctc_loss2)
+                    kl_loss = compute_rdrop_kl(logits, logits2, tgt_out)
+                    loss = ce_loss + args.rdrop_alpha * kl_loss + (args.ctc_weight * ctc_loss if ctc_loss is not None else 0.0)
                 else:
-                    logits = model(src, tgt_in)
-                    ce_loss = criterion(logits.reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
-                    ctc_loss = None
-                    loss = ce_loss
+                    loss = ce_loss + (args.ctc_weight * ctc_loss if ctc_loss is not None else 0.0)
                 loss_scaled = loss / args.grad_accum
 
             if use_scaler:
@@ -922,6 +1009,8 @@ def train(args: argparse.Namespace) -> None:
                     scaler.update()
                 else:
                     optimizer.step()
+                if ema is not None:
+                    ema.update(model)
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
                 global_step += 1
@@ -981,6 +1070,8 @@ def train(args: argparse.Namespace) -> None:
             apply_clean=False,
             pass_through_arabic=False,
             show_progress=False,
+            max_repeat_char=args.max_repeat_char,
+            no_repeat_ngram=args.no_repeat_ngram,
         )
         print(
             f"[avg check] single best fast CER={best_cer * 100:.2f}% vs "
@@ -1096,17 +1187,23 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-batch-size", type=int, default=512)
     ap.add_argument("--grad-accum", type=int, default=1)
     ap.add_argument("--lr", type=float, default=5e-4)
+    ap.add_argument("--min-lr-ratio", type=float, default=0.02, help="Final cosine LR floor as fraction of peak LR.")
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--label-smoothing", type=float, default=0.05)
     ap.add_argument("--warmup-steps", type=int, default=0, help="0 = auto 5% of total steps.")
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--patience", type=int, default=6, help="Early stopping eval patience (0 = off).")
     ap.add_argument("--avg-top-k", type=int, default=3, help="Average top-K best checkpoints at end (0/1 = off).")
+    ap.add_argument("--ema-decay", type=float, default=0.0, help="EMA weight decay (e.g. 0.999 on full runs; 0 = off).")
+    ap.add_argument("--rdrop-alpha", type=float, default=0.0, help="Optional R-Drop symmetric KL weight (e.g. 0.5; 0 = off).")
+    ap.add_argument("--compile", action="store_true", help="Use torch.compile(dynamic=True) on CUDA for ~35-45% speedup.")
 
     # Decoding & logging
     ap.add_argument("--beam-size", type=int, default=5, help="Beam size for --eval-only.")
     ap.add_argument("--final-beam-size", type=int, default=1, help="Beam size for end-of-training 20k eval.")
     ap.add_argument("--length-penalty", type=float, default=0.6)
+    ap.add_argument("--max-repeat-char", type=int, default=10, help="Cap identical consecutive chars (0 = off).")
+    ap.add_argument("--no-repeat-ngram", type=int, default=20, help="Block 3rd repeat of N-char phrase (0 = off).")
     ap.add_argument("--eval-batch-size", type=int, default=128)
     ap.add_argument("--eval-every", type=int, default=0, help="Validate every N steps (e.g. 2500 on full data).")
     ap.add_argument("--log-every", type=int, default=100)

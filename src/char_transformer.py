@@ -1149,6 +1149,54 @@ class CharTransformer(nn.Module):
         return logits, ctc_logits
 
 
+def apply_repetition_guard(
+    scores: torch.Tensor,
+    seq_history: torch.Tensor,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
+    max_ngram_occ: int = 2,
+) -> torch.Tensor:
+    """Vectorized GPU-safe anti-repetition guard preventing infinite char & phrase loops.
+
+    Calibrated on 20k real gold rows of val_clean.csv:
+      - `max_repeat_char=10`: caps runs of >10 identical chars (0.03% gold overlap; kills `يااااا...(800x)`).
+      - `no_repeat_ngram=20, max_ngram_occ=2`: allows legitimate 2x phrases while blocking 3rd repeats
+        and ALL periodic loops of any period (0.66% gold overlap; kills `التحكم في التحكم في...`).
+    """
+    if seq_history.numel() == 0:
+        return scores
+    orig_shape = scores.shape
+    vocab_size = orig_shape[-1]
+    flat_scores = scores.reshape(-1, vocab_size)
+    flat_seq = seq_history.reshape(-1, seq_history.size(-1))
+    cur_len = flat_seq.size(1)
+
+    if max_repeat_char > 0 and cur_len >= max_repeat_char:
+        tail = flat_seq[:, -max_repeat_char:]
+        last_tok = tail[:, -1:]
+        all_same = (tail == last_tok).all(dim=-1)
+        valid_tok = (last_tok.squeeze(-1) != PAD_ID) & (last_tok.squeeze(-1) != EOS_ID)
+        ban = (all_same & valid_tok).unsqueeze(-1)
+        cur_val = flat_scores.gather(1, last_tok)
+        new_val = torch.where(ban, torch.full_like(cur_val, -1e9), cur_val)
+        flat_scores = flat_scores.scatter(1, last_tok, new_val)
+
+    if no_repeat_ngram > 1 and max_ngram_occ > 0 and cur_len >= no_repeat_ngram:
+        n = no_repeat_ngram
+        prefix_len = n - 1
+        windows = flat_seq.unfold(1, n, 1)  # (N, W, n)
+        cur_prefix = flat_seq[:, -prefix_len:].unsqueeze(1)  # (N, 1, n-1)
+        matches = (windows[:, :, :-1] == cur_prefix).all(dim=-1)  # (N, W)
+        next_toks = windows[:, :, -1]  # (N, W)
+        counts = torch.zeros((flat_scores.size(0), vocab_size), dtype=torch.int32, device=flat_scores.device)
+        counts.scatter_add_(1, next_toks, matches.to(torch.int32))
+        counts[:, PAD_ID] = 0
+        counts[:, EOS_ID] = 0
+        flat_scores = flat_scores.masked_fill(counts >= max_ngram_occ, -1e9)
+
+    return flat_scores.view(orig_shape)
+
+
 @torch.inference_mode()
 def greedy_decode(
     model: CharTransformer,
@@ -1157,6 +1205,8 @@ def greedy_decode(
     length_ratio_cap: float = 1.6,
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> list[list[int]]:
     device = src_ids.device
     bsz, src_len = src_ids.shape
@@ -1186,7 +1236,17 @@ def greedy_decode(
                 use_cache=True,
                 pos_offset=step,
             )
-            pred = logits[:, -1, :].argmax(dim=-1)
+            step_logits = logits[:, -1, :].float()
+            step_logits[:, PAD_ID] = -1e9
+            step_logits[:, BOS_ID] = -1e9
+            if step > 0 and (max_repeat_char > 0 or no_repeat_ngram > 1):
+                step_logits = apply_repetition_guard(
+                    step_logits,
+                    generated[:, :step],
+                    max_repeat_char=max_repeat_char,
+                    no_repeat_ngram=no_repeat_ngram,
+                )
+            pred = step_logits.argmax(dim=-1)
             pred = torch.where(finished, torch.full_like(pred, EOS_ID), pred)
             generated[:, step] = pred
             finished |= pred == EOS_ID
@@ -1208,6 +1268,8 @@ def beam_search_nbest(
     length_ratio_cap: float = 1.6,
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> tuple[list[list[list[int]]], list[list[float]]]:
     """Return top-K beam token sequences and their length-normalized log-prob scores per item."""
     device = src_ids.device
@@ -1299,6 +1361,13 @@ def beam_search_nbest(
             log_probs = F.log_softmax(logits[:, -1, :].float(), dim=-1).view(bsz, beam_size, vocab_size)
             log_probs[:, :, PAD_ID] = -1e9
             log_probs[:, :, BOS_ID] = -1e9
+            if max_repeat_char > 0 or no_repeat_ngram > 1:
+                log_probs = apply_repetition_guard(
+                    log_probs,
+                    sequences,
+                    max_repeat_char=max_repeat_char,
+                    no_repeat_ngram=no_repeat_ngram,
+                )
 
             if bool(finished.any()):
                 fin_mask = finished.unsqueeze(-1)
@@ -1362,6 +1431,8 @@ def beam_search_decode(
     length_ratio_cap: float = 1.6,
     min_extra_tokens: int = 24,
     amp_dtype: torch.dtype | None = None,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> list[list[int]]:
     if beam_size <= 1:
         return greedy_decode(
@@ -1371,6 +1442,8 @@ def beam_search_decode(
             length_ratio_cap=length_ratio_cap,
             min_extra_tokens=min_extra_tokens,
             amp_dtype=amp_dtype,
+            max_repeat_char=max_repeat_char,
+            no_repeat_ngram=no_repeat_ngram,
         )
     nbest_seqs, _ = beam_search_nbest(
         model,
@@ -1381,6 +1454,8 @@ def beam_search_decode(
         length_ratio_cap=length_ratio_cap,
         min_extra_tokens=min_extra_tokens,
         amp_dtype=amp_dtype,
+        max_repeat_char=max_repeat_char,
+        no_repeat_ngram=no_repeat_ngram,
     )
     return [beams[0] for beams in nbest_seqs]
 
@@ -1566,6 +1641,8 @@ def translate_sentences(
     show_progress: bool = True,
     device: torch.device | None = None,
     amp_dtype: torch.dtype | None = None,
+    max_repeat_char: int = 10,
+    no_repeat_ngram: int = 20,
 ) -> list[str]:
     if not franco_sentences:
         return []
@@ -1626,10 +1703,22 @@ def translate_sentences(
 
         if beam_size > 1:
             pred_ids = beam_search_decode(
-                model, src_tensor, beam_size=beam_size, length_penalty=length_penalty, amp_dtype=amp_dtype
+                model,
+                src_tensor,
+                beam_size=beam_size,
+                length_penalty=length_penalty,
+                amp_dtype=amp_dtype,
+                max_repeat_char=max_repeat_char,
+                no_repeat_ngram=no_repeat_ngram,
             )
         else:
-            pred_ids = greedy_decode(model, src_tensor, amp_dtype=amp_dtype)
+            pred_ids = greedy_decode(
+                model,
+                src_tensor,
+                amp_dtype=amp_dtype,
+                max_repeat_char=max_repeat_char,
+                no_repeat_ngram=no_repeat_ngram,
+            )
 
         for idx, token_ids in zip(batch_indices, pred_ids):
             text_out = tgt_vocab.decode(token_ids)
