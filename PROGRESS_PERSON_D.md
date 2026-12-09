@@ -193,9 +193,12 @@ word2vec (CBOW, 100 dims, window 5, min_count 5, 5 epochs) on the Arabic column 
 
 - R2 vs R1: CER only -0.03 points, but WER -0.21 points and EXACT +0.14 points (clean; same on raw).
   94.1% of words have >1 candidate + context, R2 changes 1.73% of words.
-- Why CER barely moves: the swaps are mostly between near-identical spellings of the same word
-  (e.g. ة/ه endings, hamza forms, one letter more or less). A right swap fixes a whole word (helps WER and EXACT)
-  but only 1 character (tiny CER effect), and some swaps are wrong.
+- Why CER barely moves (checked on the clean dev preds): R2 makes 3,547 lines better but 2,977 lines worse
+  -> gains and losses almost cancel. Of 10,787 swapped words, only 29% differ by 1 character from R1's word
+  (24% by 2, 15% by 3), so many swaps are a different word. Most common swaps: `إلى` -> `لـ` (425),
+  `ل` -> `لـ` (268), `بعد` -> `بعض` (236), `لـ` -> `للـ` (139), `عام` -> `عم` (59), `ف` -> `في` (51).
+  Context vectors pull towards very frequent short function words (لـ, في) even when the count prior was right.
+  Next (#25): smaller λ, or rerank only when the top candidate's probability is below a threshold.
 - Small test (50k lines) gave -0.21 CER points: with little data the counts are weak, so context helps more.
   With all data the counts already pick well.
 - To try in #25: λ (0.5, 2, 3), ctx (1, 3), skip-gram instead of CBOW.
