@@ -46,7 +46,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
-| 13 | v1 word-level model on 50k lines | ✅ Done 2026-12-09 (v1 works but is WORSE than R1) | src/word_tagger.py: clean CER 22.83% vs R1-50k 20.57%. Cause found (alignment noise, see findings); fixes go to #17/#25 |
+| 13 | v1 word-level model on 50k lines | ✅ Done 2026-12-09 | src/word_tagger.py. v1 22.83%, **v2 18.25%** clean CER (joined el, fixed prior). Still worse than R1-50k-join 17.44% / R2-50k-join 17.22% (see findings). Code ready for full data (#17) |
 | 17 | Full-data training, early stopping on dev CER | ⬜ To do | needs Kaggle GPU |
 | 21 | fastText (trained by us on Franco) vs random embeddings | ⬜ To do | |
 | 25 | Tuning (lr, size, dropout, label smoothing), log every try | ⬜ To do | |
@@ -249,6 +249,51 @@ and Arabic word have a very low candidate prior / very different length); keep t
 no leave-one-out; only let the model change a word when the top prior is below a threshold; fewer epochs /
 more dropout.
 
+### Fix 1 (2026-12-09): glue the Franco article to the next word (`join_article`)
+Option in src/d_candidates.py (`el`/`al`/`il`/`el-`/`al-`/`il-` + next word with a Latin letter -> one token,
+`el gam3a` -> `elgam3a`). Stored in the candidate table -> predict() tokenises the same way (R1, R2, tagger
+all call `table.franco_tokens()`). Flags: `--join_article` (R1/R2), default ON in word_tagger (`--no_join_article`).
+
+First 50k train lines: lines with equal word counts 13,999 (28.0%) -> **18,294 (36.6%)** = +31% training pairs.
+Separate article tokens were 5.94% of all Franco tokens; the Arabic side has only 260 separate ال/الـ tokens.
+
+| R1, 50k lines, 20k val (test runs) | clean CER | clean WER | clean EXACT | raw CER | separate `الـ` in output |
+|---|---|---|---|---|---|
+| not joined | 20.57% | 58.43% | 2.48% | 21.05% | 43,168 |
+| **joined** | **17.44%** | **46.47%** | **3.53%** | **18.10%** | 122 (gold: 119) |
+
+-3.1 CER points and -12 WER points: the biggest single gain so far. The baseline (and our full R1/R2)
+still write `الـ مساعدة` for `el mosa3da` (Person A listed it as the main baseline error).
+**Worth rebuilding the full table for R1/R2: yes.** Cost: full table ~5 min, R1 scoring ~15 min (k-NN),
+R2 reuses models/w2v_arabic_all.model (the Arabic side does not change) -> ~15 min more. Not done yet (waiting for the user).
+
+### Tagger v2 (2026-12-09), 50k lines, logged as word_tagger_50k_v2
+Changes vs v1: joined articles; prior weight fixed at 1.0; no leave-one-out (both are flags now, default off);
+training batches built on the fly from the CSV (--buffer sentences in memory); Arabic output vocab capped
+(--max_out 200,000; 50k has only 43,051 so no effect here); early stopping (--patience 2).
+Training: 18,294 sentences, 317,106 words, 64.0% with >1 candidate (gold among them 95.3%); 9.4M parameters.
+Epochs (dev 2,000 lines): CER 17.96 -> 19.17 -> 20.90% (early stop), changed vs R1 top-1 5.3 -> 8.5 -> 11.9%.
+Timings: 102-104 s per epoch, dev 15-21 s, training total 368 s; final scoring 194 s + 181 s (k-NN lookup 43 s / 36 s).
+
+| Model, all trained on the first 50k lines, 20k val | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| R1 not joined (test) | 20.57% | 58.43% | 2.48% | 21.05% | 57.79% | 3.19% |
+| R2 not joined (test) | 20.32% | 58.21% | 2.55% | 20.83% | 57.59% | 3.24% |
+| tagger v1 (logged) | 22.83% | 56.23% | 2.50% | 23.15% | 55.67% | 3.18% |
+| R1 joined (test) | 17.44% | 46.47% | 3.53% | 18.10% | 46.47% | 4.06% |
+| **R2 joined (test)** | **17.22%** | **46.14%** | **3.62%** | **17.89%** | **46.17%** | **4.20%** |
+| **tagger v2 (logged)** | 18.25% | 47.07% | 3.54% | 18.90% | 47.06% | 4.11% |
+
+- v2 is 4.6 CER points better than v1, but still 0.8 worse than R1 with the same (joined) candidates.
+- Same pattern as v1, smaller: dev CER is best after epoch 1 and gets worse while the model changes more words.
+  vs R1-50k-join: lines better 3,903 / worse 7,252; words (where counts match gold) fixed 599 / broken 668.
+- Most common swaps now: `ب` -> `بـ` 871, `بعد` -> `بعض` 512, `لـ` -> `إلى` 435, `لـ` -> `ل` 278,
+  `للقصة` -> `في` 139, `انت` -> `إنت` 138. -> the same kind of alignment noise from OTHER separate one-letter
+  prefixes (`b`, `l`/`le`, probably `w`/`fe`), plus spelling choices.
+- Ideas for #25: also join `b`/`l`/`le`/`w`/`fe` + next word (measure first, like `el`); train on more data (#17:
+  the prior gets better too, so the model must beat a stronger R1); 1 epoch / lower lr; only let the model
+  change a word when the top prior is below a threshold.
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -257,5 +302,5 @@ Test steps for R1 (venv python, repo root):
 1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
-Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 (✅ #13, worse than R1) -> #17 on Kaggle (waiting for the user).
+Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> waiting for the user: rebuild full joined table for R1/R2? then #17 on Kaggle.
 models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.
