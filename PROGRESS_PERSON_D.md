@@ -32,7 +32,9 @@ I must finish BOTH the README's Student D work (R1-R3) AND the task-sheet Studen
 10. Code runs locally (CPU, `--quick` / `--train_lines` flag for small tests) AND on Kaggle (GPU auto-detect).
 11. Word-level models: only ~30% of lines have equal word counts, so train on those; every line must
     still get an output at predict time (fallback, never an empty answer).
-12. Commit small and often on `student-d`; push or open a PR only when the user says so.
+12. **Never use data/test.csv or data/test_clean.csv** (reserved for the team's one-time final evaluation).
+    Only train_clean.csv (training) and val_clean.csv / val.csv (scoring, via evaluate.py).
+13. Commit small and often on `student-d`; push or open a PR only when the user says so.
 
 ## STATUS (checked against the repo + all remote branches on 2026-12-09)
 No Student D code exists yet on any branch (master, Mazen, char-transformer, arabizinet-2026, exp-*).
@@ -57,7 +59,8 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | 52 | Package deliverables (code, weights, demo, report) | ⬜ To do | |
 
 ## Setup check (2026-12-09)
-- **Missing data (all of it):** data/ has only .gitkeep. Need `train_clean.csv`, `val_clean.csv`,
+- **Data: ✅ there 2026-12-09** (team Kaggle Dataset arabizi-clean-v1): train_clean, val_clean, val, test, test_clean.
+- (old note) **Missing data (all of it):** data/ has only .gitkeep. Need `train_clean.csv`, `val_clean.csv`,
   `test_clean.csv` and `val.csv` (val.csv = raw set for evaluate.py's second score). Get them from the
   team's private Kaggle Dataset (Person A), or get dataset.csv and run split.py then clean.py (both deterministic).
 - **Libraries: ✅ solved 2026-12-09.** On Python 3.14 gensim failed to install (no ready-made wheel; building it
@@ -84,6 +87,13 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 - Task sheet owners for #3 (split), #4 (evaluate.py), #5 (repo) differ from who actually did them (Person A).
 
 ## Next step (waiting for the user)
+Step 1 result (2026-12-09, train 50k lines, 2,000 val lines, nothing logged):
+| Run | clean CER | WER | EXACT | raw CER | words: seen / knn / rule |
+|---|---|---|---|---|---|
+| k-NN off (= baseline way) | 20.42% | 59.02% | 2.30% | 20.95% | 77.8 / 0 / 22.1 % |
+| k-NN on (k=5, min_sim 0.5) | 20.30% | 58.13% | 2.25% | 20.79% | 77.8 / 14.9 / 7.2 % |
+k-NN helps only a little: neighbours are near spellings but often with a different prefix/suffix
+(`elmar7al` -> `المرحلة`, `belsha3er` -> `مشاعر`, `beekoon` -> `يكون`) -> the word is wrong, only partly closer.
 Tests to run once the data is there (venv python, repo root):
 1. `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (small, fast)
 2. `src/ngram_knn.py --no_knn` on all train, `--quick 20000` -> must equal the baseline (CER 0.1258)
