@@ -86,17 +86,73 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
   copied-English rule (tip 3).
 - Task sheet owners for #3 (split), #4 (evaluate.py), #5 (repo) differ from who actually did them (Person A).
 
+## Findings for the report
+
+### R1 small test (2026-12-09): does TF-IDF char n-gram k-NN help for unseen words?
+Setup: candidate table from the first 50k train lines (13,999 = 28.0% have equal word counts, 71,515 Franco
+words); k-NN index = 20,808 known words seen >= 2 times, char_wb 2-4-grams; k=5, min_sim 0.5.
+Scored with evaluate.py on the first 2,000 lines of the fixed 20k val sample (quick test, not logged).
+
+| Run | clean CER | WER | EXACT | raw CER | raw WER | words: seen / knn / rule / copy |
+|---|---|---|---|---|---|---|
+| k-NN off (unseen -> letter rules = baseline way) | 20.42% | 59.02% | 2.30% | 20.95% | 58.52% | 77.8 / 0 / 22.1 / 0.2 % |
+| k-NN on | **20.30%** | **58.13%** | 2.25% | **20.79%** | **57.71%** | 77.8 / 14.9 / 7.2 / 0.2 % |
+
+k-NN answered 15% of all words, but CER improved only 0.12 points (WER 0.9 points).
+
+**Good matches** (same word, only a spelling variant) - this is what k-NN is for:
+- `llmostashfa` -> `المستشفى` (neighbours elmostashfa 0.85, mostashfa 0.81)
+- `tabe3'eya` -> `طبيعية` (tabe3eya 0.53: `3'` vs `3` spelling)
+- `kawkbna` -> `كوكبنا` (kawkabna 0.60: missing vowel)
+- `jzyra` -> `جزيرة`, `warra2` -> `ورق` (wara2 0.62: doubled letter), `beta3't'hom` -> `بتاعهم`,
+  `byesh3'al` -> `بتشتغل` (close: gold is probably بيشتغل)
+
+**Bad matches, type 1: the stem is right but the prefix/suffix is lost or wrong.** The nearest known word
+shares most n-grams but has a different beginning or ending, and k-NN copies that word's Arabic as a whole:
+- `elmar7al` -> `المرحلة` (neighbour elmar7ala: an extra ة at the end)
+- `belsha3er` -> `مشاعر` (neighbour masha3er: the "bel" = بال prefix is lost)
+- `beekoon` -> `يكون` (neighbours tekoon / betekoon: should be بيكون)
+- `beta5od` -> `ياخد` (neighbour ya5od: should be بتاخد)
+- `zorofhom` -> `أشوفهم` (neighbour ashofhom shares the "-hom" ending; gold ظروفهم)
+- `el-sayeed` -> `السائل` 0.20 (nearest is el-sayed 0.69, but its votes are split between السيدة 0.19 and
+  السيد 0.17, so el-sayel's single answer السائل wins by a hair)
+Why: char n-grams treat every piece equally, so a long shared ending/beginning (el-, b-, -at, -hom)
+can count more than the stem. Arabic forms the word by gluing on prefixes/suffixes, so one wrong affix
+= a wrong word (bad for WER, only small CER damage).
+
+**Bad matches, type 2: a different word that only looks similar.**
+- `5me` -> `خميرة` (5meera), `napoli` -> `أنابوليس` (anapolis), `emtelak` -> `استهلاك` (estelak),
+  `moder` -> `موديل` (model), `el3bar` -> `لعبة` (l3ba), `wn7a2el` -> `ونحافظ` (wn7afez)
+- Short words are the worst: a few shared n-grams already give a high similarity.
+
+**No neighbour >= 0.5 -> letter rules (7% of words)**, mostly rare or long words, e.g.
+`ra9m` -> `راصم`, `m6areda` -> `مطاردا`, `el-aytman` -> `ل-ايتمان`, `lltdwyr` -> `للتدوير` (good),
+`mabytdmdsh` -> `مابيتدمدش`. The rules do not know that `el-` = `ال` (they write `ل-`).
+
+### R1 step 2 (2026-12-09): k-NN off on ALL train = sanity check against the baseline
+Candidate table from all 3,912,417 train lines (1,114,875 = 28.5% aligned), 1,713,361 Franco words, 281 s,
+models/d_candidates.pkl = 96 MB. Full fixed 20k samples, quick mode (not logged).
+
+| Run | clean CER | WER | EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict (its own predict, same run) | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 with k-NN off | **12.55%** | **45.60%** | **6.87%** | **13.54%** | **45.73%** | **6.82%** |
+
+- The table is correct: same 1,713,361 words as the baseline's dictionary, and the top-1 answer is
+  identical for **all** of them (0 differences).
+- Lines that differ from the baseline: 243 of 20k (clean), 267 (raw). **Every one** contains an unseen token
+  with digits and no Latin letter, which I copy and the baseline sends through letter rules:
+  `504-835-3116` -> baseline `خ04-قعخ-ع11ط`, mine `504-835-3116` (gold has the number);
+  `387-398` -> `عقح-عصق` vs `387-398`; `106°` -> `10ط°` vs `106°`.
+  This "copy numbers" rule alone gives -0.03 CER points (clean), -0.04 (raw).
+- With all train data only 5.0% of val words are unseen (clean; raw 5.3%) -> that is all R1's k-NN can change.
+
+Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
+top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
+
 ## Next step (waiting for the user)
-Step 1 result (2026-12-09, train 50k lines, 2,000 val lines, nothing logged):
-| Run | clean CER | WER | EXACT | raw CER | words: seen / knn / rule |
-|---|---|---|---|---|---|
-| k-NN off (= baseline way) | 20.42% | 59.02% | 2.30% | 20.95% | 77.8 / 0 / 22.1 % |
-| k-NN on (k=5, min_sim 0.5) | 20.30% | 58.13% | 2.25% | 20.79% | 77.8 / 14.9 / 7.2 % |
-k-NN helps only a little: neighbours are near spellings but often with a different prefix/suffix
-(`elmar7al` -> `المرحلة`, `belsha3er` -> `مشاعر`, `beekoon` -> `يكون`) -> the word is wrong, only partly closer.
-Tests to run once the data is there (venv python, repo root):
-1. `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (small, fast)
-2. `src/ngram_knn.py --no_knn` on all train, `--quick 20000` -> must equal the baseline (CER 0.1258)
+Test steps for R1 (venv python, repo root):
+1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
+2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. `src/ngram_knn.py` real run -> logged by evaluate.py.
-User is downloading the data (Kaggle Dataset arabizi-clean-v1) -> check the 4 files when they say "data is there".
-Then, agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 -> tagger (task #13).
+Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 -> tagger (task #13).
