@@ -47,8 +47,8 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
 | 13 | v1 word-level model on 50k lines | ✅ Done 2026-12-09 | src/word_tagger.py. v1 22.83%, **v2 18.25%** clean CER (joined el, fixed prior). Still worse than R1-50k-join 17.44% / R2-50k-join 17.22% (see findings). Code ready for full data (#17) |
-| 17 | Full-data training, early stopping on dev CER | ⬜ To do | needs Kaggle GPU |
-| 21 | fastText (trained by us on Franco) vs random embeddings | ⬜ To do | |
+| 17 | Full-data training, early stopping on dev CER | 🟨 Partly done | code ready (batches on the fly, vocab caps, early stopping); notebooks/student_d_kaggle.ipynb ready. Waiting: push student-d (user's OK) + Kaggle run |
+| 21 | fastText (trained by us on Franco) vs random embeddings | ✅ Done 2026-12-10 | 50k, same tagger: random 18.25% vs fastText 18.61% clean CER -> no gain (see findings) |
 | 25 | Tuning (lr, size, dropout, label smoothing), log every try | ⬜ To do | |
 | 30 | Error analysis of 50 wrong outputs | ⬜ To do | Person C has src/error_analysis.py on branch arabizinet-2026 (not on master yet) - reuse only if merged |
 | 35 | Demo (Gradio): type Franco -> see Arabic | ⬜ To do | same as R3 |
@@ -346,6 +346,45 @@ Timings: 102-104 s per epoch, dev 15-21 s, training total 368 s; final scoring 1
   the prior gets better too, so the model must beat a stronger R1); 1 epoch / lower lr; only let the model
   change a word when the top prior is below a threshold.
 
+### Task #21 (2026-12-10): fastText (trained by us) vs random word embeddings
+Same tagger v2, same first 50k train lines, join `el`, seed 42, all settings equal; ONLY the starting values of
+the 100-dim Franco word embeddings differ. fastText = gensim FastText trained by us on the Franco column of the
+same 50k train lines (88,595 words, 5 epochs, 43 s) -> rule 1 OK (no outside data).
+(Small difference: the `el` table was rebuilt on 2026-12-09 with right-to-left joining, so the fastText run has
+18,296 training sentences, the random run 18,294.)
+
+| Tagger, 50k, join el | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT | best epoch | train time |
+|---|---|---|---|---|---|---|---|---|
+| random word emb (word_tagger_50k_v2) | **18.25%** | **47.07%** | 3.54% | **18.90%** | **47.06%** | 4.11% | 1 | 368 s |
+| fastText word emb (word_tagger_50k_v2_ft) | 18.61% | 47.29% | 3.60% | 19.22% | 47.23% | 4.15% | 1 | 540 s (+43 s fastText) |
+
+- fastText does NOT help here (+0.36 CER points; EXACT +0.06). Both stop after epoch 1 and then get worse
+  (fastText dev CER 18.37 -> 19.45 -> 21.03%), same pattern as before.
+- Simple explanation: fastText gives similar spellings similar vectors (`3ayza`, `3ayzaa`, `aayza`) because it
+  builds each word from its letter pieces. But the tagger already HAS a char-CNN that reads the letters, and the
+  candidate list + prior already decide most words. So the extra spelling knowledge is mostly already there.
+  The tagger's real problem is the noisy word pairs (alignment), not how words are represented.
+- One run each: 0.36 points could partly be chance (different random start). To be sure: repeat with 2-3 seeds (#25).
+- For the report: this is the required "word embeddings" feature representation, compared with random
+  trainable embeddings; char-CNN = the "char-to-word" representation; TF-IDF char n-grams = R1.
+
+### Task #17 preparation (2026-12-10): full-data tagger on Kaggle
+Measured on the full joined table (el,b,l,w): 2,664,631 training sentences, 65,804,981 words (24.7 per
+sentence), 90.6% of words have >1 candidate; 747,163 Arabic candidate words (cap 200,000).
+- Franco word vocab: min count 2 -> 1,428,123 words = 143M embedding parameters (170M total) -> too big.
+  `--word_min_count 20` -> 188,526 words, still covering 88.2% of training words (19M params; ~50M total).
+- Speed: data preparation alone (read CSV, tokenise, encode, collate) = ~9,300 words/s on my CPU -> ~2 h per
+  epoch for 65.8M words, even with a GPU (the GPU part is fast). Kaggle CPUs are probably a bit slower.
+- RAM measured: table 1.6 GB, + vocabularies 1.9 GB, + k-NN index 2.9 GB; batches are built on the fly
+  -> expect ~5-8 GB on Kaggle (~30 GB available). GPU memory: ~50M params + Adam -> < 2 GB.
+- Notebook notebooks/student_d_kaggle.ipynb: BRANCH student-d, pip rapidfuzz + gensim, JOIN el,b,l,w,
+  2 epochs, patience 1, batch 128, word_min_count 20, name word_tagger_all_v2; evaluate.py runs inside
+  word_tagger.py (clean + raw); outputs copied to /kaggle/working/student_d_out/
+  (checkpoint, dev_preds, new_experiments_rows.csv, train log, k-NN answers). Exact command smoke-tested locally.
+- Expected run time: ~5-6 h with the optional dataset `student-d-models` (my local
+  models/d_candidates_join-el-b-l-w.pkl 188 MB + models/knn_cache_join-el-b-l-w.pkl), ~6-7 h without
+  (table ~10 min + first k-NN search ~40 min on Kaggle CPU).
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -354,5 +393,5 @@ Test steps for R1 (venv python, repo root):
 1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
-Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> waiting for the user: rebuild full joined table for R1/R2? then #17 on Kaggle.
+Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> full joined R1/R2 (✅) -> #21 (✅) -> #17 notebook ready; waiting for the user's OK to push student-d.
 models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.
