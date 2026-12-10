@@ -41,8 +41,8 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ✅ Done 2026-12-09 | src/d_candidates.py (shared candidate list) + src/ngram_knn.py. **clean CER 12.22%** (baseline 12.58%), raw 13.25%. Not tuned yet (#25) |
-| R2 | README: word2vec context reranker trained on our data | ✅ Done 2026-12-09 | src/w2v_rerank.py, word2vec on all our Arabic train text. **clean CER 12.19%** (R1 12.22%), raw 13.22%. λ = 1 not tuned yet (#25) |
+| R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ✅ Done 2026-12-10 | src/d_candidates.py + src/ngram_knn.py. With `--join el,b,l,w`: **clean CER 7.59%**, raw 8.94% (baseline 12.58% / 13.58%). k-NN settings not tuned yet (#25) |
+| R2 | README: word2vec context reranker trained on our data | ✅ Done 2026-12-10 | src/w2v_rerank.py, word2vec on all our Arabic train text. With `--join el,b,l,w`: **clean CER 7.49%**, raw 8.84% = my best model. λ = 1 not tuned yet (#25) |
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
@@ -293,6 +293,31 @@ R1 test runs, first 50k train lines, clean 20k val (not logged):
   (2 words) already lined up; gluing makes the counts differ. -> not used.
 - All of b, l, w still help together (dropping b or l from el+b+l+w costs 0.28-0.78 points). -> best set = **el,b,l,w**.
 - Total from joining: 20.57% -> 13.59% CER (-7.0 points), WER 58.4% -> 33.5% on 50k lines.
+
+### Full data with the best join set el,b,l,w (2026-12-10), R1 + R2 logged
+Full table models/d_candidates_join-el-b-l-w.pkl: all 3,912,417 train lines, **2,664,631 aligned (68.1%)**
+(was 1,114,875 = 28.5% without joining), 3,335,750 Franco words (188 MB). k-NN index 1,418,168 known words.
+R2 reuses models/w2v_arabic_all.model (the Arabic side does not change with joining).
+
+| Model (all train data) | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict (Person A) | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 ngram_knn (no join) | 12.22% | 45.14% | 6.97% | 13.25% | 45.30% | 6.91% |
+| R2 w2v_rerank (no join) | 12.19% | 44.93% | 7.11% | 13.22% | 45.09% | 7.01% |
+| R1 ngram_knn_join-el-b-l-w | 7.59% | 21.12% | 14.46% | 8.94% | 22.72% | 13.34% |
+| **R2 w2v_rerank_join-el-b-l-w** | **7.49%** | **20.93%** | **14.97%** | **8.84%** | **22.54%** | **13.67%** |
+
+- Joining alone takes R1 from 12.22% to 7.59% CER (-4.6 points) and WER from 45.1% to 21.1%:
+  the separate prefixes were the biggest error of every word-level model so far (incl. the baseline).
+- R2 still adds a little on top (-0.10 CER, -0.19 WER, +0.5 EXACT); it changes 1.43% of the words.
+- Where R1's words come from (clean): seen 95.69%, k-NN 4.05%, letter rules 0.22%, copied 0.04%.
+- For comparison (other people's branches, not merged): Person B char BiLSTM 50k 11.25%, Person C char
+  Transformer full data 3.87% (2k fast val). Char-level is still clearly better than my word-level models.
+- Timings: k-NN is slower with the bigger index: ~1,250 s (clean) + ~1,150 s (raw) for R1. R2 loaded the
+  52,609 saved k-NN answers from models/knn_cache_join-el-b-l-w.pkl -> 45 s + 42 s.
+- Note: the first run (2026-12-09) had only been PAUSED by the laptop sleeping (clean scoring shows 73,817 s);
+  it finished when the laptop came back, at the same time as the restarted run. Both gave identical numbers;
+  the 4 duplicate experiments.csv rows were removed (dev_preds re-scored: identical to the logged numbers).
 
 ### Tagger v2 (2026-12-09), 50k lines, logged as word_tagger_50k_v2
 Changes vs v1: joined articles; prior weight fixed at 1.0; no leave-one-out (both are flags now, default off);
