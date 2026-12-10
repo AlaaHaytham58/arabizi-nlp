@@ -267,6 +267,33 @@ still write `الـ مساعدة` for `el mosa3da` (Person A listed it as the ma
 **Worth rebuilding the full table for R1/R2: yes.** Cost: full table ~5 min, R1 scoring ~15 min (k-NN),
 R2 reuses models/w2v_arabic_all.model (the Arabic side does not change) -> ~15 min more. Not done yet (waiting for the user).
 
+### Fix 2 (2026-12-09): glue the OTHER separate one-letter prefixes too (`--join`)
+`--join` takes prefix groups (src/d_candidates.py JOIN_GROUPS): el = el/al/il (+ "-" forms), b = b/bel,
+l = l/le/lel, w = w/we, f = f/fe/fel. Glued from the END of the line so prefixes chain
+(`w el gam3a` -> `welgam3a` = والجامعة). Stored in the table (meta "join"), so predict() always matches.
+(The el-only table was rebuilt with this right-to-left joining: 18,296 aligned lines instead of 18,294.)
+
+R1 test runs, first 50k train lines, clean 20k val (not logged):
+
+| Join | equal word count lines | clean CER | clean WER | clean EXACT | vs el only |
+|---|---|---|---|---|---|
+| none | 13,999 (28.0%) | 20.57% | 58.43% | 2.48% | |
+| el | 18,296 (36.6%) | 17.44% | 46.46% | 3.54% | - |
+| el + b | 18,678 (37.4%) | 17.21% | 45.99% | 3.60% | -0.23 ✅ |
+| el + l | 19,886 (39.8%) | 16.84% | 44.63% | 3.72% | -0.60 ✅ |
+| el + w | 29,245 (58.5%) | 14.58% | 36.08% | 4.98% | **-2.86** ✅ |
+| el + f | 16,804 (33.6%) | 22.29% | 51.15% | 2.91% | **+4.85** ❌ |
+| el + l + w | 32,597 (65.2%) | 13.87% | 34.07% | 5.39% | |
+| el + b + w | 30,328 (60.7%) | 14.37% | 35.55% | 5.15% | |
+| **el + b + l + w** | **33,969 (67.9%)** | **13.59%** | **33.50%** | **5.51%** | **-3.85** |
+
+- `w` (و "and") is by far the biggest: Arabic always glues و to the next word (`وده`, `ويا ريت`), so a
+  separate `w` broke the word counts of more than 1 in 5 lines.
+- `f`/`fe`/`fel` makes it much WORSE: in Arabic `في` ("in") is its own word, so `fel bet` = `في البيت`
+  (2 words) already lined up; gluing makes the counts differ. -> not used.
+- All of b, l, w still help together (dropping b or l from el+b+l+w costs 0.28-0.78 points). -> best set = **el,b,l,w**.
+- Total from joining: 20.57% -> 13.59% CER (-7.0 points), WER 58.4% -> 33.5% on 50k lines.
+
 ### Tagger v2 (2026-12-09), 50k lines, logged as word_tagger_50k_v2
 Changes vs v1: joined articles; prior weight fixed at 1.0; no leave-one-out (both are flags now, default off);
 training batches built on the fly from the CSV (--buffer sentences in memory); Arabic output vocab capped
