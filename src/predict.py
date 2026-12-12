@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import re
 import time
 from typing import Sequence
 
@@ -35,6 +36,54 @@ try:
 except ImportError:
     from src.char_transformer import load_checkpoint, translate_sentences
     from src.ensemble_decode import _default_amp_dtype, translate_ensemble
+
+
+# Official Competition FAQ post-processing table (Q5 & Q6; Q7 keeps ' and " untouched):
+#   Q5: 0-9 (and Persian digits) -> Arabic-Indic ٠-٩; comma -> ،; decimal dot '.' stays '.'
+#   Q6: % -> ٪, ? -> ؟, , -> ،, ; -> ؛
+_FAQ_TRANSLATION_TABLE = str.maketrans(
+    "0123456789۰۱۲۳۴۵۶۷۸۹%?,;",
+    "٠١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨٩٪؟،؛",
+)
+_LEADING_SPACES_RE = re.compile(r"^[ \t]+")
+_TRAILING_SPACES_RE = re.compile(r"[ \t]+$")
+
+
+def _restore_line_edge_spaces(pred_doc: str, raw_franco: str) -> str:
+    """Restore per-line leading/trailing spaces & tabs from raw Franco (FAQ Q4 & Q9)."""
+    raw_lines = raw_franco.split("\n")
+    pred_lines = pred_doc.split("\n")
+    if len(raw_lines) != len(pred_lines):
+        return pred_doc
+    restored: list[str] = []
+    for raw_ln, pred_ln in zip(raw_lines, pred_lines):
+        if not raw_ln.strip():
+            # Whitespace-only or blank line: mirror exact raw line
+            restored.append(raw_ln)
+            continue
+        lead_m = _LEADING_SPACES_RE.match(raw_ln)
+        trail_m = _TRAILING_SPACES_RE.search(raw_ln)
+        lead = lead_m.group(0) if lead_m else ""
+        trail = trail_m.group(0) if trail_m else ""
+        restored.append(f"{lead}{pred_ln.strip(' \t')}{trail}")
+    return "\n".join(restored)
+
+
+def apply_faq_postprocess(text: str, raw_franco: str | None = None) -> str:
+    """Apply official hidden-test FAQ rules (Q4, Q5, Q6, Q7, Q9) to an Arabic prediction.
+
+    - Q5: Converts all Western/Persian digits to Arabic-Indic (0-9 -> ٠-٩);
+          thousands commas become Arabic comma '،'; decimal dot '.' stays '.'.
+    - Q6: Maps % -> ٪, ? -> ؟, , -> ،, ; -> ؛.
+    - Q7: Leaves single (') and double (") quotation marks untouched.
+    - Q8: Leaves Alef (ا أ إ آ), Yaa/Alef Maqsura (ي ى), Taa Marbouta/Haa (ة ه) untouched.
+    - Q3: Leaves tashkeel (diacritics) and tatweel untouched.
+    - Q4 & Q9: Preserves exact newlines and (when raw_franco is passed) per-line edge spaces.
+    """
+    out = ("" if text is None else str(text)).translate(_FAQ_TRANSLATION_TABLE)
+    if raw_franco is not None:
+        out = _restore_line_edge_spaces(out, str(raw_franco))
+    return out
 
 
 def _detect_column(columns: Sequence[str], candidates: Sequence[str]) -> str | None:
@@ -59,6 +108,7 @@ def predict_batch(
     mbr_temp: float = 1.0,
     batch_size: int = 128,
     apply_clean: bool = True,
+    faq_postprocess: bool = True,
     device: str | torch.device | None = None,
     show_progress: bool = True,
     max_repeat_char: int = 10,
@@ -77,7 +127,7 @@ def predict_batch(
     # Fast single-model path when no ensemble, no R2L, and no MBR
     if len(checkpoints) == 1 and not r2l_checkpoints and not use_mbr:
         model, sv, tv, _ = load_checkpoint(checkpoints[0], device=dev)
-        return translate_sentences(
+        preds = translate_sentences(
             model,
             sv,
             tv,
@@ -94,9 +144,12 @@ def predict_batch(
             max_repeat_char=max_repeat_char,
             no_repeat_ngram=no_repeat_ngram,
         )
+        if faq_postprocess:
+            preds = [apply_faq_postprocess(p, raw_franco=f) for p, f in zip(preds, franco_sentences)]
+        return preds
 
     l2r_w = [1.0] * len(checkpoints) if weights is None else [float(w) for w in weights]
-    r2l_w = [1.0] * len(r2l_checkpoints) if r2l_weights is None else [float(w) for w in r2l_weights]
+    r2l_w = [1.0] * len(r2l_checkpoints) if r2l_weights is None else [float(w) for w in r2l_checkpoints]
     if len(l2r_w) != len(checkpoints):
         raise ValueError(f"weights length ({len(l2r_w)}) != checkpoints ({len(checkpoints)}).")
     if len(r2l_w) != len(r2l_checkpoints):
@@ -111,7 +164,7 @@ def predict_batch(
         m, sv, tv, _ = load_checkpoint(p, device=dev)
         r2l_bundle.append((m, sv, tv, w))
 
-    return translate_ensemble(
+    preds = translate_ensemble(
         l2r_bundle,
         franco_sentences,
         r2l_bundle=r2l_bundle,
@@ -129,6 +182,9 @@ def predict_batch(
         max_repeat_char=max_repeat_char,
         no_repeat_ngram=no_repeat_ngram,
     )
+    if faq_postprocess:
+        preds = [apply_faq_postprocess(p, raw_franco=f) for p, f in zip(preds, franco_sentences)]
+    return preds
 
 
 def run_submission_cli(args: argparse.Namespace) -> None:
@@ -144,10 +200,11 @@ def run_submission_cli(args: argparse.Namespace) -> None:
     out_col = args.out_col or ("Egyptian" if text_col == "Franco" else "egyptian")
 
     franco_list = df[text_col].astype(str).tolist()
+    faq_pp = not args.no_faq_postprocess
     print(
         f"[predict] input={in_path} ({len(franco_list):,} rows) | "
         f"id_col={id_col} | text_col={text_col} -> out_col={out_col} | "
-        f"beam={args.beam_size} | mbr={args.mbr} | clean={not args.no_clean}"
+        f"beam={args.beam_size} | mbr={args.mbr} | clean={not args.no_clean} | faq_pp={faq_pp}"
     )
 
     t0 = time.time()
@@ -163,6 +220,7 @@ def run_submission_cli(args: argparse.Namespace) -> None:
         mbr_temp=args.mbr_temp,
         batch_size=args.batch_size,
         apply_clean=not args.no_clean,
+        faq_postprocess=faq_pp,
         show_progress=True,
         max_repeat_char=args.max_repeat_char,
         no_repeat_ngram=args.no_repeat_ngram,
@@ -175,6 +233,8 @@ def run_submission_cli(args: argparse.Namespace) -> None:
     empty_out_on_non_empty = sum(1 for s, p in zip(franco_list, preds) if s.strip() and not p.strip())
     multiline_in = sum(1 for s in franco_list if "\n" in s)
     multiline_ok = sum(1 for s, p in zip(franco_list, preds) if "\n" in s and s.count("\n") == p.count("\n"))
+    western_digits_left = sum(1 for p in preds if any("0" <= c <= "9" for c in p))
+    ascii_punct_left = sum(1 for p in preds if any(c in "%?,;" for c in p))
 
     out_cols: dict[str, list] = {}
     if id_col is not None:
@@ -198,7 +258,8 @@ def run_submission_cli(args: argparse.Namespace) -> None:
     print(
         f"[checks] row_count=PASS | id_align={'PASS' if id_col else 'N/A'} | "
         f"empty_on_non_empty={empty_out_on_non_empty}/{non_empty_in} | "
-        f"multiline_preserved={multiline_ok}/{multiline_in}"
+        f"multiline_preserved={multiline_ok}/{multiline_in} | "
+        f"western_digits_rows={western_digits_left} | ascii_punct_rows={ascii_punct_left}"
     )
     if empty_out_on_non_empty > 0:
         print(f"[warn] {empty_out_on_non_empty} non-empty Franco row(s) produced empty output.")
@@ -224,6 +285,11 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--out-col", type=str, default="", help="Override output Arabic column name.")
     ap.add_argument("--keep-franco", action="store_true", help="Also include the input Franco column in output CSV.")
     ap.add_argument("--no-clean", action="store_true", help="Disable clean_franco_input() (if input is already clean).")
+    ap.add_argument(
+        "--no-faq-postprocess",
+        action="store_true",
+        help="Disable official FAQ Q4/Q5/Q6 post-processing (0-9->٠-٩, %?,;->٪؟،؛, edge spaces).",
+    )
 
     ap.add_argument("--beam-size", type=int, default=5)
     ap.add_argument("--length-penalty", type=float, default=0.6)
