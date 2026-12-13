@@ -13,3 +13,8 @@ bilstm_v1_50k_onehot,"val RAW 20k | 50k lines, onehot char features, full 20k ev
 bilstm_full_512,"val_clean 5000 | char BiLSTM+Luong-general attn, trainable feats, 2x512, 3,912,316 train lines, best epoch 5, label smoothing 0.05; full 3.91M, trainable emb, 2x512, ls=0.05, ReduceLROnPlateau",0.0507,0.1243,0.2624
 bilstm_full_512,"val_clean 20k | full 3.91M, trainable emb, 2x512, ls=0.05, full 20k eval",0.0517,0.1253,0.2637
 bilstm_full_512,"val RAW 20k | full 3.91M, trainable emb, 2x512, ls=0.05, full 20k eval",0.0702,0.1496,0.2349
+
+bilstm_full_512_chunk300,"val_clean 20k | full 3.91M ep5, greedy, max_src_len=300",0.0486,0.1227,0.2637
+bilstm_full_512_chunk300,"val RAW 20k | full 3.91M ep5, greedy, max_src_len=300",0.0666,0.1469,0.2351
+bilstm_full_512_chunk300_beam4,"val_clean 20k | full 3.91M ep5, max_src_len=300, beam=4",0.0466,0.1195,0.2694
+bilstm_full_512_chunk300_beam4,"val RAW 20k | full 3.91M ep5, max_src_len=300, beam=4",0.0647,0.1439,0.2401
