@@ -105,7 +105,7 @@ def predict_batch(
     beam_size: int = 5,
     length_penalty: float = 0.6,
     use_mbr: bool = False,
-    mbr_temp: float = 1.0,
+    mbr_temp: float = 0.05,
     batch_size: int = 128,
     apply_clean: bool = True,
     faq_postprocess: bool = True,
@@ -296,7 +296,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-repeat-char", type=int, default=10, help="Cap identical consecutive chars (0 = off).")
     ap.add_argument("--no-repeat-ngram", type=int, default=20, help="Block 3rd repeat of N-char phrase (0 = off).")
     ap.add_argument("--mbr", action="store_true", help="Use CER-MBR selection.")
-    ap.add_argument("--mbr-temp", type=float, default=1.0)
+    ap.add_argument("--mbr-temp", type=float, default=0.05)
     ap.add_argument("--batch-size", type=int, default=128)
     return ap.parse_args()
 

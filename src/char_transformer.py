@@ -1505,7 +1505,7 @@ def score_target_sequences(
             logits = model(src, tgt_in)
             log_probs = F.log_softmax(logits.float(), dim=-1)
             tok_lp = log_probs.gather(-1, tgt_out.unsqueeze(-1)).squeeze(-1)
-            mask = (tgt_out != PAD_ID).float()
+            mask = ((tgt_out != PAD_ID) & (tgt_out != UNK_ID)).float()
             seq_lp = (tok_lp * mask).sum(dim=-1)
             seq_len = mask.sum(dim=-1).clamp(min=1.0)
             norm_lp = seq_lp / (seq_len**length_penalty)

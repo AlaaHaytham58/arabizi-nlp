@@ -38,6 +38,8 @@ from __future__ import annotations
 
 import argparse
 from contextlib import nullcontext
+import gzip
+import json
 import math
 from pathlib import Path
 import time
@@ -421,12 +423,14 @@ def translate_ensemble(
     pass_through_arabic: bool = True,
     preserve_newlines: bool = True,
     use_mbr: bool = True,
-    mbr_temperature: float = 1.0,
+    mbr_temperature: float = 0.05,
     show_progress: bool = True,
     device: torch.device | None = None,
     amp_dtype: torch.dtype | None = None,
     max_repeat_char: int = 10,
     no_repeat_ngram: int = 20,
+    save_candidates_path: str | Path | None = None,
+    model_names: Sequence[str] | None = None,
 ) -> list[str]:
     """Full end-to-end ensemble translation with multi-line preservation, L2R+R2L reranking, and CER-MBR."""
     if not franco_sentences:
@@ -604,6 +608,7 @@ def translate_ensemble(
 
         total_w = sum(b[3] for b in all_bundle)
         combined = [0.0] * len(pair_src)
+        per_model_scores: list[list[float]] = []
         for m, sv, tv, w in all_bundle:
             w_norm = float(w) / total_w
             m_scores = score_target_sequences(
@@ -616,8 +621,24 @@ def translate_ensemble(
                 batch_size=max(batch_size, 128),
                 amp_dtype=amp_dtype,
             )
+            if save_candidates_path is not None:
+                per_model_scores.append([round(float(x), 5) for x in m_scores])
             for k, sc in enumerate(m_scores):
                 combined[k] += w_norm * sc
+
+        if save_candidates_path is not None:
+            cand_out = Path(save_candidates_path)
+            cand_out.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "model_names": list(model_names) if model_names else [f"m{i}" for i in range(len(all_bundle))],
+                "doc_plans": doc_plans,
+                "chunk_spans": chunk_spans,
+                "pair_tgt": pair_tgt,
+                "per_model_scores": per_model_scores,
+            }
+            with gzip.open(cand_out, "wt", encoding="utf-8") as gz:
+                json.dump(payload, gz, ensure_ascii=False)
+            print(f"  [saved] candidate pool ({len(pair_tgt):,} cands) -> {cand_out}", flush=True)
 
         if show_progress and total_chunks >= 500:
             print(
@@ -694,6 +715,64 @@ def ensemble_prediction_csvs(
     return franco, gold, consensus
 
 
+def rerank_saved_candidates(
+    cand_path: str | Path,
+    weights: Sequence[float] | None = None,
+    use_mbr: bool = True,
+    mbr_temperature: float = 0.05,
+) -> tuple[list[str], list[str]]:
+    """Re-select outputs from a saved `.json.gz` candidate pool in seconds (no GPU needed)."""
+    with gzip.open(cand_path, "rt", encoding="utf-8") as gz:
+        payload = json.load(gz)
+
+    model_names: list[str] = payload["model_names"]
+    doc_plans = payload["doc_plans"]
+    chunk_spans = payload["chunk_spans"]
+    pair_tgt: list[str] = payload["pair_tgt"]
+    per_model_scores: list[list[float]] = payload["per_model_scores"]
+    n_models = len(per_model_scores)
+
+    w = [1.0] * n_models if weights is None else [float(x) for x in weights]
+    if len(w) != n_models:
+        raise ValueError(f"Got {len(w)} weights for {n_models} saved models ({model_names}).")
+    total_w = sum(w)
+    w_norm = [x / total_w for x in w]
+
+    n_pairs = len(pair_tgt)
+    combined = [0.0] * n_pairs
+    for m_idx, scores in enumerate(per_model_scores):
+        wm = w_norm[m_idx]
+        if wm == 0.0:
+            continue
+        for k, sc in enumerate(scores):
+            combined[k] += wm * sc
+
+    chunk_preds = [""] * len(chunk_spans)
+    for idx, (s, e) in enumerate(chunk_spans):
+        cands = pair_tgt[s:e]
+        scs = combined[s:e]
+        if use_mbr and len(cands) > 1:
+            probs = _scores_to_probs(scs, temperature=mbr_temperature)
+            chunk_preds[idx] = select_mbr_cer(cands, probs)
+        else:
+            best_i = max(range(len(scs)), key=lambda j: scs[j])
+            chunk_preds[idx] = cands[best_i]
+
+    outputs: list[str] = []
+    for lp in doc_plans:
+        out_lines = []
+        for item in lp:
+            if item[0] == "passthrough":
+                out_lines.append(item[1])
+            elif item[0] == "empty":
+                out_lines.append("")
+            else:
+                _, s, e = item
+                out_lines.append(" ".join(chunk_preds[s:e]).strip())
+        outputs.append("\n".join(out_lines))
+    return outputs, model_names
+
+
 def _load_val_sample(val_path: Path, sample_size: int = 20000, seed: int = 42) -> tuple[list[str], list[str]]:
     df = pd.read_csv(val_path, usecols=["franco", "egyptian"], keep_default_na=False)
     if sample_size > 0 and len(df) > sample_size:
@@ -733,7 +812,24 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-repeat-char", type=int, default=10, help="Cap identical consecutive chars (0 = off).")
     ap.add_argument("--no-repeat-ngram", type=int, default=20, help="Block 3rd repeat of N-char phrase (0 = off).")
     ap.add_argument("--mbr", action="store_true", help="Enable CER-Utility Minimum Bayes Risk selection.")
-    ap.add_argument("--mbr-temp", type=float, default=1.0, help="Softmax temperature for MBR candidate posterior.")
+    ap.add_argument(
+        "--mbr-temp",
+        type=float,
+        default=0.05,
+        help="Softmax temperature for MBR posterior over length-normalized scores (default 0.05).",
+    )
+    ap.add_argument(
+        "--save-candidates",
+        type=str,
+        default="",
+        help="Optional .json.gz path to save rescored candidate pool for instant weight/temp sweeps.",
+    )
+    ap.add_argument(
+        "--from-candidates",
+        type=str,
+        default="",
+        help="Load a saved .json.gz candidate pool and instantly re-rank on CPU (no GPU needed).",
+    )
     ap.add_argument("--batch-size", type=int, default=128)
     ap.add_argument("--run-name", type=str, default="ensemble_eval")
     ap.add_argument("--results-dir", type=str, default="results")
@@ -767,8 +863,32 @@ def main() -> None:
             print(f"[csv-mbr] saved {len(preds):,} consensus predictions -> {out_csv} ({elapsed:.1f}s)")
         return
 
+    if args.from_candidates:
+        t0 = time.time()
+        val_franco, val_gold = _load_val_sample(Path(args.val), sample_size=args.val_size, seed=args.seed)
+        preds, m_names = rerank_saved_candidates(
+            args.from_candidates,
+            weights=args.weights,
+            use_mbr=args.mbr,
+            mbr_temperature=args.mbr_temp,
+        )
+        res = score(preds, val_gold)
+        elapsed = time.time() - t0
+        print(
+            f"[rerank {args.run_name} | mbr={args.mbr} | temp={args.mbr_temp} | w={args.weights}] ({elapsed:.1f}s) "
+            f"CER={res['CER'] * 100:.2f}% | WER={res['WER'] * 100:.2f}% | EXACT={res['EXACT'] * 100:.2f}%"
+        )
+        out_csv = results_dir / f"dev_preds_{args.run_name}.csv"
+        pd.DataFrame({"Franco": val_franco, "gold": val_gold, "pred": preds}).to_csv(
+            out_csv, index=False, encoding="utf-8"
+        )
+        notes = f"rerank models={m_names}, w={args.weights}, mbr={args.mbr}, temp={args.mbr_temp}"
+        _log_experiment(args.run_name, notes, res, results_dir / "experiments.csv")
+        print(f"[saved] {out_csv} | logged -> {results_dir / 'experiments.csv'}")
+        return
+
     if not args.checkpoints and not args.r2l_checkpoints:
-        raise SystemExit("Pass --checkpoints (and/or --r2l-checkpoints) or --pred-files.")
+        raise SystemExit("Pass --checkpoints (and/or --r2l-checkpoints), --pred-files, or --from-candidates.")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     amp_dtype = _default_amp_dtype(device)
@@ -782,20 +902,26 @@ def main() -> None:
 
     l2r_bundle = []
     r2l_bundle = []
+    l2r_names: list[str] = []
+    r2l_names: list[str] = []
     for p, w in zip(args.checkpoints, l2r_w):
         m, sv, tv, _ = load_checkpoint(p, device=device)
         if getattr(m, "reverse_target", False):
             print(f"[load -> R2L] {Path(p).name} | arch={m.arch} | rev=True | w={w}")
             r2l_bundle.append((m, sv, tv, w))
+            r2l_names.append(Path(p).name)
         else:
             print(f"[load L2R] {Path(p).name} | arch={m.arch} | rev=False | w={w}")
             l2r_bundle.append((m, sv, tv, w))
+            l2r_names.append(Path(p).name)
     for p, w in zip(args.r2l_checkpoints, r2l_w):
         m, sv, tv, _ = load_checkpoint(p, device=device)
         print(f"[load R2L] {Path(p).name} | arch={m.arch} | rev={getattr(m, 'reverse_target', False)} | w={w}")
         r2l_bundle.append((m, sv, tv, w))
+        r2l_names.append(Path(p).name)
+    all_names = l2r_names + r2l_names
 
-    def eval_split(val_path: Path, run_name: str, apply_clean: bool) -> None:
+    def eval_split(val_path: Path, run_name: str, apply_clean: bool, save_cand: str = "") -> None:
         val_franco, val_gold = _load_val_sample(val_path, sample_size=args.val_size, seed=args.seed)
         t0 = time.time()
         preds = translate_ensemble(
@@ -815,12 +941,14 @@ def main() -> None:
             amp_dtype=amp_dtype,
             max_repeat_char=args.max_repeat_char,
             no_repeat_ngram=args.no_repeat_ngram,
+            save_candidates_path=save_cand or None,
+            model_names=all_names,
         )
         res = score(preds, val_gold)
         elapsed = time.time() - t0
         print(
-            f"[ensemble {run_name} | {val_path.name} | beam={args.beam_size} | mbr={args.mbr}] ({elapsed:.1f}s) "
-            f"CER={res['CER'] * 100:.2f}% | WER={res['WER'] * 100:.2f}% | EXACT={res['EXACT'] * 100:.2f}%"
+            f"[ensemble {run_name} | {val_path.name} | beam={args.beam_size} | mbr={args.mbr} | temp={args.mbr_temp}] "
+            f"({elapsed:.1f}s) CER={res['CER'] * 100:.2f}% | WER={res['WER'] * 100:.2f}% | EXACT={res['EXACT'] * 100:.2f}%"
         )
         out_csv = results_dir / f"dev_preds_{run_name}.csv"
         pd.DataFrame({"Franco": val_franco, "gold": val_gold, "pred": preds}).to_csv(
@@ -829,12 +957,12 @@ def main() -> None:
         notes = (
             f"l2r={[Path(p).name for p in args.checkpoints]}, "
             f"r2l={[Path(p).name for p in args.r2l_checkpoints]}, "
-            f"beam={args.beam_size}, mbr={args.mbr}, val={val_path.name}({len(val_franco)})"
+            f"beam={args.beam_size}, mbr={args.mbr}, temp={args.mbr_temp}, val={val_path.name}({len(val_franco)})"
         )
         _log_experiment(run_name, notes, res, results_dir / "experiments.csv")
         print(f"[saved] {out_csv} | logged -> {results_dir / 'experiments.csv'}")
 
-    eval_split(Path(args.val), args.run_name, apply_clean=args.apply_clean)
+    eval_split(Path(args.val), args.run_name, apply_clean=args.apply_clean, save_cand=args.save_candidates)
     if args.val_raw and Path(args.val_raw).exists():
         eval_split(Path(args.val_raw), f"{args.run_name}_raw_val", apply_clean=True)
 
