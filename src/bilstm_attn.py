@@ -161,16 +161,25 @@ class BiLSTMAttentionSeq2Seq(nn.Module):
         return self.attend(dec_out, keys, mask)
 
     @torch.no_grad()
-    def greedy_decode(self, src, src_lens, max_len):
-        """Batched greedy decoding -> (B, <=max_len) ids (each row ends at its first <eos>)."""
+    def greedy_decode(self, src, src_lens, max_len, ban_first=()):
+        """Batched greedy decoding -> (B, <=max_len) ids (each row ends at its first <eos>).
+        At step 0, for every non-empty input, <eos> and the other specials (plus the ids in
+        `ban_first`, e.g. the space) are masked to -inf, so a non-empty line never decodes to ""."""
         keys, mask, state = self.encode(src, src_lens)
         B = src.size(0)
         tok = torch.full((B, 1), SOS, dtype=torch.long, device=src.device)
         done = torch.zeros(B, dtype=torch.bool, device=src.device)
+        V = self.out.out_features
+        ban = torch.zeros(V, dtype=torch.bool, device=src.device)
+        ban[[PAD, SOS, EOS, UNK, *ban_first]] = True
+        first_mask = (src_lens.to(src.device) > 0)[:, None] & ban[None, :]   # (B, V)
         steps = []
-        for _ in range(max_len):
+        for t in range(max_len):
             dec_out, state = self.decoder(self.tgt_emb(tok), state)
-            tok = self.attend(dec_out, keys, mask)[:, -1].argmax(-1, keepdim=True)
+            logits = self.attend(dec_out, keys, mask)[:, -1]
+            if t == 0:
+                logits = logits.masked_fill(first_mask, float("-inf"))
+            tok = logits.argmax(-1, keepdim=True)
             tok = tok.masked_fill(done[:, None], PAD)
             steps.append(tok)
             done |= tok.squeeze(1) == EOS
@@ -228,6 +237,7 @@ def translate(model, src_vocab, tgt_vocab, sentences, device, max_src_len=600,
     was_training = model.training
     model.eval()
     use_amp = device.type == "cuda"
+    ban_first = [tgt_vocab.stoi[c] for c in (" ",) if c in tgt_vocab.stoi]   # no answer starts with a space
     k = 0
     while k < len(order):
         longest = len(pieces[order[k]])
@@ -242,7 +252,8 @@ def translate(model, src_vocab, tgt_vocab, sentences, device, max_src_len=600,
         # Arabic is never much longer than Franco (clean.py keeps ratio franco/arabic >= 0.7)
         limits = (lens.float() * 1.5 + 10).long().tolist()
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
-            ids = model.greedy_decode(src.to(device), lens.to(device), max(limits)).cpu().tolist()
+            ids = model.greedy_decode(src.to(device), lens.to(device), max(limits),
+                                      ban_first).cpu().tolist()
         for r, j in enumerate(idx):
             out_pieces[j] = tgt_vocab.decode(ids[r][:limits[r]])
     model.train(was_training)

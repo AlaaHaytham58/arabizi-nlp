@@ -17,6 +17,12 @@ What it does
     best dev predictions to <out_dir>/dev_preds_<name>.csv, and appends one row to
     <out_dir>/experiments.csv (model, notes, CER, WER, EXACT)
 
+Long Kaggle runs (12 h limit):
+  --time_budget_min 660   stops after the epoch where the next epoch would not fit (logging still runs)
+  after EVERY epoch the full state is saved to <save_path minus .pt>_last.pt; continue with
+  --resume /kaggle/input/.../bilstm_attn_last.pt  (same --epochs = TOTAL epochs, model settings come
+  from the checkpoint). A best / old v1 .pt also works with --resume (weights only, fresh optimizer).
+
 Afterwards, score the checkpoint on the raw val set too:
     BILSTM_CKPT=<save_path> python -X utf8 src/evaluate.py --model bilstm_attn --name <name> --modes raw
 """
@@ -28,10 +34,10 @@ import time
 import numpy as np
 import pandas as pd
 import torch
-import torch.nn.functional as F
 
 from bilstm_attn import (EOS, PAD, SOS, BiLSTMAttentionSeq2Seq, CharVocab, save_checkpoint,
                          translate)
+ARCH_KEYS = ("feat_mode", "emb_dim", "hidden_size", "num_layers", "dropout", "attn")
 from evaluate import log_result, run_model
 from metrics import score
 
@@ -56,6 +62,14 @@ def parse_args():
                     help="drop train pairs longer than this (chars); longer test lines are cut into sentences")
     ap.add_argument("--min_char_freq", type=int, default=3, help="rarer characters become <unk>")
     ap.add_argument("--patience", type=int, default=3, help="early stopping: epochs without better val CER")
+    ap.add_argument("--label_smoothing", type=float, default=0.0)
+    ap.add_argument("--min_lr", type=float, default=1e-5, help="ReduceLROnPlateau floor")
+    ap.add_argument("--resume", default=None,
+                    help="continue from a checkpoint: <save_path minus .pt>_last.pt (full state) "
+                         "or a best/v1 .pt (weights only, fresh optimizer)")
+    ap.add_argument("--time_budget_min", type=float, default=0.0,
+                    help="stop after the epoch where the NEXT epoch would not fit in this many minutes "
+                         "(counted from script start); 0 = no limit")
     ap.add_argument("--val_n", type=int, default=VAL_SAMPLE,
                     help="score only the first N lines of the fixed 20k sample (faster; logged as such)")
     ap.add_argument("--max_steps", type=int, default=0, help="stop each epoch after N batches (0 = full; for tests)")
@@ -129,8 +143,23 @@ class BucketBatcher:
 
 
 # ---------------- main ----------------
+def last_path(save_path):
+    """Where the full training state (for --resume) is saved after EVERY epoch."""
+    root, ext = os.path.splitext(save_path)
+    return root + "_last" + (ext or ".pt")
+
+
 def main():
+    t_start = time.time()
     args = parse_args()
+    resume = None
+    if args.resume:
+        resume = torch.load(args.resume, map_location="cpu", weights_only=True)
+        for k in ARCH_KEYS:                                   # the model must match the checkpoint
+            setattr(args, k, resume["hparams"][k])
+        args.max_len = resume["hparams"].get("max_len", args.max_len)
+        print("resuming from %s (epoch %d, %s)" % (args.resume, resume.get("epoch", 0),
+              "full state" if "optimizer_state" in resume else "weights only: fresh optimizer"))
     name = args.name or "bilstm_attn_%s" % args.feat_mode
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -149,13 +178,19 @@ def main():
     print("train lines read %s, used %s (max_len %d)  [%.0f s]"
           % (format(n_read, ","), format(len(fr), ","), args.max_len, time.time() - t0))
 
-    src_vocab = CharVocab.build(fr, args.min_char_freq)
-    tgt_vocab = CharVocab.build(ar, args.min_char_freq)
+    if resume is not None:   # same character ids as the checkpoint, or the weights mean nothing
+        src_vocab, tgt_vocab = CharVocab(resume["src_itos"]), CharVocab(resume["tgt_itos"])
+    else:
+        src_vocab = CharVocab.build(fr, args.min_char_freq)
+        tgt_vocab = CharVocab.build(ar, args.min_char_freq)
     print("vocab: franco %d chars, arabic %d chars (incl. 4 specials)" % (len(src_vocab), len(tgt_vocab)))
     src_ids, src_lens = src_vocab.encode_many(fr)
     tgt_ids, tgt_lens = tgt_vocab.encode_many(ar)
     del fr, ar
-    batcher = BucketBatcher(src_ids, src_lens, tgt_ids, tgt_lens, args.batch_size, args.seed)
+    start_epoch = resume.get("epoch", 0) + 1 if resume is not None else 1
+    # a different seed per start epoch, so a resumed run does not replay epoch 1's batch order
+    batcher = BucketBatcher(src_ids, src_lens, tgt_ids, tgt_lens, args.batch_size,
+                            args.seed + start_epoch - 1)
 
     val_fr, val_gold = load_val_sample(args.val, args.val_n)
     val_label = "val_clean 20k" if len(val_gold) >= VAL_SAMPLE else "val_clean %d" % len(val_gold)
@@ -165,28 +200,41 @@ def main():
     hp = {"feat_mode": args.feat_mode, "emb_dim": args.emb_dim, "hidden_size": args.hidden_size,
           "num_layers": args.num_layers, "dropout": args.dropout, "attn": args.attn,
           "max_len": args.max_len, "min_char_freq": args.min_char_freq, "lr": args.lr,
-          "batch_size": args.batch_size, "train_lines": len(src_lens)}
+          "batch_size": args.batch_size, "train_lines": len(src_lens),
+          "label_smoothing": args.label_smoothing}
     model = BiLSTMAttentionSeq2Seq(len(src_vocab), len(tgt_vocab), args.feat_mode, args.emb_dim,
                                    args.hidden_size, args.num_layers, args.dropout, args.attn).to(device)
     params = [p for p in model.parameters() if p.requires_grad]
     print("trainable parameters: %s" % format(sum(p.numel() for p in params), ","))
     opt = torch.optim.Adam(params, lr=args.lr)
-    sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="min", factor=0.5, patience=1)
+    sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="min", factor=0.5, patience=1,
+                                                       min_lr=args.min_lr)
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    criterion = torch.nn.CrossEntropyLoss(ignore_index=PAD, label_smoothing=args.label_smoothing)
+
+    best, best_epoch, bad = None, 0, 0
+    if resume is not None:
+        model.load_state_dict(resume["model_state"])
+        if "optimizer_state" in resume:          # a *_last.pt checkpoint: full training state
+            opt.load_state_dict(resume["optimizer_state"])
+            sched.load_state_dict(resume["scheduler_state"])
+            scaler.load_state_dict(resume["scaler_state"])
+            best, best_epoch, bad = resume["best"], resume["best_epoch"], resume["bad"]
+        elif "val" in resume:                    # a best / v1 checkpoint: it IS the best so far
+            best, best_epoch = resume["val"], resume.get("epoch", 0)
 
     def predict_fn(lines):
         return translate(model, src_vocab, tgt_vocab, lines, device, max_src_len=args.max_len)
 
-    best, best_epoch, bad = None, 0, 0
-    for epoch in range(1, args.epochs + 1):
+    stop_reason = "reached --epochs %d" % args.epochs
+    for epoch in range(start_epoch, args.epochs + 1):
         model.train()
         t_ep, tot_loss, tot_tok = time.time(), 0.0, 0
         for step, (src, src_len, tgt_in, tgt_out) in enumerate(batcher.batches(), 1):
             src, tgt_in, tgt_out = src.to(device), tgt_in.to(device), tgt_out.to(device)
             with torch.amp.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
                 logits = model(src, src_len, tgt_in)
-            loss = F.cross_entropy(logits.float().reshape(-1, logits.size(-1)), tgt_out.reshape(-1),
-                                   ignore_index=PAD)
+            loss = criterion(logits.float().reshape(-1, logits.size(-1)), tgt_out.reshape(-1))
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -207,28 +255,52 @@ def main():
         t_val = time.time()
         preds, _ = run_model(predict_fn, val_fr)
         res = score(preds, val_gold)
+        n_empty = sum(1 for p, f in zip(preds, val_fr) if f.strip() and not p.strip())
+        lr_used = opt.param_groups[0]["lr"]
         sched.step(res["CER"])
-        print("epoch %d  train loss %.4f  | val CER %.4f  WER %.4f  EXACT %.4f  | train %.0f s, val %.0f s"
+        print("epoch %d  train loss %.4f  | val CER %.4f  WER %.4f  EXACT %.4f  | lr %.2e -> %.2e"
+              "  | empty preds %d  | train %.0f s, val %.0f s"
               % (epoch, tot_loss / max(tot_tok, 1), res["CER"], res["WER"], res["EXACT"],
-                 t_val - t_ep, time.time() - t_val))
+                 lr_used, opt.param_groups[0]["lr"], n_empty, t_val - t_ep, time.time() - t_val))
 
         if best is None or res["CER"] < best["CER"]:
-            best, best_epoch, bad = res, epoch, 0
+            best, best_epoch, bad = dict(res), epoch, 0
             save_checkpoint(args.save_path, model, src_vocab, tgt_vocab, hp,
-                            {"epoch": epoch, "val": dict(res)})
+                            {"epoch": epoch, "val": dict(res), "format_version": 2})
             os.makedirs(args.out_dir, exist_ok=True)
             pd.DataFrame({"Franco": val_fr, "gold": val_gold, "pred": preds}).to_csv(
                 os.path.join(args.out_dir, "dev_preds_%s.csv" % name), index=False)
             print("  new best -> saved", args.save_path)
         else:
             bad += 1
-            if bad >= args.patience:
-                print("early stopping: no better val CER for %d epochs" % args.patience)
-                break
+        # full training state after EVERY epoch, so --resume can continue after a Kaggle timeout
+        save_checkpoint(last_path(args.save_path), model, src_vocab, tgt_vocab, hp,
+                        {"epoch": epoch, "val": dict(res), "format_version": 2,
+                         "optimizer_state": opt.state_dict(), "scheduler_state": sched.state_dict(),
+                         "scaler_state": scaler.state_dict(),
+                         "best": best, "best_epoch": best_epoch, "bad": bad})
 
+        if bad >= args.patience:
+            stop_reason = "early stopping: no better val CER for %d epochs" % args.patience
+            break
+        if args.time_budget_min > 0 and epoch < args.epochs:
+            used = (time.time() - t_start) / 60
+            last_epoch = (time.time() - t_ep) / 60            # train + val of this epoch
+            if used + last_epoch > args.time_budget_min:
+                stop_reason = ("time budget: %.0f min used, next epoch needs ~%.0f, budget %.0f"
+                               % (used, last_epoch, args.time_budget_min))
+                break
+    print("stopped:", stop_reason)
+
+    if best is None:
+        raise SystemExit("no epoch was run (resumed checkpoint is already at --epochs?) -> nothing to log")
     notes = "%s | char BiLSTM+Luong-%s attn, %s feats, %dx%d, %s train lines, best epoch %d" % (
         val_label, args.attn, args.feat_mode, args.num_layers, args.hidden_size,
         format(len(src_lens), ","), best_epoch)
+    if args.label_smoothing:
+        notes += ", label smoothing %g" % args.label_smoothing
+    if args.resume:
+        notes += ", resumed"
     if args.notes:
         notes += "; " + args.notes
     os.makedirs(args.out_dir, exist_ok=True)
