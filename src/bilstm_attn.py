@@ -13,6 +13,13 @@ else /kaggle/working/models/bilstm_attn.pt (train_bilstm.py's default --save_pat
 Score it like every other model:
     BILSTM_CKPT=path/to/bilstm_attn.pt python -X utf8 src/evaluate.py --model bilstm_attn
 
+Inference env vars (read by predict(); all optional, defaults = the original greedy behaviour):
+    BILSTM_MAX_SRC_LEN=300   cut Franco lines longer than this at . ! ? ; , or space (default 600)
+    BILSTM_BEAM=4            beam search instead of greedy (default 1)
+    BILSTM_LEN_ALPHA=1.0     beam score = log-prob / length**alpha
+    BILSTM_LM_PATH=models/char_lm_5.npz  BILSTM_LM_WEIGHT=0.3
+                             rerank the beam's K hypotheses with the char n-gram LM (src/char_lm.py)
+
 Feature representations (--feat_mode, for the feature-comparison experiment):
     trainable : nn.Embedding(V, emb_dim), learned from OUR data only (no external data)
     onehot    : fixed one-hot vector per character (frozen identity matrix, dim = V)
@@ -31,6 +38,9 @@ SPECIALS = ["<pad>", "<sos>", "<eos>", "<unk>"]
 DEFAULT_CKPT = "models/bilstm_attn.pt"
 KAGGLE_CKPT = "/kaggle/working/models/bilstm_attn.pt"
 SENT_END = re.compile(r"(?<=[.!?؟…])\s+")   # same sentence cut as clean.py's long_line_split
+# where predict() may cut a long line, best boundary first (the space after the punctuation)
+SPLIT_LEVELS = [SENT_END, re.compile(r"(?<=[;؛])\s+"), re.compile(r"(?<=[,،])\s+"), re.compile(r"\s+")]
+NEG_INF = float("-inf")
 
 
 # ---------------- character vocabulary ----------------
@@ -187,28 +197,98 @@ class BiLSTMAttentionSeq2Seq(nn.Module):
                 break
         return torch.cat(steps, dim=1)
 
+    @torch.no_grad()
+    def beam_decode(self, src, src_lens, limits, beam, ban_first=(), len_alpha=1.0):
+        """Batched beam search: K = `beam` hypotheses per line, all lines decoded together.
+        A hypothesis's score is its summed log-prob / (length incl. <eos>) ** len_alpha, so short
+        outputs are not favoured. limits (B,) = max output length per line (forced <eos> there).
+        Returns (ids (B, K, T) of the K best FINISHED hypotheses, without <eos>, PAD-filled;
+                 scores (B, K) length-normalised, -inf for an empty slot), best first."""
+        dev = src.device
+        B, K = src.size(0), beam
+        keys, mask, (h, c) = self.encode(src, src_lens)
+        keys, mask = keys.repeat_interleave(K, 0), mask.repeat_interleave(K, 0)
+        h, c = h.repeat_interleave(K, 1), c.repeat_interleave(K, 1)
+        V = self.out.out_features
+        limits = torch.as_tensor(limits, device=dev)
+        ban0 = torch.zeros(V, dtype=torch.bool, device=dev)   # step 0: never end / start with a space
+        ban0[[PAD, SOS, EOS, UNK, *ban_first]] = True
+        never = torch.zeros(V, dtype=torch.bool, device=dev)
+        never[[PAD, SOS]] = True
+
+        scores = torch.full((B, K), NEG_INF, device=dev)
+        scores[:, 0] = 0.0                       # one live hypothesis per line at the start
+        fin_score = torch.full((B, K), NEG_INF, device=dev)
+        fin_step = torch.zeros((B, K), dtype=torch.long, device=dev)   # = number of real tokens
+        fin_beam = torch.zeros((B, K), dtype=torch.long, device=dev)   # beam it came from
+        beam_ids = torch.arange(K, device=dev).expand(B, K)
+        row0 = torch.arange(B, device=dev)[:, None] * K
+        parents, tokens = [], []
+        tok = torch.full((B * K, 1), SOS, dtype=torch.long, device=dev)
+        for t in range(int(limits.max())):
+            dec_out, (h, c) = self.decoder(self.tgt_emb(tok), (h, c))
+            logp = torch.log_softmax(self.attend(dec_out, keys, mask)[:, -1].float(), dim=-1)
+            logp = logp.view(B, K, V).masked_fill(ban0 if t == 0 else never, NEG_INF)
+            cand = scores[:, :, None] + logp                                   # (B, K, V)
+
+            # 1) each live hypothesis + <eos> is a finished candidate: keep the K best finished
+            eos_score = cand[:, :, EOS] / float(t + 1) ** len_alpha
+            pool = torch.cat([fin_score, eos_score], 1).topk(K, dim=1)
+            fin_score = pool.values
+            fin_step = torch.cat([fin_step, torch.full_like(fin_step, t)], 1).gather(1, pool.indices)
+            fin_beam = torch.cat([fin_beam, beam_ids], 1).gather(1, pool.indices)
+
+            # 2) the K best continuations (no <eos>; nothing at all once a line hits its limit)
+            cand[:, :, EOS] = NEG_INF
+            cand[t >= limits - 1] = NEG_INF
+            top = cand.view(B, K * V).topk(K, dim=1)
+            scores, parent, token = top.values, top.indices // V, top.indices % V
+            # a line is done when its worst kept finished hypothesis beats its best live one
+            best_live = scores.max(1).values
+            done = (fin_score.min(1).values > best_live / float(t + 1) ** len_alpha) | (best_live == NEG_INF)
+            scores = scores.masked_fill(done[:, None], NEG_INF)
+            parents.append(parent)
+            tokens.append(token)
+            if bool(done.all()):
+                break
+            sel = (row0 + parent).view(-1)
+            h, c = h[:, sel], c[:, sel]
+            tok = token.view(-1, 1)
+
+        # follow the back-pointers of every finished hypothesis
+        P, Tk = torch.stack(parents), torch.stack(tokens)                      # (T, B, K)
+        out = torch.full((B, K, len(tokens)), PAD, dtype=torch.long, device=dev)
+        cur = fin_beam.clone()
+        for s in range(len(tokens) - 1, -1, -1):
+            real = s < fin_step                                               # positions 0..len-1
+            out[:, :, s] = torch.where(real, Tk[s].gather(1, cur), out[:, :, s])
+            cur = torch.where(real, P[s].gather(1, cur), cur)
+        return out, fin_score
+
 
 # ---------------- inference helpers (shared by train_bilstm.py and predict) ----------------
-def split_for_model(text, limit):
-    """Cut a line longer than `limit` chars into pieces <= limit: whole sentences packed together
-    (like clean.py's long_line_split), and on spaces if one sentence is still too long."""
+def _split_units(text, limit, level=0):
+    """Recursively cut `text` into units <= limit, trying the boundaries in SPLIT_LEVELS order
+    (sentence end, then ; then , then space); a single word longer than limit is hard-cut."""
     if len(text) <= limit:
         return [text]
+    if level == len(SPLIT_LEVELS):
+        return [text[i:i + limit] for i in range(0, len(text), limit)]
+    parts = [p for p in SPLIT_LEVELS[level].split(text) if p]
     units = []
-    for sent in SENT_END.split(text):
-        if len(sent) <= limit:
-            units.append(sent)
-            continue
-        cur = ""
-        words = [w[i:i + limit] for w in sent.split(" ") for i in range(0, max(len(w), 1), limit)]
-        for w in words:
-            if cur and len(cur) + 1 + len(w) > limit:
-                units.append(cur)
-                cur = w
-            else:
-                cur = w if not cur else cur + " " + w
-        if cur:
-            units.append(cur)
+    for p in parts:
+        units += _split_units(p, limit, level + 1)
+    return units
+
+
+def split_for_model(text, limit):
+    """Cut a line longer than `limit` chars into pieces <= limit at the most natural boundary
+    (. ! ? ؟ …, then ; ؛, then , ،, then space), then pack neighbouring units back together
+    (joined with one space) so each piece is as close to `limit` as possible.
+    Joining the pieces with " " gives back the line (cleaned input has single spaces)."""
+    if len(text) <= limit:
+        return [text]
+    units = _split_units(text, limit)
     pieces, cur = [], ""
     for u in units:
         if cur and len(cur) + 1 + len(u) > limit:
@@ -222,10 +302,14 @@ def split_for_model(text, limit):
 
 
 def translate(model, src_vocab, tgt_vocab, sentences, device, max_src_len=600,
-              max_tokens=24000, max_batch=256):
+              max_tokens=24000, max_batch=256, beam=1, lm=None, lm_weight=0.0, len_alpha=1.0):
     """Franco lines -> Arabic lines, in the SAME order as the input.
     Long lines are cut into pieces <= max_src_len and the outputs joined with a space.
-    Batches are formed by length (longest first) with at most max_tokens source characters each."""
+    Batches are formed by length (longest first) with at most max_tokens source characters each
+    (divided by `beam` for beam search).
+    beam == 1: greedy decoding (the original behaviour).
+    beam > 1 : beam search; the K finished hypotheses are ranked by
+               model score (log-prob / length**len_alpha) + lm_weight * lm.score_texts (per-char log-prob)."""
     pieces, owner = [], []
     for i, s in enumerate(sentences):
         for p in split_for_model(str(s), max_src_len):
@@ -238,10 +322,11 @@ def translate(model, src_vocab, tgt_vocab, sentences, device, max_src_len=600,
     model.eval()
     use_amp = device.type == "cuda"
     ban_first = [tgt_vocab.stoi[c] for c in (" ",) if c in tgt_vocab.stoi]   # no answer starts with a space
+    use_lm = beam > 1 and lm is not None and lm_weight != 0.0
     k = 0
     while k < len(order):
         longest = len(pieces[order[k]])
-        n = max(1, min(max_batch, max_tokens // max(longest, 1)))
+        n = max(1, min(max_batch, max_tokens // (max(longest, 1) * max(beam, 1))))
         idx = order[k:k + n]
         k += n
         enc = [src_vocab.encode(pieces[j]) for j in idx]
@@ -251,11 +336,26 @@ def translate(model, src_vocab, tgt_vocab, sentences, device, max_src_len=600,
             src[r, :len(e)] = torch.tensor(e, dtype=torch.long)
         # Arabic is never much longer than Franco (clean.py keeps ratio franco/arabic >= 0.7)
         limits = (lens.float() * 1.5 + 10).long().tolist()
+        if beam <= 1:
+            with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
+                ids = model.greedy_decode(src.to(device), lens.to(device), max(limits),
+                                          ban_first).cpu().tolist()
+            for r, j in enumerate(idx):
+                out_pieces[j] = tgt_vocab.decode(ids[r][:limits[r]])
+            continue
+
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
-            ids = model.greedy_decode(src.to(device), lens.to(device), max(limits),
-                                      ban_first).cpu().tolist()
+            hyp_ids, hyp_scores = model.beam_decode(src.to(device), lens.to(device), limits, beam,
+                                                    ban_first, len_alpha)
+        hyp_ids, hyp_scores = hyp_ids.cpu().tolist(), hyp_scores.float().cpu().numpy()
+        cands = [[(tgt_vocab.decode(hyp_ids[r][q]), float(hyp_scores[r][q]))
+                  for q in range(beam) if np.isfinite(hyp_scores[r][q])] for r in range(len(idx))]
+        if use_lm:   # one vectorised LM call for every candidate of the batch
+            flat = [text for cs in cands for text, _ in cs]
+            lm_scores = iter(lm.score_texts(flat).tolist())
+            cands = [[(text, s + lm_weight * next(lm_scores)) for text, s in cs] for cs in cands]
         for r, j in enumerate(idx):
-            out_pieces[j] = tgt_vocab.decode(ids[r][:limits[r]])
+            out_pieces[j] = max(cands[r], key=lambda x: x[1])[0] if cands[r] else ""
     model.train(was_training)
 
     outputs = [[] for _ in sentences]
@@ -299,11 +399,35 @@ def checkpoint_path():
 
 # ---------------- team contract ----------------
 _loaded = None
+_lm_cache = {}
+
+
+def inference_settings(hp=None):
+    """Read the inference env vars (all optional):
+      BILSTM_MAX_SRC_LEN  cut longer Franco lines into pieces (default: the checkpoint's max_len = 600)
+      BILSTM_BEAM         beam size (default 1 = greedy)
+      BILSTM_LEN_ALPHA    length normalisation exponent for beam search (default 1.0)
+      BILSTM_LM_PATH      char n-gram LM from src/char_lm.py (used only when BILSTM_BEAM > 1)
+      BILSTM_LM_WEIGHT    weight of its per-char log-prob (default 0.0 = LM off)"""
+    env = os.environ.get
+    return {"max_src_len": int(env("BILSTM_MAX_SRC_LEN") or (hp or {}).get("max_len", 600)),
+            "beam": int(env("BILSTM_BEAM") or 1),
+            "len_alpha": float(env("BILSTM_LEN_ALPHA") or 1.0),
+            "lm_path": env("BILSTM_LM_PATH") or None,
+            "lm_weight": float(env("BILSTM_LM_WEIGHT") or 0.0)}
+
+
+def _load_lm(path):
+    if path not in _lm_cache:
+        from char_lm import CharNgramLM
+        _lm_cache[path] = CharNgramLM.load(path)
+        print("bilstm_attn: loaded char LM %s (order %d)" % (path, _lm_cache[path].order))
+    return _lm_cache[path]
 
 
 def predict(sentences):
     """List of Franco lines -> list of Arabic lines (same length, same order).
-    Used by evaluate.py and make_submission.py."""
+    Used by evaluate.py and make_submission.py. Settings come from env vars (inference_settings)."""
     global _loaded
     if _loaded is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -312,5 +436,11 @@ def predict(sentences):
         _loaded = (model, src_vocab, tgt_vocab, hp, device)
         print("bilstm_attn: loaded %s (%s, %s)" % (path, hp["feat_mode"], device))
     model, src_vocab, tgt_vocab, hp, device = _loaded
+    cfg = inference_settings(hp)
+    lm = _load_lm(cfg["lm_path"]) if cfg["lm_path"] and cfg["beam"] > 1 and cfg["lm_weight"] else None
+    print("bilstm_attn: max_src_len %d | beam %d | len_alpha %g | LM %s (weight %g)"
+          % (cfg["max_src_len"], cfg["beam"], cfg["len_alpha"], cfg["lm_path"] if lm else "off",
+             cfg["lm_weight"]))
     return translate(model, src_vocab, tgt_vocab, list(sentences), device,
-                     max_src_len=hp.get("max_len", 600))
+                     max_src_len=cfg["max_src_len"], beam=cfg["beam"], lm=lm,
+                     lm_weight=cfg["lm_weight"], len_alpha=cfg["len_alpha"])

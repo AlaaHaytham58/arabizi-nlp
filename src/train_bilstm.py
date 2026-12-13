@@ -52,7 +52,8 @@ def parse_args():
     ap.add_argument("--feat_mode", choices=["trainable", "onehot"], default="trainable")
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--batch_size", type=int, default=128)
-    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--lr", type=float, default=None,
+                    help="default 1e-3; with --resume, passing it OVERRIDES the resumed optimizer's lr")
     ap.add_argument("--hidden_size", type=int, default=256)
     ap.add_argument("--emb_dim", type=int, default=128, help="ignored for onehot (dim = vocab size)")
     ap.add_argument("--dropout", type=float, default=0.2)
@@ -152,6 +153,9 @@ def last_path(save_path):
 def main():
     t_start = time.time()
     args = parse_args()
+    lr_given = args.lr is not None          # explicitly passed on the command line?
+    if not lr_given:
+        args.lr = 1e-3
     resume = None
     if args.resume:
         resume = torch.load(args.resume, map_location="cpu", weights_only=True)
@@ -222,6 +226,18 @@ def main():
             best, best_epoch, bad = resume["best"], resume["best_epoch"], resume["bad"]
         elif "val" in resume:                    # a best / v1 checkpoint: it IS the best so far
             best, best_epoch = resume["val"], resume.get("epoch", 0)
+        if lr_given:                             # e.g. resume epochs 6-10 at --lr 5e-4
+            old = opt.param_groups[0]["lr"]
+            for g in opt.param_groups:
+                g["lr"] = args.lr
+            sched._last_lr = [args.lr] * len(opt.param_groups)
+            sched.num_bad_epochs = 0             # plateau counting starts again at the new lr
+            sched.cooldown_counter = 0
+            bad = 0                              # so does early stopping
+            print("lr override on resume: %.2e -> %.2e (scheduler + early-stopping counters reset)"
+                  % (old, args.lr))
+        else:
+            print("resumed lr: %.2e" % opt.param_groups[0]["lr"])
 
     def predict_fn(lines):
         return translate(model, src_vocab, tgt_vocab, lines, device, max_src_len=args.max_len)
