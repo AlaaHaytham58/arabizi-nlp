@@ -47,18 +47,21 @@ _FAQ_TRANSLATION_TABLE = str.maketrans(
 )
 _LEADING_SPACES_RE = re.compile(r"^[ \t]+")
 _TRAILING_SPACES_RE = re.compile(r"[ \t]+$")
+_LATIN_RE = re.compile(r"[A-Za-z]")
 
 
 def _restore_line_edge_spaces(pred_doc: str, raw_franco: str) -> str:
-    """Restore per-line leading/trailing spaces & tabs from raw Franco (FAQ Q4 & Q9)."""
-    raw_lines = raw_franco.split("\n")
-    pred_lines = pred_doc.split("\n")
+    """Restore per-line leading/trailing spaces, tabs, and blank lines from raw Franco (FAQ Q4/Q9/Q12)."""
+    raw_norm = raw_franco.replace("\r\n", "\n").replace("\r", "\n")
+    pred_norm = pred_doc.replace("\r\n", "\n").replace("\r", "\n")
+    raw_lines = raw_norm.split("\n")
+    pred_lines = pred_norm.split("\n")
     if len(raw_lines) != len(pred_lines):
-        return pred_doc
+        return pred_norm
     restored: list[str] = []
     for raw_ln, pred_ln in zip(raw_lines, pred_lines):
         if not raw_ln.strip():
-            # Whitespace-only or blank line: mirror exact raw line
+            # Whitespace-only or blank line (FAQ Q12): mirror exact raw whitespace
             restored.append(raw_ln)
             continue
         lead_m = _LEADING_SPACES_RE.match(raw_ln)
@@ -117,6 +120,10 @@ def predict_batch(
     """Programmatic inference helper for demos and submission generation."""
     if not checkpoints and not r2l_checkpoints:
         raise ValueError("Provide at least one checkpoint.")
+    franco_sentences = [
+        ("" if s is None else str(s)).replace("\r\n", "\n").replace("\r", "\n")
+        for s in franco_sentences
+    ]
     dev = (
         torch.device("cuda" if torch.cuda.is_available() else "cpu")
         if device is None
@@ -192,14 +199,15 @@ def run_submission_cli(args: argparse.Namespace) -> None:
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    df = pd.read_csv(in_path, keep_default_na=False)
+    df = pd.read_csv(in_path, keep_default_na=False, dtype=str)
+    df.columns = [c.lstrip("\ufeff").strip() for c in df.columns]
     text_col = args.text_col or _detect_column(df.columns, ("Franco", "franco", "text", "input"))
     if text_col is None:
         raise SystemExit(f"Could not find Franco text column in {list(df.columns)}; pass --text-col.")
     id_col = args.id_col if args.id_col else _detect_column(df.columns, ("ID", "row_id", "id"))
     out_col = args.out_col or ("Egyptian" if text_col == "Franco" else "egyptian")
 
-    franco_list = df[text_col].astype(str).tolist()
+    franco_list = [s.replace("\r\n", "\n").replace("\r", "\n") for s in df[text_col].astype(str).tolist()]
     faq_pp = not args.no_faq_postprocess
     print(
         f"[predict] input={in_path} ({len(franco_list):,} rows) | "
@@ -227,7 +235,7 @@ def run_submission_cli(args: argparse.Namespace) -> None:
     )
     elapsed = time.time() - t0
 
-    # Strict submission validation checks
+    # Strict submission validation checks (FAQ Q1, Q4, Q5, Q6, Q9, Q12)
     assert len(preds) == len(df), f"Prediction count {len(preds)} != input rows {len(df)}"
     non_empty_in = sum(1 for s in franco_list if s.strip())
     empty_out_on_non_empty = sum(1 for s, p in zip(franco_list, preds) if s.strip() and not p.strip())
@@ -235,6 +243,7 @@ def run_submission_cli(args: argparse.Namespace) -> None:
     multiline_ok = sum(1 for s, p in zip(franco_list, preds) if "\n" in s and s.count("\n") == p.count("\n"))
     western_digits_left = sum(1 for p in preds if any("0" <= c <= "9" for c in p))
     ascii_punct_left = sum(1 for p in preds if any(c in "%?,;" for c in p))
+    latin_rows_left = sum(1 for p in preds if _LATIN_RE.search(p))
 
     out_cols: dict[str, list] = {}
     if id_col is not None:
@@ -243,13 +252,14 @@ def run_submission_cli(args: argparse.Namespace) -> None:
         out_cols[text_col] = franco_list
     out_cols[out_col] = preds
     out_df = pd.DataFrame(out_cols)
-    out_df.to_csv(out_path, index=False, encoding="utf-8")
+    out_df.to_csv(out_path, index=False, encoding="utf-8", lineterminator="\n")
 
-    # Re-read check to confirm zero NaN/corruption in serialized CSV
-    check_df = pd.read_csv(out_path, keep_default_na=False)
+    # Re-read check to confirm zero NaN/corruption/ID drift in serialized CSV
+    check_df = pd.read_csv(out_path, keep_default_na=False, dtype=str)
     assert len(check_df) == len(df), "Serialized CSV row count mismatch!"
     if id_col is not None:
-        assert (check_df[id_col].astype(str) == df[id_col].astype(str)).all(), "ID column alignment mismatch!"
+        assert (check_df[id_col].tolist() == df[id_col].tolist()), "ID column alignment mismatch!"
+        assert not check_df[id_col].duplicated().any(), "Duplicate IDs detected!"
 
     print(
         f"[done] wrote {len(out_df):,} rows -> {out_path} in {elapsed:.1f}s "
@@ -259,7 +269,8 @@ def run_submission_cli(args: argparse.Namespace) -> None:
         f"[checks] row_count=PASS | id_align={'PASS' if id_col else 'N/A'} | "
         f"empty_on_non_empty={empty_out_on_non_empty}/{non_empty_in} | "
         f"multiline_preserved={multiline_ok}/{multiline_in} | "
-        f"western_digits_rows={western_digits_left} | ascii_punct_rows={ascii_punct_left}"
+        f"western_digits_rows={western_digits_left} | ascii_punct_rows={ascii_punct_left} | "
+        f"latin_rows={latin_rows_left}"
     )
     if empty_out_on_non_empty > 0:
         print(f"[warn] {empty_out_on_non_empty} non-empty Franco row(s) produced empty output.")
