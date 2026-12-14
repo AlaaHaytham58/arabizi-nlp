@@ -1,4 +1,4 @@
-# Person D progress (handoff, updated 2026-12-14)
+# Person D progress (handoff, updated 2026-12-14, evening)
 
 Project: Egyptian Arabizi (Franco) -> Arabic script transliteration. Ranking metric: CER (also WER, exact match).
 I am Person / Student D. I am a beginner: explain simply, small steps, show results before moving on.
@@ -42,14 +42,15 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | # | Task | Status | Notes |
 |---|---|---|---|
 | R1 | README: char n-gram model (TF-IDF char n-grams + nearest neighbour / classifier over candidate words) | ✅ Done 2026-12-10 | src/d_candidates.py + src/ngram_knn.py. With `--join el,b,l,w`: **clean CER 7.59%**, raw 8.94% (baseline 12.58% / 13.58%). k-NN settings not tuned yet (#25) |
-| R2 | README: word2vec context reranker trained on our data | ✅ Done 2026-12-10 | src/w2v_rerank.py, word2vec on all our Arabic train text. With `--join el,b,l,w`: **clean CER 7.49%**, raw 8.84% = my best model. λ = 1 not tuned yet (#25) |
+| R2 | README: word2vec context reranker trained on our data | ✅ Done 2026-12-10 | src/w2v_rerank.py, word2vec on all our Arabic train text. With `--join el,b,l,w`: **clean CER 7.49%**, raw 8.84% (best until 2026-12-14; now beaten by d_combo, see below) |
 | R3 | README: Gradio demo | ⬜ To do | |
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
 | 13 | v1 word-level model on 50k lines | ✅ Done 2026-12-09 | src/word_tagger.py. v1 22.83%, **v2 18.25%** clean CER (joined el, fixed prior). Still worse than R1-50k-join 17.44% / R2-50k-join 17.22% (see findings). Code ready for full data (#17) |
 | 17 | Full-data training, early stopping on dev CER | ✅ Done 2026-12-14 | Kaggle GPU run (notebooks/student_d_kaggle.ipynb), word_tagger_all_v2: clean CER 7.68%, raw 9.00%. **Best WER/EXACT of all my models** (clean WER 20.05%, EXACT 17.57%) but CER 0.19 points worse than R2 (see findings) |
 | 21 | fastText (trained by us on Franco) vs random embeddings | ✅ Done 2026-12-10 | 50k, same tagger: random 18.25% vs fastText 18.61% clean CER -> no gain (see findings) |
-| 25 | Tuning (lr, size, dropout, label smoothing), log every try | ⬜ To do | |
+| 25 | Tuning (lr, size, dropout, label smoothing), log every try | 🟨 Partly done 2026-12-14 | combined system tuned (LM lam/beta, w2v, tagger weight, k-NN min_sim, joins, pair1) on 5k val_clean lines outside the 20k sample; all tries in findings. Tagger training settings (lr, size, dropout) not tuned (needs Kaggle) |
+| new | Combined system d_combo (new table + trigram LM Viterbi + w2v + tagger) | ✅ Done 2026-12-14 | **clean CER 5.96%, raw 7.43%** = my best model (R2 was 7.49% / 8.84%) |
 | 30 | Error analysis of 50 wrong outputs | 🟨 Diagnosis done 2026-12-14 | src/d_analysis.py -> results/error_analysis_student_d.md: char errors of R2 + tagger split into buckets (see findings) |
 | 35 | Demo (Gradio): type Franco -> see Arabic | ⬜ To do | same as R3 |
 | 39 | My report section | ⬜ To do | |
@@ -450,6 +451,140 @@ Check: the rebuilt predictions are identical to the logged dev_preds (0 lines di
 - Plan from this: (1) combine R2 + tagger (confidence + line length); (2) join be / wel / ll / k / fa (+ test the
   user's list); (3) n-gram LM + Viterbi for bucket (b); k-NN tuning for (c).
 
+### Task 2 fixes (2026-12-14), each tested fast first (first 5k lines of the fixed clean sample, not logged)
+
+**Fix A: combine R2 + tagger** (offline from models/d_words_clean.pkl, so every setting takes seconds).
+Rule: use the tagger's word only if P_tagger(its word) - P_tagger(R2's word) > margin, and only on lines with
+fewer than maxlen tokens. Tuned on lines 1-5,000; checked on lines 5,001-20,000 (not used for tuning).
+
+| Setting | tune 5k CER | held-out 15k CER |
+|---|---|---|
+| R2 alone | 7.458% | 7.506% |
+| tagger alone | 7.601% | 7.709% |
+| margin 0.4, every line | 7.351% | 7.403% |
+| margin 0.6, every line | 7.334% | 7.369% |
+| margin 0.2, lines < 40 tokens | 7.339% | 7.393% |
+| **margin 0.4, lines < 60 tokens** | **7.324%** | **7.339%** |
+
+-> kept (margin 0.4, lines < 60): -0.13 / -0.17 CER points, same gain on the held-out part = not overfitted.
+
+**Fix B: more prefix joins** (one at a time, R1, table from the first 50k train lines, 5k clean val lines, like Fix 2 before):
+
+| Join | lines usable | CER | vs el,b,l,w |
+|---|---|---|---|
+| el,b,l,w (current) | 67.9% | 13.57% | |
+| + be | 70.4% | 13.26% | **-0.31** ✅ |
+| + wel (wel/wal) | 69.5% | 13.38% | **-0.19** ✅ |
+| + ll (ll/lil) | 68.3% | 13.50% | -0.07 ✅ (small, but free) |
+| + fa | 68.1% | 13.55% | -0.02 (noise) -> no |
+| + k (k/kel) | 67.9% | 13.57% | 0.00 -> no |
+| + 3a (3a/3al) | 66.1% | 13.81% | +0.24 ❌ |
+| + ya | 63.2% | 14.00% | +0.43 ❌ |
+| + ma | 64.4% | 14.03% | +0.46 ❌ |
+| + mesh (mesh/msh/mish) | 61.4% | 14.33% | +0.76 ❌ |
+| (+ f = f/fe/fel, measured 2026-12-09) | | | +4.85 ❌ |
+| + be + wel | 72.1% | 13.07% | -0.50 |
+| **+ be + wel + ll** | **72.4%** | **13.01%** | **-0.56** ✅ chosen |
+| + be + wel + ll + fa | 72.6% | 13.00% | -0.57 |
+
+ma / mesh / ya / 3a / fe hurt: Arabic writes ما, مش, يا, على, في as separate words, so gluing breaks lines that were aligned.
+
+**Fix C: smarter pairing (`--pair1`, d_candidates.pair_off_by_one).** Lines whose word counts differ by ONE: try every
+place where 2 Franco words = 1 Arabic word (or 1 = 2), score how well the letters line up (baseline letter rules
+-> Arabic letters, edit similarity after removing hamza / ة / ى differences), keep the best place, and use the line
+only if the mean similarity >= 0.7 (aligned lines have >= 0.72 for 90% of lines). The 2-1 pair itself is skipped
+(at predict time those are 2 tokens); the 1-2 pair becomes a two-word candidate (`el7amdellah` -> `الحمد لله`).
+50k test (join el,b,l,w,be,wel,ll): +7,862 lines (15.7%) used; CER **13.01% -> 12.38% (-0.63)**.
+Threshold: 0.6 -> 12.37% (8,632 lines), 0.7 -> 12.38%, 0.8 -> 12.67% (3,882 lines) -> kept 0.7 (fewer noisy pairs).
+Final table = join el,b,l,w,be,wel,ll + pair1, built ONCE on all train (models/d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl).
+
+**Which lines were used for tuning (honesty note, 2026-12-14).** Everything above (Fix A, B, C and the first LM
+grid) was tuned on the FIRST 5,000 lines of evaluate.py's fixed 20k clean sample, so those lines are also inside
+the logged 20k score. From here on (user's request) ALL tuning uses a separate set:
+`d_combo.tuning_sample()` = 5,000 rows of data/val_clean.csv that are NOT in the fixed 20k sample
+(`df.drop(fixed_20k_index).sample(n=5000, random_state=2026)`; pandas row index min 158, max 562,103, first
+158, 233, 400, 900, 943; 4,983 of them go to the model, 17 are copied as already-Arabic). Never test files.
+Re-check of the earlier choices on these new lines (R1, 50k tables, like Fix B/C):
+
+| Join (R1, 50k table) | CER on new tuning lines | vs el,b,l,w |
+|---|---|---|
+| el,b,l,w | 13.405% | |
+| + be | 13.077% | -0.33 |
+| + wel | 13.223% | -0.18 |
+| + ll | 13.358% | -0.05 |
+| + fa | 13.382% | -0.02 (noise) |
+| + be + wel | 12.895% | -0.51 |
+| **+ be + wel + ll** | **12.853%** | **-0.55** (chosen, unchanged) |
+| + be + wel + ll + fa | 12.835% | -0.57 |
+| + be + wel + ll, pair1 min sim 0.6 | 12.202% | |
+| **+ be + wel + ll, pair1 min sim 0.7** | **12.224%** | (chosen, unchanged) |
+| + be + wel + ll, pair1 min sim 0.8 | 12.528% | |
+
+-> same picture as on the old lines; no join / pair1 choice changes (0.6 vs 0.7 = 0.02, noise; 0.7 keeps fewer noisy pairs).
+
+**Fix D: word trigram language model + Viterbi (src/d_lm.py) and the final combined system (src/d_combo.py).**
+LM: trigram, interpolated Kneser-Ney, trained only on the Arabic column of train_clean.csv (models/arabic_tokens_all.txt,
+124.6M tokens incl. line ends; vocab 552,805 words seen >= 2 times; 58,089,251 trigram types; D3 0.836, D2 0.752;
+built with numpy in 160 s -> models/lm3_all.npz, 1.35 GB, not in git). Checked: probabilities sum to 1 for every
+history; Viterbi with lam 0 = R1's top-1 exactly. Score of a candidate in the Viterbi search:
+log P(cand | franco) + lam_lm * (log P_LM(cand | 2 before) - beta * log P_unigram(cand)) + lam_w2v * w2v cosine
++ lam_tag * log P_tagger(cand). (beta > 0 = do not just reward frequent words; beta 1 = PMI-like.)
+All with the NEW table (join el,b,l,w,be,wel,ll + pair1). Tuning lines = d_combo.tuning_sample() (see above):
+
+| System (new table, 5k tuning lines outside the 20k sample) | CER | WER | EXACT |
+|---|---|---|---|
+| R1 | 6.789% | 19.44% | 15.68% |
+| R2 (word2vec rerank) | 6.715% | 19.25% | 15.98% |
+| tagger alone (word_tagger_all_v2, trained with the OLD table) | 6.379% | 17.95% | 19.16% |
+| R2 + tagger override (Fix A, margin 0.4, lines < 60) | 6.487% | 18.52% | 19.30% |
+| LM lam 0.35, beta 0.25, + w2v | 6.170% | 17.26% | 21.08% |
+| LM lam 0.35, beta 0.5, + w2v | 6.079% | 17.16% | 21.10% |
+| LM lam 0.35, beta 0.75, + w2v (best LM without tagger) | 6.032% | 17.15% | 21.12% |
+| LM lam 0.35, beta 0.75, no w2v | 6.072% | 17.21% | 21.10% |
+| LM lam 0.5, beta 0.75, + w2v, + tagger lam_tag 0.75 | 5.916% | 16.82% | 21.98% |
+| LM lam 0.6, beta 0.75, + w2v, + tagger 1.0 | 5.912% | 16.79% | 22.02% |
+| **LM lam 0.5, beta 1.0, + w2v, + tagger 1.0** (min_sim 0.5) | **5.909%** | 16.84% | 22.02% |
+| same + override margin 0.8 (lines < 60) | 5.931% | 16.87% | 21.72% -> override dropped |
+| same, k-NN min_sim 0.3 / 0.4 / **0.6** / 0.7 | 5.978 / 5.968 / **5.866** / 5.882% | | |
+
+- Grid: beta 0.25/0.5/0.75 x lam 0.25/0.35/0.5 x w2v 0/1; then lam_tag 0.25-1.5 x lam; then lam 0.5/0.6/0.75 x
+  beta 0.75/1.0 x lam_tag 0.5/0.75/1.0. The top is a flat plateau (5.909-5.919% for lam 0.5-0.6, beta 0.75-1,
+  lam_tag 0.75-1): differences of 0.01 are noise; I took the best by rule.
+- **The choice CHANGED vs the first tuning on the old lines** (there: lam 0.35, beta 0.5, tagger as override
+  margin 0.6-0.8). Reasons: beta 0.75 / 1.0 and the tagger as a Viterbi term (lam_tag) were not tried on the old lines;
+  on the new lines the tagger as a score term takes the best LM from 6.032% to 5.909%, while an override on top
+  of it makes things slightly worse (5.931-5.975%).
+- k-NN min_sim 0.6 is a bit better than 0.5 (-0.04). Saved k-NN answers keep their neighbour lists, so a cache made
+  with another min_sim is now rebuilt from the neighbours (d_candidates.load_cache) instead of searching again.
+- word2vec still helps a little on top of the LM (6.032% vs 6.072%).
+- **Final settings (d_combo.SETTINGS):** table join el,b,l,w,be,wel,ll + pair1 (0.7); k-NN k 5, min_sim 0.6;
+  lam_lm 0.5, beta 1.0, lam_w2v 1.0 (ctx 2), lam_tag 1.0 (word_tagger_all_v2.pt), no override.
+  Checked end to end: predict() on the tuning lines = 5.866% (same as the tuning run).
+- Note: the tagger was trained (Kaggle) with the OLD table (join el,b,l,w); here it scores the new table's candidates.
+  Retraining it on the new table (Kaggle, ~3.5 h) is a possible next step.
+
+### Final logged run (2026-12-14): d_combo, scored by evaluate.py (clean + raw run as two separate steps)
+`src/d_combo.py --name d_combo --modes clean` (1,408 s; k-NN 888 s) and `--modes raw` (1,626 s; k-NN 1,115 s).
+Rows in results/experiments.csv; results/dev_preds_d_combo.csv (+ _raw). Re-scored with src/metrics.py: identical,
+same 20k lines as R2, 0 empty answers. None of these 20k lines was used to choose the final settings.
+
+| Model (all train data) | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict (Person A) | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 ngram_knn_join-el-b-l-w | 7.59% | 21.12% | 14.46% | 8.94% | 22.72% | 13.34% |
+| R2 w2v_rerank_join-el-b-l-w | 7.49% | 20.93% | 14.97% | 8.84% | 22.54% | 13.67% |
+| tagger word_tagger_all_v2 | 7.68% | 20.05% | 17.57% | 9.00% | 21.67% | 16.03% |
+| **d_combo (new best)** | **5.96%** | **17.13%** | **21.75%** | **7.43%** | **19.02%** | **19.96%** |
+
+- vs R2: clean CER -1.53 points (-20% relative), raw -1.41; WER -3.8 points; EXACT +6.8 points.
+- vs the baseline: clean CER 12.58% -> 5.96% (more than halved).
+- Where the gain comes from (tuning lines, rough): new table (more joins + pair1) R2 7.46 -> 6.72 (~-0.75),
+  trigram LM -0.68, tagger as a Viterbi term -0.12, min_sim 0.6 -0.04.
+- Still behind Person C's char Transformer (3.87% on a 2k fast val, other branch): char-level remains better.
+
+**k-NN speed (for the final run):** 32 ms per unseen word on the full index. 8 parallel jobs: only 1.3x faster;
+a sparse dot product: same answers but not faster. -> kept as is.
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -459,6 +594,10 @@ Test steps for R1 (venv python, repo root):
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
 Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> full joined R1/R2 (✅) -> #21 (✅) -> #17 full-data tagger on Kaggle (✅ 2026-12-14).
-**Next (waiting for the user): #25 tuning + #30 error analysis**, incl. measuring the candidate-list ceiling
-(how often the gold Arabic word is among the candidates on val) and trying a combination of R2 + tagger.
+-> #30 diagnosis + Task 2 fixes + final combined system d_combo (✅ 2026-12-14, clean 5.96% / raw 7.43%).
+**Next (waiting for the user):** ideas: retrain the tagger on Kaggle with the new table (join el,b,l,w,be,wel,ll +
+pair1; it now scores candidates of a table it was not trained with); error analysis (#30 buckets) of d_combo;
+Gradio demo (R3/#35) with d_combo (note: predict() needs ~7 GB RAM: table, k-NN index, LM, w2v, tagger).
+models/ also holds now: d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl (239 MB) + its knn_cache, lm3_all.npz (1.35 GB),
+d_words_clean/raw.pkl and d_combo_*_5000.pkl (analysis / tuning data, can be deleted and remade).
 models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.

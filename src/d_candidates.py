@@ -25,7 +25,8 @@ Option join (stored in the table, so training and predicting always tokenise the
 separate Franco prefixes are glued to the next word, "el gam3a" -> "elgam3a", "w el gam3a" -> "welgam3a",
 because Arabic writes them as ONE word (الجامعة, والجامعة). Without it, a separate "el" makes the word counts
 differ, and the few lines that still have equal counts pair "el" with the wrong Arabic word.
-Groups (JOIN_GROUPS): el = el/al/il (+ "-" forms), b = b/bel, l = l/le/lel, w = w/we, f = f/fe/fel.
+Groups (JOIN_GROUPS): el = el/al/il (+ "-" forms), b = b/bel, l = l/le/lel, w = w/we, f = f/fe/fel;
+added after #30: be, wel = wel/wal, ll = ll/lil, k = k/kel, fa, ma, mesh = mesh/msh/mish, ya, 3a = 3a/3al.
 join_article=True (older option) = join ["el"].
 Always tokenise Franco with  table.franco_tokens(text)  (not baseline_dict.franco_tokens directly).
 
@@ -56,7 +57,10 @@ NGRAMS = (2, 4)         # character n-gram sizes for TF-IDF
 
 LATIN = re.compile("[a-z]")
 JOIN_GROUPS = {"el": {"el", "al", "il", "el-", "al-", "il-"},
-               "b": {"b", "bel"}, "l": {"l", "le", "lel"}, "w": {"w", "we"}, "f": {"f", "fe", "fel"}}
+               "b": {"b", "bel"}, "l": {"l", "le", "lel"}, "w": {"w", "we"}, "f": {"f", "fe", "fel"},
+               # added 2026-12-14 after the #30 error analysis (2-1 cases); NEW names, so old tables are unchanged
+               "be": {"be"}, "wel": {"wel", "wal"}, "ll": {"ll", "lil"}, "k": {"k", "kel"}, "fa": {"fa"},
+               "ma": {"ma"}, "mesh": {"mesh", "msh", "mish"}, "ya": {"ya"}, "3a": {"3a", "3al"}}
 ARTICLES = JOIN_GROUPS["el"]
 
 
@@ -98,11 +102,77 @@ def d_franco_tokens(text, join=False):
 DIGIT = re.compile("[0-9]")
 
 
-def count_pairs(path, max_lines=0, join=False):
+PAIR1_MIN_SIM = 0.7     # off-by-one lines are used only if their letters line up at least this well
+
+
+def _sim(f, a, _cache={}):
+    """Letter similarity of a Franco word and an Arabic word (0-1): the baseline letter rules turn the Franco
+    word into Arabic letters, then edit similarity after removing hamza / ة / ى differences."""
+    from rapidfuzz.distance import Indel
+    if f not in _cache:
+        if len(_cache) > 2000000:
+            _cache.clear()
+        _cache[f] = _skeleton(rule_translit(f))
+    return Indel.normalized_similarity(_cache[f], _skeleton(a))
+
+
+_SKEL = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None})
+
+
+def _skeleton(w):
+    return w.translate(_SKEL)
+
+
+def pair_off_by_one(fw, aw):
+    """A line whose word counts differ by ONE: find the one place where two Franco words = one Arabic word
+    (or one Franco word = two Arabic words) that makes the letters line up best.
+    Returns the word pairs [(franco, arabic), ...] or None if the letters do not line up well enough
+    (mean similarity < PAIR1_MIN_SIM: probably a loose translation). In the 1 -> 2 case the Franco word gets
+    the two Arabic words as ONE candidate ("el7amdellah" -> "الحمد لله"); the 2 -> 1 merged pair is skipped
+    (at predict time those are two tokens)."""
+    n, m = len(fw), len(aw)
+    if n == m + 1 and m >= 1:
+        s0 = [_sim(fw[i], aw[i]) for i in range(m)]            # before the merge: f_i <-> a_i
+        s1 = [_sim(fw[i + 1], aw[i]) for i in range(m)]        # after the merge:  f_i+1 <-> a_i
+        best, bk = -1, None
+        pre = 0.0
+        suf = [0.0] * (m + 1)
+        for i in range(m - 1, -1, -1):
+            suf[i] = suf[i + 1] + s1[i]
+        for k in range(m):
+            tot = pre + _sim(fw[k] + fw[k + 1], aw[k]) + suf[k + 1]
+            if tot > best:
+                best, bk = tot, k
+            pre += s0[k]
+        if best / m < PAIR1_MIN_SIM:
+            return None
+        return [(fw[i], aw[i]) for i in range(bk)] + [(fw[i + 1], aw[i]) for i in range(bk + 1, m)]
+    if m == n + 1 and n >= 1:
+        s0 = [_sim(fw[i], aw[i]) for i in range(n)]            # before the split: f_i <-> a_i
+        s1 = [_sim(fw[i], aw[i + 1]) for i in range(n)]        # after the split:  f_i <-> a_i+1
+        best, bk = -1, None
+        pre = 0.0
+        suf = [0.0] * (n + 1)
+        for i in range(n - 1, -1, -1):
+            suf[i] = suf[i + 1] + s1[i]
+        for k in range(n):
+            tot = pre + _sim(fw[k], aw[k] + aw[k + 1]) + suf[k + 1]
+            if tot > best:
+                best, bk = tot, k
+            pre += s0[k]
+        if best / n < PAIR1_MIN_SIM:
+            return None
+        return ([(fw[i], aw[i]) for i in range(bk)] + [(fw[bk], aw[bk] + " " + aw[bk + 1])]
+                + [(fw[i], aw[i + 1]) for i in range(bk + 1, n)])
+    return None
+
+
+def count_pairs(path, max_lines=0, join=False, pair1=False):
     """Read the train file ONE LINE AT A TIME and count (franco word, arabic word) pairs
-    on lines with the same word count. Returns (counts, lines_read, lines_used)."""
+    on lines with the same word count (+ with pair1: lines off by one word, see pair_off_by_one).
+    Returns (counts, lines_read, lines_used, lines_used_off_by_one)."""
     counts = defaultdict(Counter)
-    lines = used = 0
+    lines = used = used1 = 0
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):     # csv module: "NA"/"null" stay text (like keep_default_na=False)
             if max_lines and lines >= max_lines:
@@ -113,9 +183,15 @@ def count_pairs(path, max_lines=0, join=False):
                 used += 1
                 for x, y in zip(fw, aw):
                     counts[x][y] += 1
+            elif pair1 and abs(len(fw) - len(aw)) == 1:
+                pairs = pair_off_by_one(fw, aw)
+                if pairs:
+                    used1 += 1
+                    for x, y in pairs:
+                        counts[x][y] += 1
             if lines % 500000 == 0:
                 print("  read %s train lines..." % format(lines, ","))
-    return counts, lines, used
+    return counts, lines, used, used1
 
 
 class CandidateTable:
@@ -130,10 +206,10 @@ class CandidateTable:
 
     # ---------- learn / save / load ----------
     @classmethod
-    def fit(cls, path, max_lines=0, top_k=TOP_K, join_article=False, join=None):
+    def fit(cls, path, max_lines=0, top_k=TOP_K, join_article=False, join=None, pair1=False):
         t0 = time.time()
         groups = join_groups(join if join is not None else join_article)
-        counts, lines, used = count_pairs(path, max_lines, groups)
+        counts, lines, used, used1 = count_pairs(path, max_lines, groups, pair1)
         table, freq = {}, {}
         while counts:                         # popitem() frees the big counts as we go (low RAM)
             w, c = counts.popitem()
@@ -142,6 +218,8 @@ class CandidateTable:
             table[w] = [(a, n / total) for a, n in c.most_common(top_k)]
         meta = {"train": path, "lines_read": lines, "lines_used": used, "top_k": top_k, "join": groups,
                 "seconds": round(time.time() - t0)}
+        if pair1:
+            meta.update(pair1=True, lines_used_pair1=used1, pair1_min_sim=PAIR1_MIN_SIM)
         return cls(table, freq, meta)
 
     @property
@@ -193,11 +271,31 @@ class CandidateTable:
             return 0
         with open(path, "rb") as f:
             d = pickle.load(f)
-        if d.get("settings") != self._settings():
-            print("k-NN cache %s was made with other settings -> not used" % path)
-            return 0
-        self._cache.update(d["cache"])
-        return len(d["cache"])
+        saved, now = d.get("settings"), self._settings()
+        if saved == now:
+            self._cache.update(d["cache"])
+            return len(d["cache"])
+        if saved and saved[0] == now[0] and saved[2:] == now[2:]:
+            # only min_sim differs: the NEIGHBOURS do not depend on it -> rebuild the answers from them
+            # (exactly what lookup() would compute, without the slow search)
+            for w, (_, _, neigh) in d["cache"].items():
+                self._cache[w] = self._answer(w, neigh)
+            print("k-NN cache %s: min_sim %.2f -> %.2f, answers rebuilt from the saved neighbours" % (path, saved[1], now[1]))
+            return len(d["cache"])
+        print("k-NN cache %s was made with other settings -> not used" % path)
+        return 0
+
+    def _answer(self, w, neigh):
+        """Candidates of an unseen word from its neighbours (sim >= min_sim), else letter rules."""
+        scores = Counter()
+        for n, sim in neigh or []:
+            if sim >= self.min_sim:
+                for a, p in self.table[n]:
+                    scores[a] += sim * p
+        if scores:
+            total = sum(scores.values())
+            return [(a, s / total) for a, s in scores.most_common(self.meta["top_k"])], "knn", neigh
+        return [(rule_translit(w), 1.0)], "rule", neigh
 
     def save_cache(self, path):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -261,16 +359,7 @@ class CandidateTable:
             for start in range(0, len(todo), 2000):
                 chunk = todo[start:start + 2000]
                 for w, neigh in self.neighbours(chunk).items():
-                    scores = Counter()
-                    for n, sim in neigh:
-                        if sim >= self.min_sim:
-                            for a, p in self.table[n]:
-                                scores[a] += sim * p
-                    if scores:
-                        total = sum(scores.values())
-                        res = ([(a, s / total) for a, s in scores.most_common(self.meta["top_k"])], "knn", neigh)
-                    else:
-                        res = ([(rule_translit(w), 1.0)], "rule", neigh)
+                    res = self._answer(w, neigh)
                     self._cache[w] = res
                     out[w] = res
         return out

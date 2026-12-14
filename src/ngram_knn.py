@@ -49,13 +49,15 @@ def join_suffix(join):
     return "_join" if groups == ["el"] else "_join-" + "-".join(groups)
 
 
-def table_path(models_dir, train_lines, join=False):
-    name = "d_candidates" + ("_%d" % train_lines if train_lines else "") + join_suffix(join)
+def table_path(models_dir, train_lines, join=False, pair1=False):
+    name = "d_candidates" + ("_%d" % train_lines if train_lines else "") + join_suffix(join) + ("_p1" if pair1 else "")
     return os.path.join(models_dir, name + ".pkl")
 
 
 def join_from_path(path):
     base = os.path.basename(path)[:-4]
+    if base.endswith("_p1"):
+        base = base[:-3]
     if base.endswith("_join"):
         return ["el"]
     return base.split("_join-")[1].split("-") if "_join-" in base else []
@@ -66,7 +68,7 @@ def load_or_build(path, train="data/train_clean.csv"):
         print("loading candidate table", path)
         return CandidateTable.load(path)
     print("no candidate table in %s -> learning it from %s (all lines, a few minutes)" % (path, train))
-    cand = CandidateTable.fit(train, join=join_from_path(path))
+    cand = CandidateTable.fit(train, join=join_from_path(path), pair1=path.endswith("_p1.pkl"))
     cand.save(path)
     return cand
 
@@ -132,6 +134,7 @@ def main():
     ap.add_argument("--no_knn", action="store_true", help="unseen words -> letter rules only (= baseline)")
     ap.add_argument("--join_article", action="store_true", help='glue "el"/"al"/"il" to the next word (= --join el)')
     ap.add_argument("--join", default="", help='prefix groups glued to the next word, e.g. "el,b,l,w" (el b l w f)')
+    ap.add_argument("--pair1", action="store_true", help="also use lines whose word counts differ by one (letters must line up)")
     ap.add_argument("--top_k", type=int, default=TOP_K)
     ap.add_argument("--knn_k", type=int, default=KNN_K)
     ap.add_argument("--min_sim", type=float, default=MIN_SIM)
@@ -144,20 +147,23 @@ def main():
 
     # 1. the candidate table
     join = join_groups(args.join or args.join_article)
-    path = table_path(args.models, args.train_lines, join)
+    path = table_path(args.models, args.train_lines, join, args.pair1)
     t0 = time.time()
     if os.path.exists(path) and not args.rebuild:
         cand = CandidateTable.load(path)
         print("loaded candidate table %s" % path)
     else:
         cand = CandidateTable.fit(os.path.join(args.data, "train_clean.csv"), args.train_lines, args.top_k,
-                                  join=join)
+                                  join=join, pair1=args.pair1)
         cand.save(path)
         print("saved candidate table %s" % path)
     m = cand.meta
     print("train lines read %s, used (same word count) %s (%.1f%%); %s Franco words; %.0f s"
           % (format(m["lines_read"], ","), format(m["lines_used"], ","),
              100 * m["lines_used"] / max(m["lines_read"], 1), format(len(cand.table), ","), time.time() - t0))
+    if m.get("pair1"):
+        print("  + off-by-one lines used (pair1): %s (%.1f%%)" % (format(m["lines_used_pair1"], ","),
+                                                             100 * m["lines_used_pair1"] / max(m["lines_read"], 1)))
     cand.set_options(knn_k=args.knn_k, min_sim=args.min_sim, index_min_count=args.index_min_count)
     cache_path = path.replace("d_candidates", "knn_cache")     # saved k-NN answers (shared with R2 / tagger)
     print("saved k-NN answers loaded:", format(cand.load_cache(cache_path), ","))
@@ -166,12 +172,13 @@ def main():
 
     # 2. score with evaluate.py (the team's only scorer)
     _cand, USE_KNN = cand, not args.no_knn
-    name = args.name or ("ngram_knn_noknn" if args.no_knn else "ngram_knn") + join_suffix(join)
+    name = args.name or ("ngram_knn_noknn" if args.no_knn else "ngram_knn") + join_suffix(join) + ("_p1" if args.pair1 else "")
     knn_txt = "k-NN off (letter rules)" if args.no_knn else \
         "k-NN char %d-%d TF-IDF k=%d min_sim=%.2f index>=%d" % (cand.ngrams + (cand.knn_k, cand.min_sim, cand.index_min_count))
-    notes = "R1 top-1 candidate; %s; top_k=%d;%s train_clean %s lines (%s aligned)" % (
+    notes = "R1 top-1 candidate; %s; top_k=%d;%s train_clean %s lines (%s aligned%s)" % (
         knn_txt, m["top_k"], " joined %s+word;" % "/".join(cand.join) if cand.join else "",
-        format(m["lines_read"], ","), format(m["lines_used"], ","))
+        format(m["lines_read"], ","), format(m["lines_used"], ","),
+        " + %s off-by-one" % format(m["lines_used_pair1"], ",") if m.get("pair1") else "")
     if args.notes:
         notes += "; " + args.notes
     # a small-train run is a test: score the full sample but write nothing (evaluate's quick mode)
