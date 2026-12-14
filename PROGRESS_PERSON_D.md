@@ -1,4 +1,4 @@
-# Person D progress (handoff, updated 2026-12-14, evening)
+# Person D progress (handoff, updated 2026-12-15)
 
 Project: Egyptian Arabizi (Franco) -> Arabic script transliteration. Ranking metric: CER (also WER, exact match).
 I am Person / Student D. I am a beginner: explain simply, small steps, show results before moving on.
@@ -50,7 +50,8 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | 17 | Full-data training, early stopping on dev CER | ✅ Done 2026-12-14 | Kaggle GPU run (notebooks/student_d_kaggle.ipynb), word_tagger_all_v2: clean CER 7.68%, raw 9.00%. **Best WER/EXACT of all my models** (clean WER 20.05%, EXACT 17.57%) but CER 0.19 points worse than R2 (see findings) |
 | 21 | fastText (trained by us on Franco) vs random embeddings | ✅ Done 2026-12-10 | 50k, same tagger: random 18.25% vs fastText 18.61% clean CER -> no gain (see findings) |
 | 25 | Tuning (lr, size, dropout, label smoothing), log every try | 🟨 Partly done 2026-12-14 | combined system tuned (LM lam/beta, w2v, tagger weight, k-NN min_sim, joins, pair1) on 5k val_clean lines outside the 20k sample; all tries in findings. Tagger training settings (lr, size, dropout) not tuned (needs Kaggle) |
-| new | Combined system d_combo (new table + trigram LM Viterbi + w2v + tagger) | ✅ Done 2026-12-14 | **clean CER 5.96%, raw 7.43%** = my best model (R2 was 7.49% / 8.84%) |
+| new | Combined system d_combo (new table + trigram LM Viterbi + w2v + tagger) | ✅ Done 2026-12-14 | clean CER 5.96%, raw 7.43% (R2 was 7.49% / 8.84%); beaten by d_combo_v3 |
+| new | Tagger v3 (Kaggle, d_combo table + off-by-one lines) + d_combo_v3 | ✅ Done 2026-12-15 | tagger v3 alone 6.33% / 7.79%; **d_combo_v3 clean CER 5.87%, raw 7.35% = my best model** (src/d_combo.py defaults) |
 | 30 | Error analysis of 50 wrong outputs | 🟨 Diagnosis done 2026-12-14 | src/d_analysis.py -> results/error_analysis_student_d.md: char errors of R2 + tagger split into buckets (see findings) |
 | 35 | Demo (Gradio): type Franco -> see Arabic | ⬜ To do | same as R3 |
 | 39 | My report section | ⬜ To do | |
@@ -582,6 +583,61 @@ same 20k lines as R2, 0 empty answers. None of these 20k lines was used to choos
   trigram LM -0.68, tagger as a Viterbi term -0.12, min_sim 0.6 -0.04.
 - Still behind Person C's char Transformer (3.87% on a 2k fast val, other branch): char-level remains better.
 
+### Tagger v3 + d_combo_v3 (2026-12-15)
+**Tagger v3** = word_tagger_all_v3 (Kaggle GPU, notebooks/student_d_kaggle.ipynb): same table as d_combo (join
+el,b,l,w,be,wel,ll + pair1) and trained also on the off-by-one lines. The `student-d-models` dataset WAS used this time
+(table loaded, k-NN answers rebuilt from the saved neighbours for min_sim 0.5 -> k-NN lookup ~1 s).
+Download: "results (1).zip" unzipped OUTSIDE the repo into student_d_out_v3/ (it also holds a copy of the Kaggle repo
+clone; only student_d_out/ was used). Rows appended (no duplicates before), dev_preds in results/, .pt + train log in
+models/ (not in git). Re-scored with src/metrics.py: identical, same 20k lines as R2, 0 empty answers.
+- Training: 3,464,030 sentences (2,845,256 aligned + 618,629 off-by-one), 94.3M words, 91.2% with >1 candidate,
+  gold among them 97.9%; vocab 251,379 Franco words (>= 20), 200,000 Arabic output words (of 997,819); 52.2M parameters.
+- Epochs (dev 2,000 lines): 1 -> CER 6.05% / WER 16.93%, 2 -> **6.04%** / 16.72% (best = epoch 2, unlike v2;
+  still improving a little). 6,586 + 6,558 s per epoch (~1 h 50 min), training total 13,203 s (3.7 h).
+
+| Tagger alone | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| v2 (table el,b,l,w; aligned lines only) | 7.68% | 20.05% | 17.57% | 9.00% | 21.67% | 16.03% |
+| **v3 (d_combo table + off-by-one lines)** | **6.33%** | **17.62%** | **20.18%** | **7.79%** | **19.46%** | **18.39%** |
+
+**d_combo with the v3 tagger, re-tuned on the SAME 5k tuning lines (d_combo.tuning_sample(), outside the 20k sample).**
+Same lines + candidates, only the tagger probabilities swapped. Small grid: lam_lm 0.35/0.5/0.6 x beta 0.75/1.0 x
+lam_tag 0.5/0.75/1/1.5/2 (min_sim 0.6, w2v 1 unchanged).
+
+| On the 5k tuning lines | CER | WER | EXACT |
+|---|---|---|---|
+| d_combo as logged (tagger v2, lam_lm 0.5, beta 1.0, lam_tag 1.0) - reproduced | 5.866% | 16.90% | 21.98% |
+| same settings, tagger v3 | 5.788% | 16.65% | 22.04% |
+| v3, lam_lm 0.5, beta 1.0, lam_tag 1.5 | 5.783% | 16.65% | 21.94% |
+| v3, lam_lm 0.6, beta 0.75, lam_tag 1.0 | 5.781% | 16.59% | 22.10% |
+| **v3, lam_lm 0.6, beta 1.0, lam_tag 1.5 (chosen)** | **5.774%** | **16.60%** | **22.04%** |
+| v3, lam_lm 0.35 (any beta / lam_tag) | 5.827-5.860% | | |
+
+- v3 is better (-0.09 on the tuning lines); flat top (5.774-5.79% for lam_lm 0.5-0.6, lam_tag 1-2): best taken by rule.
+  With the stronger tagger the best tagger weight went up (1.0 -> 1.5) and the LM weight a bit too (0.5 -> 0.6).
+- d_combo.py defaults now = d_combo_v3 (tagger v3, lam_lm 0.6, lam_tag 1.5). The first d_combo is reproduced with
+  `--tagger models/word_tagger_all_v2.pt --lam_lm 0.5 --lam_tag 1.0`. Checked: predict() on the tuning lines = 5.774%.
+- Final logged runs `src/d_combo.py --name d_combo_v3 --modes clean` (472 s) and `--modes raw` (608 s) (k-NN answers
+  all saved -> no slow search). Rows in experiments.csv; results/dev_preds_d_combo_v3.csv (+ _raw); re-scored with
+  src/metrics.py: identical, same 20k lines, 0 empty answers.
+
+**Final table (fixed 20k samples; none of these lines was used for tuning d_combo / d_combo_v3):**
+
+| Model (all train data) | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict (Person A) | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 ngram_knn_join-el-b-l-w | 7.59% | 21.12% | 14.46% | 8.94% | 22.72% | 13.34% |
+| R2 w2v_rerank_join-el-b-l-w | 7.49% | 20.93% | 14.97% | 8.84% | 22.54% | 13.67% |
+| tagger v2 word_tagger_all_v2 | 7.68% | 20.05% | 17.57% | 9.00% | 21.67% | 16.03% |
+| tagger v3 word_tagger_all_v3 | 6.33% | 17.62% | 20.18% | 7.79% | 19.46% | 18.39% |
+| d_combo (tagger v2) | 5.96% | 17.13% | 21.75% | 7.43% | 19.02% | 19.96% |
+| **d_combo_v3 (tagger v3) = my best** | **5.87%** | **16.81%** | **22.14%** | **7.35%** | **18.72%** | **20.36%** |
+
+- d_combo_v3 vs d_combo: clean CER -0.09, raw -0.08 (same size as on the tuning lines -> the tuning gain holds).
+- vs R2: clean -1.62 points (7.49 -> 5.87), raw -1.49; vs the baseline: 12.58% -> 5.87% (-53%).
+- Note: the git tag `d_combo-final-v2` mentioned by the user does not exist (local or GitHub; only `v5m-models`).
+  The first d_combo is commit 0224d81.
+
 **k-NN speed (for the final run):** 32 ms per unseen word on the full index. 8 parallel jobs: only 1.3x faster;
 a sparse dot product: same answers but not faster. -> kept as is.
 
@@ -595,7 +651,8 @@ Test steps for R1 (venv python, repo root):
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
 Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> full joined R1/R2 (✅) -> #21 (✅) -> #17 full-data tagger on Kaggle (✅ 2026-12-14).
 -> #30 diagnosis + Task 2 fixes + final combined system d_combo (✅ 2026-12-14, clean 5.96% / raw 7.43%).
-**Tagger v3 prepared (2026-12-14), waiting for the Kaggle run:** word_tagger.py `--pair1` = same table as d_combo
+-> tagger v3 on Kaggle + d_combo_v3 (✅ 2026-12-15, clean 5.87% / raw 7.35% = my best model, see findings).
+**Tagger v3 (prepared 2026-12-14, run on Kaggle, results in 2026-12-15):** word_tagger.py `--pair1` = same table as d_combo
 (join el,b,l,w,be,wel,ll + pair1) AND training also on the off-by-one lines: the whole Franco line is kept; the two words
 of a 2 -> 1 merge get no target (d_candidates.align_off_by_one; pair_off_by_one now uses it, same pairs as before,
 checked on made-up lines); a word missing from the table gets one dummy candidate (never scored).
@@ -604,9 +661,9 @@ dataset `student-d-models`: upload models/d_candidates_join-el-b-l-w-be-wel-ll_p
 and models/knn_cache_join-el-b-l-w-be-wel-ll_p1.pkl (11,579,487 bytes = 12 MB).
 Smoke test of the exact command, 2,000 train lines (--dev_lines 200 --quick 300, nothing written): 1,433 aligned +
 337 off-by-one lines -> 1,770 training sentences, 2 epochs, early stop, checkpoint reload + clean/raw scoring OK (89 s).
-Then (user): bring v3 back -> re-tune ONLY lam_tag on d_combo.tuning_sample(); log d_combo_v3 only if < 5.866%.
-**Other ideas (later):** error analysis (#30 buckets) of d_combo;
-Gradio demo (R3/#35) with d_combo (note: predict() needs ~7 GB RAM: table, k-NN index, LM, w2v, tagger).
+**Next (waiting for the user), ideas:** tagger v3 was still improving at epoch 2 (dev 6.05% -> 6.04%): a 3rd epoch on
+Kaggle might help a little; error analysis (#30 buckets) of d_combo_v3;
+Gradio demo (R3/#35) with d_combo_v3 (note: predict() needs ~7 GB RAM: table, k-NN index, LM, w2v, tagger).
 models/ also holds now: d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl (239 MB) + its knn_cache, lm3_all.npz (1.35 GB),
 d_words_clean/raw.pkl and d_combo_*_5000.pkl (analysis / tuning data, can be deleted and remade).
 models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.

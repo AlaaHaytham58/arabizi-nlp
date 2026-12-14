@@ -7,7 +7,7 @@ d_combo.py - Person D: the COMBINED word-level system (built after the #30 error
         log P(candidate | franco word)
           +  LAM_LM * (log P_LM(candidate | 2 words before) - BETA * log P_unigram(candidate))
           +  LAM_W2V * cosine(candidate, word2vec context)                          (= R2's term)
-          +  LAM_TAG * log P_tagger(candidate)      (full-data BiLSTM tagger, word_tagger_all_v2.pt)
+          +  LAM_TAG * log P_tagger(candidate)      (full-data BiLSTM tagger: v3 = word_tagger_all_v3.pt, trained on this table)
      LAM_LM = LAM_TAG = 0, LAM_W2V = 1 is exactly R2; all 0 is exactly R1.
      BETA > 0 takes away part of the plain word frequency, so the LM rewards words that FIT the context
      rather than words that are just common (with BETA = 1 the LM term is a PMI-like score).
@@ -38,9 +38,11 @@ from preprocess import detok   # noqa: E402
 
 SETTINGS = dict(
     table=os.environ.get("D_COMBO_TABLE", "models/d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl"),
-    w2v="models/w2v_arabic_all.model", lm="models/lm3_all.npz", tagger="models/word_tagger_all_v2.pt",
+    w2v="models/w2v_arabic_all.model", lm="models/lm3_all.npz", tagger="models/word_tagger_all_v3.pt",
     # final settings, tuned on d_combo.tuning_sample() (5k val_clean lines outside the fixed 20k sample)
-    min_sim=0.6, lam_lm=0.5, beta=1.0, lam_w2v=1.0, lam_tag=1.0, ctx=2, tag_margin=1.0, tag_maxlen=60)
+    # d_combo_v3 (2026-12-14): tagger v3 (trained on this table), lam_lm 0.6, lam_tag 1.5.
+    # The first d_combo (logged 5.96% / 7.43%) = --tagger models/word_tagger_all_v2.pt --lam_lm 0.5 --lam_tag 1.0
+    min_sim=0.6, lam_lm=0.6, beta=1.0, lam_w2v=1.0, lam_tag=1.5, ctx=2, tag_margin=1.0, tag_maxlen=60)
 _models = {}
 
 
@@ -209,10 +211,11 @@ def describe(s=SETTINGS):
     m = _models["cand"].meta
     return ("table %s (train_clean %s lines, %s aligned + %s off-by-one); k-NN k=%d min_sim=%.2f; "
             "Viterbi lam_lm=%.2f beta=%.2f (trigram KN LM on Arabic of all train); w2v lam=%.2f ctx=%d; "
-            "tagger word_tagger_all_v2 log-prob lam=%.2f, overrules if margin > %.2f on lines < %d words" % (
+            "tagger %s log-prob lam=%.2f, overrules if margin > %.2f on lines < %d words" % (
                 os.path.basename(s["table"]), format(m["lines_read"], ","), format(m["lines_used"], ","),
                 format(m.get("lines_used_pair1", 0), ","), _models["cand"].knn_k, s["min_sim"], s["lam_lm"],
-                s["beta"], s["lam_w2v"], s["ctx"], s["lam_tag"], s["tag_margin"], s["tag_maxlen"]))
+                s["beta"], s["lam_w2v"], s["ctx"], os.path.basename(s["tagger"])[:-3], s["lam_tag"], s["tag_margin"],
+                s["tag_maxlen"]))
 
 
 def main():
