@@ -1,4 +1,4 @@
-# Person D progress (handoff, updated 2026-12-09)
+# Person D progress (handoff, updated 2026-12-14)
 
 Project: Egyptian Arabizi (Franco) -> Arabic script transliteration. Ranking metric: CER (also WER, exact match).
 I am Person / Student D. I am a beginner: explain simply, small steps, show results before moving on.
@@ -47,7 +47,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | 5 | Repo + Kaggle notebook template | ✅ Done (by Person A) | repo exists; notebooks/kaggle_starter.ipynb (commit 57ef36b, updated 2026-11-30). Nothing left for me. |
 | 9 | Learn word-level tagging (BiLSTM, char-CNN, fastText) | ✅ Done 2026-12-09 | notes/student_d.md |
 | 13 | v1 word-level model on 50k lines | ✅ Done 2026-12-09 | src/word_tagger.py. v1 22.83%, **v2 18.25%** clean CER (joined el, fixed prior). Still worse than R1-50k-join 17.44% / R2-50k-join 17.22% (see findings). Code ready for full data (#17) |
-| 17 | Full-data training, early stopping on dev CER | 🟨 Partly done | code ready (batches on the fly, vocab caps, early stopping); notebooks/student_d_kaggle.ipynb ready. Waiting: push student-d (user's OK) + Kaggle run |
+| 17 | Full-data training, early stopping on dev CER | ✅ Done 2026-12-14 | Kaggle GPU run (notebooks/student_d_kaggle.ipynb), word_tagger_all_v2: clean CER 7.68%, raw 9.00%. **Best WER/EXACT of all my models** (clean WER 20.05%, EXACT 17.57%) but CER 0.19 points worse than R2 (see findings) |
 | 21 | fastText (trained by us on Franco) vs random embeddings | ✅ Done 2026-12-10 | 50k, same tagger: random 18.25% vs fastText 18.61% clean CER -> no gain (see findings) |
 | 25 | Tuning (lr, size, dropout, label smoothing), log every try | ⬜ To do | |
 | 30 | Error analysis of 50 wrong outputs | ⬜ To do | Person C has src/error_analysis.py on branch arabizinet-2026 (not on master yet) - reuse only if merged |
@@ -385,6 +385,39 @@ sentence), 90.6% of words have >1 candidate; 747,163 Arabic candidate words (cap
   models/d_candidates_join-el-b-l-w.pkl 188 MB + models/knn_cache_join-el-b-l-w.pkl), ~6-7 h without
   (table ~10 min + first k-NN search ~40 min on Kaggle CPU).
 
+### Task #17 result (2026-12-14): full-data tagger on Kaggle, logged as word_tagger_all_v2
+Kaggle GPU run of notebooks/student_d_kaggle.ipynb (join el,b,l,w, 2 epochs, patience 1, batch 128,
+word_min_count 20). The optional `student-d-models` dataset was NOT used: the table was rebuilt on Kaggle
+(same 2,664,631 aligned lines as locally) and the k-NN search started from 0 saved answers.
+- Model: 45,919,555 parameters; vocab 188,528 Franco words (>= 20 times), 200,000 Arabic output words (of 747,163).
+- Training data: 2,664,631 sentences, 65,804,981 words; 90.6% have >1 candidate, gold among them 97.7%.
+- Epochs (dev 2,000 lines): epoch 1 CER 7.33% / WER 19.08% (changed vs R1 top-1 5.9%);
+  epoch 2 CER 7.51% / WER 19.16% (7.1%) -> early stop, best = epoch 1 (again).
+- Times: 4,509 + 4,497 s per epoch (~1 h 15 min each), training total 9,511 s; scoring 1,093 s (clean) +
+  1,134 s (raw), of which the k-NN lookup is ~1,050 s each time. Total ~3.5 h.
+- Brought into the repo: rows appended to results/experiments.csv; results/dev_preds_word_tagger_all_v2.csv
+  (+ _raw); models/word_tagger_all_v2.pt (191 MB, not in git) + models/train_word_tagger_all_v2.log.
+  Re-scored both dev_preds files with src/metrics.py: identical to the logged numbers, same 20k lines in the
+  same order as R2's dev_preds, 0 empty answers.
+
+| Model (all train data, join el,b,l,w unless said) | clean CER | clean WER | clean EXACT | raw CER | raw WER | raw EXACT |
+|---|---|---|---|---|---|---|
+| baseline_dict (Person A, no join) | 12.58% | 45.63% | 6.82% | 13.58% | 45.76% | 6.78% |
+| R1 ngram_knn_join-el-b-l-w | 7.59% | 21.12% | 14.46% | 8.94% | 22.72% | 13.34% |
+| **R2 w2v_rerank_join-el-b-l-w** | **7.49%** | 20.93% | 14.97% | **8.84%** | 22.54% | 13.67% |
+| tagger word_tagger_all_v2 | 7.68% | **20.05%** | **17.57%** | 9.00% | **21.67%** | **16.03%** |
+
+- Tagger vs R2: CER **+0.19** points worse (raw +0.16), but WER **-0.88** better (raw -0.87) and EXACT
+  **+2.60** better (raw +2.36). So the tagger gets more whole words and whole lines right, but when it is
+  wrong it is wrong by more characters (it swaps to a different word, not a 1-letter spelling variant).
+  -> for the ranking metric (CER) R2 is still my best model; the tagger is best on WER/EXACT.
+- Full data helped the tagger a lot: 50k v2 (join el only) 18.25% -> 7.68% clean CER. With full data it beats R1
+  on WER/EXACT but not on CER; on 50k it was worse than R1 on everything.
+- The tagger changes 6.0% of the words vs R1's top-1 (R2 changes 1.4%).
+- Overfitting pattern is the same as on 50k: best after epoch 1, epoch 2 is worse on dev.
+- Ideas for #25/#30: combine R2 + tagger (e.g. take the tagger's word only when it is confident, or only when
+  the change is small); measure how often the gold word is among the candidates on val (ceiling).
+
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
 
@@ -393,5 +426,7 @@ Test steps for R1 (venv python, repo root):
 1. ✅ `src/ngram_knn.py --train_lines 50000 --no_knn --quick 2000` and the same without --no_knn (results above)
 2. ✅ `src/ngram_knn.py --no_knn --quick 20000` on all train: 0.1255 vs baseline 0.1258, difference fully explained (number copying, see findings)
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
-Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> full joined R1/R2 (✅) -> #21 (✅) -> #17 notebook ready; waiting for the user's OK to push student-d.
+Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> full joined R1/R2 (✅) -> #21 (✅) -> #17 full-data tagger on Kaggle (✅ 2026-12-14).
+**Next (waiting for the user): #25 tuning + #30 error analysis**, incl. measuring the candidate-list ceiling
+(how often the gold Arabic word is among the candidates on val) and trying a combination of R2 + tagger.
 models/ now holds d_candidates.pkl (96 MB), w2v_arabic_all.model (+2 .npy, 250 MB), arabic_tokens_all.txt (1 GB, can be deleted and remade), baseline_dict.pkl.
