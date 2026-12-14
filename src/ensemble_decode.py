@@ -647,15 +647,31 @@ def translate_ensemble(
                 flush=True,
             )
 
+        trunc_rescued = 0
         for idx, (s, e) in enumerate(chunk_spans):
             cands = pair_tgt[s:e]
             scs = combined[s:e]
             if use_mbr and len(cands) > 1:
                 probs = _scores_to_probs(scs, temperature=mbr_temperature)
-                chunk_preds[idx] = select_mbr_cer(cands, probs)
+                chosen = select_mbr_cer(cands, probs)
             else:
                 best_i = max(range(len(scs)), key=lambda j: scs[j])
-                chunk_preds[idx] = cands[best_i]
+                chosen = cands[best_i]
+
+            # Conservative truncation guard: if a long chunk (>=40 chars) suffered a
+            # catastrophic early-<eos> truncation (<35% of source len), rescue it
+            # with the highest-scoring non-truncated candidate from the ensemble pool.
+            src_len = len(chunks[idx])
+            if src_len >= 40 and len(chosen) < int(0.35 * src_len):
+                healthy = [j for j, c in enumerate(cands) if len(c) >= int(0.45 * src_len)]
+                if healthy:
+                    best_h = max(healthy, key=lambda j: scs[j])
+                    chosen = cands[best_h]
+                    trunc_rescued += 1
+
+            chunk_preds[idx] = chosen
+        if show_progress and trunc_rescued > 0:
+            print(f"  [trunc-guard] rescued {trunc_rescued:,} truncated chunk(s) from ensemble pool", flush=True)
     else:
         for idx in range(total_chunks):
             cands = chunk_cands[idx]

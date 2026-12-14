@@ -68,6 +68,7 @@ try:
         EOS_ID,
         PAD_ID,
         VALID_ARCHS,
+        BPEVocab,
         CharTransformer,
         CharVocab,
         average_checkpoints,
@@ -82,6 +83,7 @@ except ImportError:
         EOS_ID,
         PAD_ID,
         VALID_ARCHS,
+        BPEVocab,
         CharTransformer,
         CharVocab,
         average_checkpoints,
@@ -205,83 +207,153 @@ def build_compact_dataset(
     max_rows: int = 0,
     min_freq: int = 5,
     vocab_sample_rows: int = 500000,
-    src_vocab: CharVocab | None = None,
-    tgt_vocab: CharVocab | None = None,
+    src_vocab: CharVocab | BPEVocab | None = None,
+    tgt_vocab: CharVocab | BPEVocab | None = None,
     reverse_target: bool = False,
-) -> tuple[CompactSeq2SeqDataset, CharVocab, CharVocab]:
-    """Stream CSV into compact flat uint16 arrays."""
+    bpe_vocab_size: int = 0,
+) -> tuple[CompactSeq2SeqDataset, CharVocab | BPEVocab, CharVocab | BPEVocab]:
+    """Stream CSV into compact flat uint16 arrays (character-level or BPE subword-level)."""
     t0 = time.time()
 
     if src_vocab is None or tgt_vocab is None:
-        from collections import Counter
-
-        src_counts: Counter[str] = Counter()
-        tgt_counts: Counter[str] = Counter()
         limit = max_rows if max_rows > 0 else vocab_sample_rows
-        scanned = 0
-        with csv_path.open("r", encoding="utf-8", newline="") as f:
-            reader = csv.DictReader(f)
-            for scanned, row in enumerate(reader, 1):
-                src_counts.update(row["franco"])
-                tgt_counts.update(row["egyptian"])
-                if limit > 0 and scanned >= limit:
-                    break
+        if bpe_vocab_size > 0:
+            src_samples: list[str] = []
+            tgt_samples: list[str] = []
+            scanned = 0
+            with csv_path.open("r", encoding="utf-8", newline="") as f:
+                reader = csv.DictReader(f)
+                for scanned, row in enumerate(reader, 1):
+                    fr = row["franco"]
+                    ar = row["egyptian"]
+                    if fr and ar:
+                        src_samples.append(fr)
+                        tgt_samples.append(ar[::-1] if reverse_target else ar)
+                    if limit > 0 and scanned >= limit:
+                        break
+            src_vocab = BPEVocab.build(src_samples, vocab_size=bpe_vocab_size, min_freq=min_freq)
+            tgt_vocab = BPEVocab.build(tgt_samples, vocab_size=bpe_vocab_size, min_freq=min_freq)
+            del src_samples, tgt_samples
+            print(
+                f"[vocab-bpe] src={len(src_vocab)} subwords, tgt={len(tgt_vocab)} subwords "
+                f"(target={bpe_vocab_size}, min_freq={min_freq}, scanned {scanned:,} rows in {time.time() - t0:.1f}s)"
+            )
+        else:
+            from collections import Counter
 
-        src_chars = sorted(ch for ch, c in src_counts.items() if c >= min_freq)
-        tgt_chars = sorted(ch for ch, c in tgt_counts.items() if c >= min_freq)
-        src_vocab = CharVocab(["<pad>", "<bos>", "<eos>", "<unk>"] + src_chars)
-        tgt_vocab = CharVocab(["<pad>", "<bos>", "<eos>", "<unk>"] + tgt_chars)
-        print(
-            f"[vocab] src={len(src_vocab)} chars, tgt={len(tgt_vocab)} chars "
-            f"(min_freq={min_freq}, scanned {scanned:,} rows in {time.time() - t0:.1f}s)"
-        )
+            src_counts: Counter[str] = Counter()
+            tgt_counts: Counter[str] = Counter()
+            scanned = 0
+            with csv_path.open("r", encoding="utf-8", newline="") as f:
+                reader = csv.DictReader(f)
+                for scanned, row in enumerate(reader, 1):
+                    src_counts.update(row["franco"])
+                    tgt_counts.update(row["egyptian"])
+                    if limit > 0 and scanned >= limit:
+                        break
 
-    src_stoi = src_vocab.stoi
-    tgt_stoi = tgt_vocab.stoi
+            src_chars = sorted(ch for ch, c in src_counts.items() if c >= min_freq)
+            tgt_chars = sorted(ch for ch, c in tgt_counts.items() if c >= min_freq)
+            src_vocab = CharVocab(["<pad>", "<bos>", "<eos>", "<unk>"] + src_chars)
+            tgt_vocab = CharVocab(["<pad>", "<bos>", "<eos>", "<unk>"] + tgt_chars)
+            print(
+                f"[vocab] src={len(src_vocab)} chars, tgt={len(tgt_vocab)} chars "
+                f"(min_freq={min_freq}, scanned {scanned:,} rows in {time.time() - t0:.1f}s)"
+            )
+
+    use_bpe = bool(getattr(src_vocab, "is_bpe", False) or getattr(tgt_vocab, "is_bpe", False))
     src_chunks: list[np.ndarray] = []
     tgt_chunks: list[np.ndarray] = []
     src_lens: list[int] = []
     tgt_lens: list[int] = []
-
-    buf_src: list[int] = []
-    buf_tgt: list[int] = []
     flush_every = 50000
     row_count = 0
-
     t1 = time.time()
-    with csv_path.open("r", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            if max_rows > 0 and row_count >= max_rows:
-                break
-            fr = row["franco"]
-            ar = row["egyptian"]
-            if not fr or not ar:
-                continue
-            if reverse_target:
-                ar = ar[::-1]
 
-            s_ids = [src_stoi.get(ch, 3) for ch in fr]
-            s_ids.append(EOS_ID)
-            t_ids = [BOS_ID] + [tgt_stoi.get(ch, 3) for ch in ar] + [EOS_ID]
+    if use_bpe:
+        fr_buf: list[str] = []
+        ar_buf: list[str] = []
 
-            buf_src.extend(s_ids)
-            buf_tgt.extend(t_ids)
-            src_lens.append(len(s_ids))
-            tgt_lens.append(len(t_ids))
-            row_count += 1
+        def _flush_bpe() -> None:
+            if not fr_buf:
+                return
+            if getattr(src_vocab, "is_bpe", False):
+                s_batch = src_vocab.encode_batch(fr_buf, add_eos=True)
+            else:
+                s_batch = [src_vocab.encode(s, add_eos=True) for s in fr_buf]
+            if getattr(tgt_vocab, "is_bpe", False):
+                t_batch = tgt_vocab.encode_batch(ar_buf, add_bos=True, add_eos=True)
+            else:
+                t_batch = [tgt_vocab.encode(t, add_bos=True, add_eos=True) for t in ar_buf]
 
-            if row_count % flush_every == 0:
-                src_chunks.append(np.asarray(buf_src, dtype=np.uint16))
-                tgt_chunks.append(np.asarray(buf_tgt, dtype=np.uint16))
-                buf_src.clear()
-                buf_tgt.clear()
-                if row_count % 500000 == 0:
-                    print(f"[data] encoded {row_count:,} rows ({time.time() - t1:.1f}s)...", flush=True)
+            flat_s: list[int] = []
+            flat_t: list[int] = []
+            for s_ids, t_ids in zip(s_batch, t_batch):
+                flat_s.extend(s_ids)
+                flat_t.extend(t_ids)
+                src_lens.append(len(s_ids))
+                tgt_lens.append(len(t_ids))
+            src_chunks.append(np.asarray(flat_s, dtype=np.uint16))
+            tgt_chunks.append(np.asarray(flat_t, dtype=np.uint16))
+            fr_buf.clear()
+            ar_buf.clear()
 
-    if buf_src:
-        src_chunks.append(np.asarray(buf_src, dtype=np.uint16))
-        tgt_chunks.append(np.asarray(buf_tgt, dtype=np.uint16))
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if max_rows > 0 and row_count >= max_rows:
+                    break
+                fr = row["franco"]
+                ar = row["egyptian"]
+                if not fr or not ar:
+                    continue
+                fr_buf.append(fr)
+                ar_buf.append(ar[::-1] if reverse_target else ar)
+                row_count += 1
+                if row_count % flush_every == 0:
+                    _flush_bpe()
+                    if row_count % 500000 == 0:
+                        print(f"[data] encoded {row_count:,} rows ({time.time() - t1:.1f}s)...", flush=True)
+        _flush_bpe()
+    else:
+        src_stoi = src_vocab.stoi
+        tgt_stoi = tgt_vocab.stoi
+        buf_src: list[int] = []
+        buf_tgt: list[int] = []
+
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if max_rows > 0 and row_count >= max_rows:
+                    break
+                fr = row["franco"]
+                ar = row["egyptian"]
+                if not fr or not ar:
+                    continue
+                if reverse_target:
+                    ar = ar[::-1]
+
+                s_ids = [src_stoi.get(ch, 3) for ch in fr]
+                s_ids.append(EOS_ID)
+                t_ids = [BOS_ID] + [tgt_stoi.get(ch, 3) for ch in ar] + [EOS_ID]
+
+                buf_src.extend(s_ids)
+                buf_tgt.extend(t_ids)
+                src_lens.append(len(s_ids))
+                tgt_lens.append(len(t_ids))
+                row_count += 1
+
+                if row_count % flush_every == 0:
+                    src_chunks.append(np.asarray(buf_src, dtype=np.uint16))
+                    tgt_chunks.append(np.asarray(buf_tgt, dtype=np.uint16))
+                    buf_src.clear()
+                    buf_tgt.clear()
+                    if row_count % 500000 == 0:
+                        print(f"[data] encoded {row_count:,} rows ({time.time() - t1:.1f}s)...", flush=True)
+
+        if buf_src:
+            src_chunks.append(np.asarray(buf_src, dtype=np.uint16))
+            tgt_chunks.append(np.asarray(buf_tgt, dtype=np.uint16))
 
     src_data = np.concatenate(src_chunks) if src_chunks else np.empty(0, dtype=np.uint16)
     tgt_data = np.concatenate(tgt_chunks) if tgt_chunks else np.empty(0, dtype=np.uint16)
@@ -758,6 +830,7 @@ def train(args: argparse.Namespace) -> None:
             and meta.get("max_rows") == args.max_train_rows
             and meta.get("min_freq") == args.min_freq
             and bool(meta.get("reverse_target", False)) == bool(args.reverse_target)
+            and int(meta.get("bpe_vocab_size", 0)) == int(args.bpe_vocab_size)
         ):
             src_vocab, tgt_vocab = cached_sv, cached_tv
             print(f"[cache] loaded {len(ds):,} train pairs from {cache_dir}")
@@ -771,6 +844,7 @@ def train(args: argparse.Namespace) -> None:
             src_vocab=src_vocab,
             tgt_vocab=tgt_vocab,
             reverse_target=args.reverse_target,
+            bpe_vocab_size=args.bpe_vocab_size,
         )
         if cache_dir:
             ds.save(
@@ -781,6 +855,7 @@ def train(args: argparse.Namespace) -> None:
                     "max_rows": args.max_train_rows,
                     "min_freq": args.min_freq,
                     "reverse_target": bool(args.reverse_target),
+                    "bpe_vocab_size": int(args.bpe_vocab_size),
                 },
             )
             print(f"[cache] saved encoded dataset -> {cache_dir}")
@@ -1145,7 +1220,13 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--val-raw", type=str, default="", help="Optional raw unmodified val.csv for true test-day CER.")
     ap.add_argument("--cache-dir", type=str, default="", help="Optional dir to cache encoded uint16 data.")
     ap.add_argument("--max-train-rows", type=int, default=50000, help="0 = use all 3.91M train rows.")
-    ap.add_argument("--min-freq", type=int, default=5, help="Minimum char frequency in vocab.")
+    ap.add_argument("--min-freq", type=int, default=5, help="Minimum char/subword frequency in vocab.")
+    ap.add_argument(
+        "--bpe-vocab-size",
+        type=int,
+        default=0,
+        help="0 = char-level (default); >0 (e.g. 8000) = from-scratch Metaspace BPE subword Transformer.",
+    )
     ap.add_argument("--val-size", type=int, default=20000, help="Official team val benchmark size.")
     ap.add_argument("--fast-val-size", type=int, default=2000, help="Fast val subset during training.")
 

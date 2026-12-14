@@ -92,6 +92,8 @@ def build_char_type_lut(itos: Sequence[str]) -> torch.Tensor:
 class CharVocab:
     """Character <-> integer ID vocabulary."""
 
+    is_bpe: bool = False
+
     def __init__(self, itos: Sequence[str]):
         self.itos: list[str] = list(itos)
         self.stoi: dict[str, int] = {ch: i for i, ch in enumerate(self.itos)}
@@ -139,7 +141,107 @@ class CharVocab:
 
     @classmethod
     def from_dict(cls, data: dict) -> "CharVocab":
+        if data.get("type") == "bpe":
+            return BPEVocab.from_dict(data)
         return cls(data["itos"])
+
+
+class BPEVocab:
+    """Subword BPE <-> integer ID vocabulary (drop-in compatible with CharVocab).
+
+    Trained strictly from scratch on competition data using Metaspace (`▁`) BPE so
+    Arabic UTF-8 characters remain atomic units and whitespace is preserved losslessly.
+    """
+
+    is_bpe: bool = True
+
+    def __init__(self, tokenizer_json: str):
+        from tokenizers import Tokenizer
+
+        self._tok = Tokenizer.from_str(tokenizer_json)
+        self._json = tokenizer_json
+        vocab = self._tok.get_vocab()
+        size = len(vocab)
+        itos = [""] * size
+        for tok_str, idx in vocab.items():
+            itos[idx] = tok_str
+        self.itos: list[str] = itos
+        self.stoi: dict[str, int] = vocab
+        assert self.itos[:4] == [PAD_TOKEN, BOS_TOKEN, EOS_TOKEN, UNK_TOKEN], (
+            f"First 4 BPE vocab entries must be special tokens, got {self.itos[:4]}."
+        )
+
+    @classmethod
+    def build(
+        cls,
+        texts: Iterable[str],
+        vocab_size: int = 8000,
+        min_freq: int = 5,
+    ) -> "BPEVocab":
+        from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+
+        tok = Tokenizer(models.BPE(unk_token=UNK_TOKEN))
+        tok.pre_tokenizer = pre_tokenizers.Metaspace()
+        tok.decoder = decoders.Metaspace()
+        trainer = trainers.BpeTrainer(
+            vocab_size=int(vocab_size),
+            min_frequency=int(min_freq),
+            special_tokens=[PAD_TOKEN, BOS_TOKEN, EOS_TOKEN, UNK_TOKEN],
+            show_progress=False,
+        )
+        tok.train_from_iterator(texts, trainer=trainer)
+        return cls(tok.to_str())
+
+    def __len__(self) -> int:
+        return len(self.itos)
+
+    def encode(self, text: str, add_bos: bool = False, add_eos: bool = False) -> list[int]:
+        ids = self._tok.encode(text, add_special_tokens=False).ids
+        if add_bos:
+            ids = [BOS_ID] + ids
+        if add_eos:
+            ids = ids + [EOS_ID]
+        return ids
+
+    def encode_batch(
+        self,
+        texts: Sequence[str],
+        add_bos: bool = False,
+        add_eos: bool = False,
+    ) -> list[list[int]]:
+        encs = self._tok.encode_batch(list(texts), add_special_tokens=False)
+        out: list[list[int]] = []
+        for enc in encs:
+            ids = enc.ids
+            if add_bos and add_eos:
+                out.append([BOS_ID] + ids + [EOS_ID])
+            elif add_bos:
+                out.append([BOS_ID] + ids)
+            elif add_eos:
+                out.append(ids + [EOS_ID])
+            else:
+                out.append(ids)
+        return out
+
+    def decode(self, ids: Iterable[int]) -> str:
+        clean: list[int] = []
+        for idx in ids:
+            idx = int(idx)
+            if idx == EOS_ID:
+                break
+            if idx in (PAD_ID, BOS_ID, UNK_ID):
+                continue
+            clean.append(idx)
+        if not clean:
+            return ""
+        return self._tok.decode(clean, skip_special_tokens=False)
+
+    def to_dict(self) -> dict:
+        return {"type": "bpe", "tokenizer_json": self._json, "itos": self.itos}
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "BPEVocab":
+        return cls(data["tokenizer_json"])
 
 
 class RMSNorm(nn.Module):
@@ -1507,8 +1609,18 @@ def score_target_sequences(
             tok_lp = log_probs.gather(-1, tgt_out.unsqueeze(-1)).squeeze(-1)
             mask = ((tgt_out != PAD_ID) & (tgt_out != UNK_ID)).float()
             seq_lp = (tok_lp * mask).sum(dim=-1)
-            seq_len = mask.sum(dim=-1).clamp(min=1.0)
-            norm_lp = seq_lp / (seq_len**length_penalty)
+            if getattr(tgt_vocab, "is_bpe", False):
+                # Normalize BPE log-likelihood by character length so Char and BPE
+                # exact sequence log-probabilities live on the same numerical scale.
+                char_lens = torch.tensor(
+                    [max(1.0, float(len(t) + 1)) for t in t_batch],
+                    dtype=torch.float32,
+                    device=device,
+                )
+                norm_lp = seq_lp / (char_lens**length_penalty)
+            else:
+                seq_len = mask.sum(dim=-1).clamp(min=1.0)
+                norm_lp = seq_lp / (seq_len**length_penalty)
             scores.extend(norm_lp.cpu().tolist())
     return scores
 
