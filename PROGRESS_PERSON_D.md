@@ -50,7 +50,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | 17 | Full-data training, early stopping on dev CER | ✅ Done 2026-12-14 | Kaggle GPU run (notebooks/student_d_kaggle.ipynb), word_tagger_all_v2: clean CER 7.68%, raw 9.00%. **Best WER/EXACT of all my models** (clean WER 20.05%, EXACT 17.57%) but CER 0.19 points worse than R2 (see findings) |
 | 21 | fastText (trained by us on Franco) vs random embeddings | ✅ Done 2026-12-10 | 50k, same tagger: random 18.25% vs fastText 18.61% clean CER -> no gain (see findings) |
 | 25 | Tuning (lr, size, dropout, label smoothing), log every try | ⬜ To do | |
-| 30 | Error analysis of 50 wrong outputs | ⬜ To do | Person C has src/error_analysis.py on branch arabizinet-2026 (not on master yet) - reuse only if merged |
+| 30 | Error analysis of 50 wrong outputs | 🟨 Diagnosis done 2026-12-14 | src/d_analysis.py -> results/error_analysis_student_d.md: char errors of R2 + tagger split into buckets (see findings) |
 | 35 | Demo (Gradio): type Franco -> see Arabic | ⬜ To do | same as R3 |
 | 39 | My report section | ⬜ To do | |
 | 43 | Clean code + save final weights | ⬜ To do | |
@@ -417,6 +417,38 @@ word_min_count 20). The optional `student-d-models` dataset was NOT used: the ta
 - Overfitting pattern is the same as on 50k: best after epoch 1, epoch 2 is worse on dev.
 - Ideas for #25/#30: combine R2 + tagger (e.g. take the tagger's word only when it is confident, or only when
   the change is small); measure how often the gold word is among the candidates on val (ceiling).
+
+### Task #30 diagnosis (2026-12-14): where do R2's and the tagger's character errors come from?
+src/d_analysis.py `collect` reruns R2 + the tagger (CPU) on the fixed 20k samples and saves every word's
+candidates, source, R2 choice and tagger probabilities (models/d_words_clean.pkl / _raw.pkl, ~4 min each).
+Check: the rebuilt predictions are identical to the logged dev_preds (0 lines differ, clean and raw, both models).
+`buckets` + `extra` -> results/error_analysis_student_d.md (full tables with examples). Clean 20k:
+
+| Bucket (share of all char errors) | R2 CER points | R2 share | tagger CER points | tagger share |
+|---|---|---|---|---|
+| (a) gold word not among the candidates (ceiling) | 0.61 | 8.2% | 0.63 | 8.2% |
+| (b) gold among the candidates, wrong one chosen | 0.78 | 10.4% | 0.57 | 7.5% |
+| (c) unseen Franco word (k-NN / rules / copied) | 0.87 | 11.6% | 0.90 | 11.7% |
+| (d) line word count differs from gold | **4.99** | **66.6%** | **5.34** | **69.5%** |
+| (e) spelling variant only (hamza, ة/ه, ى/ي, diacritics) | 0.13 | 1.8% | 0.13 | 1.7% |
+| (f) punctuation / spacing | 0.11 | 1.5% | 0.11 | 1.5% |
+| (g) line copied as-is | 0.00 | 0.0% | 0.00 | 0.0% |
+| total | 7.49 | | 7.68 | |
+
+- Ceiling: on lines whose word count matches gold, the gold word is among the candidates for **93.4%** of words.
+- (d) is big because mismatched lines are LONG: 33% of lines but 48% of gold characters; R2 CER inside them
+  10.3% vs 4.85% on matched lines. Split of (d) (R2, CER points): lines > 80 words 1.73 (not aligned),
+  ordinary 1-1 word errors 1.44, 1-2 (one of our words = two gold words) 0.93, 2-1 (two of ours = one gold) 0.59.
+  Most 1-2 cases look like loose translations (gold adds words), not fixable by a word model.
+- **2-1 cases = prefixes we do not join yet:** `be` + word 774 (`be nseb` -> بنسبة), `wel` + word 761
+  (`wel shoroot` -> والشروط; R2 even outputs `،` for `wel`), `ll` + word 164 (للحرب), `fa` 48 (فمحتاج), `k` 45 (كمسلم).
+  The user's list (fe/fel, 3al/3a, ya, ma/mesh) appears much less: fe 55, ma 22, mesh 20, 3ala 26, ya not in the top 20.
+- Tagger vs R2: the tagger is better on matched lines (4.53% vs 4.85%) but worse on mismatched ones (11.06% vs 10.33%),
+  and by line length it is better below 40 tokens and worse above (80+ tokens: 10.67% vs 9.69%).
+  Words where they differ (matched lines): tagger right 6,927, R2 right 2,654, both wrong 6,092.
+  Tagger wins: بعد -> بعض 202, بعض -> بعد 148, ، -> , 90, عشان -> لأن 56; loses: إيه -> ايه 44, بعد -> بعض 27.
+- Plan from this: (1) combine R2 + tagger (confidence + line length); (2) join be / wel / ll / k / fa (+ test the
+  user's list); (3) n-gram LM + Viterbi for bucket (b); k-NN tuning for (c).
 
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
