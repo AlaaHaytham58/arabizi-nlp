@@ -57,7 +57,7 @@ from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 import ngram_knn
 from baseline_dict import arabic_tokens
-from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable, d_franco_tokens, join_groups
+from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, CandidateTable, align_off_by_one, d_franco_tokens, join_groups
 from preprocess import detok
 
 csv.field_size_limit(10**9)
@@ -195,8 +195,12 @@ def collate(items):
 
 # ---------------- training data, read on the fly ----------------
 def aligned_pairs(path, max_lines, cand):
-    """Yield (franco tokens, arabic tokens) for lines with the same word count, tokenised like the table."""
+    """Yield (franco tokens, arabic tokens) for lines with the same word count, tokenised like the table.
+    If the table was built with pair1 (v3), also lines off by ONE word whose letters line up
+    (d_candidates.align_off_by_one): the whole Franco line is kept, the two words of a 2 -> 1 merge get gold None
+    (no training target), a 1 -> 2 word gets the two-word candidate as gold."""
     n = 0
+    pair1 = cand.meta.get("pair1", False)
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             if max_lines and n >= max_lines:
@@ -205,6 +209,10 @@ def aligned_pairs(path, max_lines, cand):
             fw, aw = cand.franco_tokens(row["franco"]), arabic_tokens(row["egyptian"])
             if fw and len(fw) == len(aw):
                 yield fw, aw
+            elif pair1 and fw and abs(len(fw) - len(aw)) == 1:
+                golds = align_off_by_one(fw, aw)
+                if golds is not None:
+                    yield fw, golds
 
 
 def train_batches(pairs, cand, vocabs, batch_size, buffer, loo, stats):
@@ -216,7 +224,10 @@ def train_batches(pairs, cand, vocabs, batch_size, buffer, loo, stats):
         groups = [buf[i:i + batch_size] for i in range(0, len(buf), batch_size)]
         random.shuffle(groups)
         for g in groups:
-            items = [encode(fw, [cand.table[w] for w in fw], vocabs, cand.freq, aw, loo) for fw, aw in g]
+            # .get: in a pair1 line the two words of a 2 -> 1 merge may be missing from the table (their pair was
+            # not counted); they get one dummy candidate = never scored, and their gold is None anyway
+            items = [encode(fw, [cand.table.get(w) or [(w, 1.0)] for w in fw], vocabs, cand.freq, aw, loo)
+                     for fw, aw in g]
             for it in items:
                 stats["sentences"] += 1
                 stats["words"] += len(it["words"])
@@ -346,6 +357,8 @@ def main():
     ap.add_argument("--max_out", type=int, default=200000, help="Arabic output vocabulary cap (0 = no cap)")
     ap.add_argument("--no_join_article", action="store_true", help='do NOT glue prefixes to the next word (v1 behaviour)')
     ap.add_argument("--join", default="el", help='prefix groups glued to the next word, e.g. "el,b,l,w"')
+    ap.add_argument("--pair1", action="store_true",
+                    help="table + training also use lines off by one word whose letters line up (v3)")
     ap.add_argument("--loo", action="store_true", help="leave-one-out prior while training (v1 behaviour)")
     ap.add_argument("--learn_prior_weight", action="store_true", help="learn the prior weight (v1 behaviour)")
     ap.add_argument("--fasttext", default=None, help="path of a gensim FastText model trained by us")
@@ -370,12 +383,12 @@ def main():
     T0 = time.time()
 
     # 1. candidate table from the SAME train lines (shared code, d_candidates.py)
-    cpath = ngram_knn.table_path(args.models, args.train_lines, join)
+    cpath = ngram_knn.table_path(args.models, args.train_lines, join, args.pair1)
     if os.path.exists(cpath):
         cand = CandidateTable.load(cpath)
         print("loaded candidate table", cpath)
     else:
-        cand = CandidateTable.fit(train_path, args.train_lines, join=join)
+        cand = CandidateTable.fit(train_path, args.train_lines, join=join, pair1=args.pair1)
         cand.save(cpath)
         print("saved candidate table", cpath)
     cand.set_options(knn_k=KNN_K, min_sim=MIN_SIM, index_min_count=INDEX_MIN_COUNT)
@@ -385,6 +398,9 @@ def main():
     print("train lines %s, aligned %s (%.1f%%), joined prefixes: %s" % (
         format(m["lines_read"], ","), format(m["lines_used"], ","), 100 * m["lines_used"] / max(m["lines_read"], 1),
         "/".join(cand.join) or "none"))
+    if m.get("pair1"):
+        print("  + off-by-one lines (pair1, also used for training): %s (%.1f%%)" % (
+            format(m["lines_used_pair1"], ","), 100 * m["lines_used_pair1"] / max(m["lines_read"], 1)))
 
     # 2. vocabularies (from the table: no extra pass over the data)
     vocabs, n_arabic = build_vocabs(cand, args.word_min_count, args.max_out)
@@ -419,7 +435,7 @@ def main():
                                               "_ft" if ft_path else "")
     ckpt = os.path.join(args.models, name + ".pt")
     config = {"model": mcfg, "train_lines": args.train_lines, "fasttext": ft_path, "join_article": join,
-              "loo": args.loo, "max_out": args.max_out}
+              "pair1": bool(m.get("pair1")), "loo": args.loo, "max_out": args.max_out}
     best_cer, best_ep, bad = None, 0, 0
     for ep in range(1, args.epochs + 1):
         model.train()
@@ -465,10 +481,11 @@ def main():
     global _predictor
     _predictor = load_predictor(ckpt)
     notes = ("#13 BiLSTM tagger: char-CNN + %s, BiLSTM %d, masked softmax over R1 candidates (k-NN k=%d min_sim=%.2f); "
-             "%sprior weight %s, %s; out vocab %s; train_clean %s lines (%s aligned), best epoch %d of %d (dev %d lines)" % (
+             "%sprior weight %s, %s; out vocab %s; train_clean %s lines (%s aligned%s), best epoch %d of %d (dev %d lines)" % (
                  ft_txt, args.hidden, cand.knn_k, cand.min_sim, "joined %s+word, " % "/".join(cand.join) if cand.join else "",
                  "learned" if args.learn_prior_weight else "fixed 1.0", "leave-one-out" if args.loo else "no LOO",
                  format(len(ov) - 2, ","), format(m["lines_read"], ","), format(m["lines_used"], ","),
+                 " + %s off-by-one" % format(m["lines_used_pair1"], ",") if m.get("pair1") else "",
                  best_ep, ep, args.dev_lines))
     if args.notes:
         notes += "; " + args.notes

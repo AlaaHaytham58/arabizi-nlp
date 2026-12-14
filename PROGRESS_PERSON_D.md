@@ -595,8 +595,17 @@ Test steps for R1 (venv python, repo root):
 3. ✅ `src/ngram_knn.py` real run -> logged: clean CER 12.22%, raw 13.25%.
 Agreed order: shared candidate list (src/d_candidates.py) -> R1 + R2 (✅ both done) -> tagger v1 + v2 (✅ #13) -> full joined R1/R2 (✅) -> #21 (✅) -> #17 full-data tagger on Kaggle (✅ 2026-12-14).
 -> #30 diagnosis + Task 2 fixes + final combined system d_combo (✅ 2026-12-14, clean 5.96% / raw 7.43%).
-**Next (waiting for the user):** ideas: retrain the tagger on Kaggle with the new table (join el,b,l,w,be,wel,ll +
-pair1; it now scores candidates of a table it was not trained with); error analysis (#30 buckets) of d_combo;
+**Tagger v3 prepared (2026-12-14), waiting for the Kaggle run:** word_tagger.py `--pair1` = same table as d_combo
+(join el,b,l,w,be,wel,ll + pair1) AND training also on the off-by-one lines: the whole Franco line is kept; the two words
+of a 2 -> 1 merge get no target (d_candidates.align_off_by_one; pair_off_by_one now uses it, same pairs as before,
+checked on made-up lines); a word missing from the table gets one dummy candidate (never scored).
+notebooks/student_d_kaggle.ipynb -> run word_tagger_all_v3 (v2 kept), loads the table + k-NN answers from the Kaggle
+dataset `student-d-models`: upload models/d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl (238,852,423 bytes = 239 MB)
+and models/knn_cache_join-el-b-l-w-be-wel-ll_p1.pkl (11,579,487 bytes = 12 MB).
+Smoke test of the exact command, 2,000 train lines (--dev_lines 200 --quick 300, nothing written): 1,433 aligned +
+337 off-by-one lines -> 1,770 training sentences, 2 epochs, early stop, checkpoint reload + clean/raw scoring OK (89 s).
+Then (user): bring v3 back -> re-tune ONLY lam_tag on d_combo.tuning_sample(); log d_combo_v3 only if < 5.866%.
+**Other ideas (later):** error analysis (#30 buckets) of d_combo;
 Gradio demo (R3/#35) with d_combo (note: predict() needs ~7 GB RAM: table, k-NN index, LM, w2v, tagger).
 models/ also holds now: d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl (239 MB) + its knn_cache, lm3_all.npz (1.35 GB),
 d_words_clean/raw.pkl and d_combo_*_5000.pkl (analysis / tuning data, can be deleted and remade).

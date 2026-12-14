@@ -130,6 +130,16 @@ def pair_off_by_one(fw, aw):
     (mean similarity < PAIR1_MIN_SIM: probably a loose translation). In the 1 -> 2 case the Franco word gets
     the two Arabic words as ONE candidate ("el7amdellah" -> "الحمد لله"); the 2 -> 1 merged pair is skipped
     (at predict time those are two tokens)."""
+    golds = align_off_by_one(fw, aw)
+    if golds is None:
+        return None
+    return [(f, g) for f, g in zip(fw, golds) if g is not None]
+
+
+def align_off_by_one(fw, aw):
+    """Same alignment as pair_off_by_one, but ONE gold Arabic word per Franco word (same length as fw), so a
+    sentence model (word_tagger) keeps the whole Franco line: the two Franco words of a 2 -> 1 merge get None
+    (= not trained on). Returns None if the line is not off by one or the letters do not line up."""
     n, m = len(fw), len(aw)
     if n == m + 1 and m >= 1:
         s0 = [_sim(fw[i], aw[i]) for i in range(m)]            # before the merge: f_i <-> a_i
@@ -146,7 +156,8 @@ def pair_off_by_one(fw, aw):
             pre += s0[k]
         if best / m < PAIR1_MIN_SIM:
             return None
-        return [(fw[i], aw[i]) for i in range(bk)] + [(fw[i + 1], aw[i]) for i in range(bk + 1, m)]
+        # f_0..f_bk-1 <-> a_0..a_bk-1;  f_bk + f_bk+1 = a_bk (not used);  f_j <-> a_j-1 for j >= bk + 2
+        return aw[:bk] + [None, None] + aw[bk + 1:]
     if m == n + 1 and n >= 1:
         s0 = [_sim(fw[i], aw[i]) for i in range(n)]            # before the split: f_i <-> a_i
         s1 = [_sim(fw[i], aw[i + 1]) for i in range(n)]        # after the split:  f_i <-> a_i+1
@@ -162,8 +173,8 @@ def pair_off_by_one(fw, aw):
             pre += s0[k]
         if best / n < PAIR1_MIN_SIM:
             return None
-        return ([(fw[i], aw[i]) for i in range(bk)] + [(fw[bk], aw[bk] + " " + aw[bk + 1])]
-                + [(fw[i], aw[i + 1]) for i in range(bk + 1, n)])
+        # f_bk <-> "a_bk a_bk+1" (one two-word candidate); f_j <-> a_j+1 after it
+        return aw[:bk] + [aw[bk] + " " + aw[bk + 1]] + aw[bk + 2:]
     return None
 
 
