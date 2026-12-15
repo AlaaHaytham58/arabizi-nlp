@@ -1,5 +1,12 @@
 """
-d_analysis.py - Person D, task #30: error analysis of R2 (w2v_rerank) and the full-data tagger.
+d_analysis.py - Person D, task #30: error analysis of R2 (w2v_rerank) and the full-data tagger v2.
+
+Status: analysis tool, NOT part of the final pipeline. It analyses the older systems (R2 + tagger v2, table
+join el,b,l,w); its findings led to d_combo. Kept so results/error_analysis_student_d.md can be remade.
+(tagger_probs is re-exported from word_tagger for older scripts.)
+Inputs:  the fixed val samples (via evaluate.load_sample), models/d_candidates_join-el-b-l-w.pkl,
+         models/w2v_arabic_all.model, models/word_tagger_all_v2.pt
+Outputs: models/d_words_<mode>.pkl (not in git), results/error_analysis_student_d.md
 
 Step 1  collect: run R2 and the tagger again on the fixed val sample (same input handling as evaluate.py)
         and SAVE, for every word, its candidates, where they came from (seen / knn / rule / copy), R2's choice
@@ -60,6 +67,7 @@ def words_path(mode):
 
 # ---------------------------------------------------------------- step 1: collect
 def load_models(with_tagger=True):
+    """(candidate table + saved k-NN answers, word2vec vectors, (tagger model, vocabs) or None)."""
     import ngram_knn
     import w2v_rerank
     cand = ngram_knn.load_or_build(TABLE)
@@ -67,38 +75,15 @@ def load_models(with_tagger=True):
     wv = w2v_rerank.load_wv(W2V)
     tg = None
     if with_tagger:
-        import torch
-        import word_tagger as wt
-        ck = torch.load(TAGGER, map_location=wt.DEVICE, weights_only=False)
-        vocabs = tuple(wt.Vocab(itos[2:]) for itos in (ck["words"], ck["chars"], ck["out"]))
-        model = wt.Tagger(len(vocabs[0]), len(vocabs[1]), len(vocabs[2]), **ck["config"]["model"]).to(wt.DEVICE)
-        model.load_state_dict(ck["state_dict"])
-        model.eval()
-        tg = (model, vocabs)
+        from word_tagger import load_tagger
+        tg = load_tagger(TAGGER)[:2]
     return cand, wv, tg
 
 
-def tagger_probs(tg, cand, toks, found, batch_size=128):
-    """Softmax over each word's candidates (None for words with one candidate). Same as TaggerPredictor."""
-    import torch
-    import word_tagger as wt
-    model, vocabs = tg
-    probs = [[None] * len(t) for t in toks]
-    todo = [i for i, t in enumerate(toks) if any(len(found[w][0]) > 1 for w in t)]
-    with torch.no_grad():
-        for start in range(0, len(todo), batch_size):
-            idx = todo[start:start + batch_size]
-            items = [wt.encode(toks[i], [found[w][0] for w in toks[i]], vocabs, cand.freq) for i in idx]
-            words, chars, lens, cands, prior, _ = wt.collate(items)
-            p = torch.softmax(model(words, chars, lens, cands, prior), -1).cpu().numpy()
-            for b, i in enumerate(idx):
-                for t, w in enumerate(toks[i]):
-                    k = len(found[w][0])
-                    if k > 1:
-                        probs[i][t] = p[b, t, :k].astype(np.float32)
-            if start % (batch_size * 40) == 0:
-                print("  tagger %d / %d lines" % (start, len(todo)))
-    return probs
+def tagger_probs(*args, **kw):
+    """Moved to word_tagger.tagger_probs (same function)."""
+    from word_tagger import tagger_probs as tp
+    return tp(*args, **kw)
 
 
 def collect(mode, cand, wv, tg, n=20000):
@@ -237,8 +222,6 @@ def analyse(lines, choose, n_ex=2):
                         mis_ops[op] += 1
                         for k in pi:
                             mis_tokens[(op, L["toks"][k])] += 1
-                        if op == "ins" and pi == [] and gi:
-                            pass
             if len(ex["d"]) < n_ex and e and len(L["toks"]) < 12:
                 ex["d"].append((L["inp"], p, g))
             continue

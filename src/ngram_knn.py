@@ -6,7 +6,10 @@ For every Franco word, take the shared candidate list (src/d_candidates.py) and 
   - unseen word -> TF-IDF char n-gram nearest neighbours among known words, their Arabic words merged
                    (the baseline uses letter rules here; THIS is what R1 changes)
   - nothing similar enough -> the baseline's letter rules;  numbers -> copied
-R2 (word2vec context reranker) will reuse the same candidates and only change HOW one is picked.
+R2 (w2v_rerank.py) reuses the same candidates and only changes HOW one is picked.
+
+Status: R1 is SUPERSEDED as a model by d_combo.py (logged R1 rows stay in results/experiments.csv), but this file
+is still used by the final system: load_or_build() (builds the candidate table if it is missing) and table_path().
 
 Run from the repo root with the Python 3.12 venv (see PROGRESS_PERSON_D.md rule 7). In PowerShell:
   $PY = "C:\\Users\\Asma\\Desktop\\nlp\\venv312\\Scripts\\python.exe"

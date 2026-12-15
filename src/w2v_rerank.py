@@ -13,6 +13,10 @@ and may pick another candidate when it fits the sentence better:
   - LAMBDA = 0 gives exactly R1. A candidate without a vector gets the average similarity of the others
     at that position (neutral). Words with only one candidate are never changed.
 
+Status: R2 is SUPERSEDED as a model by d_combo.py, but this file is still used by the final system:
+write_corpus() + train_w2v() make models/arabic_tokens_all.txt (also the LM's corpus) and models/w2v_arabic_all.model;
+load_wv() / UnitVectors give d_combo its word2vec term.
+
 Run from the repo root with the venv python ($PY, see PROGRESS_PERSON_D.md rule 7), PowerShell:
   & $PY -X utf8 src/w2v_rerank.py --train_lines 50000 --w2v_lines 50000 --quick 2000   # small test, writes nothing
   & $PY -X utf8 src/w2v_rerank.py --w2v_lines 0                                         # REAL: word2vec on ALL train (long), logged

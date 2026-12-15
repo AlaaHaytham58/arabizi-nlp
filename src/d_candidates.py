@@ -1,5 +1,9 @@
 """
-d_candidates.py - the SHARED candidate list of Person D.   (used by R1, R2 and the word tagger)
+d_candidates.py - the SHARED candidate list of Person D.   (used by R1, R2, the word tagger and d_combo)
+
+Inputs:  data/train_clean.csv (the only training data).   Output: a CandidateTable, saved by its users as
+models/d_candidates_<...>.pkl (not in git); saved k-NN answers in models/knn_cache_<...>.pkl.
+Final system (d_combo_v3): join el,b,l,w,be,wel,ll + pair1 -> models/d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl
 
 For every Franco word, a short list of Arabic words it could be, with a score:
     "3ayza" -> [("عايزة", 0.81), ("عايزه", 0.15), ("عاوزة", 0.04)]
@@ -27,11 +31,13 @@ because Arabic writes them as ONE word (الجامعة, والجامعة). Witho
 differ, and the few lines that still have equal counts pair "el" with the wrong Arabic word.
 Groups (JOIN_GROUPS): el = el/al/il (+ "-" forms), b = b/bel, l = l/le/lel, w = w/we, f = f/fe/fel;
 added after #30: be, wel = wel/wal, ll = ll/lil, k = k/kel, fa, ma, mesh = mesh/msh/mish, ya, 3a = 3a/3al.
+(f, k, fa, ma, mesh, ya, 3a were tested and REJECTED; they stay here so the test tables can be rebuilt.)
 join_article=True (older option) = join ["el"].
+Option pair1: also use lines whose word counts differ by ONE when their letters line up (pair_off_by_one).
 Always tokenise Franco with  table.franco_tokens(text)  (not baseline_dict.franco_tokens directly).
 
-This file only builds and stores the list. The models that pick from it are in ngram_knn.py (R1, R2)
-and later word_tagger.py. Runs on CPU only (scikit-learn); no GPU needed, same on Kaggle.
+This file only builds and stores the list. The models that pick from it: ngram_knn.py (R1), w2v_rerank.py (R2),
+word_tagger.py and d_combo.py (final). Runs on CPU only (scikit-learn); no GPU needed, same on Kaggle.
 """
 import csv
 import os
@@ -56,6 +62,10 @@ INDEX_MIN_COUNT = 2     # only words seen at least this often go into the k-NN i
 NGRAMS = (2, 4)         # character n-gram sizes for TF-IDF
 
 LATIN = re.compile("[a-z]")
+DIGIT = re.compile("[0-9]")
+PAIR1_MIN_SIM = 0.7     # off-by-one lines are used only if their letters line up at least this well
+SIM_CACHE_MAX = 2000000  # letter-rule transliterations kept in memory by _sim (cleared when full)
+KNN_CHUNK = 2000        # unseen words per batched k-NN query (keeps memory small)
 JOIN_GROUPS = {"el": {"el", "al", "il", "el-", "al-", "il-"},
                "b": {"b", "bel"}, "l": {"l", "le", "lel"}, "w": {"w", "we"}, "f": {"f", "fe", "fel"},
                # added 2026-12-14 after the #30 error analysis (2-1 cases); NEW names, so old tables are unchanged
@@ -91,18 +101,11 @@ def join_prefixes(tokens, groups):
     return out[::-1]
 
 
-def join_articles(tokens):
-    return join_prefixes(tokens, ["el"])
-
-
 def d_franco_tokens(text, join=False):
+    """Baseline Franco tokens, with the prefix groups of `join` glued to the next word."""
     t = franco_tokens(text)
     groups = join_groups(join)
     return join_prefixes(t, groups) if groups else t
-DIGIT = re.compile("[0-9]")
-
-
-PAIR1_MIN_SIM = 0.7     # off-by-one lines are used only if their letters line up at least this well
 
 
 def _sim(f, a, _cache={}):
@@ -110,7 +113,7 @@ def _sim(f, a, _cache={}):
     word into Arabic letters, then edit similarity after removing hamza / ة / ى differences."""
     from rapidfuzz.distance import Indel
     if f not in _cache:
-        if len(_cache) > 2000000:
+        if len(_cache) > SIM_CACHE_MAX:
             _cache.clear()
         _cache[f] = _skeleton(rule_translit(f))
     return Indel.normalized_similarity(_cache[f], _skeleton(a))
@@ -120,6 +123,7 @@ _SKEL = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي
 
 
 def _skeleton(w):
+    """Arabic word without hamza / ة / ى / tatweel differences (for _sim)."""
     return w.translate(_SKEL)
 
 
@@ -239,10 +243,6 @@ class CandidateTable:
         if "join" in self.meta:
             return self.meta["join"]
         return ["el"] if self.meta.get("join_article") else []
-
-    @property
-    def join_article(self):
-        return bool(self.join)
 
     def franco_tokens(self, text):
         """Tokenise a Franco line exactly like the training pairs of THIS table."""
@@ -367,8 +367,8 @@ class CandidateTable:
 
         if todo:
             # one batched k-NN query, in chunks so memory stays small
-            for start in range(0, len(todo), 2000):
-                chunk = todo[start:start + 2000]
+            for start in range(0, len(todo), KNN_CHUNK):
+                chunk = todo[start:start + KNN_CHUNK]
                 for w, neigh in self.neighbours(chunk).items():
                     res = self._answer(w, neigh)
                     self._cache[w] = res

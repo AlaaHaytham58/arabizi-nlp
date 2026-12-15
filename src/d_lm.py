@@ -18,8 +18,12 @@ Smoothing (interpolated Kneser-Ney, discount D per order from the counts-of-coun
   P1(c)    = N1+(.c) / N1+(..)  (how many different words come before c), unknown words: a small floor
   (a history never seen falls back to the lower order completely)
 
+Inputs:  models/arabic_tokens_all.txt (one tokenised Arabic train line per line; w2v_rerank.write_corpus)
+Outputs: models/lm3_all.npz (1.35 GB, not in git) - word list + sorted n-gram keys and counts
+Used by: d_combo.py (NgramLM, lm_lookups, viterbi_lines)
+
 Run from the repo root with the venv python (PROGRESS_PERSON_D.md rule 7):
-  & $PY -X utf8 src/d_lm.py build                      # all train (~10-15 min) -> models/lm3_all.npz
+  & $PY -X utf8 src/d_lm.py build                      # all train (160 s on my laptop) -> models/lm3_all.npz
   & $PY -X utf8 src/d_lm.py build --lines 50000        # small test -> models/lm3_50000.npz
 """
 import argparse
@@ -32,16 +36,22 @@ from collections import Counter
 import numpy as np
 
 BOS, EOS, UNK = "<s>", "</s>", "<unk>"
+BOS_ID, EOS_ID, UNK_ID = 0, 1, 2      # their word ids (always the first three words)
+MIN_COUNT = 2           # words seen fewer times -> <unk>
+DEFAULT_DISCOUNT = 0.75  # KN discount if there are no count-1/count-2 n-grams (tiny corpora only)
+ADD_HALF = 0.5          # unigram continuation counts get + ADD_HALF, so no word has probability 0
+LOG_FLOOR = 1e-9        # candidate probabilities are floored at this before the log
 LM_FILE = os.environ.get("D_LM_FILE", "models/lm3_all.npz")
 
 
 # ---------------------------------------------------------------- building
 def _discount(counts):
     n1, n2 = int((counts == 1).sum()), int((counts == 2).sum())
-    return n1 / (n1 + 2 * n2) if n1 + n2 else 0.75
+    return n1 / (n1 + 2 * n2) if n1 + n2 else DEFAULT_DISCOUNT
 
 
-def build(corpus, out_path, max_lines=0, min_count=2):
+def build(corpus, out_path, max_lines=0, min_count=MIN_COUNT):
+    """Count the trigrams of `corpus` (first max_lines lines, 0 = all) and save the KN model to out_path."""
     t0 = time.time()
     wc = Counter()
     n = 0
@@ -65,16 +75,16 @@ def build(corpus, out_path, max_lines=0, min_count=2):
             if max_lines and n >= max_lines:
                 break
             n += 1
-            seq.extend((0, 0))
-            seq.extend(get(w, 2) for w in line.split())
-            seq.append(1)
+            seq.extend((BOS_ID, BOS_ID))
+            seq.extend(get(w, UNK_ID) for w in line.split())
+            seq.append(EOS_ID)
     s = np.frombuffer(seq, dtype=np.int32).astype(np.int64)
     del seq
     print("encoded %s tokens (%.0f s)" % (format(len(s), ","), time.time() - t0))
 
     # trigrams (a, b, c): drop the ones that cross a line start (c = <s>)
     a, b, c = s[:-2], s[1:-1], s[2:]
-    keep = c != 0
+    keep = c != BOS_ID
     tri = ((a[keep] * V + b[keep]) * V + c[keep])
     del a, b, c, keep, s
     tri, tri_n = np.unique(tri, return_counts=True)
@@ -96,8 +106,8 @@ def build(corpus, out_path, max_lines=0, min_count=2):
     h2_types = np.diff(np.append(start2, len(b2)))                 # N1+(b.) (continuation types)
     # unigram continuation: N1+(.c) = number of different b before c
     p1 = np.bincount(bc % V, minlength=V).astype(np.float64)
-    p1[0] = 0
-    p1 = (p1 + 0.5) / (p1.sum() + 0.5 * V)                          # tiny add-half so no word has 0
+    p1[BOS_ID] = 0
+    p1 = (p1 + ADD_HALF) / (p1.sum() + ADD_HALF * V)                # no word has probability 0
     D3, D2 = _discount(tri_n), _discount(bc_cont)
     print("D3 %.3f D2 %.3f; bigram (continuation) types %s; total %.0f s" % (D3, D2, format(len(bc), ","), time.time() - t0))
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
@@ -116,6 +126,8 @@ def _find(keys, q):
 
 
 class NgramLM:
+    """The saved trigram KN model (d_lm.build), loaded for look-ups."""
+
     def __init__(self, path=LM_FILE):
         t0 = time.time()
         d = np.load(path, allow_pickle=True)
@@ -128,7 +140,7 @@ class NgramLM:
         print("loaded LM %s: %s words, %s trigram types (%.0f s)" % (path, format(self.V, ","), format(len(self.tri), ","), time.time() - t0))
 
     def wid(self, w):
-        return self.ids.get(w, 2)
+        return self.ids.get(w, UNK_ID)
 
     def logprob(self, a, b, c):
         """Natural log P(c | a, b) for arrays of word ids."""
@@ -174,11 +186,10 @@ def lm_lookups(lm, lines_cands, beta=0.0):
     need = set()
     toks = []
     for cl_line in lines_cands:
-        tl = [[tuple(lm.wid(x) for x in a.split()) or (2,) for a, _ in cl] for cl in cl_line]
+        tl = [[tuple(lm.wid(x) for x in a.split()) or (UNK_ID,) for a, _ in cl] for cl in cl_line]
         toks.append(tl)
-        prev = [((0, 0),)]          # possible "last two ids" histories before word i (as a set of tuples)
-        hist_sets = [{(0, 0)}]
-        for i, cands in enumerate(tl):
+        hist_sets = [{(BOS_ID, BOS_ID)}]   # possible "last two ids" histories before each word
+        for cands in tl:
             new = set()
             for h in hist_sets[-1]:
                 for t in cands:
@@ -189,8 +200,7 @@ def lm_lookups(lm, lines_cands, beta=0.0):
                     new.add(hh)
             hist_sets.append(new)
         for h in hist_sets[-1]:
-            need.add((h[0], h[1], 1))
-        del prev
+            need.add((h[0], h[1], EOS_ID))
     need = list(need)
     arr = np.array(need, dtype=np.int64).reshape(-1, 3)
     lp = lm.logprob(arr[:, 0], arr[:, 1], arr[:, 2]) if len(arr) else np.zeros(0)
@@ -204,12 +214,12 @@ def viterbi_decode(lines_cands, toks, LP, lam=1.0, unary=None):
     out = []
     for li, (cl_line, tl) in enumerate(zip(lines_cands, toks)):
         # state: history tuple (last two ids) -> (score, back pointer list of choices)
-        states = {(0, 0): (0.0, [])}
+        states = {(BOS_ID, BOS_ID): (0.0, [])}
         for i, (cl, cands) in enumerate(zip(cl_line, tl)):
             new = {}
             for h, (sc, path) in states.items():
                 for j, ((a, p), t) in enumerate(zip(cl, cands)):
-                    s = sc + math.log(max(p, 1e-9))
+                    s = sc + math.log(max(p, LOG_FLOOR))
                     if unary is not None:
                         s += unary[li][i][j]
                     hh = h
@@ -219,7 +229,7 @@ def viterbi_decode(lines_cands, toks, LP, lam=1.0, unary=None):
                     if hh not in new or s > new[hh][0]:
                         new[hh] = (s, path + [j])
             states = new
-        best = max(states.items(), key=lambda kv: kv[1][0] + lam * LP[(kv[0][0], kv[0][1], 1)])
+        best = max(states.items(), key=lambda kv: kv[1][0] + lam * LP[(kv[0][0], kv[0][1], EOS_ID)])
         out.append(best[1][1])
     return out
 
@@ -229,7 +239,7 @@ def main():
     ap.add_argument("step", choices=["build"])
     ap.add_argument("--corpus", default="models/arabic_tokens_all.txt")
     ap.add_argument("--lines", type=int, default=0)
-    ap.add_argument("--min_count", type=int, default=2)
+    ap.add_argument("--min_count", type=int, default=MIN_COUNT)
     args = ap.parse_args()
     out = "models/lm3_%s.npz" % ("all" if not args.lines else args.lines)
     build(args.corpus, out, args.lines, args.min_count)

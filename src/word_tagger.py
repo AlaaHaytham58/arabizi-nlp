@@ -1,46 +1,34 @@
 """
-word_tagger.py - Person D, task #13: word-level BiLSTM tagger (char-CNN + word embedding).   v2
+word_tagger.py - Person D: word-level BiLSTM tagger (char-CNN + word embedding) over the shared candidates.
 
-Each Franco word gets ONE Arabic word, chosen from its candidates (src/d_candidates.py, shared with R1/R2):
+Used by the FINAL system: d_combo.py loads the v3 checkpoint (models/word_tagger_all_v3.pt) with load_tagger()
+and adds log P_tagger(candidate) to its Viterbi score (tagger_probs()). Training runs on Kaggle (GPU), see
+notebooks/student_d_kaggle.ipynb; locally only small smoke tests.
 
-  Franco word -> [ word embedding (random, or fastText trained by US) ; char-CNN over its letters ]
-              -> BiLSTM over the whole sentence (so every word "sees" its neighbours)
-              -> a score for each of the word's candidates:
-                   score(a) = h · e(a) + b(a) + w_prior · log prior(a)
-                 = a softmax over the Arabic vocabulary MASKED to the candidates (only the candidates
-                   are scored, so it is fast; mathematically the same as masking a full softmax)
-  - words with ONE candidate skip the model (nothing to choose); no candidates -> letter rules
-    (d_candidates already guarantees at least one candidate, so every line gets an output)
-  - prior = how often the Franco word was paired with that Arabic word in training (smoothed counts).
-    v2 default: prior weight FIXED at 1.0 and no leave-one-out (v1 learned the weight and used leave-one-out;
-    both made it trust the noisy pairs more: flags --learn_prior_weight / --loo bring them back).
-  - e(a) and b(a) start at ZERO: an Arabic word the model never trained on is scored by its prior only.
-  - Arabic output vocabulary capped at --max_out words (most frequent); other candidates are scored by
-    their prior only (shared <unk> slot that is always zero).
-  - v2 default: --join_article ("el gam3a" -> "elgam3a" before pairing, like Arabic الجامعة). The setting is
-    stored in the candidate table, so predict() tokenises the same way.
+Model: each Franco word gets ONE Arabic word, chosen from its candidates (src/d_candidates.py):
+  Franco word -> [ word embedding (random; fastText trained by us = task #21, no gain) ; char-CNN over its letters ]
+              -> BiLSTM over the whole sentence -> score(a) = h . e(a) + b(a) + w_prior * log prior(a)
+  = a softmax over the Arabic vocabulary MASKED to the word's candidates.
+  - words with ONE candidate skip the model; every word has >= 1 candidate, so every line gets an output
+  - prior = smoothed training counts of (Franco word, Arabic word); weight fixed at 1.0 (v2+)
+  - e(a), b(a) start at zero: an Arabic word outside the output vocabulary (--max_out) is scored by its prior only
 
-Training data: the first --train_lines lines of train_clean.csv, only lines with the SAME word count on both
-sides (rule 11). They are READ AGAIN every epoch and turned into batches on the fly (only --buffer sentences
-in memory at once), so full data fits in RAM. The candidate table is built from the SAME lines.
-After every epoch: CER on the first --dev_lines lines of the fixed val sample (via evaluate.run_model);
-the best epoch is kept; stop after --patience epochs without improvement.
+Versions (all in results/experiments.csv):
+  v1  word_tagger_50k       learned prior weight + leave-one-out, no joins           (superseded: --learn_prior_weight --loo)
+  v2  word_tagger_50k_v2 / word_tagger_all_v2   table join el(,b,l,w), aligned lines only   (superseded)
+  v3  word_tagger_all_v3    table join el,b,l,w,be,wel,ll + --pair1 (also off-by-one lines)  <- used by d_combo_v3
+Training data: lines of train_clean.csv with the same word count (+ off-by-one lines with --pair1), re-read every
+epoch and batched on the fly (--buffer sentences in memory). After every epoch: CER on the first --dev_lines lines of
+the fixed val sample; best epoch kept; stop after --patience epochs without improvement.
 
-Run from the repo root with the venv python ($PY, PROGRESS_PERSON_D.md rule 7), PowerShell:
+Inputs:  data/train_clean.csv (+ val_clean.csv / val.csv for scoring), the candidate table (built if missing)
+Outputs: models/<name>.pt (weights + vocabularies + settings, not in git), models/knn_cache_*.pkl,
+         evaluate.py's files for a real run: results/dev_preds_<name>.csv (+ _raw), rows in experiments.csv
+
+Run from the repo root with the venv python ($PY, PROGRESS_PERSON_D.md rule 7):
   & $PY -X utf8 src/word_tagger.py --train_lines 2000 --epochs 1 --dev_lines 200 --quick 500   # smoke test, writes nothing
-  & $PY -X utf8 src/word_tagger.py --name word_tagger_50k_v2      # 50k lines, scored by evaluate.py + logged
-  & $PY -X utf8 src/word_tagger.py --make_fasttext                # word embeddings start from fastText (task #21)
-  & $PY -X utf8 src/evaluate.py --model word_tagger               # score a saved checkpoint again
-     (checkpoint: env WORD_TAGGER_CKPT, default models/word_tagger_50k_v2.pt)
-On Kaggle (GPU is used automatically):
-  !python -X utf8 src/word_tagger.py --data $DATA --train_lines 0 --name word_tagger_all
-
-Writes
-  models/<name>.pt                   best checkpoint (weights + vocabularies + settings)       [not in git]
-  models/d_candidates_<N>[_join].pkl candidate table from the same lines (if missing)           [not in git]
-  models/knn_cache_<N>[_join].pkl    saved k-NN answers for unseen words (k-NN runs once per word)
-  models/fasttext_franco_<N>[_join].model   only with --make_fasttext
-  evaluate.py's files for a real run: results/dev_preds_<name>.csv (+ _raw), rows in experiments.csv
+  v3 on Kaggle (exact command of notebooks/student_d_kaggle.ipynb, ~3.7 h on a T4/P100):
+  !python -u -X utf8 src/word_tagger.py --data $DATA --train_lines 0 --join el,b,l,w,be,wel,ll --pair1           --epochs 2 --patience 1 --batch 128 --word_min_count 20 --name word_tagger_all_v3
 """
 import argparse
 import csv
@@ -65,6 +53,9 @@ csv.field_size_limit(10**9)
 PAD, UNK = 0, 1
 MAX_WORD_LEN = 20       # letters per word seen by the char-CNN
 ALPHA = 0.5             # smoothing of the prior: (count + ALPHA) / (total + ALPHA * K)
+PRIOR_FLOOR = 1e-6      # k-NN / rule candidate scores are floored at this before the log
+IGNORE = -100           # target of a word that is not trained on (one candidate / gold missing / None)
+NO_CAND = -1e9          # score of an empty candidate slot (masked out of the softmax)
 CKPT_FILE = os.environ.get("WORD_TAGGER_CKPT", "models/word_tagger_50k_v2.pt")
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -121,7 +112,7 @@ class Tagger(nn.Module):
 
     def forward(self, words, chars, lens, cands, prior):
         """words [B,T], chars [B,T,L], lens [B], cands [B,T,K] (0 = no candidate, 1 = word outside the
-        output vocabulary), prior [B,T,K]  ->  scores [B,T,K] (-1e9 where there is no candidate)."""
+        output vocabulary), prior [B,T,K]  ->  scores [B,T,K] (NO_CAND where there is no candidate)."""
         B, T, L = chars.shape
         c = self.cemb(chars.view(B * T, L)).transpose(1, 2)                     # [BT, cdim, L]
         c = torch.cat([F.relu(conv(c)).max(dim=2).values for conv in self.convs], 1).view(B, T, -1)
@@ -132,7 +123,7 @@ class Tagger(nn.Module):
         known = (cands > UNK).unsqueeze(-1).float()      # <unk> output words: model part = 0, prior only
         scores = ((self.oemb(cands) * known * q.unsqueeze(2)).sum(-1)
                   + (self.obias(cands) * known).squeeze(-1) + self.prior_w * prior)
-        return scores.masked_fill(cands == PAD, -1e9)
+        return scores.masked_fill(cands == PAD, NO_CAND)
 
 
 # ---------------- turning sentences into tensors ----------------
@@ -146,7 +137,7 @@ def log_prior(cand_list, freq, gold=None):
             counts = [c - (a == gold) for c, (a, _) in zip(counts, cand_list)]
             total -= 1
         return [math.log((max(c, 0) + ALPHA) / (max(total, 0) + ALPHA * K)) for c in counts]
-    return [math.log(max(p, 1e-6)) for _, p in cand_list]      # k-NN / rule candidates: their score
+    return [math.log(max(p, PRIOR_FLOOR)) for _, p in cand_list]      # k-NN / rule candidates: their score
 
 
 def encode(fw, cands, vocabs, freqs, golds=None, loo=False):
@@ -159,7 +150,7 @@ def encode(fw, cands, vocabs, freqs, golds=None, loo=False):
         gold = golds[i] if golds is not None else None
         item["cands"].append([ov.get(a) for a, _ in cl])
         item["prior"].append(log_prior(cl, freqs.get(w), gold if loo else None))
-        t = -100                                    # -100 = not used in the loss
+        t = IGNORE                                  # not used in the loss
         if gold is not None and len(cl) > 1:
             for j, (a, _) in enumerate(cl):
                 if a == gold:
@@ -178,7 +169,7 @@ def collate(items):
     chars = torch.zeros(B, T, L, dtype=torch.long)
     cands = torch.zeros(B, T, K, dtype=torch.long)
     prior = torch.zeros(B, T, K)
-    target = torch.full((B, T), -100, dtype=torch.long)
+    target = torch.full((B, T), IGNORE, dtype=torch.long)
     lens = torch.tensor([len(it["words"]) for it in items])
     for b, it in enumerate(items):
         n = len(it["words"])
@@ -303,11 +294,41 @@ def save_checkpoint(path, model, vocabs, config, cand_path):
                 "words": wv.itos, "chars": cv.itos, "out": ov.itos}, path)
 
 
-def load_predictor(path):
+def load_tagger(path):
+    """Checkpoint -> (model in eval mode, (word, char, output) vocabularies, checkpoint dict)."""
     ck = torch.load(path, map_location=DEVICE, weights_only=False)
     vocabs = tuple(Vocab(itos[2:]) for itos in (ck["words"], ck["chars"], ck["out"]))
     model = Tagger(len(vocabs[0]), len(vocabs[1]), len(vocabs[2]), **ck["config"]["model"]).to(DEVICE)
     model.load_state_dict(ck["state_dict"])
+    model.eval()
+    return model, vocabs, ck
+
+
+def tagger_probs(tg, cand, toks, found, batch_size=128):
+    """tg = (model, vocabs). Softmax over each word's candidates, per line and word (None for words with one
+    candidate). Same scores as TaggerPredictor; used by d_combo as its tagger term."""
+    import numpy as np
+    model, vocabs = tg
+    probs = [[None] * len(t) for t in toks]
+    todo = [i for i, t in enumerate(toks) if any(len(found[w][0]) > 1 for w in t)]
+    with torch.no_grad():
+        for start in range(0, len(todo), batch_size):
+            idx = todo[start:start + batch_size]
+            items = [encode(toks[i], [found[w][0] for w in toks[i]], vocabs, cand.freq) for i in idx]
+            words, chars, lens, cands, prior, _ = collate(items)
+            p = torch.softmax(model(words, chars, lens, cands, prior), -1).cpu().numpy()
+            for b, i in enumerate(idx):
+                for t, w in enumerate(toks[i]):
+                    k = len(found[w][0])
+                    if k > 1:
+                        probs[i][t] = p[b, t, :k].astype(np.float32)
+            if start % (batch_size * 40) == 0:
+                print("  tagger %d / %d lines" % (start, len(todo)))
+    return probs
+
+
+def load_predictor(path):
+    model, vocabs, ck = load_tagger(path)
     cand = ngram_knn.load_or_build(ck["cand_path"])
     cache = ck["cand_path"].replace("d_candidates", "knn_cache")
     n = cand.load_cache(cache)
@@ -447,7 +468,7 @@ def main():
             if (target >= 0).sum() == 0:
                 continue
             scores = model(words, chars, lens, cands, prior)
-            loss = F.cross_entropy(scores.view(-1, scores.shape[-1]), target.view(-1), ignore_index=-100)
+            loss = F.cross_entropy(scores.view(-1, scores.shape[-1]), target.view(-1), ignore_index=IGNORE)
             opt.zero_grad()
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)

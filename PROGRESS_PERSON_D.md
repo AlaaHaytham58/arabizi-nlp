@@ -55,7 +55,7 @@ No Student D code exists yet on any branch (master, Mazen, char-transformer, ara
 | 30 | Error analysis of 50 wrong outputs | 🟨 Diagnosis done 2026-12-14 | src/d_analysis.py -> results/error_analysis_student_d.md: char errors of R2 + tagger split into buckets (see findings) |
 | 35 | Demo (Gradio): type Franco -> see Arabic | ⬜ To do | same as R3 |
 | 39 | My report section | ⬜ To do | |
-| 43 | Clean code + save final weights | ⬜ To do | |
+| 43 | Clean code + save final weights | ✅ Done 2026-12-15 | code cleanup (no behaviour change, verified: identical predictions) + notes/student_d_weights.md (artifacts, reproduce, inference, versions); see findings |
 | 47 | Practice explaining the whole project | ⬜ To do | for me, not for Claude |
 | 48 | Merge all report sections + pipeline intro + final model choice | ⬜ To do | no report sections exist yet |
 | 52 | Package deliverables (code, weights, demo, report) | ⬜ To do | |
@@ -643,6 +643,28 @@ a sparse dot product: same answers but not faster. -> kept as is.
 
 Ideas (not done yet): higher min_sim for short words; weight the stem more than the affixes; use only the
 top neighbour instead of summing; let R2 (word2vec context) choose between the candidates.
+
+### Code cleanup + weights notes (2026-12-15, task #43)
+- Only my files changed (src/d_*.py, ngram_knn.py, w2v_rerank.py, word_tagger.py); no teammate file, no shared file,
+  experiments.csv untouched. No model logic or setting changed.
+- Cleanup: docstrings (what / inputs / outputs) at the top of every file and on the main functions; named constants
+  instead of magic numbers (LM word ids BOS_ID/EOS_ID/UNK_ID, LOG_FLOOR, PRIOR_FLOOR, IGNORE, NO_CAND, KNN_CHUNK, ...);
+  dead code removed (unused join_articles / join_article, an unused variable in d_lm, an empty if in d_analysis,
+  an unused import in d_combo); the tagger checkpoint loading (copied in 3 files) is now ONE function
+  word_tagger.load_tagger(), and tagger_probs moved from d_analysis to word_tagger (d_analysis re-exports it).
+- One command: `src/d_combo.py --config v3 --split val_clean` (and `--split val` for raw, `both` = default);
+  `--config v2` = the first d_combo; `--build` makes missing models (table, corpus, word2vec, LM; tagger = Kaggle);
+  `--text "..."` translates one line; `--out` chooses where evaluate.py writes.
+- Superseded / experimental parts listed in experiments/student_d/README.md (R1, R2, tagger v1/v2, fastText, first
+  d_combo, override, rejected joins, #30 analysis); the v3 tuning script is kept as experiments/student_d/tune_d_combo_v3.py.
+  No result CSV deleted.
+- notes/student_d_weights.md: every artifact (file, size, where, how made, not in git), reproduce-from-scratch steps
+  with exact commands, inference-only steps + example, hardware/time, Python 3.12.10 + pinned versions
+  (notes/student_d_requirements.txt). .gitignore needed no change (models/ and *.pt already ignored).
+- **Verification:** full d_combo_v3 run after the cleanup with the shared evaluate.py on both fixed 20k samples
+  (`--split both --out <scratch folder>`, so no duplicate rows in results/experiments.csv): clean CER 0.0587 / WER 0.1681 /
+  EXACT 0.2214, raw 0.0735 / 0.1872 / 0.2036 = the logged numbers; all 40,000 predictions identical to the committed
+  results/dev_preds_d_combo_v3*.csv (0 lines differ). Time 531 s (clean) + 508 s (raw).
 
 ## Next step (waiting for the user)
 Test steps for R1 (venv python, repo root):
