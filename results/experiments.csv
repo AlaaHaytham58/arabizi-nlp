@@ -46,3 +46,19 @@ ensemble_full_3model_beam5_mbr_t005,"l2r=[modern_ep8, diff_conformer], r2l=[fron
 ensemble_full_2model_modern_frontier_argmax,"l2r=[modern_ep8], r2l=[frontier_r2l], w=[1.0, 1.2], beam=5, mbr=False (UNK-fair), val=val_clean.csv(20000)",0.0338,0.0873,0.3598
 ensemble_full_3model_best_tuned_argmax,"FINAL SELECTED: l2r=[modern_ep8, diff_conformer], r2l=[frontier_r2l], w=[1.0, 0.5, 1.5], beam=5, mbr=False (UNK-fair), val=val_clean.csv(20000)",0.0338,0.0873,0.3591
 FINAL_INTERNAL_TEST_3model_beam5_5k,"TASK 34 ONE-TIME TEST: l2r=[modern_ep8, diff_conformer], r2l=[frontier_r2l], w=[1.0, 0.5, 1.5], beam=5, mbr=False, test=test_clean.csv(5000)",0.0320,0.0854,0.3616
+bilstm_v1_50k_trainable,"val_clean 5000 | char BiLSTM+Luong-general attn, trainable feats, 2x256, 49,999 train lines, best epoch 14; 50k lines, trainable char emb",0.111,0.2374,0.125
+bilstm_v1_50k_trainable,"val_clean 20k | 50k lines, trainable char emb, full 20k eval",0.1125,0.2386,0.1267
+bilstm_v1_50k_trainable,"val RAW 20k | 50k lines, trainable char emb, full 20k eval",0.1332,0.2637,0.1169
+bilstm_v1_50k_onehot,"val_clean 5000 | char BiLSTM+Luong-general attn, onehot feats, 2x256, 49,999 train lines, best epoch 15; 50k lines, onehot char features",0.1385,0.2799,0.1048
+bilstm_v1_50k_onehot,"val_clean 20k | 50k lines, onehot char features, full 20k eval",0.1381,0.2774,0.1077
+bilstm_v1_50k_onehot,"val RAW 20k | 50k lines, onehot char features, full 20k eval",0.1532,0.2959,0.1019
+bilstm_full_512,"val_clean 5000 | char BiLSTM+Luong-general attn, trainable feats, 2x512, 3,912,316 train lines, best epoch 5, label smoothing 0.05; full 3.91M, trainable emb, 2x512, ls=0.05, ReduceLROnPlateau",0.0507,0.1243,0.2624
+bilstm_full_512,"val_clean 20k | full 3.91M, trainable emb, 2x512, ls=0.05, full 20k eval",0.0517,0.1253,0.2637
+bilstm_full_512,"val RAW 20k | full 3.91M, trainable emb, 2x512, ls=0.05, full 20k eval",0.0702,0.1496,0.2349
+bilstm_full_512_chunk300,"val_clean 20k | full 3.91M ep5, greedy, max_src_len=300",0.0486,0.1227,0.2637
+bilstm_full_512_chunk300,"val RAW 20k | full 3.91M ep5, greedy, max_src_len=300",0.0666,0.1469,0.2351
+bilstm_full_512_chunk300_beam4,"val_clean 20k | full 3.91M ep5, max_src_len=300, beam=4",0.0466,0.1195,0.2694
+bilstm_full_512_chunk300_beam4,"val RAW 20k | full 3.91M ep5, max_src_len=300, beam=4",0.0647,0.1439,0.2401
+bilstm_full_512_ep10,"val_clean 5000 | char BiLSTM+Luong-general attn, trainable feats, 2x512, 3,912,316 train lines, best epoch 10, resumed; resume ep6-10 from v2, lr=5e-4",0.0437,0.111,0.2862
+bilstm_full_512_ep10_chunk300_beam4,"val_clean 20k | resume ep6-10, lr=5e-4, max_src_len=300, beam=4",0.0423,0.1089,0.2963
+bilstm_full_512_ep10_chunk300_beam4,"val RAW 20k | resume ep6-10, lr=5e-4, max_src_len=300, beam=4",0.0596,0.1335,0.2647

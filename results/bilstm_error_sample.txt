@@ -1,0 +1,375 @@
+ERROR ANALYSIS: results/dev_preds_bilstm_full_512.csv
+lines 20,000 | corpus CER 0.0517  WER 0.1253  EXACT 0.2637   (metrics.score)
+exact match: 26.37% of lines (14,726 wrong)
+per-line CER: mean 0.0465 | median 0.0227 | 90th pct 0.1111 | 99th pct 0.3814 | max 1.8939
+per-line CER over WRONG lines only: median 0.0357 | 90th pct 0.1429
+empty predictions: 0
+
+=== CER by Franco length (chars) ===
+bucket        lines   % lines  % gold chr       CER     EXACT  % of all errs
+0-20            890      4.5%        0.3%    0.0519     71.8%           0.3%
+21-50         3,057     15.3%        2.6%    0.0491     56.0%           2.5%
+51-100        3,051     15.3%        5.5%    0.0454     39.1%           4.8%
+101-200       4,453     22.3%       16.2%    0.0435     23.1%          13.6%
+201-400       6,364     31.8%       44.0%    0.0419     10.6%          35.7%
+401-600       1,537      7.7%       17.8%    0.0651      1.7%          22.4%
+601+            648      3.2%       13.6%    0.0785      0.2%          20.7%
+
+=== character edits (gold -> pred): 175,454 total = 68,013 substitutions, 62,637 deletions, 44,804 insertions ===
+(editops picks ONE optimal alignment, so the total can differ slightly from the CER numerator)
+
+--- top 15 SUBSTITUTIONS  gold -> pred ---
+  1. ا -> أ        1,819   1.04% of all edits
+  2. ا -> إ        1,696   0.97% of all edits
+  3. ا -> ي          791   0.45% of all edits
+  4. ا -> ة          777   0.44% of all edits
+  5. ى -> ي          745   0.42% of all edits
+  6. ي -> ا          730   0.42% of all edits
+  7. ة -> ت          594   0.34% of all edits
+  8. أ -> ا          560   0.32% of all edits
+  9. ص -> س          471   0.27% of all edits
+ 10. و -> ا          427   0.24% of all edits
+ 11. ط -> ت          406   0.23% of all edits
+ 12. إ -> ا          391   0.22% of all edits
+ 13. ت -> ي          390   0.22% of all edits
+ 14. ة -> ا          362   0.21% of all edits
+ 15. ه -> ة          362   0.21% of all edits
+
+--- top 15 DELETIONS  (gold char missing in pred) ---
+  1. ا            10,310   5.88% of all edits
+  2. ␣             7,508   4.28% of all edits
+  3. ي             5,085   2.90% of all edits
+  4. ل             4,258   2.43% of all edits
+  5. ت             2,940   1.68% of all edits
+  6. و             2,784   1.59% of all edits
+  7. ة             2,507   1.43% of all edits
+  8. ن             2,381   1.36% of all edits
+  9. م             2,372   1.35% of all edits
+ 10. ه             2,031   1.16% of all edits
+ 11. ب             1,690   0.96% of all edits
+ 12. ر             1,630   0.93% of all edits
+ 13. ع             1,554   0.89% of all edits
+ 14. د             1,270   0.72% of all edits
+ 15. ك             1,042   0.59% of all edits
+
+--- top 15 INSERTIONS  (extra char in pred) ---
+  1. ا             9,807   5.59% of all edits
+  2. ي             3,954   2.25% of all edits
+  3. ␣             3,889   2.22% of all edits
+  4. ل             3,268   1.86% of all edits
+  5. ت             2,170   1.24% of all edits
+  6. و             2,130   1.21% of all edits
+  7. م             1,631   0.93% of all edits
+  8. ب             1,409   0.80% of all edits
+  9. ن             1,300   0.74% of all edits
+ 10. ع             1,283   0.73% of all edits
+ 11. ة             1,174   0.67% of all edits
+ 12. أ             1,047   0.60% of all edits
+ 13. د               958   0.55% of all edits
+ 14. ه               863   0.49% of all edits
+ 15. ق               787   0.45% of all edits
+
+====================================================================================================
+
+60 WRONG PREDICTIONS (random sample, seed 42) from results/dev_preds_bilstm_full_512.csv
+cer = this line's edit distance / gold length
+
+[1] row 1916   cer 0.306   (15 edits / 49 gold chars)
+  FRANCO: nezam mosa3ed robotee zeky lelshakhs elly 3andoh 3'e9d jisdye
+  GOLD  : نظام مساعد روبوتي ذكي للأشخاص ذوي الإعاقة الجسدية
+  PRED  : نظام مساعد روبوتي ذكي للأشخاص الذين لديهم عقد جسدي
+
+[2] row 19066   cer 0.085   (11 edits / 130 gold chars)
+  FRANCO: k'ant Isabella Porter Spencer (1849-1924), men Ashland, bent James M. Porter men Iowa. betet2asem el-magmo3a men moraselat'ha el-5'asit w moraselat waled'ha.
+  GOLD  : كانت إيزابيلا بورتر سبنسر (1849-1924)، من آشلاند، ابنة جيمس إم. بورتر من آيوا. تتكون المجموعة من مراسلاتها الخاصة ومراسلات والدها.
+  PRED  : كانت إيزابيلا بورتر سبنسر (1849-1924)، من أشلاند، بنت جيمس إم. بورتر من أيوا. يتم إنشاء المجموعة من مراسلاتها الخاصة ومراسلات والدها.
+
+[3] row 8892   cer 0.024   (2 edits / 82 gold chars)
+  FRANCO: hekal el2aws elmkwn mn 3 6wa2ef howa n7'a zeky ll7fze 3la el2o2a ma3 est5dam mawad bna2 2al.
+  GOLD  : هيكل القوس المكون من 3 طوابق هو نهج ذكي للحفاظ على القوة مع استخدام مواد بناء أقل.
+  PRED  : هيكل القوس المكون من 3 طوائف هو نهج ذكي للحفاظ على القوة مع استخدام مواد بناء أقل.
+
+[4] row 2092   cer 0.024   (2 edits / 82 gold chars)
+  FRANCO: 2alet German: "Gara2et enny akmel elshoghl ma3 el3eyal yomyan, badal men kam youm bas fe elosboo3".
+  GOLD  : قالت جيرمان: "قررت إني أكمل الشغل مع العيال يوميًا، بدل من كام يوم بس في الأسبوع".
+  PRED  : قالت جيرمان: "قررت إني أكمل الشغل مع العيال يومياً، بدل من كام يوم بس في الأسبوع".
+
+[5] row 9171   cer 0.025   (4 edits / 161 gold chars)
+  FRANCO: elmawdoo3 da lazmo yet3aml lo monazra fel television 3ashan nefham eh ally 7asal belzabt. ana mesh msed2 en wa7ed mo7taram zy da ya3mel keda, bas wa7sh en fe 7aga ghalat 7asalet fel 5anakah de.
+  GOLD  : الموضوع ده لازم يتعمل له مناظرة في التلفزيون عشان نفهم إيه اللي حصل بالظبط. أنا مش مصدق إن واحد محترم زي ده يعمل كده، بس واضح إن فيه حاجة غلط حصلت في الخناقة دي.
+  PRED  : الموضوع ده لازم يتعمل له مناظرة في التلفزيون عشان نعرف إيه اللي حصل بالظبط. أنا مش مصدق إن واحد محترم زي ده يعمل كده، بس واضح إن في حاجة غلط حصلت في الخناقة دي.
+
+[6] row 8703   cer 0.043   (1 edits / 23 gold chars)
+  FRANCO: • Rag3 2et2alat elra3ey.
+  GOLD  : • راجع اقتباسات الراعي.
+  PRED  : • راجع اقتباسات الرعي.
+
+[7] row 10941   cer 0.050   (13 edits / 259 gold chars)
+  FRANCO: W betkallem 3an el-7awadeth, emba7s el-talat2a 7asalet 7adetha tanya fe Portsaid barado, bas el mara di gharb Portsaid, w et5abtet 3arabeyteen melaaky fe ba3d, w arba3 ash7'as et3awrawa w ra7o mostashfa el-zohoor el-markazy. El-7awadeth di ba2et keteer awy, wel-swa2a ba2et sakheefa f el-3aghl be-sabab el-sora3a el-zayeda w 3adam el-enteibah.
+  GOLD  : وبتكلم عن الحوادث، أمس الثلاثاء حصلت حادثة تانية في بورسعيد برضو، بس المرة دي غرب بورسعيد، واتصدمت عربيتين ملاكي في بعض، وأربع أشخاص اتعوروا وراحوا مستشفى الزهور المركزي. الحوادث دي بقت كتير أوي، والسواقة بقت سخيفة فـ الغالب بسبب السرعة الزايدة وعدم الانتباه.
+  PRED  : وبيتكلم عن الحوادث، امبارح الثلاثاء حصلت حادثة تانية في بورسعيد برضو، بس المرة دي غرب بورسعيد، واتخبطت عربيتين ملاكي في بعض، وأربع أشخاص اتعوروا وراحوا مستشفى الزهور المركزي. الحوادث دي بقت كتير أوي، والسواقة بقت سخيفة في العجل بسبب السرعة الزايدة وعدم الانتباه.
+
+[8] row 676   cer 0.037   (34 edits / 909 gold chars)
+  FRANCO: 3asr gdeed lel-syasa el-amrekeya bada2 bentikhab Jackson fel-1828, lakon kamen kammel tajroba ejtem3eya kbeera bada2et bel-thawra el-amrekeya. 3ala ragmen en el-2aba2 el-mosseen kan yeb2o mndahsheen men el-shakl el-gdeed lel-balad fel-fatra ra2asa Jackson, zy ma Jackson nafso khdem fel-thawra el-amrekeya, 2e9omoh sa3edat fel-tashkeel 7esoh bel-3alam. Tab3an mo2al el-thawra etghayarat bessabab el-thoroof el-gdedda fel-2awel el-qarn el-tes3ashar w hatfadel tetghayar ma3 el-wa2t. El-taghyerat el-eqtesadya w el-denya w el-gografea kolha ghayart shakl el-balad be-6areeq asasy w betadel 3ala foso7 w makhare6 aktar fel-mosta2bal. Ma3 zalek, el-dimoqratiya el-jacksonya mamalta mazeej estefzazy le-a7san w aswa2 safat el-mogtama3 el-amrekey. Men na7ya, kanet 7araka dimoqratiya 7a2e2ya bet7tawy 3ala da3f mabady2 lel-mosawa, lakon el-naged el-ejtem3y el-gawy dah kan dayman betewajeh le-salah el-regala el-bayed. El-mezeyj el-masawy dah men el-mosawa w emteyaz el-regala w el-ta7ez el-3onsory byefdal sifa markazyya fel-7aya el-amrekeya, w-estekshaf 3alaqatohom fel-madhy momken ysa3ed fel-eqterah 6orool lel-taghalob 3ala 7odoohom el-mez3eg fel-mosta2bal.
+  GOLD  : عصر جديد للسياسة الأمريكية بدأ بانتخاب جاكسون في 1828، لكن كمان كمل تجربة اجتماعية كبيرة بدأت بالثورة الأمريكية. على الرغم من إن الآباء المؤسسين كانوا هيبقوا مندهشين من الشكل الجديد للبلد في فترة رئاسة جاكسون، زي ما جاكسون نفسه خدم في الثورة الأمريكية، قيمها ساعدت في تشكيل إحساسه بالعالم. طبعاً مُثل الثورة اتغيرت بسبب الظروف الجديدة في أوائل القرن التاسع عشر وهتفضل تتغير مع الوقت. التغيرات الاقتصادية والدينية والجغرافية كلها غيرت شكل البلد بطريقة أساسية وبتدل على فرص ومخاطر أكبر في المستقبل. مع ذلك، الديمقراطية الجاكسونية مثلت مزيج استفزازي لأحسن وأسوأ صفات المجتمع الأمريكي. من ناحية، كانت حركة ديمقراطية حقيقية بتحتوي على دفع مبدئي للمساواة، لكن النقد الاجتماعي القوي ده كان دايماً بيتوجه لصالح الرجالة البيض. المزيج المأساوي ده من المساواة وامتياز الرجالة والتحيز العنصري بيفضل صفة مركزية في الحياة الأمريكية، واستكشاف علاقتهم في الماضي ممكن يساعد في اقتراح طرق للتغلب على حدودهم المزعجة في المستقبل.
+  PRED  : عصر جديد للسياسة الأمريكية بدأ بانتخاب جاكسون في 1828، لكن كمان كمل تجربة اجتماعية كبيرة بدأت بالثورة الأمريكية. على الرغم من إن الآباء المؤسسين كانوا مندهشين من الشكل الجديد للبلد في فترة رئاسة جاكسون، زي ما جاكسون نفسه خدم في الثورة الأمريكية، قيمه ساعدت في تشكيل حسه بالعالم. طبعاً مقال الثورة اتغيرت بسبب الظروف الجديدة في أول القرن التسعتاشر وهتفضل تتغير مع الوقت. التغيرات الاقتصادية والدينية والجغرافية كلها غيرت شكل البلد بطريق أساسي وبتدل على فرص ومخاطر أكتر في المستقبل. مع ذلك، الديمقراطية الجاكسونية مملة مزيج استفزازي لأفضل وأسوأ صفات المجتمع الأمريكي. من ناحية، كانت حركة ديمقراطية حقيقية بتحتوي على ضعف مبادئ للمساواة، لكن النقد الاجتماعي القوي ده كان دايماً بيتوجه لصالح الرجالة البيض. المزيج المأساوي ده من المساواة وامتياز الرجالة والتحيز العنصري بيفضل صفة مركزية في الحياة الأمريكية، واستكشاف علاقاتهم في الماضي ممكن يساعد في الاقتراح طرق للتغلب على حدودهم المزعجة في المستقبل.
+
+[9] row 11865   cer 0.115   (19 edits / 165 gold chars)
+  FRANCO: el-mada el-7amra nadra fe haza el-man6eka, w el-3olama la ya3rafo el-sabab ba3d. Jabal Wright Mons 3ando fawhaat sademya wa7da bas, moma yoshir 2elaa enno sathoh w raba7a qeshrtoh ta7t el-sath 7adetha.
+  GOLD  : المادة الحمراء نادرة في هذه المنطقة، و العلماء لا يعرفون السبب بعد. جبل رايت مونز لديه فوهة صدمية واحدة فقط، مما يشير إلى أن سطحه و ربما بعض قشرته تحت السطحية حديثة.
+  PRED  : المادة الحمراء نادرة في هذه المنطقة، والعلماء لا يعرفون السبب بالفعل. جبل رايت مونز لديه فوهات سديمية واحدة فقط، مما يشير إلى أنه سطحه وربما قشرته تحت السطح حديثًا.
+
+[10] row 3253   cer 0.063   (8 edits / 127 gold chars)
+  FRANCO: El5odar elshaweya zy el5ass welspanakh wel5al2 welmalfoof welkarneb welkarnebit mesh bas btowferlak akl, kamen sha5lha gameel law zar3tha fe wast 7ad2etak.
+  GOLD  : الخضروات الشتوية زي الخس والسبانخ والسلق والملفوف والكرنب والقرنبيط مش بس بتوفرلك أكل، كمان شكلها جميل لو زرعتها في وسط حديقتك.
+  PRED  : الخضار الشوية زي الخاص والسبانخ والخلق والملفوف والكرنب والقرنبيط مش بس بتوفرلك أكل، وكمان شكلها جميل لو زرعتها في وسط حديقتك.
+
+[11] row 3968   cer 0.016   (2 edits / 127 gold chars)
+  FRANCO: elba7'eth dah bythbet en el3elm f3lan bysa3dna w bysahl 7yatenna, w bey7mey sa7tna. ana dayman b2ol en el3elm n3ma mn rabena, w dah mesal wa7ed 3la keda.
+  GOLD  : البحث ده بيثبت إن العلم فعلا بيساعدنا وبيسهل حياتنا، وبيحمي صحتنا. أنا دايما بقول إن العلم نعمة من ربنا، وده مثال واضح على كده.
+  PRED  : البحث ده بيثبت إن العلم فعلاً بيساعدنا وبيسهل حياتنا، وبيحمي صحتنا. أنا دايماً بقول إن العلم نعمة من ربنا، وده مثال واضح على كده.
+
+[12] row 17374   cer 0.129   (34 edits / 263 gold chars)
+  FRANCO: elteqreer bey2ol kamen en "newjersei 2a2tert ma3yar le may elshrab b 5 agza2 lkol mlyar fe 2009, laken elmfawad elmo3en 7adetha le wazara 7maya elbe2a 2a2tar fe mars 2010 ta2geel 3etmad ma3yar 7at wakala 7maya elbe2a elamreky tet5ad kararha eltanazeemy, w 2a3tet el2a2tera7 elmo2ta7a le newjersei".
+  GOLD  : التقرير بيقول كمان إن "نيوجيرسي اقترحت معيار لمياه الشرب ب 5 أجزاء لكل مليار في 2009، لكن المفوض المعين حديثًا لوزارة حماية البيئة قرر في مارس 2010 تأجيل اعتماد معيار حتى وكالة حماية البيئة الأمريكية تاخد قرارها التنظيمي، وقاعدة نيوجيرسي المقترحة انتهت صلاحيتها".
+  PRED  : التقرير بيقول كمان إن "نيوجيرسي قطرت معيار لماي الشرب ب 5 أجزاء لكل مليار في 2009، لكن المفوض المعين حديثاً لوزارة حماية البيئة قطر في مارس 2010 تأجيل اعتماد معيار حط وكالة حماية البيئة الأمريكية تاخد قرارها التنظيمي، وقدمت الاقتراح المقترح لنيوجيرسي".
+
+[13] row 11404   cer 0.099   (10 edits / 101 gold chars)
+  FRANCO: - Akeed tab3an, se7et el nas aham 7aga. Bas ana sam3t enno haywafarolhom kol e7ra2at el salaama wel amaan, wedda shy2 momte2en.
+  GOLD  : - أكيد طبعًا، صحة الناس أهم حاجة. بس أنا سمعت إنهم هيوفروا كل إجراءات السلامة والأمان، وده شيء مطمئن.
+  PRED  : - أكيد طبعاً، صحة الناس أهم حاجة. بس أنا سمعت إنه هيوفرولهم كل إجراءات السلامة والأمان، وده شيء ممتعين.
+
+[14] row 1905   cer 0.194   (72 edits / 372 gold chars)
+  FRANCO: El-qawarid di benten2el el-3ada, betakol, wbetlooth aklna. El-qawarid di betta3ayesh ma3ana fe nafs el-be2a wertabet be shakl gawy bel-be2a el-bashary 3ashan el-akl, el-maya, welmawa el-monaseb. Wlaw la2eena en el-thoroof el-mo3eeshya (zy el-akl, el-maya, welmawa el-monaseb) lel-qawarid di monaseba leehom, fedah hay5aleehom yetkatharou be sare3a kbeera. El-qawarid di bet3'azo maktek aw beetak, wbet3ared se7et 3ayletak aw mowazeenak lel-5atar, w kaman betedmar memtelekatek el-gameela.
+  GOLD  : القوارض دي بتنقل العدوى، بتاكل، وبتلوث أكلنا. القوارض دي بتتعايش معانا في نفس البيئة وبترتبط بشكل قوي بالبيئة البشرية علشان الأكل، المية، والمأوى المناسب. ولو لقينا إن الظروف المعيشية (زي الأكل، المية، والمأوى المناسب) للقوارض دي مناسبة ليهم، فده هيخليهم يتكاثروا بسرعة كبيرة. القوارض دي بتغزو مكتبك أو بيتك، وبتعرض صحة عيلتك أو موظفينك للخطر، وكمان بتدمر ممتلكاتك القيمة.
+  PRED  : القوارض دي بتنقل العادة، بتاكل، وبتلوث أكلنا. القوارض دي بتتعايش معانا في نفس البيئة وتربط بشكل قوي بالبيئة البشرية عشان الأكل، المية، والمأوى المناسب) للقوارض دي مناسبة ليهم، فده هيخليهم يتكاثروا بسرعة كبيرة. القوارض دي بتغزو مكتبك أو بيتك، وبتعرض صحة عيلتك أو موظفينك للخطر، وكمان بتدمر ممتلكاتك الجيدة.
+
+[15] row 16048   cer 0.041   (19 edits / 465 gold chars)
+  FRANCO: byst5dem manzour twil el22d 3shan yfser tab3yt elmanazer el22bia fe elneolit elmt25r wby2stfsar law kan magtma3 elneolit kkol momken ykon 2t5ala2 w2t7afez 3leeh mn 2abl eltefa3olat fe elamaken elly 2tbnet feha elma3alem el2athrya elkbera. by5ls beltfkeer fe kefya t7awl elneolit fe bdayet el3asr elbronezi mn 2abl eltylyl belba2aya elmadya lelmady. 2skotlandia elneolitia bt2dm wasf shamel wsehel w7adys lfatret elneolit fe 2skotlandia. ktab zy da msh mawgood mn snin twayla. hkon mar7ab bih 3la n6a2 wse3.
+  GOLD  : بيستخدم منظور طويل الأمد عشان يفسر طبيعة المناظر الطبيعية النيوليتية في النيوليت المتأخر وبيستفسر إذا كان مجتمع النيوليت ككل ممكن يكون اتخلق واتحافظ عليه من خلال التفاعلات في الأماكن اللي اتبنت فيها المعالم الأثرية الكبيرة. بيخلص بالتفكير في كيفية تحول النيوليت في بداية العصر البرونزي من خلال التلاعب بالبقايا المادية للماضي. اسكتلندا النيوليتية بتقدم وصف شامل وسهل ومحدث لفترة النيوليت في اسكتلندا. كتاب زي ده مش موجود من سنين طويلة. هيكون مرحب بيه على نطاق واسع.
+  PRED  : بيستخدم منظور طويل الأداء عشان يفسر طبيعة المناظر الطبيعية في النيوليت المتأخر وبيستفسر إذا كان مجتمع النيوليت ككل ممكن يكون اتخلق واتحافظ عليه من خلال التفاعلات في الأماكن اللي اتبنت فيها المعالم الأثرية الكبيرة. بيخلص بالتفكير في كيفية تحول النيوليت في بداية العصر البرونزي من خلال التليل بالبقايا المادية للماضي. اسكتلندا النيوليتية بتقدم وصف شامل وسهل وحديث لفترة النيوليت في اسكتلندا. كتاب زي ده مش موجود من سنين طويلة. هيكون مرحب بيه على نطاق واسع.
+
+[16] row 9355   cer 0.047   (18 edits / 379 gold chars)
+  FRANCO: sawa2 kbeera aw soghayara, baseta aw fakhma, el kotob w mo2alefeha kolohom sahemou fe tare5 el teb. heya betfakerna en el afkar w el ma3refa elly ben3tbrha mn el maslamat fe el 21st century, ettworat 3ala madar alaf el sneen. el 3arad el gesdya fe el 7aya mesh dayman kant mertabeta beshara2 mabashar bel natega el gesdya fe el gesm ba3d el wafah, w men 200 sana, el sam3a elly b2et mante5ra delwa2ty w met3al2a fe regab kol doctor, makantsh mawgoda.
+  GOLD  : سواء كبيرة أو صغيرة، بسيطة أو فخمة، الكتب ومؤلفيها كلهم ساهموا في تاريخ الطب. هي بتفكرنا إن الأفكار والمعرفة اللي بنعتبرها من المسلمات في القرن الواحد وعشرين، اتطورت على مدار آلاف السنين. الأعراض الجسدية في الحياة مش دايماً كانت مرتبطة بشكل مباشر بالنتائج الجسدية في الجسم بعد الوفاة، ومن قرنين من الزمان، السماعة اللي بقيت منتشرة دلوقتي ومتعلقة في رقبة كل دكتور، ماكانتش موجودة.
+  PRED  : سواء كبيرة أو صغيرة، بسيطة أو فخمة، الكتب ومؤلفيها كلهم ساهموا في تاريخ الطب. هي بتفكرنا إن الأفكار والمعرفة اللي بنعتبرها من المسلمات في القرن الواحد وعشرين، اتطورت على مدار آلاف السنين. الأعراض الجسدية في الحياة مش دايماً كانت مرتبطة بشكل مباشر بالنتائج الجسدية في الجسم بعد الوفاة، ومن 200 سنة، السماعة اللي بقت منتشرة دلوقتي ومتعلقة في رقاب كل دكتور، مكنتش موجودة.
+
+[17] row 7342   cer 0.020   (3 edits / 149 gold chars)
+  FRANCO: Ta7deero sahl gedan, kol elly ma7tagoh ennak tet5alet (aw 6.8 aw2eza) men 3aseer ellemon ma3 m3l2a saghyra men elbaking soda fe kob. Momken kman takhfef elmazeej beshwaya mayyah naqya.
+  GOLD  : تحضيره سهل جداً، كل اللي محتاجه انك تخلط (أو 6.8 أوقية) من عصير الليمون مع ملعقة صغيرة من البيكنج صودا في كوب. ممكن كمان تخفف المزيج بشوية مياه نقية.
+  PRED  : تحضيره سهل جداً، كل اللي محتاجه إنك تخلط (أو 6.8 أوقية) من عصير الليمون مع معلقة صغيرة من البيكنج صودا في كوب. ممكن كمان تخفف المزيج بشوية مياه نقية.
+
+[18] row 9283   cer 0.047   (10 edits / 214 gold chars)
+  FRANCO: fe 3elm eltanjim, feestal betermez leltafany w elkhadma; el7amay; elmasahat aw el27'das elwosteya; w eltasamy lelmasaleh elshakhsya aw eltadeya belnafs men 2agil elsale7 el3am; w el2eltazam belshoghl, el2engaz aw el2ahdaf, fawk kol el2ehtemamat eltanya.
+  GOLD  : في علم التنجيم، فيستا بترمز للتفاني و الخدمة؛ الحماية؛ المساحات أو الأحداث الوسيطة؛ و التسامي للمصالح الشخصية أو التضحية بالنفس من أجل الصالح العام؛ و الالتزام بالشغل، الإنجاز أو الأهداف، فوق كل الاهتمامات التانية.
+  PRED  : في علم التنجيم، فيستال بترمز للتفاني والخدمة؛ الحماي؛ المساحات أو الأحداث الوسطية؛ والتسامي للمصالح الشخصية أو التضحية بالنفس من أجل الصالح العام؛ والالتزام بالشغل، والإنقاذ أو الأهداف، فوق كل الاهتمامات التانية.
+
+[19] row 16338   cer 0.014   (4 edits / 277 gold chars)
+  FRANCO: Lamma elatfal beykono j3aneen aw mo7tageen adawat aw malabes dafeeya, mesh bey2adro yerakizo felta3leem. Elmadares elmogtama3eya betwafar makhazen ta3am felmawke3 wbetgeeb mosa3adat edafeya men 2orel eltab3at wbet2adem adawat madresya, bel2afdal lewgaat feter wghada maganeya aw be2saar mokhasasa leddaman wosool kol el3a2elat lledorooryat.
+  GOLD  : لما الأطفال بيكونوا جعانين أو محتاجين أدوات أو ملابس دافية، مش بيقدروا يركزوا في التعليم. المدارس المجتمعية بتوفر مخازن طعام في الموقع وبتجيب مساعدات إضافية من خلال التبرعات وبتقدم أدوات مدرسية، بالإضافة لوجبات فطار وغدا مجانية أو بأسعار مخفضة لضمان وصول كل العائلات للضروريات.
+  PRED  : لما الأطفال بيكونوا جعانين أو محتاجين أدوات أو ملابس دافية، مش بيقدروا يركزوا في التعليم. المدارس المجتمعية بتوفر مخازن طعام في الموقع وبتجيب مساعدات إضافية من خلال التبرعات وبتقدم أدوات مدرسية، بالإضافة لوجبات فطر وغدة مجانية أو بأسعار مخصصة لضمان وصول كل العائلات للضروريات.
+
+[20] row 8391   cer 0.066   (4 edits / 61 gold chars)
+  FRANCO: - 550: 2e2'emat 2emperator'yet eltolteken ta7t 7'koom kahn-malek fe elmexek.
+  GOLD  : - 550: قيام إمبراطورية التولتيكن تحت حكم كاهن-ملك في المكسيك.
+  PRED  : - 550: قيمة إمبراطورية التولتيكين تحت حكم كاهن-مالك في المكسيك.
+
+[21] row 692   cer 0.037   (1 edits / 27 gold chars)
+  FRANCO: Ezzay terabbi atfal 3andohom moroona?
+  GOLD  : ازاي تربي أطفال عندهم مرونة
+  PRED  : ازاي تربي أطفال عندهم مرونة؟
+
+[22] row 3496   cer 0.017   (5 edits / 288 gold chars)
+  FRANCO: El wahda Ma3adawya el samyeya w Hitler w el sha3b el almany, 1919-1945: El wahda de betdeena forsa nedres tather Hitler 3al mawa2ef w el syasat el almanya t7et sha3b el yahoody. El mawdoo3 kamen hayekhod fe el e3tebar el mas2oleyya 3an el Holocaust w elly mofrod yet7amel el laom. Forsa 3azema 3shan n3raf leeh 7asal el Holocaust mesh bas eh elly 7asal!
+  GOLD  : الوحدة معاداة السامية وهتلر والشعب الألماني، 1919-1945: الوحدة دي بتديلنا فرصة ندرس تأثير هتلر على المواقف والسياسات الألمانية تجاه الشعب اليهودي. الموضوع كمان هياخد في الاعتبار المسؤولية عن الهولوكوست واللي المفروض يتحمل اللوم. فرصة عظيمة عشان نعرف ليه حصل الهولوكوست مش بس إيه اللي حصل!
+  PRED  : الوحدة معادية السامية وهتلر والشعب الألماني، 1919-1945: الوحدة دي بتدينا فرصة ندرس تأثير هتلر على المواقف والسياسات الألمانية تحت الشعب اليهودي. الموضوع كمان هياخد في الاعتبار المسؤولية عن الهولوكوست واللي المفروض يتحمل اللوم. فرصة عظيمة عشان نعرف ليه حصل الهولوكوست مش بس إيه اللي حصل!
+
+[23] row 6796   cer 0.007   (2 edits / 267 gold chars)
+  FRANCO: w fel e7tfealya de, ellew2a2 mahmoud sha3rawy, wzeer eltaneia elmahleya, kram eldoctora jakleen 3azer bsftaha wa7da mn elkyadat elnsa2eya ally btshtegl fe magal eltaneia elmahleya. w kman kram elmohandesa naha 27med elsyd, ally fazet bega2za "afdl mowzafa 7komya 3arbya" fe ga2za eltameez el7komy el3araby.
+  GOLD  : وفي الاحتفالية دي، اللواء محمود شعراوي، وزير التنمية المحلية، كرم الدكتورة جاكلين عازر بصفتها واحدة من القيادات النسائية اللي بتشتغل في مجال التنمية المحلية. وكمان كرم المهندسة نهى أحمد السيد، اللي فازت بجائزة "أفضل موظفة حكومية عربية" في جائزة التميز الحكومي العربي.
+  PRED  : وفي الاحتفالية دي، اللواء محمود شعراوي، وزير التنمية المحلية، كرم الدكتورة جاكلين عازر بصفتها واحدة من القيادات النسائية اللي بتشتغل في مجال التنمية المحلية. وكمان كرم المهندسة نها أحمد السيد، اللي فازت بجائزة "أفضل موظفة حكومية عربية" في جائزة التمييز الحكومي العربي.
+
+[24] row 7745   cer 0.036   (2 edits / 56 gold chars)
+  FRANCO: ba3d ma te5les el fasl dah, ht2dr ted5ol 3ala Internet Explorer 3.0
+  GOLD  : بعد ما تخلص الفصل ده، هتقدر تدخل على انترنت اكسبلورر 3.0
+  PRED  : بعد ما تخلص الفصل ده، هتقدر تدخل على إنترنت إكسبلورر 3.0
+
+[25] row 11089   cer 0.154   (4 edits / 26 gold chars)
+  FRANCO: Yeb2a Node.js walla Golang?
+  GOLD  : يبقى نود جي إس ولا جولانج؟
+  PRED  : يبقى نود.جي إس أو جولانج؟
+
+[26] row 7660   cer 0.036   (15 edits / 416 gold chars)
+  FRANCO: Ya g3dan, ana sam3t 5abar by2la2, mba3'ooth el omam el mot7eda el 5a9' le soorya, stafan de mestro, 2a2lan en bashar el asad momken yshan hajom geded 3ala shar2 7alab abl ma el ra2ees el amreeky el geded, donald trab, yetawala7kom rasmy fe yanayer. de mestro ma wda7sh leeh howa shaayef en el asad momken ya3mel keda, bas diplomaseen awrobeeen 2alo en momken t3'od trab be ta3'wya el 3ala2at ma3 roosya yeshga3 el asad, we kaman el 7okooma el amreeky el 7aleya mesh hat5od mawqaf gawy besabab 2orb nehayet welaytha.
+  GOLD  : يا جدعان، أنا سمعت خبر يقلق، مبعوث الأمم المتحدة الخاص لسوريا، ستافان دي ميستورا، قلق إن بشار الأسد ممكن يشن هجوم جديد على شرق حلب قبل ما الرئيس الأمريكي الجديد، دونالد ترامب، يتولى الحكم رسمي في يناير. دي ميستورا ما وضحش ليه هو شايف إن الأسد ممكن يعمل كده، بس دبلوماسيين أوروبيين قالوا إن ممكن تعهد ترامب بتقوية العلاقات مع روسيا يشجع الأسد، وكمان الحكومة الأمريكية الحالية مش هتاخد موقف قوي بسبب قرب نهاية ولايتها.
+  PRED  : يا جدعان، أنا سمعت خبر يقلق، مبعوث الأمم المتحدة الخاص لسوريا، ستافان دي ميسترو، قلقان إن بشار الأسد ممكن يشن هجوم جديد على شرق حلب قبل ما الرئيس الأمريكي الجديد، دونالد تراب، يتولحكم رسمي في يناير. دي ماسترو ما وضحش ليه هو شايف إن الأسد ممكن يعمل كده، بس دبلوماسيين أوروبيين قالوا إن ممكن تعود تراب بتعوية العلاقات مع روسيا يشجع الأسد، وكمان الحكومة الأمريكية الحالية مش هتاخد موقف قوي بسبب قرب نهاية ولايتها.
+
+[27] row 14068   cer 0.092   (10 edits / 109 gold chars)
+  FRANCO: ||wasatch lalry7 w magmo3t edeswn mshn m3trfeen lmashro3 ta2a alry7 3la mstwa almaraf8 alawl fe ywta [..almzeed]|
+  GOLD  : ||واساتش للرياح ومجموعة إديسون ميشين معترف بهم لمشروع طاقة الرياح على مستوى المرافق الأول في يوتا [..المزيد]|
+  PRED  : ||وسطش للرياح ومجموعة إديسون مشنق معترفين لمشروع طاقة الرياح على مستوى المرافق الأول في يوتا [..المزيد]|
+
+[28] row 13648   cer 0.013   (2 edits / 150 gold chars)
+  FRANCO: Mel7ootha: Ana 7awelt astakhdem el-kalemaat elly talabteha fel-sayaaq el-kalam, bas mesh 3arfa law kanet munaseba awy lel-mawdoo3, bas 7abet astakhdemha 3ashan teb2a el-modawana motanawea w keda.
+  GOLD  : ملحوظة: أنا حاولت أستخدم الكلمات اللي طلبتيها في سياق الكلام، بس مش عارفة إذا كانت مناسبة أوي للموضوع، بس حبيت أستخدمها عشان تبقى المدونة متنوعة وكده.
+  PRED  : ملحوظة: أنا حاولت أستخدم الكلمات اللي طلبتيها في سياق الكلام، بس مش عارفة إذا كانت مناسبة أوي للموضوع، بس حبيت أستخدمها عشان تبدأ المدونة متنوعة وكده.
+
+[29] row 12787   cer 0.062   (26 edits / 417 gold chars)
+  FRANCO: el3amood elrab3 mn el2ar2am bydy taqdeer lshadda kel enteqal 3nd daraga 7araara 296 kelven. tanseek 2e2mam 2e2mam elshadda howa eltanseek el2e2maly llcomputer elle betkoon mn 2e2mya mtb3'a belas (2a2a el3ashra ele betdreb fe el2e2mya). 2e2mam elshadda elmktoba fe gdawel ra2m elmoga hya shadda elkhat elmtkamla (m3taa bo7da sm/jaze2) msh shadda elzrw2a. elw7dat elmktoba fe elgdawel momken ttt7'al llw7dat el2ktar shewaya sm2/d'a6' gwy 3nd 296 kelven 3n tre2 eldrab fe 2.479 × 1019.
+  GOLD  : العمود الرابع من الأرقام بيدي تقدير لشدة كل انتقال عند درجة حرارة 296 كلفن. تنسيق قيم الشدة هو التنسيق القياسي للكمبيوتر اللي بيتكون من قيمة عشرية متبوعة بالأس (قوة العشرة اللي بتضرب في القيمة العشرية). قيم الشدة المكتوبة في جداول رقم الموجة هي شدة الخط المتكاملة (معطاة بوحدة سم/جزيء) مش شدة الذروة. الوحدات المكتوبة في الجداول ممكن تتحول للوحدات الأكثر شيوعًا سم2/ضغط جوي عند 296 كلفن عن طريق الضرب في 2.479 × 1019.
+  PRED  : العمود الرابع من الأرقام بيدي تقدير لشدة كل انتقال عند درجة حرارة 296 كلفن. تنسيق قيم الشدة هو التنسيق الإجمالي للكمبيوتر اللي بيتكون من قيمة مطبوعة بالأس (قاعة العشرة اللي بتضرب في القيمة). قيم الشدة المكتوبة في جداول رقم الموجة هي شدة الخط المتكامل (معطى بوحدة سم/جزيء) مش شدة الذروة. الوحدات المكتوبة في الجداول ممكن تتحول للوحدات الأكثر شيوعاً سم2/ضغط جوي عند 296 كلفن عن طريق الضرب في 2.479 × 1019.
+
+[30] row 6112   cer 0.018   (2 edits / 111 gold chars)
+  FRANCO: teetan w el-nezam el-satorny hom a3ad makan wasel lo el-bashar w estakroo feh, b2stethna el-ba3tha le-teetan elly ma seme3nash 3anha tany.
+  GOLD  : تيتان والنظام الساترني هم أبعد مكان وصل له البشر واستقروا فيه، باستثناء البعثة لتيتان اللي ما سمعناش عنها تاني.
+  PRED  : تيتان والنظام الساتورني هم أعد مكان وصل له البشر واستقروا فيه، باستثناء البعثة لتيتان اللي ما سمعناش عنها تاني.
+
+[31] row 5294   cer 0.033   (1 edits / 30 gold chars)
+  FRANCO: "El 7adseya" be kalam Colson Whitehead
+  GOLD  : "الحدسية" بقلم كولسون وايت هيد
+  PRED  : "الحدسية" بقلم كولسون وايتهيد
+
+[32] row 15024   cer 0.082   (41 edits / 501 gold chars)
+  FRANCO: '7dtht 7arakat 'i'lgha2 al3bwdyat, w'i9a 'aqdm hadhih al7arakat, tgyyrat 3my9at wdaymat fe alwlayat almt7dat, wkanet 3'amla' r'ysy'an fe kl shy2, bd2an mn aldstwr w7ata alklyt al'ant5abyat w7ata al7'rb al'ahly. kan 'idrajha fe alma3'rad bmtab3 mrj3 tary5'y 'asasy, 7ayth ymk'k ttkb3 'awj'h altsab7 alh'ammat byn'ha wbyyn al7arakat al'amrykiat all7'9at llnsh'at alijtma3'y. wkan sh3'ar'ha - 3bd rakw3 bla qmys, mqyd alydyn, ttdla mn ydyh almqydat slasl al9'6m - qd tm t5lyd dhkra'h fe t5'6ym lsamy3yl wydjwud (alshhy'r btsmy3'h lat5'6ym 'atba9 albwrslyn al'anjlzyat alfakh5'rat).
+  GOLD  : أحدثت حركة إلغاء العبودية، وهي أقدم هذه الحركات، تغييرات عميقة ودائمة في الولايات المتحدة، وكانت عاملاً رئيسياً في كل شيء، بدءًا من الدستور وحتى الكلية الانتخابية وحتى الحرب الأهلية. كان إدراجها في المعرض بمثابة مرجع تاريخي أساسي، حيث يمكنك تتبع أوجه التشابه الهامة بينها وبين الحركات الأمريكية اللاحقة للنشاط الاجتماعي. وكان شعارها - عبد راكع بلا قميص، مقيد اليدين، تتدلى من يديه المقيدتين سلاسل القمع - قد تم تخليد ذكراه في تصميم لسامويل ويدجوود (الشهير بتصميمه لأطباق البورسلين الإنجليزية الفاخرة).
+  PRED  : أحدثت حركة إلغاء العبودية، وإذا أقدم هذه الحركات، تغيرت عميقات ودائمات في الولايات المتحدة، وكانت عاملاً رئيسياً في كل شيء، بدءًا من الدستور وحتى الكلية الانتخابية وحتى الحرب الأهلية. كان إدراجها في المعرض بمتابعة مرجع تاريخي أساسي، حيث يمكنك تكبيع أوجه التسابيح الهجمات بينها وبين الحركات الأمريكية اللاحقة للنشاط الاجتماعي. وكان شعارها - عبد راكوع بلا قميص، مقيد اليدين، تتدلى من يديه المقيدات سلاسل القمح - قد تم توفير ذكرى في تصميم لساميعيل ويدجود (الشهير بتسميعه لتصميم أطباء البورسلين الإنجليزية الفاخرة).
+
+[33] row 2940   cer 0.028   (17 edits / 615 gold chars)
+  FRANCO: fi sana 1983, etkoonit ta3awneya sayadeen boti harbor, wda eda en elsayadeen b2o msaytereen 3la entag wtasweeq elsamak beta3hom le awel mara. wda 7asal 3an terik moqawmet taqneeyat elsayed elmadmera le sl7' eltarayeq eltqldeya, welmahmeeya fadelt fa3ala le modet 30 sana, bs ma3 elhgom elmostamir 3leha men braha welta7al gawah, fi aw2el eltes3eneat, he kman b2et mhddeda. fi yoolyeh 1992, bema en martin w2areen kano bysafro fi newfoundland bytkalmo 3n eldamar elly 7asal, elly 3omro ma kan yet5ayel; mafeesh samak ked kefaya fi elmo7eet 3shan yed3em sen3et elsayed. taqreeban fi leela wdo7aha, 40,000 shakhs fi newfoundland wlabrador, wmenhom martin, etfaslo men shoghlhom, wda kan akbar tasre7 el3omala fi tarek kanda.
+  GOLD  : في سنة 1983، اتكونت تعاونية صيادين بوتي هاربور، وده ادى ان الصيادين بقوا مسيطرين على انتاج وتسويق السمك بتاعهم لأول مرة. وده حصل عن طريق مقاومة تقنيات الصيد المدمرة لصالح الطرق التقليدية، والمحمية فضلت فعالة لمدة 30 سنة، بس مع الهجوم المستمر عليها من براها والتساهل جواها، في أوائل التسعينات، هي كمان بقيت مهددة. في يوليه 1992، بينما مارتن وآخرين كانوا بيسافروا في نيوفاوندلاند بيتكلموا عن الدمار اللي حصل، اللي عمره ما كان يتخيل؛ مفيش سمك قد كفاية في المحيط عشان يدعم صناعة الصيد. تقريبًا في ليلة وضحاها، 40,000 شخص في نيوفاوندلاند ولابرادور، ومنهم مارتن، اتفصلوا من شغلهم، وده كان أكبر تسريح للعمال في تاريخ كندا.
+  PRED  : في سنة 1983، اتكونت تعاونية صيادين بوتي هاربور، وده إضافة إن الصيادين بقوا مسيطرين على إنتاج وتسويق السمك بتاعهم لأول مرة. وده حصل عن طريق مقاومة تقنيات الصيد المدمرة لصالح الطرق التقليدية، والمحمية فضلت فعالة لمدة 30 سنة، بس مع الهجوم المستمر عليها من براها والطحال جواه، في أوائل التسعينات، هي كمان بقت مهددة. في يوليه 1992، بينما مارتن وآخرين كانوا بيسافروا في نيوفاوندلاند بيتكلموا عن الدمار اللي حصل، اللي عمره ما كان يتخيل؛ مفيش سمك قد كفاية في المحيط عشان يدعم صناعة الصيد. تقريباً في ليلة وضوحها، 40,000 شخص في نيوفاوندلاند ولابرادور، ومنهم مارتن، اتفصلوا من شغلهم، وده كان أكبر تصريح العمال في تاريخ كندا.
+
+[34] row 10869   cer 0.006   (1 edits / 166 gold chars)
+  FRANCO: Hatta momken tes2al el 2aala as2ela falsafya, zy hel el nas betehtem akter lama 7aga tebda walla lama 7aga te5les. El ejaba momken tekonsh akeda, bas 3al a2al hatl2y nafsak 2odam mosa3da basarya gameela:
+  GOLD  : حتى ممكن تسأل الآلة أسئلة فلسفية، زي هل الناس بتهتم أكتر لما حاجة تبدأ ولا لما حاجة تخلص. الإجابة ممكن متكونش أكيدة، بس على الأقل هتلاقي نفسك قدام مساعدة بصرية جميلة:
+  PRED  : حتى ممكن تسأل الآلة أسئلة فلسفية، زي هل الناس بتهتم أكتر لما حاجة تبدأ ولا لما حاجة تخلص. الإجابة ممكن تكونش أكيدة، بس على الأقل هتلاقي نفسك قدام مساعدة بصرية جميلة:
+
+[35] row 6650   cer 0.018   (2 edits / 111 gold chars)
+  FRANCO: Mlkot allah how 7'7m allah elly by5tr2 el tary5 men 5lal ys3' el msy7, byshtgl fe el 3alm w byzh'r fe 2lwb w 7yaat sha3'b allah.
+  GOLD  : ملكوت الله هو حكم الله اللي بيخترق التاريخ من خلال يسوع المسيح، بيشتغل في العالم وبيظهر في قلوب وحياة شعب الله.
+  PRED  : ملكوت الله هو حكم الله اللي بيخترق التاريخ من خلال يساعد المسيح، بيشتغل في العالم وبيظهر في قلوب وحياة شعب الله.
+
+[36] row 17728   cer 0.034   (9 edits / 261 gold chars)
+  FRANCO: El oxytocin beyetkoon fe mnte2a ta7t el me7ad fe el mokh we bey2ather 3al mokh, we bey2om bedawr fe el ertebat, el gense we el 7aml. Bas el ab7ath elly bet2ool en shmet basita men el hormon dah momken te5ally el nas tet2a men ba3daha aktar, de b2et 7'alil shakk ba3d ma seletsela men el derasat fa7'let fe takreer el tajareb el klassekya.
+  GOLD  : الأوكسيتوسين بيتكون في منطقة تحت المهاد في المخ وبيأثر على المخ، وبيقوم بدور في الارتباط والجنس والحمل. لكن الأبحاث اللي بتقول إن شمة بسيطة من الهرمون ده ممكن تخلي الناس تثق في بعضها أكتر، دي بقت محل شك بعد ما سلسلة من الدراسات فشلت في تكرار التجارب الكلاسيكية.
+  PRED  : الأوكسيتوسين بيتكون في منطقة تحت المهاد في المخ وبيأثر على المخ، وبيقوم بدور في الارتباط، الجنس والحمل. بس الأبحاث اللي بتقول إن شمعة بسيطة من الهرمون ده ممكن تخلي الناس تثق في بعضها أكتر، دي بقت حلوة شك بعد ما سلسلة من الدراسات فشلت في تكرار التجارب الكلاسيكية.
+
+[37] row 8017   cer 0.037   (1 edits / 27 gold chars)
+  FRANCO: video mn Akwety Amma/youtube
+  GOLD  : فيديو من أكويتي أماا/يوتيوب
+  PRED  : فيديو من أكويتي أما/يوتيوب
+
+[38] row 2173   cer 0.025   (5 edits / 204 gold chars)
+  FRANCO: El-7araka hi elly bet7addid nashat el-tifl men awel rakla fe botn ommo aw mask sab3, l7ad ma yt3allam y23od w y2of w yz7af w yemshi w ytklem w alf 7aga tanya. El-tifl 3ando 7aga f6reeya lilharaqa, w el-7araka di betsa3ed 3ala el-nomo w el-ta3alom fe el-ensan.
+  GOLD  : الحركة هي اللي بتحدد نشاط الطفل من أول ركلة في بطن أمه أو مسك صباع، لحد ما يتعلم يقعد ويقف ويزحف ويمشي ويتكلم وألف حاجة تانية. الطفل عنده حاجة فطرية للحركة، والحركة دي بتساعد على النمو والتعلم في الإنسان.
+  PRED  : الحركة هي اللي بتحدد نشاط الطفل من أول ركلة في بطن أمه أو ماسك سبع، لحد ما يتعلم يقعد ويقف ويزحف ويمشي ويتكلم وألف حاجة تانية. الطفل عنده حاجة فطرية للحرارة، والحركة دي بتساعد على النمو والتعلم في الإنسان.
+
+[39] row 5840   cer 0.056   (26 edits / 466 gold chars)
+  FRANCO: El ketabat 3an el tajareb el tasawwofeya bet3tbr aktar no3 adabi mukthed, 3atefi, we moshawwel lel-gadal fe adab el 3osoor el wosta. El motasawefeen 3ashou 7ayaa dakheleya motamayeeza gedan 3an 7aya el bashar el 3adyeen, we 7ayaa kharegeya kanet betehadd el mo2assasat el deeneya we el 3almaneya fe wa2tahom. Fe el course dah, hengra le khams motasawefeen englezeen: Richard Rolle (t. 1349); Walter Hilton (t. 1396); el mo2allif el maghool le ketab Sahabet el Jahl; Julian of Norwich (t. 1414); we Margery Kempe (t. 1440). Kol el nosoos htet2ra bel-englezi el wasat, bas mafeesh ay ma3refa masbe2a matloba.
+  GOLD  : الكتابات عن التجارب الصوفية بتعتبر اكتر نوع ادبي مكثف، عاطفي، ومثير للجدل في ادب العصور الوسطى. المتصوفين عاشوا حياة داخلية متميزة جدا عن حياة البشر العاديين، وحياة خارجية كانت بتهدد المؤسسات الدينية والعلمانية في وقتهم. في الكورس ده، هنقرا لخمس متصوفين انجليز: ريتشارد رول (ت. 1349)؛ والتر هيلتون (ت. 1396)؛ المؤلف المجهول لكتاب سحابة الجهل؛ جوليان من نورويتش (ت. 1414)؛ ومارجيري كيمبي (ت. 1440). كل النصوص هتتقرا بالانجليزية الوسطى، لكن مفيش اي معرفة مسبقة مطلوبة.
+  PRED  : الكتابات عن التجارب التصوفية بتعتبر أكتر نوع أدبي مُكثّد، عاطفي، ومثلاً للجدال في أدب العصور الوسطى. المتصوفين عاشوا حياة داخلية متميزة جداً عن حياة البشر العاديين، وحياة خارجية كانت بتهدد المؤسسات الدينية والعلمانية في وقتهم. في الكورس ده، هنقرا لخمس متصفحين إنجليز: ريتشارد رول (ت. 1349)؛ والتر هيلتون (ت. 1396)؛ المؤلف المجهول لكتاب سحابة الجهل؛ جوليان أوف نورويتش (ت. 1414)؛ ومارجري كيمبي (ت. 1440). كل النصوص هتتقرا بالإنجليزي الوسط، بس مفيش أي معرفة مسبقة مطلوبة.
+
+[40] row 8995   cer 0.071   (14 edits / 197 gold chars)
+  FRANCO: S S Teutonic, elly etbant wibadat awel re7la leha fe 1889, kanat akher safina le shareka White Star Line takseb elshrit el'azra2 elmarghob feh gedan kasar3 safina le7ad elwa2t dah, w5demet eltautonic sharektha wbaladha le modet 31 sana.
+  GOLD  : إس إس تايترونك، اللي اتبنت وبدأت أول رحلة ليها في 1889، كانت آخر سفينة لشركة وايت ستار لاين تكسب الشريط الأزرق المرغوب فيه جداً كأسرع سفينة لحد الوقت ده، وخدمت التايترونك شركتها وبلدها لمدة 31 سنة.
+  PRED  : س س تيوتونيك، اللي اتبنت وبدأت أول رحلة ليها في 1889، كانت آخر سفينة لشركة وايت ستار لاين تكسب الشريط الأزرق المرغوب فيه جداً كسرعة سفينة لحد الوقت ده، وخدمة التوتونيك شاركتها وبلدها لمدة 31 سنة.
+
+[41] row 10236   cer 0.167   (5 edits / 30 gold chars)
+  FRANCO: El wagb beyetwaza3 yom El khamees.
+  GOLD  : الواجب بيتم توزيعه يوم الخميس.
+  PRED  : الواجب بيتوزع يوم الخميس.
+
+[42] row 19014   cer 0.004   (1 edits / 223 gold chars)
+  FRANCO: Ya nhar abyad! Elnaharda yom 17 October 2022, elsa3a 6:17 bel-lail, 7asal le2a mohem gedan been wazeer kharegeetna Sam7 Shokry w rayes elmagles el3alami lel-maya, Loic Fouchon. Ana mota3ab el-akhbar dee men el-gornal kol yom, wel-mawdoo3 dah mohem awy leena kemsareen.
+  GOLD  : يا نهار أبيض! النهاردة يوم 17 أكتوبر 2022، الساعة 6:17 بالليل، حصل لقاء مهم جداً بين وزير خارجيتنا سامح شكري ورئيس المجلس العالمي للمياه، لويك فوشون. أنا متابع الأخبار دي من الجرنال كل يوم، والموضوع ده مهم أوي لينا كمصريين.
+  PRED  : يا نهار أبيض! النهاردة يوم 17 أكتوبر 2022، الساعة 6:17 بالليل، حصل لقاء مهم جداً بين وزير خارجيتنا سامح شكري ورئيس المجلس العالمي للمياه، لويك فوتشون. أنا متابع الأخبار دي من الجرنال كل يوم، والموضوع ده مهم أوي لينا كمصريين.
+
+[43] row 14745   cer 0.007   (2 edits / 267 gold chars)
+  FRANCO: Ya g3dan, elnaharda el-arba3a' 26 yanayer 2022, el sa3a 4:29 masa2, w lesa rage3 mn el shoghul ta3ban w mesh tay2 nafsi mn kter el shoghul. Bas l2eet 5abar 7elw fe el-garnaal, by2ool en magales el-mdon w el-7'eyat fe el-gharbia shaghaleen ma3 sharika mayet el-shorb w el-sraf el-se7'y 3ashan yeshfetu mayet el-amtaar mn el-shaware3 w el-kobary.
+  GOLD  : يا جدعان، النهاردة الأربعاء 26 يناير 2022، الساعة 4:29 مساءً، ولسة راجع من الشغل تعبان ومش طايق نفسي من كتر الشغل. بس لقيت خبر حلو في الجرنال، بيقول إن مجالس المدن والأحياء في الغربية شغالين مع شركة مياه الشرب والصرف الصحي عشان يشفطوا ميه الأمطار من الشوارع والكباري.
+  PRED  : يا جدعان، النهاردة الأربعاء 26 يناير 2022، الساعة 4:29 مساءً، ولسه راجع من الشغل تعبان ومش طايق نفسي من كتر الشغل. بس لقيت خبر حلو في الجرنال، بيقول إن مجالس المدن والأحياء في الغربية شغالين مع شركة مياه الشرب والصرف الصحي عشان يشفطوا مياه الأمطار من الشوارع والكباري.
+
+[44] row 15253   cer 0.008   (3 edits / 389 gold chars)
+  FRANCO: Ya salaam, ana abo, ragel masry aseel mn reef el-sharkeya, 3ayesh 7ayaty bbasa6etha w b7eb balady masr. Ana shayef en mawdoo3 thabet el-tasneef el-2etmani le masr dah 7aga tfr7 bgad, 5osoosan fe zl el-zoroof elly el-3alam kolo bymr beha bsbb ga27et corona. Ya3ny eh el-kalm dah? Ya3ny el-mo2assasat el-malya el-3alameya de shayfa en e2tesadna 2awy w 2adr yt3aml ma3 el-azmat, w dah bfadl syasat 7okometna elly sa3dt fe el-7efz 3la mktsebat el-eslah el-eqtesady.
+  GOLD  : يا سلام، أنا أبو، راجل مصري أصيل من ريف الشرقية، عايش حياتي ببساطتها وبحب بلدي مصر. أنا شايف إن موضوع تثبيت التصنيف الائتماني لمصر ده حاجة تفرح بجد، خصوصي في ظل الظروف اللي العالم كله بيمر بيها بسبب جائحة كورونا. يعني إيه الكلام ده؟ يعني المؤسسات المالية العالمية دي شايفة إن اقتصادنا قوي وقادر يتعامل مع الأزمات، وده بفضل سياسات حكومتنا اللي ساعدت في الحفاظ على مكتسبات الإصلاح الاقتصادي.
+  PRED  : يا سلااام، أنا أبو، راجل مصري أصيل من ريف الشرقية، عايش حياتي ببساطتها وبحب بلدي مصر. أنا شايف إن موضوع تثبيت التصنيف الائتماني لمصر ده حاجة تفرح بجد، خصوصي في ظل الظروف اللي العالم كله بيمر بيها بسبب جائحة كورونا. يعني إيه الكلام ده؟ يعني المؤسسات المالية العالمية دي شايفة إن اقتصادنا قوي وقدر يتعامل مع الأزمات، وده بفضل سياسات حكومتنا اللي ساعدت في الحفاظ على مكتسبات الإصلاح الاقتصادي.
+
+[45] row 11576   cer 0.098   (6 edits / 61 gold chars)
+  FRANCO: Ehna 3arefen en 8 btsawy 2 os 3. Yb2a hnbdl el 8 b 2 os 3.
+  GOLD  : إحنا عارفين إن 8 بتساوي 2 أُس 3. يبقى هنبدل الـ 8 بـ 2 أُس 3.
+  PRED  : إحنا عارفين إن 8 بتساوي 2 أو سو 3. يبقى هنبدل الـ 8 ب 2 أو 3.
+
+[46] row 11668   cer 0.250   (2 edits / 8 gold chars)
+  FRANCO: A3rad ...
+  GOLD  : اعرض ...
+  PRED  : أعراض ...
+
+[47] row 623   cer 0.043   (1 edits / 23 gold chars)
+  FRANCO: - 5air ya gehan, fe eh?
+  GOLD  : - خير يا جيهان، في إيه؟
+  PRED  : - خير يا جيهان، فيه إيه؟
+
+[48] row 13022   cer 0.009   (1 edits / 108 gold chars)
+  FRANCO: - Howa e2tara7 en lazzem no2af bena2 el sadd dah, w kaman na3mel mashro3 lera6b Nahr El Congo benahr el Nil, 3ashan natham masdar maya tany.
+  GOLD  : - هو اقترح إن لازم نوقف بناء السد ده، وكمان نعمل مشروع لربط نهر الكونغو بنهر النيل، عشان نضمن مصدر مية تاني.
+  PRED  : - هو اقترح إن لازم نوقف بناء السد ده، وكمان نعمل مشروع لرابط نهر الكونغو بنهر النيل، عشان نضمن مصدر مية تاني.
+
+[49] row 5745   cer 0.015   (4 edits / 261 gold chars)
+  FRANCO: - (basawt dafy) rabna yekremak ya ragel ya tayeb. e7na dayman ma3a ba3d, w rabna ma yegeb azmat tany. bas seme3t 3an azma el saye7a de? wazeer el saye7a w el athar 6al3 w 2al en mesh men masla7a el mostathmereen fe el qeta3 el saye7y enhom yesar7o el 3omala el modaraba besabab azma corona de, 3ashan el 5asayer htkoon akbar.
+  GOLD  : - (بصوت دافي) ربنا يكرمك يا راجل يا طيب. إحنا دايماً مع بعض، وربنا ما يجيب أزمات تاني. بس سمعت عن أزمة السياحة دي؟ وزير السياحة والآثار طلع وقال إن مش من مصلحة المستثمرين في القطاع السياحي إنهم يسرحوا العمالة المدربة بسبب أزمة كورونا دي، لأن الخساير هتكون أكبر.
+  PRED  : - (بصوت دافي) ربنا يكرمك يا راجل يا طيب. إحنا دايماً مع بعض، وربنا ما يجيب أزمات تاني. بس سمعت عن أزمة السياحة دي؟ وزير السياحة والآثار طلع وقال إن مش من مصلحة المستثمرين في القطاع السياحي إنهم يسرحوا العمال المدربة بسبب أزمة كورونا دي، عشان الخساير هتكون أكبر.
+
+[50] row 7190   cer 0.015   (4 edits / 266 gold chars)
+  FRANCO: Fel7alqa Elnaqashia de, hansaber Eltarikh Elmoshtarak ben El'omam El'asleeya w Eldawla Elkanadeeya ketareeqa lelbada2 fe fahm El'este3mar kenzam beyhemish w beystaw3eb magmo3'at kamla men Elnas. Kaman hayetm nasg tarikh moqawamat Elsha3'oub El'asleeya felw7da de. Hansib El7alqa de befham 'aws3 le erta6etna betarikhna Elmoshtarak.
+  GOLD  : في الحلقة النقاشية دي، هانسبر التاريخ المشترك بين الأمم الأصلية والدولة الكندية كطريقة للبدء في فهم الاستعمار كنظام بيهمش وبيستوعب مجموعات كاملة من الناس. كمان هايتم نسج تاريخ مقاومة الشعوب الأصلية في الوحدة دي. هانسيب الحلقة دي بفهم أوسع لارتباطنا بتاريخنا المشترك.
+  PRED  : في الحلقة النقاشية دي، هنصبر التاريخ المشترك بين الأمم الأصلية والدولة الكندية كطريقة للبدء في فهم الاستعمار كنظام بيهمش وبيستوعب مجموعات كاملة من الناس. كمان هيتم نسج تاريخ مقاومة الشعوب الأصلية في الوحدة دي. هنسيب الحلقة دي بفهم أوسع لارتباطنا بتاريخنا المشترك.
+
+[51] row 6596   cer 0.071   (7 edits / 99 gold chars)
+  FRANCO: El robot mawgood 3ala rafa3a. 3ando eiden. Shakhs beyta7'amem fel robot 3an ba3d w bestekhla2 el wa2i el aftrady.
+  GOLD  : الروبوت موجود على رافعة. عنده إيدين. شخص بيتحكم في الروبوت عن بعد وباستخدام نظارة الواقع الافتراضي.
+  PRED  : الروبوت موجود على رافعة. عنده إيدين. شخص بيتحكم في الروبوت عن بعد وباستخدام الواقي الافتراضي.
+
+[52] row 8381   cer 0.009   (1 edits / 117 gold chars)
+  FRANCO: W ana ba2ol lel-wazeer rabena ma3ak, w rabena ywaf2ak 3ashan tekamel elly bada2to feh, w nshof el-seka el-7adeed a7san hay2a fel-masr. Wallah el-mosta3an!
+  GOLD  : وأنا بقول للوزير ربنا معاك، وربنا يوفقك عشان تكمل اللي بدأت فيه، ونشوف السكة الحديد أحسن هيئة في مصر. والله المستعان!
+  PRED  : وأنا بقول للوزير ربنا معاك، وربنا يوفقك عشان تكمل اللي بدأته فيه، ونشوف السكة الحديد أحسن هيئة في مصر. والله المستعان!
+
+[53] row 665   cer 0.029   (4 edits / 136 gold chars)
+  FRANCO: bas ya rab elgaraar dah mayetla3sh mo2aqt, w nefdl 2adr n2adr bata6s 3ala tool. ana ba7eb ashoof baladna naaga7a wbetet2adem, w dah bydy amal en elmosta2bal haykoon a7san.
+  GOLD  : بس يا رب القرار ده مايطلعش مؤقت، ونفضل قادرين نصدر بطاطس على طول. أنا بحب أشوف بلدنا ناجحة وبتتقدم، وده بيدي أمل إن المستقبل هيكون أحسن.
+  PRED  : بس يا رب القرار ده مايطلعش مؤقت، ونفضل قدر نقدر بطاطس على طول. أنا بحب أشوف بلدنا ناجحة وبتتقدم، وده بيدي أمل إن المستقبل هيكون أحسن.
+
+[54] row 13381   cer 0.017   (5 edits / 292 gold chars)
+  FRANCO: elnaharda, yom el gom3a 30 septembr 2016, wazeer el tayaran el madany, shareef fat7y, a3'lan 5abar 7elw awy. bey2ool en matar sharm el sheikh el dawly hayestaqbel bokra el sabt awel ra7la le sharikat "air cairo" el masreya, w heya sharikat motakhasesa fe ra7lat el tayaran el monkhafa el takaleef, gayya mn madinat frankfort fe almanya. el tayara hatwasel ma3aha 170 rageb.
+  GOLD  : النهاردة، يوم الجمعة 30 سبتمبر 2016، وزير الطيران المدني، شريف فتحي، أعلن خبر حلو أوي. بيقول إن مطار شرم الشيخ الدولي هيستقبل بكرة السبت أول رحلة لشركة "أير كايرو" المصرية، وهي شركة متخصصة في رحلات الطيران المنخفضة التكاليف، وجاية من مدينة فرانكفورت في ألمانيا. الطيارة هتوصل ومعاها 170 راكب.
+  PRED  : النهاردة، يوم الجمعة 30 سبتمبر 2016، وزير الطيران المدني، شريف فتحي، أعلن خبر حلو أوي. بيقول إن مطار شرم الشيخ الدولي هيستقبل بكرة السبت أول رحلة لشركة "إير كايرو" المصرية، وهي شركات متخصصة في رحلات الطيران المنخفضة التكاليف، جاية من مدينة فرانكفورت في ألمانيا. الطيارة هتوصل معاها 170 راكب.
+
+[55] row 19184   cer 0.060   (25 edits / 415 gold chars)
+  FRANCO: Laken e7na 3ayzeen ne2tare7 en 2a2edet "est5'emha wala taf2edha" tentabe2 hena kaman. Law estamert fi tahfeez wet2weyet 3osy wemakhareet 3enak, e7na ben3taked ennak momken te2a5er el-tadhor dah. 3arefna dah men 3'eer el-3amal ma3a el-3omala2 wemen tejarobetna el-shakhsya. Will etwald be3ama layli, wRichard be3atmet el-3en. E7na est5'amna tamareen lel-3en 3ashan ne2awy el-manate2 el-da3'efa fi el-ro2ya bet3'etna. Fazay ma enta shayef, elly te3'dar te3'melo 7iyal el-tashkhees dah wa7esh wembashar bardo: est5'em 3osy wemakhareet 3enak!
+  GOLD  : لكن إحنا عايزين نقترح إن قاعدة "استخدمها ولا تفقدها" تنطبق هنا كمان. لو استمريت في تحفيز وتقوية عُصي ومخاريط عينك، إحنا بنعتقد إنك ممكن تؤخر التدهور ده. عرفنا ده من خلال العمل مع العملاء ومن تجربتنا الشخصية. ويل اتولد بعمى ليلي، وريتشارد بعتمة العين. إحنا استخدمنا تمارين للعين عشان نقوي المناطق الضعيفة في الرؤية بتاعتنا. فزي ما انت شايف، اللي تقدر تعمله حيال التشخيص ده واضح ومباشر برضو: استخدم عُصي ومخاريط عينك!
+  PRED  : لكن إحنا عايزين نقترح إن قاعدة "استخدمها ولا تفقدها" تنطبق هنا كمان. لو استمرت في تحفيز وتقوية عصي ومخاطر عينك، إحنا بنعتقد إنك ممكن تأخر التدهور ده. عرفنا ده من خلال العملاء مع العملاء ومن تجربتنا الشخصية. ويل اتولد بعمى ليلي، وريتشارد بعتمة العين. إحنا استخدمنا تمارين للعين عشان نقوي المناطق الضعيفة في الرؤية بتاعتنا. فازاي ما انت شايف، اللي تقدر تعمله حيل التشخيص ده وحش ومباشر بدون أسر: استخدم عصي ومخاطر عينك!
+
+[56] row 9761   cer 0.222   (4 edits / 18 gold chars)
+  FRANCO: - el t7'lees el ma3mely
+  GOLD  : - التحليل المختبري
+  PRED  : - التحليل المعملي
+
+[57] row 13663   cer 0.077   (6 edits / 78 gold chars)
+  FRANCO: "E7'na ben2mel eno mashro3 el-mayet hynag7", zay ma 2al Waltheal, "we enoh haykoon fe motnaolna."
+  GOLD  : "إحنا بنأمل إن مشروع المياه هينجح"، كما قال والتهال، "وإنه هيكون في متناولنا."
+  PRED  : "إحنا بنأمل إن مشروع المياه هينجح"، زي ما قال والثيل، "وإنه هيكون في متناولنا."
+
+[58] row 18922   cer 0.015   (3 edits / 205 gold chars)
+  FRANCO: Ya gama3a, elnaharda 3ayez atkalem ma3akow 3an mawdoo3 mohim gedan beykhas baladna Masr, w howa kalam el rays Abd El-Fattah El-Sisi fe mawdoo3 elzera3a welnom elsekany. Ana sam3et kalamoh w shadny gedan lehno bemas 7ayatna kolna, ehna felhawa sawa.
+  GOLD  : يا جماعة، النهاردة عايز أتكلم معاكوا عن موضوع مهم جداً بيخص بلدنا مصر، وهو كلام الريّس عبد الفتاح السيسي في موضوع الزراعة والنمو السكاني. أنا سمعت كلامه وشدني جداً لأنه بيمس حياتنا كلنا، احنا في الهوا سوا.
+  PRED  : يا جماعة، النهاردة عايز أتكلم معاكوا عن موضوع مهم جداً بيخص بلدنا مصر، وهو كلام الريس عبد الفتاح السيسي في موضوع الزراعة والنمو السكني. أنا سمعت كلامه وشدني جداً لأنه بيمس حياتنا كلنا، إحنا في الهوا سوا.
+
+[59] row 15848   cer 0.034   (2 edits / 59 gold chars)
+  FRANCO: Gawda el-hawa fe el-tabee3a momken tedded leset esterkha2 lelmashi lel-kolya.
+  GOLD  : جودة الهواء في الطبيعة ممكن تضيف لمسة استرخاء للمشي للكلية.
+  PRED  : جودة الهواء في الطبيعة ممكن تضيف لست استرخاء للمشي للكلية.
+
+[60] row 10433   cer 0.036   (4 edits / 110 gold chars)
+  FRANCO: W-nehayet el-derasa kan momken el-natyega el-2a7zan elly momken tet5ayelha le2n ay mo7awla le-7ya2 el-mashro3 shaklo ghyr mo7temal bel-mara.
+  GOLD  : ونهاية الدراسة كانت يمكن النتيجة الأحزن اللي ممكن تتخيلها لأن أي محاولة لإحياء المشروع شكلها غير محتمل بالمرة.
+  PRED  : ونهاية الدراسة كان ممكن النتيجة الأحزن اللي ممكن تتخيلها لأن أي محاولة لإحياء المشروع شكله غير محتمل بالمرأة.
