@@ -68,7 +68,7 @@ def _restore_line_edge_spaces(pred_doc: str, raw_franco: str) -> str:
         trail_m = _TRAILING_SPACES_RE.search(raw_ln)
         lead = lead_m.group(0) if lead_m else ""
         trail = trail_m.group(0) if trail_m else ""
-        restored.append(f"{lead}{pred_ln.strip(' \t')}{trail}")
+        restored.append(lead + pred_ln.strip(" \t") + trail)
     return "\n".join(restored)
 
 
