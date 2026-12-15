@@ -1,0 +1,9 @@
+# Student D: library versions installed in venv312 (Python 3.12.10), 2026-12-15
+# (torch: CPU build locally; on Kaggle the preinstalled GPU build is used)
+pandas==3.1.2
+numpy==2.5.5
+torch==2.15.0
+scikit-learn==1.9.1
+scipy==1.18.1
+gensim==4.4.0
+rapidfuzz==3.14.7
