@@ -29,6 +29,29 @@ Writes
   models/w2v_arabic_<N|all>.model      the word2vec model (+ .npy files)                      (not in git)
   evaluate.py's usual files for a real run: results/dev_preds_<name>.csv (+ _raw), rows in experiments.csv
 """
+# ==========================================================================================
+# STUDENT D EXPLANATION NOTES (comments only - no code was changed)
+# ==========================================================================================
+# MODEL R2: word2vec CONTEXT RERANKER on top of R1's candidates (README model R2).
+# PROBLEM IT FIXES: R1 has no context. R2 looks at the neighbouring words.
+# INPUT : list of Franco sentences.   OUTPUT: list of Arabic sentences.
+# STEPS for one sentence:
+#   1. same tokens + candidates as R1
+#   2. for each word with MORE THAN ONE candidate:
+#        context = average word2vec vector of the TOP candidates of 2 words left + 2 words right
+#        score(candidate) = log P(candidate | franco word) + LAMBDA * cosine(candidate, context)
+#   3. pick the highest score (LAMBDA = 0 gives exactly R1 - checked)
+# WORD2VEC: trained BY US with gensim on the Arabic column of train_clean.csv only (rule: no
+#   pretrained vectors). CBOW, 100 dimensions, window 5, min_count 5, 5 epochs.
+#   All train: 112,826,925 tokens -> 298,481 words, 511 s. Words used in similar places get similar vectors.
+# RESULTS (clean 20k CER): R2 no join 12.19% | R2 join el,b,l,w 7.49% (raw 8.84%) = my best
+#   until d_combo. R2 changes only ~1.4% of words vs R1.
+# PROBLEMS: gains and losses almost cancel (3,547 lines better, 2,977 worse); the averaged
+#   context pulls towards very frequent short words (لـ, في); only a small 2-word window.
+#   -> fixed in d_combo by a trigram language model + the BiLSTM tagger. R2's score survives
+#   there as the word2vec term (weight 1.0). This file still makes the word2vec model and the
+#   Arabic corpus file that the language model is trained on.
+# ==========================================================================================
 import argparse
 import csv
 import math
@@ -45,6 +68,9 @@ from preprocess import detok
 
 csv.field_size_limit(10**9)
 
+# LAMBDA = weight of the context term; CTX = context words on EACH side;
+# W2V = word2vec settings. sg=0 means CBOW (predict a word from its neighbours; faster),
+# sg=1 would be skip-gram (predict the neighbours from the word).
 LAMBDA = 1.0
 CTX = 2               # context words on EACH side
 W2V = dict(vector_size=100, window=5, min_count=5, epochs=5, sg=0)   # sg=0: CBOW (faster), 1: skip-gram
@@ -59,6 +85,10 @@ def name_part(lines):
     return "all" if not lines else str(lines)
 
 
+# write_corpus: tokenizes the Arabic column ONCE into a text file, one sentence per line.
+# gensim's corpus_file mode reads such a file with all CPU cores (much faster).
+# Writes to .tmp first, renames at the end, so only a COMPLETE file gets the real name.
+# This same file is also the training text of the trigram language model (d_lm.py).
 def write_corpus(train_path, out_path, max_lines=0):
     """Tokenise the Arabic column ONCE into a text file (space-separated tokens, one line per sentence).
     gensim's corpus_file mode reads it with all CPU cores, much faster than a Python iterator."""
@@ -79,6 +109,9 @@ def write_corpus(train_path, out_path, max_lines=0):
     print("corpus: %s lines, %s tokens -> %s (%.0f s)" % (format(n, ","), format(ntok, ","), out_path, time.time() - t0))
 
 
+# train_w2v: trains gensim Word2Vec on the corpus file and saves it in models/.
+# Word2vec = a tiny neural network (one hidden layer): a window slides over each sentence and the
+# network learns to predict a word from its neighbours; the hidden-layer weights become the vectors.
 def train_w2v(corpus_path, model_path, **kw):
     from gensim.models import Word2Vec
     params = dict(W2V, **{k: v for k, v in kw.items() if v is not None})
@@ -92,12 +125,15 @@ def train_w2v(corpus_path, model_path, **kw):
     return model.wv
 
 
+# load_wv: loads the saved word2vec and returns only the word vectors.
 def load_wv(path):
     from gensim.models import Word2Vec
     return Word2Vec.load(path).wv
 
 
 # ---------------- the reranker ----------------
+# UnitVectors: returns each word's vector scaled to length 1 (cached). With unit vectors,
+# a dot product IS the cosine similarity. Unknown word -> None.
 class UnitVectors:
     """Cached unit-length word vectors; None for words word2vec does not know."""
     def __init__(self, wv):
@@ -109,8 +145,10 @@ class UnitVectors:
         return self.cache[w]
 
 
+# rerank_line: R2's core, for ONE sentence (cands = candidate list of each word).
 def rerank_line(cands, vec, lam, ctx, stats):
     """cands: one candidate list per word [(arabic, p), ...]. Returns the chosen Arabic words."""
+    # vectors of each word's TOP candidate - these build the context of the neighbours
     top_vecs = [vec(c[0][0]) for c in cands]
     chosen = []
     for i, cl in enumerate(cands):
@@ -123,11 +161,14 @@ def rerank_line(cands, vec, lam, ctx, stats):
             stats["no_context"] += 1
             chosen.append(cl[0][0])
             continue
+        # context vector = sum of up to 2+2 neighbour vectors, normalised to length 1 (= average direction)
         c = np.sum(ctxv, axis=0)
         c /= (np.linalg.norm(c) or 1.0)
         sims = [None if vec(a) is None else float(vec(a) @ c) for a, _ in cl]
         known = [s for s in sims if s is not None]
         fill = sum(known) / len(known) if known else 0.0      # neutral value for words without a vector
+        # score = log prior + LAMBDA * cosine. A candidate with no vector gets the average similarity
+        # of the others (neutral), so missing vectors neither help nor hurt.
         scores = [math.log(p) + lam * (fill if s is None else s) for (_, p), s in zip(cl, sims)]
         best = int(np.argmax(scores))
         stats["reranked"] += 1
@@ -136,6 +177,7 @@ def rerank_line(cands, vec, lam, ctx, stats):
     return chosen
 
 
+# predict_with: tokenize, look up candidates (same as R1), rerank each line, detok.
 def predict_with(cand, wv, sentences, lam=LAMBDA, ctx=CTX, use_knn=True):
     toks = [cand.franco_tokens(s) for s in sentences]
     found = cand.lookup([w for t in toks for w in t], use_knn=use_knn)
@@ -151,6 +193,7 @@ def predict_with(cand, wv, sentences, lam=LAMBDA, ctx=CTX, use_knn=True):
     return out
 
 
+# predict: team-standard interface; loads the table and word2vec once.
 def predict(sentences):
     """Team standard (README rule 5): list of Franco lines -> list of Arabic lines."""
     if _state["cand"] is None:
@@ -161,6 +204,8 @@ def predict(sentences):
     return predict_with(_state["cand"], _state["wv"], list(sentences), _state["lam"], _state["ctx"], _state["use_knn"])
 
 
+# main: (1) candidate table (same as R1), (2) word2vec: load or write corpus + train,
+# (3) score with evaluate.py and print how many words R2 changed vs R1.
 def main():
     ap = argparse.ArgumentParser(description="R2: word2vec context reranker over R1's candidates")
     ap.add_argument("--data", default="data")

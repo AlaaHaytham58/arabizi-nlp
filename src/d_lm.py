@@ -26,6 +26,24 @@ Run from the repo root with the venv python (PROGRESS_PERSON_D.md rule 7):
   & $PY -X utf8 src/d_lm.py build                      # all train (160 s on my laptop) -> models/lm3_all.npz
   & $PY -X utf8 src/d_lm.py build --lines 50000        # small test -> models/lm3_50000.npz
 """
+# ==========================================================================================
+# STUDENT D EXPLANATION NOTES (comments only - no code was changed)
+# ==========================================================================================
+# WHAT: a word TRIGRAM LANGUAGE MODEL with interpolated KNESER-NEY smoothing + VITERBI decoding.
+# PROBLEM IT FIXES: R2 and the tagger pick each word separately, so the whole output sentence can
+#   still read badly as Arabic. The LM scores the whole SEQUENCE: P(word | the two words before it).
+# TRAINING TEXT: only the Arabic column of our train_clean.csv (models/arabic_tokens_all.txt,
+#   written by w2v_rerank.write_corpus). 124.6M tokens, vocabulary 552,805 words (seen >= 2 times),
+#   58,089,251 different trigrams, discounts D3 0.836 / D2 0.752. Built in 160 s, file 1.35 GB.
+# MEMORY TRICK: counting 112M+ tokens with Python dicts would not fit in RAM, so each trigram of
+#   word ids (a, b, c) becomes ONE int64 number (a*V + b)*V + c, and numpy's np.unique counts them.
+# EFFECT: in the final system the LM gave about -0.68 CER points (the second biggest gain after
+#   the prefix gluing). Checked: probabilities sum to 1; LM weight 0 gives exactly R1.
+# KNESER-NEY in plain words: subtract a small discount D from every seen count, and give that
+#   saved probability to the lower order (bigram, then unigram). The unigram is NOT "how frequent
+#   is the word" but "after how MANY DIFFERENT words does it appear" (continuation count), so a word
+#   that only appears in one fixed phrase does not get a high fallback probability.
+# ==========================================================================================
 import argparse
 import math
 import os
@@ -35,6 +53,9 @@ from collections import Counter
 
 import numpy as np
 
+# special words: <s> = sentence start (two of them before every line), </s> = sentence end,
+# <unk> = any word seen fewer than MIN_COUNT (2) times. ADD_HALF = small smoothing so no word
+# has probability 0.
 BOS, EOS, UNK = "<s>", "</s>", "<unk>"
 BOS_ID, EOS_ID, UNK_ID = 0, 1, 2      # their word ids (always the first three words)
 MIN_COUNT = 2           # words seen fewer times -> <unk>
@@ -45,11 +66,15 @@ LM_FILE = os.environ.get("D_LM_FILE", "models/lm3_all.npz")
 
 
 # ---------------------------------------------------------------- building
+# _discount: the standard Kneser-Ney discount estimate D = n1 / (n1 + 2 * n2),
+# n1 = number of n-grams seen once, n2 = seen twice.
 def _discount(counts):
     n1, n2 = int((counts == 1).sum()), int((counts == 2).sum())
     return n1 / (n1 + 2 * n2) if n1 + n2 else DEFAULT_DISCOUNT
 
 
+# build: STEP 1 count words -> vocabulary (ids 0,1,2 = <s>, </s>, <unk>).
+# STEP 2 turn the whole corpus into ONE long array of word ids (<s> <s> words... </s> per line).
 def build(corpus, out_path, max_lines=0, min_count=MIN_COUNT):
     """Count the trigrams of `corpus` (first max_lines lines, 0 = all) and save the KN model to out_path."""
     t0 = time.time()
@@ -83,21 +108,28 @@ def build(corpus, out_path, max_lines=0, min_count=MIN_COUNT):
     print("encoded %s tokens (%.0f s)" % (format(len(s), ","), time.time() - t0))
 
     # trigrams (a, b, c): drop the ones that cross a line start (c = <s>)
+    # STEP 3: every trigram = three shifted copies of the array. Drop trigrams whose last word is <s>
+    # (they cross from one line into the next). Pack each trigram into one int64 number.
     a, b, c = s[:-2], s[1:-1], s[2:]
     keep = c != BOS_ID
     tri = ((a[keep] * V + b[keep]) * V + c[keep])
     del a, b, c, keep, s
+    # STEP 4: np.unique counts each distinct trigram (tri = sorted keys, tri_n = counts)
     tri, tri_n = np.unique(tri, return_counts=True)
     tri_n = tri_n.astype(np.int32)
     print("trigram types %s (%.0f s)" % (format(len(tri), ","), time.time() - t0))
 
     # history (a, b): total count c(ab.) and number of different continuations N1+(ab.)
+    # STEP 5: history (a, b) = trigram // V. For each history: total count c(ab.) and the number of
+    # different next words N1+(ab.) (needed for the interpolation weight).
     ab = tri // V
     h3, start = np.unique(ab, return_index=True)
     h3_tot = np.add.reduceat(tri_n.astype(np.int64), start)
     h3_types = np.diff(np.append(start, len(ab)))
     del ab
     # middle level, continuation counts: N1+(.bc) = number of different a before (b, c)
+    # STEP 6: bigram level with CONTINUATION counts: N1+(.bc) = how many different words a came
+    # before (b, c). This is what makes it Kneser-Ney rather than plain back-off.
     bc = tri % (V * V)
     bc, bc_cont = np.unique(bc, return_counts=True)
     b2 = bc // V
@@ -105,6 +137,8 @@ def build(corpus, out_path, max_lines=0, min_count=MIN_COUNT):
     h2_tot = np.add.reduceat(bc_cont.astype(np.int64), start2)     # N1+(.b.)
     h2_types = np.diff(np.append(start2, len(b2)))                 # N1+(b.) (continuation types)
     # unigram continuation: N1+(.c) = number of different b before c
+    # STEP 7: unigram continuation probability P1(c) = number of different words before c / total.
+    # Then the discounts, and everything is saved with np.savez.
     p1 = np.bincount(bc % V, minlength=V).astype(np.float64)
     p1[BOS_ID] = 0
     p1 = (p1 + ADD_HALF) / (p1.sum() + ADD_HALF * V)                # no word has probability 0
@@ -118,6 +152,7 @@ def build(corpus, out_path, max_lines=0, min_count=MIN_COUNT):
 
 
 # ---------------------------------------------------------------- using it
+# _find: binary search (np.searchsorted) in a sorted key array; returns the index or -1.
 def _find(keys, q):
     """Index of each q in the sorted array keys, or -1."""
     i = np.searchsorted(keys, q)
@@ -125,6 +160,7 @@ def _find(keys, q):
     return np.where(keys[i] == q, i, -1)
 
 
+# NgramLM: the saved model, loaded for look-ups.
 class NgramLM:
     """The saved trigram KN model (d_lm.build), loaded for look-ups."""
 
@@ -142,6 +178,10 @@ class NgramLM:
     def wid(self, w):
         return self.ids.get(w, UNK_ID)
 
+    # logprob: natural log P(c | a, b) for whole ARRAYS at once (vectorised numpy):
+    #   P2(c|b)   = max(N1+(.bc) - D2, 0) / N1+(.b.)  +  D2 * N1+(b.) / N1+(.b.) * P1(c)
+    #   P(c|a,b)  = max(c(abc) - D3, 0) / c(ab.)      +  D3 * N1+(ab.) / c(ab.)   * P2(c|b)
+    #   A history never seen falls back to the lower order completely.
     def logprob(self, a, b, c):
         """Natural log P(c | a, b) for arrays of word ids."""
         a, b, c = (np.asarray(x, dtype=np.int64) for x in (a, b, c))
@@ -167,10 +207,14 @@ class NgramLM:
         p3 = np.where(has3, np.maximum(n3 - self.D3, 0) / tot3 + self.D3 * typ3 / tot3 * p2, p2)
         return np.log(p3)
 
+    # unigram_logprob: log P1(c). d_combo subtracts beta * this, so the LM rewards words that FIT
+    # their context, not words that are just frequent (beta 1 = PMI-like).
     def unigram_logprob(self, c):
         return np.log(self.p1[np.asarray(c, dtype=np.int64)])
 
 
+# viterbi_lines: the full search for a batch of lines = lm_lookups (slow) + viterbi_decode (fast).
+# score of a candidate = log p + lam * (log P_LM - beta * log P_unigram) + unary (word2vec + tagger).
 def viterbi_lines(lm, lines_cands, lam=1.0, beta=0.0, unary=None, prep=None):
     """lines_cands: per line, per word, the candidate list [(arabic, p), ...]. A candidate may hold several
     Arabic words separated by a space (pair1 table): its LM score is the sum over its words.
@@ -180,6 +224,9 @@ def viterbi_lines(lm, lines_cands, lam=1.0, beta=0.0, unary=None, prep=None):
     return viterbi_decode(lines_cands, toks, LP, lam, unary)
 
 
+# lm_lookups: first lists EVERY (word-2, word-1, word) triple the search could need for all
+# lines, then looks them all up in ONE numpy call (much faster than one by one).
+# A candidate may be two Arabic words ("الحمد لله"): its LM score is the sum over both words.
 def lm_lookups(lm, lines_cands, beta=0.0):
     """Step 1 of viterbi_lines (the slow part, does not depend on lam): every (h1, h2, w) the search can need,
     looked up in one batch. Returns (token ids per candidate, {(h1, h2, w): log prob})."""
@@ -209,6 +256,12 @@ def lm_lookups(lm, lines_cands, beta=0.0):
     return toks, dict(zip(need, lp.tolist()))
 
 
+# viterbi_decode: VITERBI = dynamic programming for the best whole sentence.
+# STATE = the last two chosen word ids (enough for a trigram model).
+# For each word: for every state and every candidate -> new state + new score. Keep only the
+# BEST score for each new state (that is the Viterbi trick: we never enumerate all 5^n sentences).
+# "path" remembers the chosen candidate indexes. At the end add the </s> probability and take
+# the best state.
 def viterbi_decode(lines_cands, toks, LP, lam=1.0, unary=None):
     """Step 2: Viterbi per line; a state = the last two word ids (enough for a trigram LM)."""
     out = []

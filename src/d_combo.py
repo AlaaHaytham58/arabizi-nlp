@@ -31,6 +31,31 @@ Run from the repo root with the venv python (PROGRESS_PERSON_D.md rule 7), Power
   & $PY -X utf8 src/d_combo.py --build                            # make missing models (not the tagger: Kaggle)
 Any setting can be overridden, e.g. --lam_lm 0.5. A real run appends rows each time it is run.
 """
+# ==========================================================================================
+# STUDENT D EXPLANATION NOTES (comments only - no code was changed)
+# ==========================================================================================
+# MY FINAL SYSTEM: d_combo_v3.  clean CER 5.87% | WER 16.81% | EXACT 22.14%
+#                                raw   CER 7.35% | WER 18.72% | EXACT 20.36%   (baseline 12.58% / 13.58%)
+# INPUT : list of Franco sentences.  OUTPUT: list of Arabic sentences (every line gets an output).
+# STEPS:
+#   1. candidates from the final table (join el,b,l,w,be,wel,ll + pair1), k-NN for unseen words
+#      (min_sim 0.6), letter rules / copy as fallback
+#   2. VITERBI over the candidates of all words of the line, maximising the sum over words of:
+#         log P(candidate | franco word)                         count prior   (= R1)
+#       + 0.6 * (log P_LM(cand | 2 words before) - 1.0 * log P_unigram(cand))  trigram KN LM
+#       + 1.0 * cosine(candidate, word2vec context)                            (= R2's term)
+#       + 1.5 * log P_tagger(candidate)                                        BiLSTM tagger v3
+#      All weights 0 = R1; only w2v = R2. One system that contains all my earlier models.
+# TUNING (honest): all weights tuned on 5,000 val_clean lines OUTSIDE evaluate.py's fixed 20k
+#   sample (tuning_sample), so the logged 20k score is on lines no setting was chosen on.
+#   Grid: lam_lm 0.25-0.75, beta 0.25-1.0, w2v 0/1, lam_tag 0.25-2, min_sim 0.3-0.7. The top is a flat
+#   plateau (differences of ~0.01 = noise).
+# WHERE THE GAIN CAME FROM (tuning lines, approx.): new table (more prefixes + pair1) ~-0.75,
+#   trigram LM -0.68, tagger as a Viterbi term -0.12, min_sim 0.6 -0.04; tagger v2 -> v3 -0.09.
+# TRIED AND DROPPED: letting the tagger overrule a word when very confident (TAG_MARGIN):
+#   slightly worse once the tagger was already a Viterbi term -> switched off (tag_margin = 1).
+# NEEDS: ~7 GB RAM (table, k-NN index, LM, word2vec, tagger). Models are in models/ (not in git).
+# ==========================================================================================
 import argparse
 import math
 import os
@@ -44,15 +69,20 @@ import ngram_knn          # noqa: E402
 import w2v_rerank         # noqa: E402
 from preprocess import detok   # noqa: E402
 
+# LOG_FLOOR: probabilities are floored before log() so log(0) never happens.
+# TUNE_N / TUNE_SEED: 5,000 tuning lines, seed 2026. LM_BLOCK: Viterbi in blocks of 6,000 lines (RAM).
 LOG_FLOOR = 1e-9          # probabilities are floored at this before the log
 TUNE_N, TUNE_SEED = 5000, 2026   # tuning lines: tuning_sample()
 LM_BLOCK = 6000           # Viterbi in blocks of this many lines (RAM)
 
 # shared settings of every config (the k-NN min_sim, w2v window, override switch)
+# SETTINGS = the final values: table file, word2vec, LM, tagger files, min_sim 0.6,
+# lam_lm 0.6, beta 1.0, lam_w2v 1.0, lam_tag 1.5, ctx 2 (word2vec window), tag_margin 1.0 (= override off).
 SETTINGS = dict(
     table=os.environ.get("D_COMBO_TABLE", "models/d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl"),
     w2v="models/w2v_arabic_all.model", lm="models/lm3_all.npz", tagger="models/word_tagger_all_v3.pt",
     min_sim=0.6, lam_lm=0.6, beta=1.0, lam_w2v=1.0, lam_tag=1.5, ctx=2, tag_margin=1.0, tag_maxlen=60)
+# CONFIGS: v3 = final (tagger v3); v2 = the first d_combo (tagger v2, lam_lm 0.5, lam_tag 1.0) = 5.96%.
 CONFIGS = {   # name -> (settings that differ, name in experiments.csv)
     "v3": (dict(tagger="models/word_tagger_all_v3.pt", lam_lm=0.6, lam_tag=1.5), "d_combo_v3"),
     "v2": (dict(tagger="models/word_tagger_all_v2.pt", lam_lm=0.5, lam_tag=1.0), "d_combo"),
@@ -61,6 +91,9 @@ SPLITS = {"val_clean": ["clean"], "val": ["raw"], "both": ["clean", "raw"]}   # 
 _models = {}
 
 
+# tuning_sample: takes val_clean.csv, removes EXACTLY the 20k rows evaluate.py scores on
+# (same pandas sample rule, random_state 42), then samples 5,000 of the rest with seed 2026.
+# The assert proves no overlap. This keeps the reported score honest.
 def tuning_sample(data_dir="data", n=TUNE_N, seed=TUNE_SEED):
     """The lines used for TUNING (franco, gold): n lines of val_clean.csv that are NOT in evaluate.py's fixed
     20k sample (same pandas sample rule as evaluate.load_sample), picked with a fixed seed from the rest.
@@ -76,6 +109,8 @@ def tuning_sample(data_dir="data", n=TUNE_N, seed=TUNE_SEED):
 
 
 # ---------------------------------------------------------------- loading
+# load: loads each model ONCE (kept in the _models dict): candidate table + saved k-NN answers,
+# word2vec, trigram LM, tagger. A part whose weight is 0 is not loaded.
 def load(settings=SETTINGS):
     """Load (once) everything the settings need: candidate table + saved k-NN answers, word2vec, LM, tagger."""
     s = settings
@@ -97,6 +132,8 @@ def load(settings=SETTINGS):
 
 
 # ---------------------------------------------------------------- slow part
+# w2v_unary: R2's context score for EVERY candidate (same math as w2v_rerank.rerank_line), but
+# returns the scores instead of choosing, so Viterbi can add them up with the other terms.
 def w2v_unary(cands, vec, ctx):
     """R2's term for every candidate: cosine(candidate, mean vector of the TOP candidates of ctx words left and
     right). Same as w2v_rerank.rerank_line (no context -> 0 for all; no vector -> mean of the others)."""
@@ -119,6 +156,9 @@ def w2v_unary(cands, vec, ctx):
     return out
 
 
+# prepare: the SLOW part, done once per batch: tokens, candidates (k-NN for unseen words),
+# word2vec scores and tagger probabilities. Returns one dict per line. Splitting slow
+# (prepare) from fast (decide) is what made tuning many weight settings quick.
 def prepare(sentences, settings=SETTINGS):
     """The slow part, done once per batch: tokens, candidates (k-NN for unseen words), word2vec term, tagger probs.
     Returns one dict per line; decide() then only applies the weights (fast, used for tuning)."""
@@ -147,6 +187,7 @@ def prepare(sentences, settings=SETTINGS):
 
 
 # ---------------------------------------------------------------- fast part
+# line_unary: per candidate, the extra score = lam_w2v * w2v cosine + lam_tag * log P_tagger
 def line_unary(L, s):
     """Extra score of every candidate of every word: LAM_W2V * word2vec cosine + LAM_TAG * log P_tagger."""
     out = []
@@ -160,6 +201,10 @@ def line_unary(L, s):
     return out
 
 
+# decide: the FAST part. With the LM on: Viterbi (d_lm.viterbi_lines) over each line using
+# count prior + LM + line_unary. Small batches reuse the LM look-ups across settings (tuning);
+# big batches go in blocks of 6,000 lines to save RAM. Without the LM: just argmax per word.
+# The tag_margin override (off by default) is the experiment that was dropped.
 def decide(lines, settings=SETTINGS):
     """Candidate index per word for every line, with the given settings."""
     s = settings
@@ -204,18 +249,21 @@ def decide(lines, settings=SETTINGS):
     return choice
 
 
+# render: chosen candidate indexes -> words -> one Arabic sentence (detok fixes punctuation spacing).
 def render(lines, choice):
     """Chosen candidates -> Arabic lines (a line without tokens gives its input back)."""
     return [detok(" ".join(c[j][0] for c, j in zip(L["cands"], ch))) if L["toks"] else L["inp"]
             for L, ch in zip(lines, choice)]
 
 
+# predict: team-standard interface = prepare + decide + render.
 def predict(sentences):
     """Team standard (README rule 5): list of Franco lines -> list of Arabic lines."""
     lines = prepare(list(sentences))
     return render(lines, decide(lines))
 
 
+# describe: one-line summary of the settings, saved as the notes of the experiments.csv row.
 def describe(s=SETTINGS):
     """One-line description of the settings, used as the notes of the experiments.csv row."""
     m = _models["cand"].meta
@@ -228,6 +276,9 @@ def describe(s=SETTINGS):
                 s["tag_maxlen"]))
 
 
+# build_missing: rebuilds every missing model from train_clean.csv in order:
+# table (~5-10 min) -> Arabic corpus (~3 min) -> word2vec (~9 min) -> trigram LM (~3 min).
+# The tagger needs a GPU, so it is trained on Kaggle (notebooks/student_d_kaggle.ipynb, ~3.7 h).
 def build_missing(s=SETTINGS, data_dir="data"):
     """Make every missing model file the system needs from data/train_clean.csv (our data only), in order:
     candidate table -> Arabic corpus -> word2vec -> trigram LM. The tagger is trained on Kaggle (GPU) only."""
@@ -253,6 +304,10 @@ def build_missing(s=SETTINGS, data_dir="data"):
     print("(the k-NN answers file is made by the first real run: ~15-20 min of k-NN search per 20k lines)")
 
 
+# main: command line. Examples:
+#   --config v3 --split val_clean   -> score the clean 20k sample with evaluate.py (logged)
+#   --text "ana 3ayza aroo7 el gam3a" -> translate one line (good for a live demo)
+#   --build                          -> make missing models
 def main():
     ap = argparse.ArgumentParser(description="Person D final system d_combo (default config v3 = d_combo_v3)")
     ap.add_argument("--config", choices=sorted(CONFIGS), default="v3")

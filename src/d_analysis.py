@@ -27,6 +27,25 @@ Run from the repo root with the venv python (PROGRESS_PERSON_D.md rule 7):
   & $PY -X utf8 src/d_analysis.py buckets      # writes the report
   & $PY -X utf8 src/d_analysis.py extra        # appends the (d) detail + CER by line length
 """
+# ==========================================================================================
+# STUDENT D EXPLANATION NOTES (comments only - no code was changed)
+# ==========================================================================================
+# TASK #30 ERROR ANALYSIS of R2 and tagger v2 (NOT part of the final system; it is what led to d_combo).
+# IDEA: split every CHARACTER error (the CER numerator) into buckets, so we know what to fix.
+# RESULTS for R2 (clean 20k, total CER 7.49%):
+#   (d) line word count differs from gold ........ 4.99 CER points = 66.6% of all errors  <- biggest
+#   (c) unseen Franco word (k-NN / rules) ........ 0.87 = 11.6%
+#   (b) gold among candidates, wrong one chosen .. 0.78 = 10.4%
+#   (a) gold NOT among candidates (ceiling) ...... 0.61 =  8.2%
+#   (e) spelling variant only (hamza, ة/ه, ى/ي) .. 0.13 ;  (f) punctuation/spacing 0.11 ; (g) copied 0
+#   Ceiling: on matched lines the gold word is among the candidates for 93.4% of words.
+# WHAT WE DID WITH IT:
+#   - (d) "2-1" cases were prefixes we did not glue yet: be + word 774, wel + word 761, ll 164
+#     -> added be, wel, ll to the joins
+#   - (d) lines off by one word -> pair1 (use them for training)
+#   - (b) wrong candidate chosen -> trigram LM + Viterbi
+#   - tagger better than R2 on matched/short lines, worse on long ones -> combine them (d_combo)
+# ==========================================================================================
 import argparse
 import os
 import pickle
@@ -56,6 +75,8 @@ HAMZA = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه
 DIAC = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭ]")
 
 
+# norm: spelling-variant key (removes hamza / ة / ى / diacritics / tatweel differences),
+# used to detect bucket (e).
 def norm(w):
     """Spelling-variant key: hamza forms -> ا, ة -> ه, ى -> ي, no diacritics / tatweel."""
     return DIAC.sub("", w).translate(HAMZA)
@@ -66,6 +87,7 @@ def words_path(mode):
 
 
 # ---------------------------------------------------------------- step 1: collect
+# load_models: the older table (el,b,l,w), word2vec and tagger v2 - the systems analysed here.
 def load_models(with_tagger=True):
     """(candidate table + saved k-NN answers, word2vec vectors, (tagger model, vocabs) or None)."""
     import ngram_knn
@@ -86,6 +108,9 @@ def tagger_probs(*args, **kw):
     return tp(*args, **kw)
 
 
+# collect (step 1): reruns R2 and the tagger on the fixed val sample exactly like evaluate.py and
+# SAVES for every word: candidates, source (seen/knn/rule/copy), R2's choice, tagger probabilities.
+# check() then proves the rebuilt predictions are identical to the logged dev_preds.
 def collect(mode, cand, wv, tg, n=20000):
     import w2v_rerank
     t0 = time.time()
@@ -120,6 +145,7 @@ def collect(mode, cand, wv, tg, n=20000):
     return lines
 
 
+# line_pred: candidate indexes -> the prediction string, exactly like predict() would make it.
 def line_pred(L, choice):
     """choice: list of candidate indexes (one per token) -> the prediction string (like predict())."""
     if L["how"] == "copied":
@@ -133,6 +159,7 @@ def tagger_choice(L):
     return [0 if p is None else int(np.argmax(p)) for p in L["tg"]]
 
 
+# check: compares rebuilt predictions with the logged dev_preds files (must be 0 differences).
 def check(mode, lines):
     suf = "" if mode == "clean" else "_" + mode
     for name, path, fn in (("R2", R2_PREDS % suf, lambda L: L["r2"]), ("tagger", TG_PREDS % suf, tagger_choice)):
@@ -152,6 +179,7 @@ def load_words(mode):
 
 
 # ---------------------------------------------------------------- step 2: buckets
+# BUCKETS: the 7 error types (a)-(g) described in the header.
 BUCKETS = [("a", "gold word not among the candidates (ceiling)"),
            ("b", "gold among the candidates, wrong one chosen"),
            ("c", "unseen Franco word (k-NN / letter rules / copied)"),
@@ -161,6 +189,10 @@ BUCKETS = [("a", "gold word not among the candidates (ceiling)"),
            ("g", "line copied as-is (already Arabic / no letters)")]
 
 
+# align_words: dynamic programming (like edit distance, but on WORDS) to line up predicted and
+# gold words when their counts differ. Allowed steps: 1-1, 2-1 (two of ours = one gold word),
+# 1-2, delete, insert. Merges cost +0.1 so a plain 1-1 is preferred when equally good.
+# Backtracking gives the list of operations.
 def align_words(pw, gw):
     """Word alignment allowing 1-1, 2-1 (two predicted words = one gold word), 1-2, insert, delete.
     Returns a list of (op, pred indexes, gold indexes)."""
@@ -196,6 +228,10 @@ def align_words(pw, gw):
     return ops[::-1]
 
 
+# analyse (step 2): for each line: count mismatch -> whole line's errors go to (d).
+# Otherwise each wrong word gets a bucket: punctuation (f), unseen (c), spelling variant (e),
+# gold not in candidates (a), else wrong choice (b). The line's errors are shared over its
+# wrong words in proportion to each word's own edit distance, so buckets add up to the CER.
 def analyse(lines, choose, n_ex=2):
     """Bucket the char errors of one system. choose(L) -> candidate indexes."""
     err, ex = Counter(), defaultdict(list)
@@ -259,6 +295,7 @@ def analyse(lines, choose, n_ex=2):
             "mis_tokens": mis_tokens, "mis_ops": mis_ops}
 
 
+# bucket_table: formats the buckets as a markdown table with examples.
 def bucket_table(res):
     rows = ["| Bucket | CER points | share of all char errors | example(s) |", "|---|---|---|---|"]
     for b, label in BUCKETS:
@@ -275,6 +312,7 @@ def bucket_table(res):
     return "\n".join(rows)
 
 
+# compare: where the tagger beats R2 and where it loses (lines and words, most common swaps).
 def compare(lines, r2, tg, n_top=12):
     """Where the tagger beats R2 and where it loses (lines + words + most common swaps)."""
     better = worse = 0
@@ -315,6 +353,7 @@ def compare(lines, r2, tg, n_top=12):
             "by_kind": by_bucket}
 
 
+# buckets: runs analyse for R2 and the tagger and writes results/error_analysis_student_d.md.
 def buckets(out_path="results/error_analysis_student_d.md", mode="clean"):
     lines = load_words(mode)
     r2 = lambda L: L["r2"]                                     # noqa: E731
@@ -360,6 +399,7 @@ def buckets(out_path="results/error_analysis_student_d.md", mode="clean"):
     return res_r2, res_tg, cmp_
 
 
+# extra: appends the (d) detail by alignment operation and CER by line length (R2 vs tagger).
 def extra(out_path="results/error_analysis_student_d.md", mode="clean"):
     """(d) split by alignment operation + CER by line length (R2 vs tagger). Appended to the report."""
     lines = load_words(mode)

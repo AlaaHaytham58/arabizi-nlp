@@ -29,6 +29,27 @@ Writes
   results/ngram_knn_examples.txt   which words used k-NN + their neighbours, to check by eye (UTF-8)
   evaluate.py's usual files for a real run: results/dev_preds_<name>.csv (+ _raw), rows in experiments.csv
 """
+# ==========================================================================================
+# STUDENT D EXPLANATION NOTES (comments only - no code was changed)
+# ==========================================================================================
+# MODEL R1: character n-gram TF-IDF + nearest neighbour over candidate words (README model R1).
+# INPUT : a list of Franco sentences.   OUTPUT: a list of Arabic sentences (one per input).
+# STEPS for one sentence:
+#   1. tokenize + glue prefixes (table.franco_tokens)
+#   2. look up candidates for every word (d_candidates.lookup: seen / knn / rule / copy)
+#   3. take the TOP candidate of every word (no context at all)
+#   4. join the words back into a sentence (detok fixes spaces around punctuation)
+# WHAT IS NEW vs THE BASELINE: unseen words use k-NN over letter pieces instead of letter rules.
+# RESULTS (CER on the fixed 20k clean val sample, lower is better):
+#   baseline 12.58% | R1 no join 12.22% | R1 with join el,b,l,w 7.59% (raw 8.94%, WER 21.12%)
+# PROBLEMS:
+#   - NO CONTEXT: a word with two possible spellings always gets the same answer -> R2 fixes this
+#   - k-NN copies a neighbour's whole word, so the stem can be right but the prefix/suffix wrong:
+#     "belsha3er" -> مشاعر (lost "bel"), "beekoon" -> يكون (should be بيكون)
+#   - short words: a few shared pieces already look "similar" ("5me" -> خميرة)
+#   - slow: brute-force search over 1.4M words -> fixed with the saved k-NN cache
+# STATUS: superseded by d_combo, but d_combo still uses load_or_build() and table_path() from here.
+# ==========================================================================================
 import argparse
 import os
 import random
@@ -38,12 +59,15 @@ from collections import Counter
 from d_candidates import INDEX_MIN_COUNT, KNN_K, MIN_SIM, TOP_K, CandidateTable, join_groups
 from preprocess import detok
 
+# MODEL_FILE: which table predict() loads (can be changed with an environment variable).
+# _cand is loaded once and kept (global) so repeated predict() calls are fast.
 MODEL_FILE = os.environ.get("NGRAM_KNN_MODEL", "models/d_candidates.pkl")
 _cand = None          # the CandidateTable used by predict()
 USE_KNN = True
 LAST_STATS = []       # one entry per predict() call: how many tokens came from seen / knn / rule / copy
 
 
+# join_suffix: part of the file name that says which prefixes were glued, e.g. "_join-el-b-l-w".
 def join_suffix(join):
     """[] -> "", ["el"] -> "_join" (name used before the other groups existed), ["el", "w"] -> "_join-el-w"."""
     groups = join_groups(join)
@@ -52,11 +76,14 @@ def join_suffix(join):
     return "_join" if groups == ["el"] else "_join-" + "-".join(groups)
 
 
+# table_path: builds the table's file name from the settings, so different settings never
+# overwrite each other (e.g. models/d_candidates_join-el-b-l-w-be-wel-ll_p1.pkl = the final table).
 def table_path(models_dir, train_lines, join=False, pair1=False):
     name = "d_candidates" + ("_%d" % train_lines if train_lines else "") + join_suffix(join) + ("_p1" if pair1 else "")
     return os.path.join(models_dir, name + ".pkl")
 
 
+# join_from_path: the reverse: reads the join groups back out of a file name.
 def join_from_path(path):
     base = os.path.basename(path)[:-4]
     if base.endswith("_p1"):
@@ -66,6 +93,8 @@ def join_from_path(path):
     return base.split("_join-")[1].split("-") if "_join-" in base else []
 
 
+# load_or_build: load the table if the file exists, otherwise build it from train_clean.csv
+# (a few minutes) and save it. Used by every later model, including the final d_combo.
 def load_or_build(path, train="data/train_clean.csv"):
     if os.path.exists(path):
         print("loading candidate table", path)
@@ -76,6 +105,9 @@ def load_or_build(path, train="data/train_clean.csv"):
     return cand
 
 
+# predict_with: R1 itself. Tokenize all lines, look up ALL words at once (one batched k-NN),
+# record where words came from (for the report), then output the top-1 candidate per word.
+# A line with no tokens gets its input back - never an empty answer.
 def predict_with(cand, sentences, use_knn=True):
     """Franco lines -> Arabic lines, picking the top candidate of every word."""
     toks = [cand.franco_tokens(s) for s in sentences]
@@ -93,6 +125,8 @@ def predict_with(cand, sentences, use_knn=True):
     return out
 
 
+# predict: the TEAM STANDARD interface (README rule 5): list of Franco lines in, list of Arabic
+# lines out. evaluate.py, make_submission.py and a demo can all call it.
 def predict(sentences):
     """Team standard (README rule 5): list of Franco lines -> list of Arabic lines."""
     global _cand
@@ -102,6 +136,8 @@ def predict(sentences):
 
 
 # ---------------- report helpers ----------------
+# print_sources / write_examples: report helpers only (what % of words were seen/knn/rule/copy,
+# and example k-NN matches written to results/ngram_knn_examples.txt to check by eye).
 def print_sources(stats, label):
     total = sum(stats["sources"].values()) or 1
     parts = ["%s %.2f%%" % (k, 100 * stats["sources"][k] / total) for k in ("seen", "knn", "rule", "copy")]
@@ -125,6 +161,10 @@ def write_examples(stats, path, n=60):
             f.write("%s -> %s | best neighbours: %s\n" % (w, cands[0][0], ", ".join("%s %.2f" % x for x in neigh[:3])))
 
 
+# main: command-line run. Steps: (1) load or build the table, set k-NN options, load the
+# saved k-NN answers, build the index; (2) score with the team's evaluate.py on the fixed 20k
+# samples (clean + raw) -> a row in results/experiments.csv; (3) print where words came from.
+# A run on a small training subset (--train_lines) is only a test and is never logged.
 def main():
     global _cand, USE_KNN
     ap = argparse.ArgumentParser(description="R1: char n-gram TF-IDF + nearest neighbour over candidate words")
